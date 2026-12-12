@@ -1,0 +1,631 @@
+{
+ "run": "v0",
+ "url": "https://usemagpie.ai/docs/contributors",
+ "nav_start_epoch": 1797045737.7080822,
+ "records": [
+  {
+   "wallclock_from_nav": 2.275,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 2.729,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 3.272,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 3.68,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 4.086,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 4.493,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 4.899,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 5.308,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 5.714,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 6.122,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 6.53,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 6.936,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 7.342,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 7.749,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 8.156,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 8.564,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 8.971,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 9.379,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 9.805,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 10.227,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 10.655,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 11.063,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 11.471,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 11.878,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 12.287,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 12.7,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 13.108,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 13.515,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 13.922,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 14.331,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 14.738,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 15.144,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 15.551,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 15.959,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 16.365,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 16.78,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 17.186,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 17.593,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 18.009,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 18.416,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 18.831,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 19.237,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 19.644,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 20.052,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 20.458,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 20.864,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 21.276,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 21.684,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 22.09,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 22.495,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 22.902,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 23.309,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 23.72,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 24.127,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 24.534,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 24.94,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 25.35,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 25.756,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 26.163,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 26.569,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 26.976,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 27.382,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 27.788,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 28.196,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 28.602,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 29.008,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 29.415,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 29.822,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 30.229,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 30.635,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 31.04,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 31.446,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 31.853,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 32.26,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 32.669,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 33.077,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 33.484,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 33.891,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 34.297,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 34.704,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 35.109,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 35.516,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 35.923,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 36.33,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 36.735,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 37.141,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 37.549,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 37.956,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 38.362,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 38.769,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 39.176,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 39.583,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 39.989,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 40.397,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 40.804,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 41.21,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 41.617,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 42.03,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 42.437,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 42.844,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 43.249,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 43.656,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 44.063,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 44.47,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 44.876,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 45.283,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 45.689,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 46.095,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 46.501,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 46.907,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 47.315,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 47.721,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 48.127,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 48.533,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 48.939,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 49.346,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 49.752,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 50.156,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 50.563,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 50.968,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 51.376,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 51.782,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 52.187,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 52.594,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 53.001,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 53.407,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 53.813,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 54.219,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 54.625,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 55.031,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 55.437,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 55.844,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 56.249,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 56.656,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 57.061,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 57.466,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 57.872,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 58.278,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 58.684,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 59.09,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 59.496,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 59.901,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 60.306,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 60.712,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 61.117,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 61.531,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 61.953,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 62.359,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 62.765,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 63.171,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 63.578,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 63.984,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 64.39,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 64.796,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 65.203,
+   "err": "'str' object has no attribute 'get'"
+  },
+  {
+   "wallclock_from_nav": 65.612,
+   "err": "'str' object has no attribute 'get'"
+  }
+ ]
+}

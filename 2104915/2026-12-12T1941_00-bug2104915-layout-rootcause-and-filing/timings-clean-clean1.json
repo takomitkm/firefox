@@ -1,0 +1,46 @@
+{
+ "run": "clean1",
+ "url": "https://usemagpie.ai/docs/contributors",
+ "profile": "S:\\apps\\llm\\agentwork\\.tmp\\fxwall-clean\\profile-clean1",
+ "records": [
+  {
+   "visit": 1,
+   "wallclock_to_complete_s": 1.692,
+   "rs": "complete",
+   "now": 21950,
+   "nav": {
+    "rs": 1872,
+    "ds": 21901,
+    "dc": 21902,
+    "ls": 0,
+    "le": 0
+   },
+   "paint": [],
+   "rows": 0,
+   "parts": 0,
+   "desc": 0
+  },
+  {
+   "visit": 2,
+   "wallclock_to_complete_s": 5.548,
+   "rs": "complete",
+   "now": 5532,
+   "nav": {
+    "rs": 825,
+    "ds": 4212,
+    "dc": 4215,
+    "ls": 5312,
+    "le": 5315
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 3007
+    }
+   ],
+   "rows": 3484,
+   "parts": 88,
+   "desc": 81896
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "firefox_version": "162.0",
+  "firefox_path": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+  "os": "Microsoft Windows 11 Pro",
+  "os_build": "10.0.26300",
+  "viewport": {"innerWidth": 1280, "innerHeight": 942, "outerWidth": 1296, "outerHeight": 1048, "screenWidth": 2560, "screenHeight": 1600},
+  "profile": "temporary fresh profile (proxy prefs only; no extensions)",
+  "proxy": "127.0.0.1:7897 (system proxy, only path reaching the site)",
+  "page": "https://usemagpie.ai/docs/contributors",
+  "profiler": "MOZ_PROFILER_STARTUP=1, MOZ_PROFILER_STARTUP_INTERVAL=1, features=cpu,js,leaf,stackwalk,responsiveness,ipcmessages,processcpu,screenshots,seqstyle, dumped on shutdown",
+  "capture_method": "WebDriver BiDi over WebSocket (Firefox 162 Remote Agent) for navigation + page-state polling; startup profiler dump on shutdown",
+  "runs": {
+    "v0": {
+      "profile_file": "profile-runv0.json",
+      "timings_file": "timings-runv0.json",
+      "freeze_longtask_total_ms": 2117,
+      "freeze_window_span_ms": 2538,
+      "stage_pct": {"Layout/Reflow": 38.7, "Style/Restyle": 31.3, "HTML/DOM": 13.5, "JS/Script": 9.1, "Other": 4.8}
+    },
+    "r1": {
+      "profile_file": "profile-runr1.json",
+      "timings_file": "timings-runr1.json",
+      "freeze_longtask_total_ms": 2242,
+      "freeze_window_span_ms": 2576,
+      "stage_pct": {"Layout/Reflow": 60.7, "Style/Restyle": 26.5, "HTML/DOM": 6.5, "JS/Script": 3.3, "Other": 1.9}
+    },
+    "r2": {
+      "profile_file": "profile-runr2.json",
+      "timings_file": "timings-runr2.json",
+      "freeze_longtask_total_ms": 531,
+      "freeze_window_span_ms": 754,
+      "stage_pct": {"Style/Restyle": 51.7, "Layout/Reflow": 22.3, "HTML/DOM": 15.3, "Other": 7.0, "JS/Script": 1.5}
+    }
+  },
+  "wall_metrics": {
+    "rows": 3476,
+    "descendants": 81621,
+    "cw_parts": 87,
+    "cw_tables": 87,
+    "details": 628,
+    "imgs": 2324,
+    "content_visibility": "auto",
+    "contain_intrinsic_size": "auto 7360px",
+    "wall_size_settled": {"w": 1247, "h": 275027}
+  },
+  "navigation_timing_ms": {
+    "r1": {"domContentLoaded": 3649, "load": 4234, "firstContentfulPaint": 3552},
+    "r2": {"domContentLoaded": 2047, "load": 2953, "firstContentfulPaint": 1760}
+  }
+}

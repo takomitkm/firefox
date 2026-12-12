@@ -1,0 +1,44 @@
+{
+  "method": "Firefox 162 startup profiler, 1ms sampling, native stackwalk; samples classified by stack (leaf->root) into the 6 stages; one-time fresh-profile inline localStorage artifact excluded; idle+profiler frames removed",
+  "aggregate_3_runs": {
+    "Layout / Reflow": 1841,
+    "Style / Restyle": 1126,
+    "HTML / DOM": 339,
+    "JavaScript / Script": 163,
+    "Other": 118,
+    "Paint / Display List": 25,
+    "Rendering / Compositing": 2,
+    "total_active": 3645
+  },
+  "aggregate_pct": {
+    "Layout / Reflow": 50.5,
+    "Style / Restyle": 30.9,
+    "HTML / DOM": 9.3,
+    "JavaScript / Script": 4.5,
+    "Other": 3.2,
+    "Paint / Display List": 0.7,
+    "Rendering / Compositing": 0.1
+  },
+  "per_run": {
+    "v0": {"active": 869, "Layout / Reflow": 336, "Style / Restyle": 272, "HTML / DOM": 117, "JavaScript / Script": 79, "Other": 42, "Paint / Display List": 7},
+    "r1": {"active": 2306, "Layout / Reflow": 1400, "Style / Restyle": 611, "HTML / DOM": 150, "JavaScript / Script": 77, "Other": 43, "Paint / Display List": 12},
+    "r2": {"active": 470, "Layout / Reflow": 105, "Style / Restyle": 243, "HTML / DOM": 72, "JavaScript / Script": 7, "Other": 33, "Paint / Display List": 6}
+  },
+  "styles_markers": {
+    "v0": [{"start_ms": 43506, "dur_ms": 271.7, "traversed": 56149, "styled": 23590, "matched": 23541}],
+    "r1": [
+      {"start_ms": 5550, "dur_ms": 354.0, "traversed": 137897, "styled": 93803, "matched": 23672},
+      {"start_ms": 7179, "dur_ms": 254.9, "traversed": 56156, "styled": 23593, "matched": 23542}
+    ],
+    "r2": [
+      {"start_ms": 5356, "dur_ms": 243.0, "traversed": 94547, "styled": 86468, "matched": null},
+      {"start_ms": 5846, "dur_ms": 33.0, "traversed": 11513, "styled": 3192, "matched": null}
+    ]
+  },
+  "long_tasks": {
+    "v0": [[41240, 1517], [42852, 234], [43086, 94], [43506, 272]],
+    "r1": [[4865, 124], [5054, 480], [5549, 1297], [7175, 267]],
+    "r2": [[4867, 107], [5105, 101], [5356, 265]]
+  },
+  "root_cause_signature": "wall.js measure() (lines 64-82) calls Element.getBoundingClientRect() on every .cw-part (line 67), forcing a synchronous PresShell::DoFlushPendingNotifications -> Styles flush (271-354ms) over the whole 81,621-element wall; the initial RefreshDriver tick does a single uninterruptible DoFlushPendingNotifications InterruptibleLayout -> Reflow (up to 1297ms) of the 87 content-visibility:auto tables / 3,476 rows"
+}

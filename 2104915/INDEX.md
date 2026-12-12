@@ -1,0 +1,17 @@
+# Bug 2104915 investigation artifacts
+
+Text/class outputs (reports, analysis JSON/logs, scripts, diff/patch),
+one folder per result-producing session, ordered by time.
+Raw evidence profiles (large .json) intentionally excluded.
+
+- `2026-12-12T1941_00-bug2104915-layout-rootcause-and-filing/` — Original Bug 2104915 filing: contributors-wall freeze root cause + Bugzilla draft (18 files, 355 KB)
+- `2026-12-13T1033_01-cv-wall-layout-rootcause/` — content-visibility wall layout root cause (bench/probe session) (46 files, 102 KB)
+- `2026-12-13T2150_02-symbolication-bench-matrix/` — Profile symbolication + font-IPC benchmark matrix (12 files, 384 KB)
+- `2026-12-14T0038_03-font-ipc-decision-and-crossbug/` — Font-IPC phase decision + cross-bug reconciliation (GHA path B setup) (25 files, 202 KB)
+- `2026-12-14T0130_04-investigation-a-final-verdict/` — fontipc-investigation-a: r1 922ms font-IPC verdict + source verification (21 files, 1361 KB)
+- `2026-12-14T0158_05-parent-side-922ms-attribution/` — fontipc-parent-investigation: parent-side 922ms attribution (11 files, 29 KB)
+- `2026-12-14T0230_06-harness-contamination-ab/` — fontipc-harness-control: BiDi/no-BiDi A/B contamination experiment (12 files, 30 KB)
+- `2026-12-14T0415_07-path-b-cold-font-rootcause/` — fontipc-path-b-investigation: GHA cold-font 294ms root cause (33 files, 1976 KB)
+- `2026-12-14T0521_08-path-b-dispatch-review/` — fontipc-path-b-dispatch-investigation: parent JS identity + IPC dispatch correction (34 files, 348 KB)
+- `2026-12-14T0612_09-loadcmaps-head-of-line/` — fontipc-loadcmaps-investigation: LoadCmapsRunnable head-of-line blocking (40 files, 22247 KB)
+- `2026-12-14T0735_10-loadcmaps-diagnostic-patch/` — fontipc-loadcmaps-diagnostic: diagnostic instrumentation patch (this session) (22 files, 856 KB)

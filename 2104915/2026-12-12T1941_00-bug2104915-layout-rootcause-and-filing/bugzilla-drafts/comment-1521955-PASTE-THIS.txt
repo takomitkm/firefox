@@ -1,0 +1,20 @@
+Updating for cross-reference: I ran into a related but distinct case of a large
+server-rendered DOM stalling the content-process main thread, and filed it as
+Bug 2104915. I'm not asking to change this bug — the mechanism here is
+different.
+
+This bug is about interrupting **DOM creation** (RunFlushLoop after a
+parser-blocking script, pending vsync). In my case the parser's chunking
+actually works as designed: `HTMLParserTreeOps` batches land at ~30ms, matching
+`content.sink.perf_parse_time`. The stall is in the **single initial layout**
+afterwards: 88 tables / ~3,484 rows under `content-visibility: auto` are
+frame-constructed and reflowed in one uninterrupted `DoFlushPendingNotifications`
+(929/930 CPU samples in that window had reflow frames), with JavaScript
+disabled. Blink lays out the same page as many small per-part Layout events
+(~3ms median, spread over the load). Bug 2104915 is about that
+`content-visibility` / first-layout behaviour, not about the parser yield
+budget this bug tracks.
+
+The common theme is only that Gecko keeps more work on the synchronous main
+thread than Blink does in this scenario. Linking so triage can decide whether
+the two should be fixed together; no action requested on 1521955 itself.

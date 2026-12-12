@@ -1,0 +1,4842 @@
+{
+ "run": "r2",
+ "url": "https://usemagpie.ai/docs/contributors",
+ "nav_start_epoch": 1797047094.7202327,
+ "records": [
+  {
+   "wallclock_from_nav": 0.918,
+   "rs": "complete",
+   "title": "",
+   "href": "http://en-us/",
+   "now": 4280,
+   "nav": {
+    "ds": 4246,
+    "dc": 4247,
+    "ls": 0,
+    "le": 0,
+    "rs": 531
+   },
+   "paint": [],
+   "rows": 0,
+   "parts": 0,
+   "cw": 0,
+   "details": 0,
+   "imgs": 0,
+   "descendants": 0,
+   "cv": "visible",
+   "cis": null,
+   "wallrect": null
+  },
+  {
+   "wallclock_from_nav": 1.321,
+   "rs": "complete",
+   "title": "",
+   "href": "http://en-us/",
+   "now": 4689,
+   "nav": {
+    "ds": 4246,
+    "dc": 4247,
+    "ls": 0,
+    "le": 0,
+    "rs": 531
+   },
+   "paint": [],
+   "rows": 0,
+   "parts": 0,
+   "cw": 0,
+   "details": 0,
+   "imgs": 0,
+   "descendants": 0,
+   "cv": "visible",
+   "cis": null,
+   "wallrect": null
+  },
+  {
+   "wallclock_from_nav": 1.723,
+   "rs": "complete",
+   "title": "",
+   "href": "http://en-us/",
+   "now": 5091,
+   "nav": {
+    "ds": 4246,
+    "dc": 4247,
+    "ls": 0,
+    "le": 0,
+    "rs": 531
+   },
+   "paint": [],
+   "rows": 0,
+   "parts": 0,
+   "cw": 0,
+   "details": 0,
+   "imgs": 0,
+   "descendants": 0,
+   "cv": "visible",
+   "cis": null,
+   "wallrect": null
+  },
+  {
+   "wallclock_from_nav": 2.228,
+   "rs": "loading",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 1253,
+   "nav": {
+    "ds": 0,
+    "dc": 0,
+    "ls": 0,
+    "le": 0,
+    "rs": 994
+   },
+   "paint": [],
+   "rows": 117,
+   "parts": 3,
+   "cw": 3,
+   "details": 116,
+   "imgs": 93,
+   "descendants": 11988,
+   "cv": "visible",
+   "cis": "none",
+   "wallrect": {
+    "w": 1247,
+    "h": 13370.599609375
+   }
+  },
+  {
+   "wallclock_from_nav": 2.658,
+   "rs": "loading",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 1765,
+   "nav": {
+    "ds": 0,
+    "dc": 0,
+    "ls": 0,
+    "le": 0,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396915.4375
+   }
+  },
+  {
+   "wallclock_from_nav": 3.087,
+   "rs": "interactive",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 2193,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 0,
+    "le": 0,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 3.593,
+   "rs": "interactive",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 2700,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 0,
+    "le": 0,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 4.015,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 3121,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 5.014,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 4116,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 5.436,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 4541,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 5.861,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 4963,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 6.283,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 5388,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 6.706,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 5810,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 7.154,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 6241,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 7.609,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 6706,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 8.028,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 7135,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 8.45,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 7555,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 8.871,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 7977,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 9.296,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 8398,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 9.72,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 8824,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 10.14,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 9246,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 10.562,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 9670,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 10.983,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 10089,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 11.406,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 10509,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 11.831,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 10933,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 12.256,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 11359,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 12.68,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 11783,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 13.103,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 12208,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 13.527,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 12630,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 13.951,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 13055,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 14.376,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 13479,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 14.8,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 13904,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 15.223,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 14327,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 15.645,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 14750,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 16.071,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 15172,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 16.493,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 15599,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 16.915,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 16021,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 17.342,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 16443,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 17.762,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 16869,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 18.181,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 17289,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 18.604,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 17708,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 19.026,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 18131,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 19.448,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 18554,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 19.872,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 18975,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 20.294,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 19401,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 20.718,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 19821,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 21.138,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 20246,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 21.559,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 20666,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 21.981,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 21087,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 22.401,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 21509,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 22.821,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 21929,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 23.242,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 22350,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 23.664,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 22770,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 24.085,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 23191,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 24.506,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 23613,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 24.927,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 24033,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 25.351,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 24456,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 25.774,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 24878,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 26.194,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 25301,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 26.617,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 25722,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 27.037,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 26145,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 27.46,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 26565,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 27.888,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 26989,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 28.31,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 27416,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 28.732,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 27838,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 29.155,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 28260,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 29.58,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 28682,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 30.004,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 29108,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 30.426,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 29532,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 30.851,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 29955,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 31.274,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 30379,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 31.699,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 30803,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 32.124,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 31229,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 32.545,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 31652,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 32.966,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 32072,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 33.387,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 32493,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 33.809,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 32914,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 34.231,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 33338,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 34.652,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 33759,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 35.076,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 34182,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 35.504,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 34605,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 35.928,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 35033,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 36.351,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 35457,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 36.773,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 35879,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 37.195,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 36301,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 37.617,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 36723,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 38.047,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 37147,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 38.466,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 37574,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 38.894,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 37995,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 39.319,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 38423,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 39.743,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 38848,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 40.162,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 39271,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 40.583,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 39691,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 41.001,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 40112,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 41.426,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 40530,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 41.85,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 40954,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 42.272,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 41380,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 42.697,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 41801,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 43.117,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 42225,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 43.539,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 42647,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 43.964,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 43067,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 44.388,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 43496,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 44.814,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 43917,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 45.236,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 44342,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 45.661,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 44765,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 46.086,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 45189,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 46.51,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 45617,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 46.932,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 46040,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 47.354,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 46461,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 47.775,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 46882,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 48.204,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 47304,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 48.628,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 47733,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 49.051,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 48157,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 49.476,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 48580,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 49.901,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 49005,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 50.325,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 49430,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 50.748,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 49854,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 51.17,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 50277,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 51.595,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 50700,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 52.017,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 51124,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 52.442,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 51546,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 52.865,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 51971,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 53.289,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 52395,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 53.715,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 52820,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 54.153,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 53248,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 54.577,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 53682,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 54.996,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 54105,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 55.417,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 54526,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 55.839,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 54947,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 56.258,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 55368,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 56.679,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 55788,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 57.1,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 56208,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 57.52,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 56629,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 57.941,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 57049,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 58.363,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 57470,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 58.784,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 57892,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 59.204,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 58312,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 59.625,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 58732,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 60.044,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 59154,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 60.463,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 59572,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 60.883,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 59992,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 61.304,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 60412,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 61.725,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 60832,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 62.145,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 61254,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 62.562,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 61673,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 62.983,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 62092,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 63.407,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 62513,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 63.827,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 62936,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 64.247,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 63357,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 64.668,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 63776,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 65.092,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 64197,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  },
+  {
+   "wallclock_from_nav": 65.513,
+   "rs": "complete",
+   "title": "Contributors \u00b7 magpie docs",
+   "href": "https://usemagpie.ai/docs/contributors",
+   "now": 64621,
+   "nav": {
+    "ds": 2047,
+    "dc": 2052,
+    "ls": 2953,
+    "le": 2956,
+    "rs": 994
+   },
+   "paint": [
+    {
+     "n": "first-contentful-paint",
+     "t": 1760
+    }
+   ],
+   "rows": 3476,
+   "parts": 87,
+   "cw": 87,
+   "details": 628,
+   "imgs": 2324,
+   "descendants": 81621,
+   "cv": "auto",
+   "cis": "auto 7360px",
+   "wallrect": {
+    "w": 760,
+    "h": 396968.53125
+   }
+  }
+ ]
+}
