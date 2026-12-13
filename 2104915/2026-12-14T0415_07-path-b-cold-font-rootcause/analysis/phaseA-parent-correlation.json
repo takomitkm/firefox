@@ -1,0 +1,3139 @@
+{
+ "profile-cold_live_1.json": {
+  "profile": "profile-cold_live_1.json",
+  "parent_pid": 8580,
+  "content_pid": 7960,
+  "transactions": [
+   {
+    "index": 1,
+    "start": 154.8063,
+    "end": 161.5139,
+    "duration": 6.7076000000000136,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 7,
+      "cpu_delta_ns": 6223200,
+      "leaf_top": [
+       [
+        "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::peekCodeUnit() const <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::peekCodeUnit()",
+        1
+       ],
+       [
+        "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::InflatedChar16Sequence<unsigned char>::next() <- js::frontend::ParserAtom::drainChar16Seq(unsigned char*, js::InflatedChar16Sequence<unsigned char>, unsigned int) <- js::frontend::ParserAtom::allocate(js::FrontendContext*, js::LifoAlloc&, js::InflatedChar16Sequence<unsigned char>, unsigned int, unsigned int) <- js::frontend::ParserAtomsTable::internChar16Seq(js::FrontendContext*, mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::AddPtr&, unsigned int, js::InflatedChar16Sequence<unsigned char>, unsigned int) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)",
+        1
+       ],
+       [
+        "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::TaggedParserAtomIndex::operator==(js::frontend::TaggedParserAtomIndex const&) const <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newName(js::frontend::TaggedParserAtomIndex, js::frontend::TokenPos) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newName(js::frontend::TaggedParserAtomIndex) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::identifierReference(js::frontend::TaggedParserAtomIndex) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::primaryExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)",
+        1
+       ],
+       [
+        "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::consumeKnownCodeUnit(mozilla::Utf8Unit) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::consumeKnownCodeUnit(int) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)",
+        1
+       ],
+       [
+        "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::BytecodeSection::isDuplicateLocation() const <- js::frontend::BytecodeEmitter::markSimpleBreakpoint() <- js::frontend::CallOrNewEmitter::emitEnd(unsigned int, unsigned int) <- js::frontend::BytecodeEmitter::emitCallOrNew(js::frontend::CallNode*, js::frontend::ValueUsage)",
+        1
+       ],
+       [
+        "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::BytecodeEmitter::emitStatementList(js::frontend::ListNode*)",
+        1
+       ],
+       [
+        "<unknown in xul.pdb>",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 6,
+      "cpu_delta_ns": 5235500,
+      "leaf_top": [
+       [
+        "<unknown in xul.pdb>",
+        2
+       ],
+       [
+        "js::jit::MacroAssembler::PopRegsInMaskIgnore(js::jit::LiveSet<js::jit::RegisterSet>, js::jit::LiveSet<js::jit::RegisterSet>)",
+        1
+       ],
+       [
+        "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- js::IsTypedArrayClass(JSClass const*) <- JSObject::is() const <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- js::NativeLookupOwnProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*)",
+        1
+       ],
+       [
+        "js::SharedPropMap::addProperty(JSContext*, JSClass const*, JS::MutableHandle<js::SharedPropMap *>, unsigned int*, JS::Handle<JS::PropertyKey>, js::PropertyFlags, js::EnumFlags<js::ObjectFlag>*, unsigned int*) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::findNonLiveSlot(unsigned int) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::putNewInfallibleInternal(unsigned int, js::MapAndIndex<js::PropMap>&) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::putNew(JS::PropertyKey const&, js::MapAndIndex<js::PropMap>&) <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::putNew(JS::PropertyKey const&, js::MapAndIndex<js::PropMap>&) <- js::PropMapTable::add(JSContext*, JS::PropertyKey, js::MapAndIndex<js::PropMap>) <- js::SharedPropMap::addPropertyInternal(JSContext*, JS::MutableHandle<js::SharedPropMap *>, unsigned int*, JS::Handle<JS::PropertyKey>, js::PropertyInfoBase<unsigned int>)",
+        1
+       ],
+       [
+        "0x7ff897f911f0",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 7,
+      "cpu_delta_ns": 6120600,
+      "leaf_top": [
+       [
+        "ProfilingStack::pushLabelFrame(char const*, char const*, void*, JS::ProfilingCategoryPair, unsigned int)",
+        1
+       ],
+       [
+        "js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::ParserAtom *,18446744073709551615> const&, js::frontend::CompilationAtomCache&) <- js::gc::HeaderWord::get() const <- js::gc::CellWithLengthAndFlags::headerFlagsField() const <- JSString::flags() const <- JSString::hasLatin1Chars() const <- js::AtomHasher::Lookup::StringsMatch(JSAtom const&) const <- js::AtomCacheHashTable::lookupForAdd(js::AtomHasher::Lookup const&) const <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- js::AtomizeCharsNonStaticValidLength(JSContext*, unsigned int, unsigned char const*, unsigned long long) <- js::frontend::ParserAtom::instantiateAtom(JSContext*, js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ParserAtom>, js::frontend::CompilationAtomCache&) const",
+        1
+       ],
+       [
+        "js::NativeObject::addProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyFlags, unsigned int*) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >::isFree() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(js::PropMapShapeHasher::Lookup const&, unsigned int) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*)",
+        1
+       ],
+       [
+        "js::jit::IRGenerator::emitConstantDataPropertyResult(js::NativeObject*, js::jit::ObjOperandId, JS::PropertyKey, js::PropertyInfoBase<unsigned int>, js::ObjectFuse*) <- js::jit::CacheIRWriter::writeOperandId(js::jit::OperandId) <- js::jit::CacheIRWriter::guardObjectFuseProperty(js::jit::ObjOperandId, JSObject*, void const*, unsigned int, unsigned int, unsigned int, bool) <- js::jit::IRGenerator::emitGuardConstantDataProperty(js::NativeObject*, js::jit::ObjOperandId, JS::PropertyKey, js::PropertyInfoBase<unsigned int>, js::ObjectFuse*)",
+        1
+       ],
+       [
+        "<unknown in xul.pdb>",
+        1
+       ],
+       [
+        "encoding_c::encoding_ascii_valid_up_to(unsigned char*, unsigned long long) <- encoding_rs::ascii::ascii_valid_impl(ref$<slice2$<u8> >) <- encoding_rs::ascii::ascii_valid_up_to(ref$<slice2$<u8> >) <- encoding_rs::Encoding::ascii_valid_up_to(ref$<slice2$<u8> >)",
+        1
+       ],
+       [
+        "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::add(mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::frontend::TrivialTaggedParserAtomIndex&&, unsigned int&) <- mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::add(mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::frontend::TrivialTaggedParserAtomIndex&&, unsigned int&) <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::add(js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::AddPtr&, js::frontend::TrivialTaggedParserAtomIndex&&, unsigned int&) <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::add(js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::AddPtr&, js::frontend::TrivialTaggedParserAtomIndex&&, unsigned int&) <- js::frontend::RecyclableNameMap<unsigned int>::add(js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::AddPtr&, js::frontend::TaggedParserAtomIndex const&, unsigned int&) <- js::frontend::BytecodeEmitter::makeAtomIndex(js::frontend::TaggedParserAtomIndex, js::frontend::ParserAtom::Atomize, js::GCThingIndex*) <- js::frontend::PropOpEmitter::prepareAtomIndex(js::frontend::TaggedParserAtomIndex) <- js::frontend::PropOpEmitter::emitGet(js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::emitCalleeAndThis(js::frontend::ParseNode*, js::frontend::CallNode*, js::frontend::CallOrNewEmitter&) <- js::frontend::BytecodeEmitter::emitCallOrNew(js::frontend::CallNode*, js::frontend::ValueUsage)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 2,
+    "start": 429.9028,
+    "end": 430.2758,
+    "duration": 0.37299999999999045,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1080900,
+      "leaf_top": [
+       [
+        "0x7ff891c82a0e",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 3,
+    "start": 470.0783,
+    "end": 667.4346,
+    "duration": 197.35630000000003,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 194,
+      "cpu_delta_ns": 173774900,
+      "leaf_top": [
+       [
+        "<unknown in xul.pdb>",
+        17
+       ],
+       [
+        "0x7ff898042554",
+        5
+       ],
+       [
+        "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote)",
+        3
+       ],
+       [
+        "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier)",
+        3
+       ],
+       [
+        "nsZipFind::FindNext(char const**, unsigned short*)",
+        3
+       ],
+       [
+        "_shexp_match<char>(char const*, char const*, bool, unsigned int)",
+        3
+       ],
+       [
+        "js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::ParserAtom *,18446744073709551615> const&, js::frontend::CompilationAtomCache&) <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- js::AtomizeCharsNonStaticValidLength(JSContext*, unsigned int, unsigned char const*, unsigned long long) <- js::frontend::ParserAtom::instantiateAtom(JSContext*, js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ParserAtom>, js::frontend::CompilationAtomCache&) const",
+        2
+       ],
+       [
+        "JSScript::fromStencil(JSContext*, js::frontend::CompilationAtomCache&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- RefPtr<js::SharedImmutableScriptData>::assign_assuming_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::assign_with_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::operator=(js::SharedImmutableScriptData*) <- js::BaseScript::initSharedData(js::SharedImmutableScriptData*) <- JSScript::fullyInitFromStencil(JSContext*, js::frontend::CompilationAtomCache const&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, JS::Handle<JSScript *>, const js::frontend::TypedIndex<js::frontend::ScriptStencil>)",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 194,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        194
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 194,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        194
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 194,
+      "cpu_delta_ns": 18500,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        194
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 29,
+      "cpu_delta_ns": 5109900,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        24
+       ],
+       [
+        "js::jit::JitRuntime::startTrampolineCode(js::jit::MacroAssembler&, js::jit::TargetKind) <- js::jit::MacroAssembler::setFramePushed(unsigned int)",
+        1
+       ],
+       [
+        "mozilla::dom::DefineProperties(JSContext*, JS::Handle<JSObject *>, mozilla::dom::NativePropertiesN<7> const*, mozilla::dom::NativePropertiesN<7> const*) <- mozilla::dom::NativePropertiesN<7>::HasMethods() const",
+        1
+       ],
+       [
+        "js::DefineFunctions(JSContext*, JS::Handle<JSObject *>, JSFunctionSpec const*) <- js::StringFlags::isIndex(unsigned int) <- JSAtom::isIndex() const <- JSAtom::isIndex(unsigned int*) const <- js::AtomToId(JSAtom*) <- PropertySpecNameToId(JSContext*, JSPropertySpec::Name, JS::MutableHandle<JS::PropertyKey>) <- DefineFunctionFromSpec(JSContext*, JS::Handle<JSObject *>, JSFunctionSpec const*)",
+        1
+       ],
+       [
+        "0x7ff88909bb91",
+        1
+       ],
+       [
+        "js::Atomize(JSContext*, char const*, unsigned long long, mozilla::Maybe<unsigned int> const&) <- std::_Atomic_storage<unsigned long long,8>::load(const std::memory_order) const <- mozilla::detail::IntrinsicMemoryOps<unsigned long long,0>::load(std::atomic<unsigned long long> const&) <- mozilla::detail::AtomicBaseIncDec<unsigned long long,0>::operator unsigned long long() const <- js::gc::HeapSize::bytes() const <- js::ZoneAllocator::maybeTriggerZoneGC(js::gc::HeapSize const&, js::gc::HeapThreshold const&, JS::GCReason) <- js::ZoneAllocator::maybeTriggerGCOnMalloc() <- js::ZoneAllocator::addCellMemory(js::gc::Cell*, unsigned long long, js::MemoryUse) <- JSAtom::newValidLength(JSContext*, JSString::OwnedChars<unsigned char>&, unsigned int) <- js::NewAtomCopyNDontDeflateValidLength(JSContext*, unsigned char const*, unsigned long long, unsigned int) <- js::NewAtomCopyNMaybeDeflateValidLength(JSContext*, unsigned char const*, unsigned long long, unsigned int) <- NewAtomNonStaticValidLength(JSContext*, unsigned char const*, unsigned long long, unsigned int) <- AllocateNewAtomNonStaticValidLength(JSContext*, unsigned char const*, unsigned long long, mozilla::Maybe<unsigned int> const&, js::AtomHasher::Lookup const&) <- js::AtomsTable::atomizeAndCopyCharsNonStaticValidLength(JSContext*, unsigned char const*, unsigned long long, mozilla::Maybe<unsigned int> const&, js::AtomHasher::Lookup const&) <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- AtomizeAndCopyChars(JSContext*, unsigned char const*, unsigned long long, mozilla::Maybe<unsigned int> const&, mozilla::Maybe<unsigned int> const&)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 189,
+      "cpu_delta_ns": 101172400,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        68
+       ],
+       [
+        "0x7ff8980422d4",
+        6
+       ],
+       [
+        "<unknown in xul.pdb>",
+        5
+       ],
+       [
+        "_valid_subexp<char>(char const*, char, char)",
+        4
+       ],
+       [
+        "0x7ff897eefb6f",
+        3
+       ],
+       [
+        "0x7ff8952fdb88",
+        3
+       ],
+       [
+        "0x7ff88909bbcb",
+        2
+       ],
+       [
+        "nsZipFind::FindNext(char const**, unsigned short*)",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {
+       "gfxWindowsPlatform::CreatePlatformFontList() <- std::exchange(gfxPlatformFontList::FontPrefs*&, gfxPlatformFontList::FontPrefs*&) <- std::unique_ptr<gfxPlatformFontList::FontPrefs,std::default_delete<gfxPlatformFontList::FontPrefs> >::reset(gfxPlatformFontList::FontPrefs*) <- std::unique_ptr<gfxPlatformFontList::FontPrefs,std::default_delete<gfxPlatformFontList::FontPrefs> >::operator=(std::unique_ptr<gfxPlatformFontList::FontPrefs,std::default_delete<gfxPlatformFontList::FontPrefs> >&&) <- gfxPlatformFontList::gfxPlatformFontList(bool) <- gfxDWriteFontList::gfxDWriteFontList()": 1,
+       "gfxPlatformFontList::FontPrefs::Init()": 1,
+       "mozilla::gfx::Factory::GetDWriteSystemFonts(bool)": 1,
+       "gfxDWriteFontList::InitSharedFontListForPlatform() <- RefPtr<IDWriteFontCollection>::swap(IDWriteFontCollection*&) <- RefPtr<IDWriteFontCollection>::forget() <- RefPtr<IDWriteFontCollection>::operator=(RefPtr<IDWriteFontCollection>&&)": 1,
+       "gfxPlatformFontList::InitFontList() <- std::_Atomic_storage<mozilla::fontlist::FontList *,8>::load(const std::memory_order) const <- std::atomic<mozilla::fontlist::FontList *>::operator mozilla::fontlist::FontList *() const <- gfxPlatformFontList::SharedFontList() const": 3,
+       "gfxWindowsPlatform::CreatePlatformFontList() <- gfxPlatformFontList::Initialize(gfxPlatformFontList*)": 3,
+       "BundledFontLoader::CreateEnumeratorFromKey(IDWriteFactory*, void const*, unsigned int, IDWriteFontFileEnumerator**)": 1,
+       "gfxDWriteFontList::CreateBundledFontsCollection(IDWriteFactory*) <- NS_GetSpecialDirectory(char const*, nsIFile**)": 1,
+       "gfxDWriteFontList::InitSharedFontListForPlatform() <- already_AddRefed<IDWriteFontCollection>::take() <- RefPtr<IDWriteFontCollection>::operator=(already_AddRefed<IDWriteFontCollection>&&)": 1,
+       "gfxDWriteFontList::InitSharedFontListForPlatform()": 1,
+       "mozilla::fontlist::Pointer::ToPtr(mozilla::fontlist::FontList*, unsigned long long) const": 1,
+       "mozilla::fontlist::FontList::SetFamilyNames(nsTArray<mozilla::fontlist::Family::InitData>&) <- mozilla::fontlist::Pointer::ToArray(mozilla::fontlist::FontList*, unsigned long long) const": 1
+      },
+      "tag_hits": {
+       "gfxPlatformFontList": 4,
+       "FontList": 4,
+       "DWrite": 4,
+       "SharedFontList": 3
+      }
+     },
+     "Renderer": {
+      "samples": 19,
+      "cpu_delta_ns": 23400,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        19
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 17,
+      "cpu_delta_ns": 131600,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        16
+       ],
+       [
+        "0x7ff895c32084",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 16,
+      "cpu_delta_ns": 700,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        16
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 178,
+      "cpu_delta_ns": 120424300,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        20
+       ],
+       [
+        "0x7ff895c3ad04",
+        20
+       ],
+       [
+        "<unknown in xul.pdb>",
+        5
+       ],
+       [
+        "0x7ff8952fdc03",
+        5
+       ],
+       [
+        "0x7ff8907c2789",
+        5
+       ],
+       [
+        "0x7ff8907c3e3e",
+        5
+       ],
+       [
+        "0x7ff8907cfb25",
+        4
+       ],
+       [
+        "js::GeckoProfilerRuntime::profileString(JSContext*, js::BaseScript*) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy> >,mozilla::HashMap<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy>,mozilla::DefaultHasher<js::HeapPtr<js::BaseScript *>,void>,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::BaseScript* const&) <- mozilla::HashMap<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy>,mozilla::DefaultHasher<js::HeapPtr<js::BaseScript *>,void>,js::SystemAllocPolicy>::lookupForAdd(js::BaseScript* const&)",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {
+       "gfxDWriteFontEntry::CreateFontInstance(gfxFontStyle const*)": 21,
+       "gfxDWriteFontEntry::HasVariationsInternal()": 21,
+       "gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRITE_FONT_SIMULATIONS, nsTArray<mozilla::StyleVariationValue<float> > const*) <- gfxFontEntry::HasVariations()": 21,
+       "gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRITE_FONT_SIMULATIONS, nsTArray<mozilla::StyleVariationValue<float> > const*)": 21
+      },
+      "tag_hits": {
+       "DWrite": 21,
+       "FontFace": 21
+      }
+     },
+     "Renderer": {
+      "samples": 178,
+      "cpu_delta_ns": 7650500,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        172
+       ],
+       [
+        "0x7ff898042494",
+        3
+       ],
+       [
+        "ClearTexSubImage(unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, void const*) <- fill_n(unsigned int*, unsigned long long, unsigned int) <- clear_row(unsigned int*, unsigned long long, unsigned int, unsigned int) <- clear_buffer(Texture&, unsigned int, IntRect, int, int) <- request_clear(Texture&, unsigned int, IntRect const&)",
+        2
+       ],
+       [
+        "webrender::renderer::Renderer::draw_alpha_batch_container(webrender::batch::AlphaBatchContainer*, enum2$<webrender::device::types::DrawTarget>, webrender::renderer::FramebufferKind, euclid::transform3d::Transform3D<f32,euclid::UnknownUnit,euclid::UnknownUnit>*, webrender::render_task_graph::RenderTaskGraph*, webrender::renderer::RendererStats*) <- enum2$<core::option::Option<euclid::box2d::Box2D<i32,webrender_api::units::DevicePixel> > >::map(enum2$<core::option::Option<euclid::box2d::Box2D<i32,webrender_api::units::DevicePixel> > >, webrender::renderer::impl$11::draw_alpha_batch_container::closure_env$0)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 178,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        178
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 178,
+      "cpu_delta_ns": 1308400,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        177
+       ],
+       [
+        "firefox_on_glean::ffi::timing_distribution::fog_timing_distribution_accumulate_raw_nanos(unsigned int, unsigned long long) <- gecko_profiler::profiler_state::current_thread_is_being_profiled(gecko_profiler::gecko_bindings::structs::root::ThreadProfilingFeatures) <- gecko_profiler::profiler_state::current_thread_is_being_profiled_for_markers() <- firefox_on_glean::private::timing_distribution::impl$9::accumulate_raw_duration(enum2$<firefox_on_glean::private::timing_distribution::TimingDistributionMetric>*, core::time::Duration) <- enum2$<firefox_on_glean::private::timing_distribution::TimingDistributionMetric>::accumulate_raw_duration(core::time::Duration)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 178,
+      "cpu_delta_ns": 5330100,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        175
+       ],
+       [
+        "<unknown in xul.pdb>",
+        1
+       ],
+       [
+        "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::SyntaxParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*)",
+        1
+       ],
+       [
+        "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- js::CompletePropertyDescriptor(JS::MutableHandle<JS::PropertyDescriptor>)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 4,
+    "start": 718.4784,
+    "end": 782.6493,
+    "duration": 64.17090000000007,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 62,
+      "cpu_delta_ns": 43928500,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        14
+       ],
+       [
+        "0x7ff88909b6ab",
+        2
+       ],
+       [
+        "0x7ff898144055",
+        2
+       ],
+       [
+        "js::Interpret(JSContext*, js::RunState&)",
+        1
+       ],
+       [
+        "nsDocShell::Create(mozilla::dom::BrowsingContext*, unsigned long long) <- mozilla::RefPtrTraits<nsIDocShell>::AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::assign_with_AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::operator=(nsIDocShell*) <- mozilla::dom::BrowsingContext::SetDocShell(nsIDocShell*)",
+        1
+       ],
+       [
+        "0x7ff88909d7a9",
+        1
+       ],
+       [
+        "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- JS::PropertyDescriptor::setSetter(JSObject*) <- js::MutableWrappedPtrOperations<JS::PropertyDescriptor,JS::MutableHandle<JS::PropertyDescriptor> >::setSetter(JSObject*) <- js::CompletePropertyDescriptor(JS::MutableHandle<JS::PropertyDescriptor>)",
+        1
+       ],
+       [
+        "0x7ff88909bb8a",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 62,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        62
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 62,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        62
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 62,
+      "cpu_delta_ns": 186200,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        62
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 62,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        62
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 63,
+      "cpu_delta_ns": 42469100,
+      "leaf_top": [
+       [
+        "0x7ff8952fdc03",
+        5
+       ],
+       [
+        "0x7ff8907c2789",
+        5
+       ],
+       [
+        "0x7ff8907c3e3e",
+        5
+       ],
+       [
+        "0x7ff8907cfb25",
+        4
+       ],
+       [
+        "_shexp_match<char>(char const*, char const*, bool, unsigned int)",
+        2
+       ],
+       [
+        "<unknown in xul.pdb>",
+        2
+       ],
+       [
+        "js::LifoAlloc::ensureUnusedApproximateColdPath(unsigned long long, unsigned long long) <- js::detail::BumpChunk::unused() const",
+        1
+       ],
+       [
+        "js::SetObject::values(JSContext*, unsigned int, JS::Value*) <- mozilla::detail::WrappingMultiplyHelper<unsigned int>::compute(unsigned int, unsigned int) <- mozilla::WrappingMultiply(unsigned int, unsigned int) <- mozilla::detail::AddU32ToHash(unsigned int, unsigned int) <- mozilla::detail::AddUintNToHash(unsigned int, unsigned long long) <- mozilla::AddToHash(unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, JS::Realm*, unsigned int) <- mozilla::AddToHash(unsigned int, JSClass const*, JS::Realm*, unsigned int) <- js::ShapeBaseHasher::hash(js::ShapeBaseHasher::Lookup const&) <- js::InitialShapeHasher::hash(js::InitialShapeHasher::Lookup const&) <- mozilla::FallibleHashMethods<js::InitialShapeHasher>::ensureHash(js::InitialShapeHasher::Lookup const&, unsigned int*) <- mozilla::EnsureHash(js::InitialShapeHasher::Lookup const&, unsigned int*) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >&, js::InitialShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >&, js::InitialShapeHasher::Lookup const&) <- js::SharedShape::getInitialShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, js::EnumFlags<js::ObjectFlag>) <- NewObject(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenProto(JSContext*, JS::Handle<JSObject *>, js::NewObjectOptions const&) <- js::SetIteratorObject::create(JSContext*, JS::Handle<js::SetObject *>, js::TableIteratorObject::Kind) <- js::SetObject::iterator(JSContext*, js::TableIteratorObject::Kind, JS::Handle<js::SetObject *>, JS::MutableHandle<JS::Value>) <- js::SetObject::iterator_impl(JSContext*, JS::CallArgs const&, js::TableIteratorObject::Kind) <- js::SetObject::values_impl(JSContext*, JS::CallArgs const&) <- JS::CallNonGenericMethod(JSContext*, bool (*)(JS::Handle<JS::Value>), bool (*)(JSContext*, JS::CallArgs const&), JS::CallArgs const&)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {
+       "gfxDWriteFontEntry::CreateFontInstance(gfxFontStyle const*)": 21,
+       "gfxDWriteFontEntry::HasVariationsInternal()": 21,
+       "gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRITE_FONT_SIMULATIONS, nsTArray<mozilla::StyleVariationValue<float> > const*) <- gfxFontEntry::HasVariations()": 21,
+       "gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRITE_FONT_SIMULATIONS, nsTArray<mozilla::StyleVariationValue<float> > const*)": 21
+      },
+      "tag_hits": {
+       "DWrite": 21,
+       "FontFace": 21
+      }
+     },
+     "Renderer": {
+      "samples": 64,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        64
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 64,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        64
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 64,
+      "cpu_delta_ns": 18500,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        64
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 64,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        64
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 53,
+      "cpu_delta_ns": 45007100,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        7
+       ],
+       [
+        "0x7ff898045ea4",
+        6
+       ],
+       [
+        "<unknown in xul.pdb>",
+        2
+       ],
+       [
+        "mozilla::detail::MaybeStorage<mozilla::ipc::CSPInfo,0>::~MaybeStorage() <- nsTSubstring<char16_t>::Finalize() <- nsTSubstring<char16_t>::~nsTSubstring() <- mozilla::ipc::ContentSecurityPolicy::~ContentSecurityPolicy() <- nsTArrayElementTraits<mozilla::ipc::ContentSecurityPolicy>::Destruct(mozilla::ipc::ContentSecurityPolicy*) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::DestructRange(unsigned long long, unsigned long long) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::ClearAndRetainStorage() <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::~nsTArray_Impl() <- mozilla::ipc::CSPInfo::~CSPInfo()",
+        1
+       ],
+       [
+        "mozilla::dom::KeyframeEffect::UpdateEffectSet(mozilla::EffectSet*) const <- mozilla::dom::EnumerateContinuationsOrIBSplitSiblings(nsIFrame*, mozilla::dom::KeyframeEffect::UpdateEffectSet::<lambda_22>&&)",
+        1
+       ],
+       [
+        "0x7ff898042554",
+        1
+       ],
+       [
+        "mozilla::ProfileChunkedBuffer::ReserveAndPutRaw<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:314:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:319:9'>(mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_1>&&, mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>&&, mozilla::baseprofiler::detail::BaseProfilerMaybeAutoLock&, unsigned long long) <- mozilla::ProfileChunkedBuffer::PutObjects<mozilla::ProfileBufferEntryKind,mozilla::MarkerOptions,mozilla::ProfilerStringView<char>,mozilla::MarkerCategory,unsigned char,mozilla::MarkerPayloadType,mozilla::ProfilerStringView<char>,unsigned int,unsigned long long,long long>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const <- mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const",
+        1
+       ],
+       [
+        "NS_URIChainHasFlags(nsIURI*, unsigned int, bool*) <- mozilla::AtomicRefCountDecrement(std::atomic<unsigned long long>&) <- mozilla::ThreadSafeAutoRefCnt::operator--() <- mozilla::net::nsIOService::Release() <- mozilla::RefPtrTraits<nsIIOService>::Release(nsIIOService*) <- nsCOMPtr<nsIIOService>::~nsCOMPtr() <- do_QueryInterface(nsCOMPtr<nsIIOService>) <- do_GetNetUtil(nsresult*)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 53,
+      "cpu_delta_ns": 7392300,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        48
+       ],
+       [
+        "0x7ff898042494",
+        3
+       ],
+       [
+        "ClearTexSubImage(unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, void const*) <- fill_n(unsigned int*, unsigned long long, unsigned int) <- clear_row(unsigned int*, unsigned long long, unsigned int, unsigned int) <- clear_buffer(Texture&, unsigned int, IntRect, int, int) <- request_clear(Texture&, unsigned int, IntRect const&)",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 53,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        53
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 53,
+      "cpu_delta_ns": 1032100,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        52
+       ],
+       [
+        "firefox_on_glean::ffi::timing_distribution::fog_timing_distribution_accumulate_raw_nanos(unsigned int, unsigned long long) <- gecko_profiler::profiler_state::current_thread_is_being_profiled(gecko_profiler::gecko_bindings::structs::root::ThreadProfilingFeatures) <- gecko_profiler::profiler_state::current_thread_is_being_profiled_for_markers() <- firefox_on_glean::private::timing_distribution::impl$9::accumulate_raw_duration(enum2$<firefox_on_glean::private::timing_distribution::TimingDistributionMetric>*, core::time::Duration) <- enum2$<firefox_on_glean::private::timing_distribution::TimingDistributionMetric>::accumulate_raw_duration(core::time::Duration)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 53,
+      "cpu_delta_ns": 5330100,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        50
+       ],
+       [
+        "<unknown in xul.pdb>",
+        1
+       ],
+       [
+        "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::SyntaxParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*)",
+        1
+       ],
+       [
+        "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- js::CompletePropertyDescriptor(JS::MutableHandle<JS::PropertyDescriptor>)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 5,
+    "start": 782.6621,
+    "end": 782.8723,
+    "duration": 0.21019999999998618,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 6,
+    "start": 782.8742,
+    "end": 808.1012,
+    "duration": 25.226999999999975,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 20,
+      "cpu_delta_ns": 20992900,
+      "leaf_top": [
+       [
+        "mozilla::detail::MaybeStorage<mozilla::ipc::CSPInfo,0>::~MaybeStorage() <- nsTSubstring<char16_t>::Finalize() <- nsTSubstring<char16_t>::~nsTSubstring() <- mozilla::ipc::ContentSecurityPolicy::~ContentSecurityPolicy() <- nsTArrayElementTraits<mozilla::ipc::ContentSecurityPolicy>::Destruct(mozilla::ipc::ContentSecurityPolicy*) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::DestructRange(unsigned long long, unsigned long long) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::ClearAndRetainStorage() <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::~nsTArray_Impl() <- mozilla::ipc::CSPInfo::~CSPInfo()",
+        1
+       ],
+       [
+        "mozilla::dom::KeyframeEffect::UpdateEffectSet(mozilla::EffectSet*) const <- mozilla::dom::EnumerateContinuationsOrIBSplitSiblings(nsIFrame*, mozilla::dom::KeyframeEffect::UpdateEffectSet::<lambda_22>&&)",
+        1
+       ],
+       [
+        "0x7ff898042554",
+        1
+       ],
+       [
+        "mozilla::ProfileChunkedBuffer::ReserveAndPutRaw<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:314:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:319:9'>(mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_1>&&, mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>&&, mozilla::baseprofiler::detail::BaseProfilerMaybeAutoLock&, unsigned long long) <- mozilla::ProfileChunkedBuffer::PutObjects<mozilla::ProfileBufferEntryKind,mozilla::MarkerOptions,mozilla::ProfilerStringView<char>,mozilla::MarkerCategory,unsigned char,mozilla::MarkerPayloadType,mozilla::ProfilerStringView<char>,unsigned int,unsigned long long,long long>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const <- mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const",
+        1
+       ],
+       [
+        "NS_URIChainHasFlags(nsIURI*, unsigned int, bool*) <- mozilla::AtomicRefCountDecrement(std::atomic<unsigned long long>&) <- mozilla::ThreadSafeAutoRefCnt::operator--() <- mozilla::net::nsIOService::Release() <- mozilla::RefPtrTraits<nsIIOService>::Release(nsIIOService*) <- nsCOMPtr<nsIIOService>::~nsCOMPtr() <- do_QueryInterface(nsCOMPtr<nsIIOService>) <- do_GetNetUtil(nsresult*)",
+        1
+       ],
+       [
+        "<unknown in xul.pdb>",
+        1
+       ],
+       [
+        "nsQueryInterfaceISupports::operator()(nsID const&, void**) const",
+        1
+       ],
+       [
+        "js::frontend::EmitterScope::lookup(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- mozilla::detail::WrappingMultiplyHelper<unsigned int>::compute(unsigned int, unsigned int) <- mozilla::WrappingMultiply(unsigned int, unsigned int) <- mozilla::ScrambleHashCode(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::prepareHash(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::frontend::RecyclableNameMap<js::frontend::NameLocation>::lookup(js::frontend::TaggedParserAtomIndex const&) <- js::frontend::EmitterScope::lookupInCache(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 20,
+      "cpu_delta_ns": 7065000,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        15
+       ],
+       [
+        "0x7ff898042494",
+        3
+       ],
+       [
+        "ClearTexSubImage(unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, void const*) <- fill_n(unsigned int*, unsigned long long, unsigned int) <- clear_row(unsigned int*, unsigned long long, unsigned int, unsigned int) <- clear_buffer(Texture&, unsigned int, IntRect, int, int) <- request_clear(Texture&, unsigned int, IntRect const&)",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 20,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        20
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 20,
+      "cpu_delta_ns": 738300,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        20
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 20,
+      "cpu_delta_ns": 1748200,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        17
+       ],
+       [
+        "<unknown in xul.pdb>",
+        1
+       ],
+       [
+        "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::SyntaxParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*)",
+        1
+       ],
+       [
+        "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- js::CompletePropertyDescriptor(JS::MutableHandle<JS::PropertyDescriptor>)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 24,
+      "cpu_delta_ns": 13920900,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        9
+       ],
+       [
+        "0x7ff898144055",
+        2
+       ],
+       [
+        "mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_1>::operator()() const",
+        1
+       ],
+       [
+        "js::frontend::BytecodeEmitter::intoScriptStencil(js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- std::_Atomic_integral<unsigned int,4>::fetch_add(const unsigned int, const std::memory_order) <- mozilla::detail::IntrinsicAddSub<unsigned int,2>::add(std::atomic<unsigned int>&, unsigned int) <- mozilla::detail::IntrinsicIncDec<unsigned int,2>::inc(std::atomic<unsigned int>&) <- mozilla::detail::AtomicBaseIncDec<unsigned int,2>::operator++(int) <- js::SharedImmutableScriptData::AddRef() <- js::SharedImmutableScriptData::shareScriptData(js::FrontendContext*, RefPtr<js::SharedImmutableScriptData>&) <- js::frontend::SharedDataContainer::addAndShare(js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ScriptStencil>, js::SharedImmutableScriptData*)",
+        1
+       ],
+       [
+        "XPCNativeSetKey::Hash() const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::slotForIndex(unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::readonlyThreadsafeLookup(nsID const* const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- IID2NativeInterfaceMap::Find(nsID const&) const <- XPCNativeInterface::GetNewOrUsed(JSContext*, nsID const*) <- XPCNativeInterface::GetISupports(JSContext*)",
+        1
+       ],
+       [
+        "0x7ff8952fd152",
+        1
+       ],
+       [
+        "js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- NativeGetPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, IsNameLookup, JS::MutableHandle<JS::Value>)",
+        1
+       ],
+       [
+        "0x7ff898042554",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 24,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        24
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 24,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        24
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 24,
+      "cpu_delta_ns": 46700,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        24
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 24,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        24
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 24,
+      "cpu_delta_ns": 19091800,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        6
+       ],
+       [
+        "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&)",
+        1
+       ],
+       [
+        "mozilla::ReflowInput::ReflowInput(nsPresContext*, mozilla::ReflowInput const&, nsIFrame*, mozilla::LogicalSize const&, mozilla::Maybe<mozilla::LogicalSize> const&, mozilla::EnumSet<mozilla::ReflowInput::InitFlag,unsigned char>, mozilla::StyleSizeOverrides const&, mozilla::EnumSet<mozilla::ComputeSizeFlag,unsigned char>, mozilla::AnchorPosResolutionCache*) <- nsIFrame::HasAnyStateBits(nsFrameState) const <- nsIFrame::IsInSVGTextSubtree() const <- mozilla::SizeComputationInput::InitOffsets(mozilla::WritingMode, int, mozilla::LayoutFrameType, mozilla::EnumSet<mozilla::ComputeSizeFlag,unsigned char>, mozilla::Maybe<mozilla::LogicalMargin> const&, mozilla::Maybe<mozilla::LogicalMargin> const&, nsStyleDisplay const*, mozilla::EnumSet<mozilla::LogicalSide,unsigned char>) <- mozilla::ReflowInput::InitConstraints(nsPresContext*, mozilla::Maybe<mozilla::LogicalSize> const&, mozilla::Maybe<mozilla::LogicalMargin> const&, mozilla::Maybe<mozilla::LogicalMargin> const&, mozilla::LayoutFrameType) <- mozilla::ReflowInput::Init(nsPresContext*, mozilla::Maybe<mozilla::LogicalSize> const&, mozilla::Maybe<mozilla::LogicalMargin> const&, mozilla::Maybe<mozilla::LogicalMargin> const&)",
+        1
+       ],
+       [
+        "0x7ff895c312c4",
+        1
+       ],
+       [
+        "mozilla::dom::EventTarget_Binding::addEventListener(JSContext*, JS::Handle<JSObject *>, void*, JSJitMethodCallArgs const&) <- JS::shadow::String::length() const <- JS::GetStringLength(JSString*) <- AssignJSString(JSContext*, nsTAutoStringN<char16_t,64>&, JSString*) <- mozilla::dom::ConvertJSValueToString(JSContext*, JS::Handle<JS::Value>, mozilla::dom::StringificationBehavior, mozilla::dom::StringificationBehavior, nsTAutoStringN<char16_t,64>&)",
+        1
+       ],
+       [
+        "nsTArray_Impl<mozilla::dom::BlobURLRegistrationData,nsTArrayInfallibleAllocator>::~nsTArray_Impl()",
+        1
+       ],
+       [
+        "<unknown in xul.pdb>",
+        1
+       ],
+       [
+        "mozilla::dom::Element::SetAttribute(nsTSubstring<char16_t> const&, mozilla::dom::TrustedHTMLOrTrustedScriptOrTrustedScriptURLOrString const&, nsIPrincipal*, mozilla::ErrorResult&) <- Notify(nsINode*, mozilla::dom::MutationObservers::NotifyAttributeChanged::<lambda_4>&&, unsigned int) <- mozilla::dom::MutationObservers::NotifyAttributeChanged(mozilla::dom::Element*, int, nsAtom*, AttrModType, nsAttrValue const*) <- mozilla::dom::Element::SetAttrAndNotify(int, nsAtom*, nsAtom*, nsAttrValue const*, nsAttrValue&, nsIPrincipal*, AttrModType, bool, bool, mozAutoDocUpdate const&, mozilla::dom::IsKnownNewAttr) <- mozilla::dom::Element::SetAttrInternal(int, nsAtom*, nsAtom*, nsAttrValueOrString const&, nsIPrincipal*, bool, mozilla::dom::Element::SetAttr::<lambda_75>&&, mozilla::dom::IsKnownNewAttr) <- mozilla::dom::Element::SetAttr(int, nsAtom*, nsAtom*, nsTSubstring<char16_t> const&, nsIPrincipal*, bool, mozilla::dom::IsKnownNewAttr)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 24,
+      "cpu_delta_ns": 327300,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        24
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 24,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        24
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 24,
+      "cpu_delta_ns": 293800,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        23
+       ],
+       [
+        "firefox_on_glean::ffi::timing_distribution::fog_timing_distribution_accumulate_raw_nanos(unsigned int, unsigned long long) <- gecko_profiler::profiler_state::current_thread_is_being_profiled(gecko_profiler::gecko_bindings::structs::root::ThreadProfilingFeatures) <- gecko_profiler::profiler_state::current_thread_is_being_profiled_for_markers() <- firefox_on_glean::private::timing_distribution::impl$9::accumulate_raw_duration(enum2$<firefox_on_glean::private::timing_distribution::TimingDistributionMetric>*, core::time::Duration) <- enum2$<firefox_on_glean::private::timing_distribution::TimingDistributionMetric>::accumulate_raw_duration(core::time::Duration)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 24,
+      "cpu_delta_ns": 1137400,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        24
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   }
+  ]
+ },
+ "profile-cold_live_2.json": {
+  "profile": "profile-cold_live_2.json",
+  "parent_pid": 7600,
+  "content_pid": 3332,
+  "transactions": [
+   {
+    "index": 1,
+    "start": 243.2981,
+    "end": 243.8292,
+    "duration": 0.5310999999999808,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 648300,
+      "leaf_top": [
+       [
+        "mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::changeTableSize(unsigned int, mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::FailureBehavior) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::hash1(unsigned int) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::findNonLiveSlot(unsigned int) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::changeTableSize::<lambda_1>::operator()(mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >&) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::forEachSlot(char*, unsigned int, mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::changeTableSize::<lambda_1>&&)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1085300,
+      "leaf_top": [
+       [
+        "JSStructuredCloneReader::startReadUnchecked(JS::MutableHandle<JS::Value>, JSStructuredCloneReader::ShouldAtomizeStrings, bool*) <- std::unique_ptr<unsigned char[],JS::FreePolicy>::operator bool() const <- js::AtomStringChars<unsigned char>::data() <- js::AtomStringChars<unsigned char>::toAtom(JSContext*, unsigned long long) <- JSStructuredCloneReader::readStringImpl(unsigned int, JSStructuredCloneReader::ShouldAtomizeStrings) <- JSStructuredCloneReader::readString(unsigned int, JSStructuredCloneReader::ShouldAtomizeStrings)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 2,
+    "start": 254.203,
+    "end": 254.6202,
+    "duration": 0.41720000000000823,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 611800,
+      "leaf_top": [
+       [
+        "js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- JS::MutableHandle<JS::Value>::set(JS::Value const&) <- GetExistingProperty(JSContext*, JS::Handle<JS::Value>, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyInfoBase<unsigned int>, JS::MutableHandle<JS::Value>) <- NativeGetPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, IsNameLookup, JS::MutableHandle<JS::Value>)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 3,
+    "start": 574.2606,
+    "end": 575.7018,
+    "duration": 1.4412000000000944,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 618700,
+      "leaf_top": [
+       [
+        "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- mozilla::Vector<js::frontend::UsedNameTracker::Use,6,js::TempAllocPolicy>::empty() const <- js::frontend::UsedNameTracker::UsedNameInfo::empty() const <- js::frontend::UsedNameTracker::UsedNameInfo::maybeUpdatePos(mozilla::Maybe<js::frontend::TokenPos>) <- js::frontend::UsedNameTracker::noteUse(js::FrontendContext*, js::frontend::TaggedParserAtomIndex, js::frontend::NameVisibility, unsigned int, unsigned int, mozilla::Maybe<js::frontend::TokenPos>) <- js::frontend::ParserBase::noteUsedNameInternal(js::frontend::TaggedParserAtomIndex, js::frontend::NameVisibility, mozilla::Maybe<js::frontend::TokenPos>) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::noteUsedName(js::frontend::TaggedParserAtomIndex, js::frontend::NameVisibility, mozilla::Maybe<js::frontend::TokenPos>) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newInternalDotName(js::frontend::TaggedParserAtomIndex) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newThisName() <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::primaryExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 2,
+      "cpu_delta_ns": 1714700,
+      "leaf_top": [
+       [
+        "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- mozilla::Vector<js::frontend::ParserAtom *,0,js::SystemAllocPolicy>::endNoCheck() <- mozilla::Vector<js::frontend::ParserAtom *,0,js::SystemAllocPolicy>::internalAppend(js::frontend::ParserAtom*&) <- mozilla::Vector<js::frontend::ParserAtom *,0,js::SystemAllocPolicy>::append(js::frontend::ParserAtom*&) <- js::frontend::ParserAtomsTable::addEntry(js::FrontendContext*, mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::frontend::ParserAtom*) <- js::frontend::ParserAtomsTable::internChar16Seq(js::FrontendContext*, mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::AddPtr&, unsigned int, js::InflatedChar16Sequence<unsigned char>, unsigned int) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)",
+        1
+       ],
+       [
+        "js::CallGetter(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>) <- JS::Value::isObject() const <- JS::Value::isPrimitive() const <- js::WrappedPtrOperations<JS::Value,JS::Handle<JS::Value>,void>::isPrimitive() const <- js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason) <- InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason) <- js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 2,
+      "cpu_delta_ns": 1742400,
+      "leaf_top": [
+       [
+        "style::stylist::Stylist::flush(style::shared_lock::StylesheetGuards*) <- enum2$<core::option::Option<servo_arc::Arc<atomic_refcell::AtomicRefCell<style::shared_lock::SomethingZeroSizedButTyped> > > >::is_some() <- enum2$<core::option::Option<servo_arc::Arc<atomic_refcell::AtomicRefCell<style::shared_lock::SomethingZeroSizedButTyped> > > >::is_none() <- style::shared_lock::SharedRwLockReadGuard::ptr() <- style::shared_lock::Locked<style::stylesheets::style_rule::StyleRule>::read_with(style::shared_lock::SharedRwLockReadGuard*) <- style::stylesheets::rules_iterator::RulesIterator<style::stylesheets::rules_iterator::EffectiveRules,ref_mut$<hashbrown::map::HashMap<style::gecko_string_cache::Atom,enum2$<style::stylesheets::media_rule::CustomMediaCondition>,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher>,allocator_api2::stable::alloc::global::Global> > >::children(enum2$<style::stylesheets::CssRule>*, style::device::Device*, selectors::context::QuirksMode, hashbrown::map::HashMap<style::gecko_string_cache::Atom,enum2$<style::stylesheets::media_rule::CustomMediaCondition>,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher>,allocator_api2::stable::alloc::global::Global>*, style::shared_lock::SharedRwLockReadGuard*, bool*) <- style::stylesheets::rules_iterator::impl$1::next(style::stylesheets::rules_iterator::RulesIterator<style::stylesheets::rules_iterator::EffectiveRules,ref_mut$<hashbrown::map::HashMap<style::gecko_string_cache::Atom,enum2$<style::stylesheets::media_rule::CustomMediaCondition>,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher>,allocator_api2::stable::alloc::global::Global> > >*) <- style::stylist::CascadeData::collect_applicable_media_query_results_into(style::device::Device*, style::gecko::data::GeckoStyleSheet*, style::shared_lock::SharedRwLockReadGuard*, alloc::vec::Vec<style::invalidation::media_queries::MediaListKey,alloc::alloc::Global>*, alloc::vec::Vec<style::stylist::StylesheetContentsPtr,alloc::alloc::Global>*, hashbrown::map::HashMap<style::gecko_string_cache::Atom,enum2$<style::stylesheets::media_rule::CustomMediaCondition>,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher>,allocator_api2::stable::alloc::global::Global>*) <- style::stylist::CascadeDataCache<style::stylist::UserAgentCascadeData>::lookup(style::device::Device*, selectors::context::QuirksMode, style::stylesheet_set::SheetCollectionFlusher<style::gecko::data::GeckoStyleSheet>, style::shared_lock::SharedRwLockReadGuard*, style::stylist::UserAgentCascadeData*, style::stylist::CascadeDataDifference*) <- style::stylist::DocumentCascadeData::rebuild(style::device::Device*, selectors::context::QuirksMode, style::stylesheet_set::DocumentStylesheetFlusher<style::gecko::data::GeckoStyleSheet>, style::shared_lock::StylesheetGuards*, style::stylist::CascadeDataDifference*)",
+        1
+       ],
+       [
+        "style::impl$6::shrink_if_needed<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::invalidation::element::invalidation_map::Dependency,1> >,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher> >(hashbrown::map::HashMap<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::invalidation::element::invalidation_map::Dependency,1> >,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher>,allocator_api2::stable::alloc::global::Global>*)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 4,
+    "start": 576.9934,
+    "end": 577.6939,
+    "duration": 0.7005000000000337,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 590600,
+      "leaf_top": [
+       [
+        "style::impl$6::shrink_if_needed<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::invalidation::element::invalidation_map::Dependency,1> >,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher> >(hashbrown::map::HashMap<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::invalidation::element::invalidation_map::Dependency,1> >,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher>,allocator_api2::stable::alloc::global::Global>*)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1121200,
+      "leaf_top": [
+       [
+        "nsCSSFrameConstructor::GetAbsoluteContainingBlock(nsIFrame*, nsCSSFrameConstructor::ContainingBlockType)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 5,
+    "start": 577.7017,
+    "end": 578.8494,
+    "duration": 1.1476999999999862,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1121200,
+      "leaf_top": [
+       [
+        "nsCSSFrameConstructor::GetAbsoluteContainingBlock(nsIFrame*, nsCSSFrameConstructor::ContainingBlockType)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 590600,
+      "leaf_top": [
+       [
+        "style::impl$6::shrink_if_needed<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::invalidation::element::invalidation_map::Dependency,1> >,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher> >(hashbrown::map::HashMap<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::invalidation::element::invalidation_map::Dependency,1> >,core::hash::BuildHasherDefault<style::selector_map::PrecomputedHasher>,allocator_api2::stable::alloc::global::Global>*)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 2,
+      "cpu_delta_ns": 1718200,
+      "leaf_top": [
+       [
+        "gfxFontCache::MaybeDestroy(gfxFont*)",
+        1
+       ],
+       [
+        "js::str_replace_string_raw(JSContext*, JS::Handle<JSString *>, JS::Handle<JSString *>, JS::Handle<JSString *>) <- js::gc::CellAllocator::AllocNurseryOrTenuredCell(JSContext*, js::gc::AllocKind, unsigned long long, js::gc::Heap, js::gc::AllocSite*) <- js::gc::CellAllocator::NewString(JSContext*, js::gc::Heap, unsigned long long&, char16_t**&) <- js::gc::CellAllocator::NewCell(JSContext*, js::gc::Heap&, unsigned long long&, char16_t**&) <- JSContext::newCell(js::gc::Heap&, unsigned long long&, char16_t**&) <- js::AllocateInlineString(JSContext*, unsigned long long, char16_t**, js::gc::Heap) <- js::NewInlineString(JSContext*, JS::Handle<JSLinearString *>, unsigned long long, unsigned long long, js::gc::Heap) <- NewDependentStringHelper(JSContext*, JSString*, unsigned long long, unsigned long long, js::gc::Heap) <- js::NewDependentString(JSContext*, JSString*, unsigned long long, unsigned long long, js::gc::Heap) <- BuildFlatRopeReplacement(JSContext*, JS::Handle<JSString *>, JS::Handle<JSLinearString *>, unsigned long long, unsigned long long)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {
+       "nsBlockFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&) <- nsTArray_Impl<gfxFontGroup::FamilyFace,nsTArrayInfallibleAllocator>::DestructRange(unsigned long long, unsigned long long) <- nsTArray_Impl<gfxFontGroup::FamilyFace,nsTArrayInfallibleAllocator>::ClearAndRetainStorage() <- nsTArray_Impl<gfxFontGroup::FamilyFace,nsTArrayInfallibleAllocator>::Clear() <- gfxFontGroup::EnsureFontList() <- gfxFontGroup::GetFirstValidFont(unsigned int, mozilla::StyleGenericFontFamily*, bool*) <- nsFontMetrics::CalcNormalLineHeight() const <- ComputeLineHeight(mozilla::StyleGenericLineHeight<float,mozilla::StyleCSSPixelLength> const&, nsFont const&, nsAtom*, bool, nsPresContext*, bool, float) <- mozilla::ReflowInput::CalcLineHeight(mozilla::StyleGenericLineHeight<float,mozilla::StyleCSSPixelLength> const&, nsStyleFont const&, nsPresContext*, bool, nsIContent const*, float) <- mozilla::ReflowInput::CalcLineHeight(mozilla::ComputedStyle const&, nsPresContext*, nsIContent const*, float) <- mozilla::ReflowInput::GetLineHeight() const <- mozilla::BlockReflowState::BlockReflowState(mozilla::ReflowInput const&, nsPresContext*, nsBlockFrame*, bool, bool, bool, const int, const int, const int) <- nsBlockFrame::TrialReflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsBlockFrame::TrialReflowState&)": 1
+      },
+      "tag_hits": {
+       "FontList": 1
+      }
+     },
+     "Renderer": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 6,
+    "start": 578.8524,
+    "end": 579.2457,
+    "duration": 0.3933000000000675,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1115300,
+      "leaf_top": [
+       [
+        "gfxFontCache::MaybeDestroy(gfxFont*)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {
+       "nsBlockFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&) <- nsTArray_Impl<gfxFontGroup::FamilyFace,nsTArrayInfallibleAllocator>::DestructRange(unsigned long long, unsigned long long) <- nsTArray_Impl<gfxFontGroup::FamilyFace,nsTArrayInfallibleAllocator>::ClearAndRetainStorage() <- nsTArray_Impl<gfxFontGroup::FamilyFace,nsTArrayInfallibleAllocator>::Clear() <- gfxFontGroup::EnsureFontList() <- gfxFontGroup::GetFirstValidFont(unsigned int, mozilla::StyleGenericFontFamily*, bool*) <- nsFontMetrics::CalcNormalLineHeight() const <- ComputeLineHeight(mozilla::StyleGenericLineHeight<float,mozilla::StyleCSSPixelLength> const&, nsFont const&, nsAtom*, bool, nsPresContext*, bool, float) <- mozilla::ReflowInput::CalcLineHeight(mozilla::StyleGenericLineHeight<float,mozilla::StyleCSSPixelLength> const&, nsStyleFont const&, nsPresContext*, bool, nsIContent const*, float) <- mozilla::ReflowInput::CalcLineHeight(mozilla::ComputedStyle const&, nsPresContext*, nsIContent const*, float) <- mozilla::ReflowInput::GetLineHeight() const <- mozilla::BlockReflowState::BlockReflowState(mozilla::ReflowInput const&, nsPresContext*, nsBlockFrame*, bool, bool, bool, const int, const int, const int) <- nsBlockFrame::TrialReflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsBlockFrame::TrialReflowState&)": 1
+      },
+      "tag_hits": {
+       "FontList": 1
+      }
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   }
+  ]
+ },
+ "profile-cold_live_3.json": {
+  "profile": "profile-cold_live_3.json",
+  "parent_pid": 6620,
+  "content_pid": 2220,
+  "transactions": [
+   {
+    "index": 1,
+    "start": 242.7642,
+    "end": 243.0707,
+    "duration": 0.3064999999999998,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 2,
+    "start": 253.113,
+    "end": 253.4557,
+    "duration": 0.3427000000000078,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1103300,
+      "leaf_top": [
+       [
+        "0x7ff88909c941",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 3,
+    "start": 507.6613,
+    "end": 509.1998,
+    "duration": 1.538499999999999,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 2,
+      "cpu_delta_ns": 1278600,
+      "leaf_top": [
+       [
+        "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&)",
+        1
+       ],
+       [
+        "0x7ff898043084",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1101500,
+      "leaf_top": [
+       [
+        "0x7ff898043084",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 2,
+      "cpu_delta_ns": 1591800,
+      "leaf_top": [
+       [
+        "0x7ff895c326e4",
+        1
+       ],
+       [
+        "0x7ff8980429f4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 4,
+    "start": 510.4149,
+    "end": 511.9905,
+    "duration": 1.5756000000000085,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 2,
+      "cpu_delta_ns": 1556800,
+      "leaf_top": [
+       [
+        "0x7ff8980429f4",
+        1
+       ],
+       [
+        "js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- JS::PropertyKey::operator==(JS::PropertyKey const&) const <- js::PropMapTable::Hasher::match(js::MapAndIndex<js::PropMap>, JS::PropertyKey) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::match(js::MapAndIndex<js::PropMap> const&, JS::PropertyKey const&) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&, unsigned int) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(JS::PropertyKey const&) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- js::PropMapTable::lookupRaw(JS::PropertyKey) const <- js::PropMapTable::lookup(js::PropMap*, unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- NativeGetPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, IsNameLookup, JS::MutableHandle<JS::Value>)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 2,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        2
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1091500,
+      "leaf_top": [
+       [
+        "0x7ff895c326e4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 635500,
+      "leaf_top": [
+       [
+        "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::assignExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::orExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::condExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   },
+   {
+    "index": 5,
+    "start": 511.994,
+    "end": 512.556,
+    "duration": 0.5620000000000118,
+    "transaction": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 635500,
+      "leaf_top": [
+       [
+        "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::assignExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::orExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::condExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "before": {
+     "GeckoMain": {
+      "samples": 1,
+      "cpu_delta_ns": 1056500,
+      "leaf_top": [
+       [
+        "js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- JS::PropertyKey::operator==(JS::PropertyKey const&) const <- js::PropMapTable::Hasher::match(js::MapAndIndex<js::PropMap>, JS::PropertyKey) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::match(js::MapAndIndex<js::PropMap> const&, JS::PropertyKey const&) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&, unsigned int) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(JS::PropertyKey const&) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- js::PropMapTable::lookupRaw(JS::PropertyKey) const <- js::PropMapTable::lookup(js::PropMap*, unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- NativeGetPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, IsNameLookup, JS::MutableHandle<JS::Value>)",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    },
+    "after": {
+     "GeckoMain": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Renderer": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "WinCompositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff895c3ad04",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "Compositor": {
+      "samples": 1,
+      "cpu_delta_ns": 0,
+      "leaf_top": [
+       [
+        "0x7ff898045ea4",
+        1
+       ]
+      ],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     },
+     "DOM Worker": {
+      "samples": 0,
+      "cpu_delta_ns": 0,
+      "leaf_top": [],
+      "inclusive_font_hits": {},
+      "tag_hits": {}
+     }
+    }
+   }
+  ]
+ }
+}

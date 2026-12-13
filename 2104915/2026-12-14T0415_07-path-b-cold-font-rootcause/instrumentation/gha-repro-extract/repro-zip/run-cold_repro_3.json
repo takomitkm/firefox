@@ -1,0 +1,9 @@
+{
+ "tag": "cold_repro_3",
+ "page": "repro.html",
+ "rc": 0,
+ "wall": 1.5,
+ "profile": true,
+ "profile_mb": 13.8,
+ "stderr": "re-symbolicate profiles.\n  *Note* This will add a significant pause when gathering data, and\n  is intended mainly for local development.\n\n  MOZ_PROFILER_LUL_TEST\n  If set to any value, runs LUL unit tests at startup.\n\n  This platform supports native unwinding.\n\n*** You are running in headless mode.\n"
+}

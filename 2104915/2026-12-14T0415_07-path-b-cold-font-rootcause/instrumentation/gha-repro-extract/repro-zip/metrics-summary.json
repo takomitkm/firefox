@@ -1,0 +1,34 @@
+[
+ {
+  "profile": "profile-cold_repro_1.json",
+  "samples": {
+   "ContentRangeInserted": 80,
+   "DoFlushPendingNotifications": 420,
+   "InitializeFamily": 2
+  },
+  "max_style": 115.0,
+  "style_styled_total": 68229,
+  "font_markers": []
+ },
+ {
+  "profile": "profile-cold_repro_2.json",
+  "samples": {
+   "ContentRangeInserted": 91,
+   "DoFlushPendingNotifications": 181,
+   "InitializeFamily": 4
+  },
+  "max_style": 105.1,
+  "style_styled_total": 57694,
+  "font_markers": []
+ },
+ {
+  "profile": "profile-cold_repro_3.json",
+  "samples": {
+   "ContentRangeInserted": 76,
+   "DoFlushPendingNotifications": 139
+  },
+  "max_style": 85.9,
+  "style_styled_total": 57689,
+  "font_markers": []
+ }
+]

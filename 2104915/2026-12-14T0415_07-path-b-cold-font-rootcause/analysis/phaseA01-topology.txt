@@ -1,0 +1,64 @@
+
+===== profile-cold_live_1.json  processes=7 =====
+  proc0 pid=9092 type=tab threads=1 samples=283
+  proc1 pid=7388 type=tab threads=1 samples=449
+  proc2 pid=3884 type=tab threads=1 samples=1750
+  proc3 pid=6100 type=tab threads=1 samples=999
+  proc4 pid=7200 type=tab threads=1 samples=1115
+  proc5 pid=7148 type=tab threads=1 samples=756
+  proc6 pid=7960 type=tab threads=1 samples=1808
+  --- InitializeFamily markers (all threads) ---
+    proc6/t0 tid=7960 tname='GeckoMain' 0.000-161.514 dur=161.514ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 0.000-430.276 dur=430.276ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 0.000-667.435 dur=667.435ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 0.000-782.649 dur=782.649ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 0.000-782.872 dur=782.872ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 0.000-808.101 dur=808.101ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 154.806-0.000 dur=-154.806ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 429.903-0.000 dur=-429.903ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 470.078-0.000 dur=-470.078ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 718.478-0.000 dur=-718.478ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 782.662-0.000 dur=-782.662ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=7960 tname='GeckoMain' 782.874-0.000 dur=-782.874ms phase=2 name='PContent::Msg_InitializeFamily'
+
+===== profile-cold_live_2.json  processes=7 =====
+  proc0 pid=2860 type=tab threads=1 samples=138
+  proc1 pid=6320 type=tab threads=1 samples=213
+  proc2 pid=5412 type=tab threads=1 samples=349
+  proc3 pid=7468 type=tab threads=1 samples=722
+  proc4 pid=968 type=tab threads=1 samples=1514
+  proc5 pid=5708 type=tab threads=1 samples=473
+  proc6 pid=3332 type=tab threads=1 samples=1370
+  --- InitializeFamily markers (all threads) ---
+    proc6/t0 tid=3332 tname='GeckoMain' 0.000-243.829 dur=243.829ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 0.000-254.620 dur=254.620ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 0.000-575.702 dur=575.702ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 0.000-577.694 dur=577.694ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 0.000-578.849 dur=578.849ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 0.000-579.246 dur=579.246ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 243.298-0.000 dur=-243.298ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 254.203-0.000 dur=-254.203ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 574.261-0.000 dur=-574.261ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 576.993-0.000 dur=-576.993ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 577.702-0.000 dur=-577.702ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=3332 tname='GeckoMain' 578.852-0.000 dur=-578.852ms phase=2 name='PContent::Msg_InitializeFamily'
+
+===== profile-cold_live_3.json  processes=7 =====
+  proc0 pid=4284 type=tab threads=1 samples=311
+  proc1 pid=5316 type=tab threads=1 samples=224
+  proc2 pid=7704 type=tab threads=1 samples=1472
+  proc3 pid=8332 type=tab threads=1 samples=900
+  proc4 pid=3460 type=tab threads=1 samples=805
+  proc5 pid=5188 type=tab threads=1 samples=793
+  proc6 pid=2220 type=tab threads=1 samples=1380
+  --- InitializeFamily markers (all threads) ---
+    proc6/t0 tid=2220 tname='GeckoMain' 0.000-243.071 dur=243.071ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 0.000-253.456 dur=253.456ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 0.000-509.200 dur=509.200ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 0.000-511.990 dur=511.990ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 0.000-512.556 dur=512.556ms phase=3 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 242.764-0.000 dur=-242.764ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 253.113-0.000 dur=-253.113ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 507.661-0.000 dur=-507.661ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 510.415-0.000 dur=-510.415ms phase=2 name='PContent::Msg_InitializeFamily'
+    proc6/t0 tid=2220 tname='GeckoMain' 511.994-0.000 dur=-511.994ms phase=2 name='PContent::Msg_InitializeFamily'

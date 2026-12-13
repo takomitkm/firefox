@@ -1,0 +1,122 @@
+==== profile-cold_live_1.json parent_pid 8580 content_pid 7960
+  tx1 154.806-161.514 dur=6.708
+    transaction GeckoMain: samples=7 cpu_ms=6.223 tags={}
+      font hits: {}
+      leaf: [('js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend:', 1), ('js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::fronte', 1), ('js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::fronte', 1), ('js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::fronte', 1), ('js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::fron', 1), ('js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::fron', 1), ('<unknown in xul.pdb>', 1)]
+    before GeckoMain: samples=6 cpu_ms=5.236 tags={}
+      font hits: {}
+      leaf: [('<unknown in xul.pdb>', 2), ('js::jit::MacroAssembler::PopRegsInMaskIgnore(js::jit::LiveSet<js::jit::RegisterSet>, js::jit::LiveSe', 1), ('js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS', 1), ('js::SharedPropMap::addProperty(JSContext*, JSClass const*, JS::MutableHandle<js::SharedPropMap *>, u', 1), ('0x7ff897f911f0', 1)]
+    after GeckoMain: samples=7 cpu_ms=6.121 tags={}
+      font hits: {}
+      leaf: [('ProfilingStack::pushLabelFrame(char const*, char const*, void*, JS::ProfilingCategoryPair, unsigned ', 1), ('js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::P', 1), ('js::NativeObject::addProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey', 1), ('js::jit::IRGenerator::emitConstantDataPropertyResult(js::NativeObject*, js::jit::ObjOperandId, JS::P', 1), ('<unknown in xul.pdb>', 1), ('encoding_c::encoding_ascii_valid_up_to(unsigned char*, unsigned long long) <- encoding_rs::ascii::as', 1), ('js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::fron', 1)]
+  tx2 429.903-430.276 dur=0.373
+    before GeckoMain: samples=1 cpu_ms=1.081 tags={}
+      font hits: {}
+      leaf: [('0x7ff891c82a0e', 1)]
+  tx3 470.078-667.435 dur=197.356
+    transaction GeckoMain: samples=194 cpu_ms=173.775 tags={}
+      font hits: {}
+      leaf: [('<unknown in xul.pdb>', 17), ('0x7ff898042554', 5), ('js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::fron', 3), ('js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend:', 3), ('nsZipFind::FindNext(char const**, unsigned short*)', 3), ('_shexp_match<char>(char const*, char const*, bool, unsigned int)', 3), ('js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::P', 2), ('JSScript::fromStencil(JSContext*, js::frontend::CompilationAtomCache&, js::frontend::CompilationSten', 2)]
+    before GeckoMain: samples=189 cpu_ms=101.172 tags={'gfxPlatformFontList': 4, 'FontList': 4, 'DWrite': 4, 'SharedFontList': 3}
+      font hits: {'gfxWindowsPlatform::CreatePlatformFontList() <- std::exchange(gfxPlatformFontLis': 1, 'gfxPlatformFontList::FontPrefs::Init()': 1, 'mozilla::gfx::Factory::GetDWriteSystemFonts(bool)': 1, 'gfxDWriteFontList::InitSharedFontListForPlatform() <- RefPtr<IDWriteFontCollecti': 1, 'gfxPlatformFontList::InitFontList() <- std::_Atomic_storage<mozilla::fontlist::F': 3, 'gfxWindowsPlatform::CreatePlatformFontList() <- gfxPlatformFontList::Initialize(': 3, 'BundledFontLoader::CreateEnumeratorFromKey(IDWriteFactory*, void const*, unsigne': 1, 'gfxDWriteFontList::CreateBundledFontsCollection(IDWriteFactory*) <- NS_GetSpecia': 1, 'gfxDWriteFontList::InitSharedFontListForPlatform() <- already_AddRefed<IDWriteFo': 1, 'gfxDWriteFontList::InitSharedFontListForPlatform()': 1, 'mozilla::fontlist::Pointer::ToPtr(mozilla::fontlist::FontList*, unsigned long lo': 1, 'mozilla::fontlist::FontList::SetFamilyNames(nsTArray<mozilla::fontlist::Family::': 1}
+      leaf: [('0x7ff898045ea4', 68), ('0x7ff8980422d4', 6), ('<unknown in xul.pdb>', 5), ('_valid_subexp<char>(char const*, char, char)', 4), ('0x7ff897eefb6f', 3), ('0x7ff8952fdb88', 3), ('0x7ff88909bbcb', 2), ('nsZipFind::FindNext(char const**, unsigned short*)', 2)]
+    after GeckoMain: samples=178 cpu_ms=120.424 tags={'DWrite': 21, 'FontFace': 21}
+      font hits: {'gfxDWriteFontEntry::CreateFontInstance(gfxFontStyle const*)': 21, 'gfxDWriteFontEntry::HasVariationsInternal()': 21, 'gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRIT': 21}
+      leaf: [('0x7ff898045ea4', 20), ('0x7ff895c3ad04', 20), ('<unknown in xul.pdb>', 5), ('0x7ff8952fdc03', 5), ('0x7ff8907c2789', 5), ('0x7ff8907c3e3e', 5), ('0x7ff8907cfb25', 4), ('js::GeckoProfilerRuntime::profileString(JSContext*, js::BaseScript*) <- mozilla::detail::HashTable<m', 2)]
+  tx4 718.478-782.649 dur=64.171
+    transaction GeckoMain: samples=62 cpu_ms=43.928 tags={}
+      font hits: {}
+      leaf: [('0x7ff898045ea4', 14), ('0x7ff88909b6ab', 2), ('0x7ff898144055', 2), ('js::Interpret(JSContext*, js::RunState&)', 1), ('nsDocShell::Create(mozilla::dom::BrowsingContext*, unsigned long long) <- mozilla::RefPtrTraits<nsID', 1), ('0x7ff88909d7a9', 1), ('js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS', 1), ('0x7ff88909bb8a', 1)]
+    before GeckoMain: samples=63 cpu_ms=42.469 tags={'DWrite': 21, 'FontFace': 21}
+      font hits: {'gfxDWriteFontEntry::CreateFontInstance(gfxFontStyle const*)': 21, 'gfxDWriteFontEntry::HasVariationsInternal()': 21, 'gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRIT': 21}
+      leaf: [('0x7ff8952fdc03', 5), ('0x7ff8907c2789', 5), ('0x7ff8907c3e3e', 5), ('0x7ff8907cfb25', 4), ('_shexp_match<char>(char const*, char const*, bool, unsigned int)', 2), ('<unknown in xul.pdb>', 2), ('js::LifoAlloc::ensureUnusedApproximateColdPath(unsigned long long, unsigned long long) <- js::detail', 1), ('js::SetObject::values(JSContext*, unsigned int, JS::Value*) <- mozilla::detail::WrappingMultiplyHelp', 1)]
+    after GeckoMain: samples=53 cpu_ms=45.007 tags={}
+      font hits: {}
+      leaf: [('0x7ff895c3ad04', 7), ('0x7ff898045ea4', 6), ('<unknown in xul.pdb>', 2), ('mozilla::detail::MaybeStorage<mozilla::ipc::CSPInfo,0>::~MaybeStorage() <- nsTSubstring<char16_t>::F', 1), ('mozilla::dom::KeyframeEffect::UpdateEffectSet(mozilla::EffectSet*) const <- mozilla::dom::EnumerateC', 1), ('0x7ff898042554', 1), ('mozilla::ProfileChunkedBuffer::ReserveAndPutRaw<`lambda at /builds/worker/workspace/obj-build/dist/i', 1), ('NS_URIChainHasFlags(nsIURI*, unsigned int, bool*) <- mozilla::AtomicRefCountDecrement(std::atomic<un', 1)]
+  tx5 782.662-782.872 dur=0.210
+  tx6 782.874-808.101 dur=25.227
+    transaction GeckoMain: samples=20 cpu_ms=20.993 tags={}
+      font hits: {}
+      leaf: [('mozilla::detail::MaybeStorage<mozilla::ipc::CSPInfo,0>::~MaybeStorage() <- nsTSubstring<char16_t>::F', 1), ('mozilla::dom::KeyframeEffect::UpdateEffectSet(mozilla::EffectSet*) const <- mozilla::dom::EnumerateC', 1), ('0x7ff898042554', 1), ('mozilla::ProfileChunkedBuffer::ReserveAndPutRaw<`lambda at /builds/worker/workspace/obj-build/dist/i', 1), ('NS_URIChainHasFlags(nsIURI*, unsigned int, bool*) <- mozilla::AtomicRefCountDecrement(std::atomic<un', 1), ('<unknown in xul.pdb>', 1), ('nsQueryInterfaceISupports::operator()(nsID const&, void**) const', 1), ('js::frontend::EmitterScope::lookup(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomInd', 1)]
+    before GeckoMain: samples=24 cpu_ms=13.921 tags={}
+      font hits: {}
+      leaf: [('0x7ff898045ea4', 9), ('0x7ff898144055', 2), ('mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/incl', 1), ('js::frontend::BytecodeEmitter::intoScriptStencil(js::frontend::TypedIndex<js::frontend::ScriptStenci', 1), ('XPCNativeSetKey::Hash() const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNa', 1), ('0x7ff8952fd152', 1), ('js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<', 1), ('0x7ff898042554', 1)]
+    after GeckoMain: samples=24 cpu_ms=19.092 tags={}
+      font hits: {}
+      leaf: [('0x7ff898045ea4', 6), ('js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS', 1), ('mozilla::ReflowInput::ReflowInput(nsPresContext*, mozilla::ReflowInput const&, nsIFrame*, mozilla::L', 1), ('0x7ff895c312c4', 1), ('mozilla::dom::EventTarget_Binding::addEventListener(JSContext*, JS::Handle<JSObject *>, void*, JSJit', 1), ('nsTArray_Impl<mozilla::dom::BlobURLRegistrationData,nsTArrayInfallibleAllocator>::~nsTArray_Impl()', 1), ('<unknown in xul.pdb>', 1), ('mozilla::dom::Element::SetAttribute(nsTSubstring<char16_t> const&, mozilla::dom::TrustedHTMLOrTruste', 1)]
+==== profile-cold_live_2.json parent_pid 7600 content_pid 3332
+  tx1 243.298-243.829 dur=0.531
+    before GeckoMain: samples=1 cpu_ms=0.648 tags={}
+      font hits: {}
+      leaf: [('mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr', 1)]
+    after GeckoMain: samples=1 cpu_ms=1.085 tags={}
+      font hits: {}
+      leaf: [('JSStructuredCloneReader::startReadUnchecked(JS::MutableHandle<JS::Value>, JSStructuredCloneReader::S', 1)]
+  tx2 254.203-254.620 dur=0.417
+    before GeckoMain: samples=1 cpu_ms=0.612 tags={}
+      font hits: {}
+      leaf: [('js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<', 1)]
+  tx3 574.261-575.702 dur=1.441
+    transaction GeckoMain: samples=1 cpu_ms=0.619 tags={}
+      font hits: {}
+      leaf: [('js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::fronte', 1)]
+    before GeckoMain: samples=2 cpu_ms=1.715 tags={}
+      font hits: {}
+      leaf: [('js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::fronte', 1), ('js::CallGetter(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value', 1)]
+    after GeckoMain: samples=2 cpu_ms=1.742 tags={}
+      font hits: {}
+      leaf: [('style::stylist::Stylist::flush(style::shared_lock::StylesheetGuards*) <- enum2$<core::option::Option', 1), ('style::impl$6::shrink_if_needed<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::inv', 1)]
+  tx4 576.993-577.694 dur=0.701
+    before GeckoMain: samples=1 cpu_ms=0.591 tags={}
+      font hits: {}
+      leaf: [('style::impl$6::shrink_if_needed<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::inv', 1)]
+    after GeckoMain: samples=1 cpu_ms=1.121 tags={}
+      font hits: {}
+      leaf: [('nsCSSFrameConstructor::GetAbsoluteContainingBlock(nsIFrame*, nsCSSFrameConstructor::ContainingBlockT', 1)]
+  tx5 577.702-578.849 dur=1.148
+    transaction GeckoMain: samples=1 cpu_ms=1.121 tags={}
+      font hits: {}
+      leaf: [('nsCSSFrameConstructor::GetAbsoluteContainingBlock(nsIFrame*, nsCSSFrameConstructor::ContainingBlockT', 1)]
+    before GeckoMain: samples=1 cpu_ms=0.591 tags={}
+      font hits: {}
+      leaf: [('style::impl$6::shrink_if_needed<style::gecko_string_cache::Atom,smallvec::SmallVec<array$<style::inv', 1)]
+    after GeckoMain: samples=2 cpu_ms=1.718 tags={'FontList': 1}
+      font hits: {'nsBlockFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInpu': 1}
+      leaf: [('gfxFontCache::MaybeDestroy(gfxFont*)', 1), ('js::str_replace_string_raw(JSContext*, JS::Handle<JSString *>, JS::Handle<JSString *>, JS::Handle<JS', 1)]
+  tx6 578.852-579.246 dur=0.393
+    transaction GeckoMain: samples=1 cpu_ms=1.115 tags={'FontList': 1}
+      font hits: {'nsBlockFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInpu': 1}
+      leaf: [('gfxFontCache::MaybeDestroy(gfxFont*)', 1)]
+==== profile-cold_live_3.json parent_pid 6620 content_pid 2220
+  tx1 242.764-243.071 dur=0.306
+  tx2 253.113-253.456 dur=0.343
+    after GeckoMain: samples=1 cpu_ms=1.103 tags={}
+      font hits: {}
+      leaf: [('0x7ff88909c941', 1)]
+  tx3 507.661-509.200 dur=1.538
+    transaction GeckoMain: samples=2 cpu_ms=1.279 tags={}
+      font hits: {}
+      leaf: [('js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS', 1), ('0x7ff898043084', 1)]
+    before GeckoMain: samples=1 cpu_ms=1.101 tags={}
+      font hits: {}
+      leaf: [('0x7ff898043084', 1)]
+    after GeckoMain: samples=2 cpu_ms=1.592 tags={}
+      font hits: {}
+      leaf: [('0x7ff895c326e4', 1), ('0x7ff8980429f4', 1)]
+  tx4 510.415-511.990 dur=1.576
+    transaction GeckoMain: samples=2 cpu_ms=1.557 tags={}
+      font hits: {}
+      leaf: [('0x7ff8980429f4', 1), ('js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<', 1)]
+    before GeckoMain: samples=1 cpu_ms=1.091 tags={}
+      font hits: {}
+      leaf: [('0x7ff895c326e4', 1)]
+    after GeckoMain: samples=1 cpu_ms=0.635 tags={}
+      font hits: {}
+      leaf: [('js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::assignExpr(js::fronte', 1)]
+  tx5 511.994-512.556 dur=0.562
+    transaction GeckoMain: samples=1 cpu_ms=0.635 tags={}
+      font hits: {}
+      leaf: [('js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::assignExpr(js::fronte', 1)]
+    before GeckoMain: samples=1 cpu_ms=1.056 tags={}
+      font hits: {}
+      leaf: [('js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<', 1)]

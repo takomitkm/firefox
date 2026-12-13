@@ -1,0 +1,1769 @@
+{
+ "tx1": {
+  "start": 154.8063,
+  "end": 161.5139,
+  "duration": 6.7076000000000136,
+  "categories": {
+   "js_parse_or_jit": 7
+  },
+  "font_samples": [],
+  "sample_times": [
+   {
+    "time": 155.0907,
+    "cpu_ns": 1119400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::peekCodeUnit() const <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::peekCodeUnit()"
+   },
+   {
+    "time": 155.8606,
+    "cpu_ns": 659300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::InflatedChar16Sequence<unsigned char>::next() <- js::frontend::ParserAtom::drainChar16Seq(unsigned char*, js::InflatedChar16Sequence<unsigned char>, unsigned int) <- js::frontend::ParserAtom::allocate(js::FrontendContext*, js::LifoAlloc&, js::InflatedChar16Sequence<unsigned char>, unsigned int, unsigned int) <- js::frontend::ParserAtomsTable::internChar16Seq(js::FrontendContext*, mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::AddPtr&, unsigned int, js::InflatedChar16Sequence<unsigned char>, unsigned int) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 157.143,
+    "cpu_ns": 1127500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::TaggedParserAtomIndex::operator==(js::frontend::TaggedParserAtomIndex const&) const <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newName(js::frontend::TaggedParserAtomIndex, js::frontend::TokenPos) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newName(js::frontend::TaggedParserAtomIndex) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::identifierReference(js::frontend::TaggedParserAtomIndex) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::primaryExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)"
+   },
+   {
+    "time": 157.8654,
+    "cpu_ns": 593200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::consumeKnownCodeUnit(mozilla::Utf8Unit) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::consumeKnownCodeUnit(int) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 159.0493,
+    "cpu_ns": 1074400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::BytecodeSection::isDuplicateLocation() const <- js::frontend::BytecodeEmitter::markSimpleBreakpoint() <- js::frontend::CallOrNewEmitter::emitEnd(unsigned int, unsigned int) <- js::frontend::BytecodeEmitter::emitCallOrNew(js::frontend::CallNode*, js::frontend::ValueUsage)"
+   },
+   {
+    "time": 159.7283,
+    "cpu_ns": 571100,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::BytecodeEmitter::emitStatementList(js::frontend::ListNode*)"
+   },
+   {
+    "time": 160.9114,
+    "cpu_ns": 1078300,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   }
+  ]
+ },
+ "tx2": {
+  "start": 429.9028,
+  "end": 430.2758,
+  "duration": 0.37299999999999045,
+  "categories": {},
+  "font_samples": [],
+  "sample_times": []
+ },
+ "tx3": {
+  "start": 470.0783,
+  "end": 667.4346,
+  "duration": 197.35630000000003,
+  "categories": {
+   "js_parse_or_jit": 153,
+   "other": 18,
+   "unknown_or_wait": 6,
+   "browser_startup_other": 7,
+   "zip_or_glob": 10
+  },
+  "font_samples": [],
+  "sample_times": [
+   {
+    "time": 470.4475,
+    "cpu_ns": 585600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::intoScriptStencil(js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- RefPtr<js::SharedImmutableScriptData>::assign_assuming_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::assign_with_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::operator=(js::SharedImmutableScriptData*) <- js::frontend::SharedDataContainer::addAndShare(js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ScriptStencil>, js::SharedImmutableScriptData*)"
+   },
+   {
+    "time": 471.6683,
+    "cpu_ns": 1110900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::ParserAtom *,18446744073709551615> const&, js::frontend::CompilationAtomCache&) <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- js::AtomizeCharsNonStaticValidLength(JSContext*, unsigned int, unsigned char const*, unsigned long long) <- js::frontend::ParserAtom::instantiateAtom(JSContext*, js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ParserAtom>, js::frontend::CompilationAtomCache&) const"
+   },
+   {
+    "time": 472.3495,
+    "cpu_ns": 575000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeSetProperty<1>(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::ObjectOpResult&) <- JS::Rooted<js::NativeObject *>::~Rooted()"
+   },
+   {
+    "time": 473.5596,
+    "cpu_ns": 1110000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote)"
+   },
+   {
+    "time": 474.7632,
+    "cpu_ns": 1096300,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::net::nsStandardURL::GetHost(nsTSubstring<char>&)"
+   },
+   {
+    "time": 476.0057,
+    "cpu_ns": 1095300,
+    "cat": "js_parse_or_jit",
+    "leaf": "JSScript::fromStencil(JSContext*, js::frontend::CompilationAtomCache&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- RefPtr<js::SharedImmutableScriptData>::assign_assuming_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::assign_with_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::operator=(js::SharedImmutableScriptData*) <- js::BaseScript::initSharedData(js::SharedImmutableScriptData*) <- JSScript::fullyInitFromStencil(JSContext*, js::frontend::CompilationAtomCache const&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, JS::Handle<JSScript *>, const js::frontend::TypedIndex<js::frontend::ScriptStencil>)"
+   },
+   {
+    "time": 476.7274,
+    "cpu_ns": 568200,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff8980447a4"
+   },
+   {
+    "time": 477.9098,
+    "cpu_ns": 1058100,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 478.6091,
+    "cpu_ns": 610800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::SpecificParserAtomLookup<unsigned char>::SpecificParserAtomLookup(js::InflatedChar16Sequence<unsigned char> const&, unsigned int) <- js::frontend::SpecificParserAtomLookup<unsigned char>::SpecificParserAtomLookup(js::InflatedChar16Sequence<unsigned char> const&) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*)"
+   },
+   {
+    "time": 479.8156,
+    "cpu_ns": 1107400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- mozilla::detail::EntrySlot<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex> >::matchHash(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::ParserAtomLookup const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::frontend::ParserAtomLookup const&) <- mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::lookupForAdd(js::frontend::ParserAtomLookup const&) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int)"
+   },
+   {
+    "time": 480.502,
+    "cpu_ns": 591400,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::changeTableSize(unsigned int, mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::FailureBehavior) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<JSAtom *> >::isLiveHash(unsigned int) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<JSAtom *> >::isLive() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::findNonLiveSlot(unsigned int) <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::changeTableSize::<lambda_1>::operator()(mozilla::detail::EntrySlot<const js::WeakHeapPtr<JSAtom *> >&) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::forEachSlot(char*, unsigned int, mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::changeTableSize::<lambda_1>&&)"
+   },
+   {
+    "time": 481.7208,
+    "cpu_ns": 1103200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 482.9253,
+    "cpu_ns": 1109300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeObject::addProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyFlags, unsigned int*) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >::isFree() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(js::PropMapShapeHasher::Lookup const&, unsigned int) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*)"
+   },
+   {
+    "time": 483.6211,
+    "cpu_ns": 584300,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x366afef10e0"
+   },
+   {
+    "time": 484.8339,
+    "cpu_ns": 1123500,
+    "cat": "other",
+    "leaf": "mozilla::net::LoadInfo::IsPrincipalToInheritTrusted()"
+   },
+   {
+    "time": 485.5135,
+    "cpu_ns": 593500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitPropertyList(js::frontend::ListNode*, js::frontend::PropertyEmitter&, js::frontend::PropListType)"
+   },
+   {
+    "time": 486.725,
+    "cpu_ns": 1125800,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042514"
+   },
+   {
+    "time": 487.9212,
+    "cpu_ns": 1095800,
+    "cat": "other",
+    "leaf": "0x7ff898042e44"
+   },
+   {
+    "time": 488.577,
+    "cpu_ns": 585400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralTokenStreamChars<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::computeLineAndColumn(unsigned int, unsigned int*, JS::LimitedColumnNumberOneOrigin*) const <- js::frontend::SourceCoords::lineNumberFromIndex(unsigned int) const <- js::frontend::SourceCoords::lineNumber(js::frontend::SourceCoords::LineToken) const <- js::frontend::TokenStreamAnyChars::lineNumber(js::frontend::SourceCoords::LineToken) const"
+   },
+   {
+    "time": 489.7672,
+    "cpu_ns": 1106500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&)"
+   },
+   {
+    "time": 490.4511,
+    "cpu_ns": 603000,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 491.6418,
+    "cpu_ns": 1092600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::FunctionScriptEmitter::prepareForParameters() <- mozilla::detail::VariantImplementation<bool,0,js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::InlineArray,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy> >::destroy(mozilla::Variant<js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::InlineArray,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy> >&) <- mozilla::Variant<js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::InlineArray,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy> >::emplace() <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::clearAndCompact() <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::clear() <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::clear() <- js::frontend::CollectionPool<js::frontend::RecyclableNameMap<unsigned int>,js::frontend::InlineTablePool<js::frontend::RecyclableNameMap<unsigned int> > >::acquire(js::FrontendContext*) <- js::frontend::NameCollectionPool::acquireMap(js::FrontendContext*) <- js::frontend::PooledMapPtr<js::frontend::RecyclableNameMap<js::frontend::NameLocation> >::acquireCollection(js::FrontendContext*, js::frontend::NameCollectionPool&) <- js::frontend::PooledCollectionPtr<js::frontend::RecyclableNameMap<js::frontend::NameLocation>,js::frontend::PooledMapPtr>::acquire(js::FrontendContext*) <- js::frontend::EmitterScope::ensureCache(js::frontend::BytecodeEmitter*) <- js::frontend::EmitterScope::enterNamedLambda(js::frontend::BytecodeEmitter*, js::frontend::FunctionBox*)"
+   },
+   {
+    "time": 492.3443,
+    "cpu_ns": 626700,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 493.5848,
+    "cpu_ns": 1126500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visit(js::frontend::ParseNode*&)"
+   },
+   {
+    "time": 494.7717,
+    "cpu_ns": 1090400,
+    "cat": "js_parse_or_jit",
+    "leaf": "(anonymous namespace)::NameResolver::visit(js::frontend::ParseNode*) <- js::frontend::ParseNodeVisitor<(anonymous namespace)::NameResolver>::visit(js::frontend::ParseNode*)"
+   },
+   {
+    "time": 495.4533,
+    "cpu_ns": 606700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::BytecodeSection::updateDepth(JSOp, js::frontend::BytecodeOffset) <- js::frontend::BytecodeEmitter::emitN(JSOp, unsigned long long, js::frontend::BytecodeOffset*) <- js::frontend::BytecodeEmitter::emitEnvCoordOp(JSOp, js::EnvironmentCoordinate) <- js::frontend::NameOpEmitter::emitGet() <- js::frontend::BytecodeEmitter::emitGetNameAtLocation(js::frontend::TaggedParserAtomIndex, js::frontend::NameLocation const&) <- js::frontend::BytecodeEmitter::emitGetName(js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::emitGetName(js::frontend::NameNode*)"
+   },
+   {
+    "time": 496.6451,
+    "cpu_ns": 1094400,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 497.866,
+    "cpu_ns": 1126400,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 498.5642,
+    "cpu_ns": 577600,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 499.7676,
+    "cpu_ns": 1106600,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 500.9972,
+    "cpu_ns": 1098300,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 501.7592,
+    "cpu_ns": 414100,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042bb4"
+   },
+   {
+    "time": 502.5912,
+    "cpu_ns": 498300,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042354"
+   },
+   {
+    "time": 503.8789,
+    "cpu_ns": 1042500,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 504.6313,
+    "cpu_ns": 588500,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042bb4"
+   },
+   {
+    "time": 505.9044,
+    "cpu_ns": 934000,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 506.6361,
+    "cpu_ns": 591900,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042314"
+   },
+   {
+    "time": 507.8413,
+    "cpu_ns": 918700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042354"
+   },
+   {
+    "time": 508.5711,
+    "cpu_ns": 473000,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898044c64"
+   },
+   {
+    "time": 509.3255,
+    "cpu_ns": 603700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898043084"
+   },
+   {
+    "time": 510.6148,
+    "cpu_ns": 1073900,
+    "cat": "unknown_or_wait",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 511.306,
+    "cpu_ns": 584300,
+    "cat": "other",
+    "leaf": "mozilla::CycleCollectedJSContext::PromiseRejectionTrackerCallback(JSContext*, bool, JS::Handle<JSObject *>, JS::PromiseRejectionHandlingState, void*) <- PromiseDebugInfo::id(js::PromiseObject*) <- js::PromiseObject::getID() <- JS::GetPromiseID(JS::Handle<JSObject *>)"
+   },
+   {
+    "time": 512.4983,
+    "cpu_ns": 1099100,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 513.705,
+    "cpu_ns": 1092700,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 515.143,
+    "cpu_ns": 1310500,
+    "cat": "unknown_or_wait",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 516.354,
+    "cpu_ns": 1042800,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::loader::SyncModuleLoader::StartFetch(JS::loader::ModuleLoadRequest*) <- mozilla::RefPtrTraits<nsIFile>::Release(nsIFile*) <- nsCOMPtr<nsIFile>::~nsCOMPtr() <- mozJSModuleLoader::LoadSingleModule(mozilla::loader::SyncModuleLoader*, JSContext*, JS::loader::ModuleLoadRequest*, JS::MutableHandle<JSObject *>)"
+   },
+   {
+    "time": 517.5411,
+    "cpu_ns": 1086700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::StaticStrings::fitsInLength3Static(unsigned char, unsigned char, unsigned char, int*) <- js::frontend::WellKnownParserAtoms::lookupTinyIndex(unsigned char const*, unsigned long long) const <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 518.7688,
+    "cpu_ns": 1056700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- mozilla::IsAscii(unsigned char) <- mozilla::IsAscii(mozilla::Utf8Unit) <- js::unicode::CountUTF16CodeUnits(mozilla::Utf8Unit const*, mozilla::Utf8Unit const*) <- js::frontend::TokenStreamAnyChars::computeColumnOffsetForUTF8<mozilla::Utf8Unit>::<lambda_1>::operator()(unsigned int, JS::ColumnNumberUnsignedOffset, js::frontend::UnitsType) const <- js::frontend::TokenStreamAnyChars::computeColumnOffsetForUTF8(const js::frontend::SourceCoords::LineToken, const unsigned int, const unsigned int, const unsigned int, js::frontend::SourceUnits<mozilla::Utf8Unit> const&) const <- js::frontend::TokenStreamAnyChars::computeColumnOffset(const js::frontend::SourceCoords::LineToken, const unsigned int, js::frontend::SourceUnits<mozilla::Utf8Unit> const&) const <- js::frontend::GeneralTokenStreamChars<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::computeColumn(js::frontend::SourceCoords::LineToken, unsigned int) const <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::columnAt(unsigned long long) const <- js::frontend::BytecodeEmitter::updateSourceCoordNotes(unsigned int) <- js::frontend::BytecodeEmitter::updateSourceCoordNotesIfNonLiteral(js::frontend::ParseNode*) <- js::frontend::BytecodeEmitter::emitLeftAssociative(js::frontend::ListNode*)"
+   },
+   {
+    "time": 519.5161,
+    "cpu_ns": 546200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::BytecodeSection::isDuplicateLocation() const <- js::frontend::BytecodeEmitter::markSimpleBreakpoint() <- js::frontend::CallOrNewEmitter::emitEnd(unsigned int, unsigned int) <- js::frontend::BytecodeEmitter::emitCallOrNew(js::frontend::CallNode*, js::frontend::ValueUsage)"
+   },
+   {
+    "time": 520.7136,
+    "cpu_ns": 1073700,
+    "cat": "js_parse_or_jit",
+    "leaf": "JSScript::createJitScript(JSContext*) <- mozilla::LinkedListElement<js::jit::JitScript>::LinkedListElement() <- js::jit::JitScript::JitScript(JSScript*, unsigned int, unsigned int, char const*)"
+   },
+   {
+    "time": 521.5626,
+    "cpu_ns": 728700,
+    "cat": "other",
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 522.7836,
+    "cpu_ns": 1036800,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::Vector<js::jit::PerfSpewer::DebugEntry,0,js::SystemAllocPolicy>::emplaceBack<unsigned int &,unsigned int &,unsigned int &>(unsigned int&, unsigned int&, unsigned int&) <- js::jit::PerfSpewer::DebugEntry::DebugEntry(unsigned int, unsigned int, unsigned int) <- mozilla::detail::VectorImpl<js::jit::PerfSpewer::DebugEntry,0,js::SystemAllocPolicy,0>::new_(js::jit::PerfSpewer::DebugEntry*, unsigned int&, unsigned int&, unsigned int&)"
+   },
+   {
+    "time": 523.4711,
+    "cpu_ns": 512000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Atomize(JSContext*, char const*, unsigned long long, mozilla::Maybe<unsigned int> const&) <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::ProbeSequence::next() <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(js::AtomHasher::Lookup const&, unsigned int) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::AtomHasher::Lookup const&) const <- mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::AtomHasher::Lookup const&) const <- js::FrozenAtomSet::readonlyThreadsafeLookup(js::AtomHasher::Lookup const&) const <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- AtomizeAndCopyChars(JSContext*, unsigned char const*, unsigned long long, mozilla::Maybe<unsigned int> const&, mozilla::Maybe<unsigned int> const&)"
+   },
+   {
+    "time": 524.7082,
+    "cpu_ns": 1136500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::BytecodeEmitter::emitExpressionStatement(js::frontend::UnaryNode*)"
+   },
+   {
+    "time": 525.9138,
+    "cpu_ns": 1116800,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff8952fd174"
+   },
+   {
+    "time": 526.6525,
+    "cpu_ns": 647400,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909bcaf"
+   },
+   {
+    "time": 527.8568,
+    "cpu_ns": 1086600,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsBaseURLParser::ParseURL(char const*, int, unsigned int*, int*, unsigned int*, int*, unsigned int*, int*)"
+   },
+   {
+    "time": 528.5602,
+    "cpu_ns": 585900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getStringOrTemplateToken(char, js::frontend::Token::Modifier, js::frontend::TokenKind*)"
+   },
+   {
+    "time": 529.7448,
+    "cpu_ns": 1071500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::WellKnownAtomInfo *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::WellKnownAtomInfo *,js::frontend::TaggedParserAtomIndex,js::frontend::WellKnownAtomInfoHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::ParserAtomLookup const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::WellKnownAtomInfo *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::WellKnownAtomInfo *,js::frontend::TaggedParserAtomIndex,js::frontend::WellKnownAtomInfoHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::frontend::ParserAtomLookup const&) const <- mozilla::HashMap<const js::WellKnownAtomInfo *,js::frontend::TaggedParserAtomIndex,js::frontend::WellKnownAtomInfoHasher,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::frontend::ParserAtomLookup const&) const <- js::frontend::WellKnownParserAtoms::lookupChar16Seq(js::frontend::SpecificParserAtomLookup<unsigned char> const&) const <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 530.9628,
+    "cpu_ns": 1107600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- mozilla::detail::UTF16Hasher::Add(char16_t) <- mozilla::HashLatin1AsUTF16(unsigned char const*, unsigned long long) <- js::InflatedChar16Sequence<unsigned char>::computeHash() const <- js::frontend::SpecificParserAtomLookup<unsigned char>::SpecificParserAtomLookup(js::InflatedChar16Sequence<unsigned char> const&) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 531.6609,
+    "cpu_ns": 582700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::finishFunction(bool) <- js::frontend::FunctionBox::needsCallObjectRegardlessOfBindings() const <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::finishFunctionScopes(bool)"
+   },
+   {
+    "time": 532.8715,
+    "cpu_ns": 1110200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visit(js::frontend::ParseNode*&)"
+   },
+   {
+    "time": 533.8912,
+    "cpu_ns": 911100,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 534.5723,
+    "cpu_ns": 572900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::unicode::CountUTF16CodeUnits(mozilla::Utf8Unit const*, mozilla::Utf8Unit const*) <- js::frontend::TokenStreamAnyChars::computeColumnOffsetForUTF8<mozilla::Utf8Unit>::<lambda_1>::operator()(unsigned int, JS::ColumnNumberUnsignedOffset, js::frontend::UnitsType) const <- js::frontend::TokenStreamAnyChars::computeColumnOffsetForUTF8(const js::frontend::SourceCoords::LineToken, const unsigned int, const unsigned int, const unsigned int, js::frontend::SourceUnits<mozilla::Utf8Unit> const&) const <- js::frontend::TokenStreamAnyChars::computeColumnOffset(const js::frontend::SourceCoords::LineToken, const unsigned int, js::frontend::SourceUnits<mozilla::Utf8Unit> const&) const <- js::frontend::GeneralTokenStreamChars<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::computeColumn(js::frontend::SourceCoords::LineToken, unsigned int) const <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::columnAt(unsigned long long) const <- js::frontend::BytecodeEmitter::updateSourceCoordNotes(unsigned int) <- js::frontend::BytecodeEmitter::emitSingleDeclaration(js::frontend::ListNode*, js::frontend::NameNode*, js::frontend::ParseNode*) <- js::frontend::BytecodeEmitter::emitDeclarationList(js::frontend::ListNode*)"
+   },
+   {
+    "time": 535.7438,
+    "cpu_ns": 1059300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::TaggedParserAtomIndex::isParserAtomIndex() const <- js::frontend::ParserAtomsTable::markAtomize(js::frontend::TaggedParserAtomIndex, js::frontend::ParserAtom::Atomize) const <- js::frontend::BytecodeEmitter::makeAtomIndex(js::frontend::TaggedParserAtomIndex, js::frontend::ParserAtom::Atomize, js::GCThingIndex*) <- js::frontend::PropOpEmitter::prepareAtomIndex(js::frontend::TaggedParserAtomIndex) <- js::frontend::PropOpEmitter::emitGet(js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::emitCalleeAndThis(js::frontend::ParseNode*, js::frontend::CallNode*, js::frontend::CallOrNewEmitter&) <- js::frontend::BytecodeEmitter::emitCallOrNew(js::frontend::CallNode*, js::frontend::ValueUsage)"
+   },
+   {
+    "time": 536.9319,
+    "cpu_ns": 1088200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::SharedPropMap::addPropertyWithKnownSlot(JSContext*, JSClass const*, JS::MutableHandle<js::SharedPropMap *>, unsigned int*, JS::Handle<JS::PropertyKey>, js::PropertyFlags, unsigned int, js::EnumFlags<js::ObjectFlag>*) <- js::GetObjectFlagsForNewProperty(JSClass const*, js::EnumFlags<js::ObjectFlag>, JS::PropertyKey, js::PropertyFlags, JSContext*)"
+   },
+   {
+    "time": 537.6014,
+    "cpu_ns": 566900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- mozilla::detail::RotateLeft5(unsigned int) <- mozilla::detail::AddU32ToHash(unsigned int, unsigned int) <- mozilla::detail::AddUintNToHash(unsigned int, unsigned long long) <- mozilla::AddToHash(unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, unsigned int, unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, js::SharedPropMap*, unsigned int, unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, js::BaseShape*, js::SharedPropMap*, unsigned int, unsigned int, unsigned int) <- mozilla::HashGeneric(js::BaseShape*, js::SharedPropMap*, unsigned int, unsigned int, unsigned int) <- js::PropMapShapeHasher::hash(js::PropMapShapeHasher::Lookup const&) <- mozilla::FallibleHashMethods<js::PropMapShapeHasher>::ensureHash(js::PropMapShapeHasher::Lookup const&, unsigned int*) <- mozilla::EnsureHash(js::PropMapShapeHasher::Lookup const&, unsigned int*) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*) <- js::NativeObject::addProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyFlags, unsigned int*) <- AddOrChangeProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, js::PropertyResult*)"
+   },
+   {
+    "time": 538.823,
+    "cpu_ns": 1073400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::TokenKindIsPossibleIdentifier(js::frontend::TokenKind) <- js::frontend::TokenKindIsPossibleIdentifierName(js::frontend::TokenKind) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::propertyName(js::frontend::YieldHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PropertyNameContext, mozilla::Maybe<js::frontend::DeclarationKind> const&, js::frontend::ListNode*, js::frontend::TaggedParserAtomIndex*) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::propertyOrMethodName(js::frontend::YieldHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PropertyNameContext, mozilla::Maybe<js::frontend::DeclarationKind> const&, js::frontend::ListNode*, js::frontend::PropertyType*, js::frontend::TaggedParserAtomIndex*) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::objectLiteral(js::frontend::YieldHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::primaryExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)"
+   },
+   {
+    "time": 540.0247,
+    "cpu_ns": 1076100,
+    "cat": "js_parse_or_jit",
+    "leaf": "profiler_add_marker_impl<mozilla::baseprofiler::markers::TextStackMarker,nsTString<char> >(mozilla::ProfilerStringView<char> const&, mozilla::MarkerCategory const&, mozilla::MarkerOptions&&, mozilla::baseprofiler::markers::TextStackMarker, nsTString<char> const&)"
+   },
+   {
+    "time": 540.733,
+    "cpu_ns": 587600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::ParserAtom::length() const <- js::frontend::ParserAtomsTable::length(js::frontend::TaggedParserAtomIndex) const <- js::frontend::TokenStreamAnyChars::currentNameHasEscapes(js::frontend::ParserAtomsTable&) const <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::labelOrIdentifierReference(js::frontend::YieldHandling) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::identifierReference(js::frontend::YieldHandling) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::primaryExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)"
+   },
+   {
+    "time": 541.9583,
+    "cpu_ns": 1078800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >::isFree() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(js::PropMapShapeHasher::Lookup const&, unsigned int) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*) <- js::NativeObject::addProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyFlags, unsigned int*) <- AddOrChangeProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, js::PropertyResult*)"
+   },
+   {
+    "time": 542.6492,
+    "cpu_ns": 570900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- mozilla::detail::EntrySlot<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex> >::EntrySlot(mozilla::detail::HashTableEntry<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex> >*, unsigned int*) <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::slotForIndex(unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::ParserAtomLookup const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::frontend::ParserAtomLookup const&) <- mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::lookupForAdd(js::frontend::ParserAtomLookup const&) <- js::frontend::ParserAtomsTable::internChar16(js::FrontendContext*, char16_t const*, unsigned int) <- js::frontend::TokenStreamCharsShared::drainCharBufferIntoAtom() <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getStringOrTemplateToken(char, js::frontend::Token::Modifier, js::frontend::TokenKind*)"
+   },
+   {
+    "time": 543.8262,
+    "cpu_ns": 1060900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getStringOrTemplateToken(char, js::frontend::Token::Modifier, js::frontend::TokenKind*)"
+   },
+   {
+    "time": 544.5017,
+    "cpu_ns": 560000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitObject(js::frontend::ListNode*) <- js::frontend::SourceCoords::indexFromOffset(unsigned int) const <- js::frontend::SourceCoords::lineToken(unsigned int) const <- js::frontend::TokenStreamAnyChars::lineToken(unsigned int) const <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::lineAt(unsigned long long) const <- js::frontend::BytecodeEmitter::updateLineNumberNotes(unsigned int) <- js::frontend::BytecodeEmitter::updateSourceCoordNotes(unsigned int) <- js::frontend::PropertyEmitter::prepareForProp(unsigned int, bool, bool) <- js::frontend::PropertyEmitter::prepareForPropValue(unsigned int, js::frontend::PropertyEmitter::Kind) <- js::frontend::BytecodeEmitter::emitPropertyList(js::frontend::ListNode*, js::frontend::PropertyEmitter&, js::frontend::PropListType)"
+   },
+   {
+    "time": 545.6771,
+    "cpu_ns": 1062300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::ParserAtom *,18446744073709551615> const&, js::frontend::CompilationAtomCache&) <- std::_Atomic_storage<unsigned long long,8>::load(const std::memory_order) const <- mozilla::detail::IntrinsicMemoryOps<unsigned long long,0>::load(std::atomic<unsigned long long> const&) <- mozilla::detail::AtomicBaseIncDec<unsigned long long,0>::operator unsigned long long() const <- js::gc::HeapSize::bytes() const <- js::ZoneAllocator::maybeTriggerZoneGC(js::gc::HeapSize const&, js::gc::HeapThreshold const&, JS::GCReason) <- js::ZoneAllocator::maybeTriggerGCOnMalloc() <- js::ZoneAllocator::addCellMemory(js::gc::Cell*, unsigned long long, js::MemoryUse) <- JSAtom::newValidLength(JSContext*, JSString::OwnedChars<unsigned char>&, unsigned int) <- js::NewAtomCopyNDontDeflateValidLength(JSContext*, unsigned char const*, unsigned long long, unsigned int) <- js::NewAtomCopyNMaybeDeflateValidLength(JSContext*, unsigned char const*, unsigned long long, unsigned int) <- NewAtomNonStaticValidLength(JSContext*, unsigned char const*, unsigned long long, unsigned int) <- AllocateNewAtomNonStaticValidLength(JSContext*, unsigned char const*, unsigned long long, mozilla::Maybe<unsigned int> const&, js::AtomHasher::Lookup const&) <- js::AtomsTable::atomizeAndCopyCharsNonStaticValidLength(JSContext*, unsigned char const*, unsigned long long, mozilla::Maybe<unsigned int> const&, js::AtomHasher::Lookup const&) <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- js::AtomizeCharsNonStaticValidLength(JSContext*, unsigned int, unsigned char const*, unsigned long long) <- js::frontend::ParserAtom::instantiateAtom(JSContext*, js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ParserAtom>, js::frontend::CompilationAtomCache&) const"
+   },
+   {
+    "time": 546.8708,
+    "cpu_ns": 1074900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Nursery::maybeMoveRawBufferOnPromotion(void**, js::gc::Cell*, unsigned long long) <- js::gc::detail::ChunkPtrHasStoreBuffer(void const*) <- js::gc::IsInsideNursery(js::gc::Cell const*)"
+   },
+   {
+    "time": 547.5254,
+    "cpu_ns": 554700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::gc::AllocateTenuredCellInGC(JS::Zone*, js::gc::AllocKind) <- js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind) <- js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry) <- js::gc::GCRuntime::refillFreeListInGC(JS::Zone*, js::gc::AllocKind)"
+   },
+   {
+    "time": 548.7222,
+    "cpu_ns": 1076200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::InflatedChar16Sequence<char16_t>::next() <- js::frontend::IsWide(js::InflatedChar16Sequence<char16_t> const&) <- js::frontend::ParserAtomsTable::internChar16(js::FrontendContext*, char16_t const*, unsigned int) <- js::frontend::TokenStreamCharsShared::drainCharBufferIntoAtom() <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getStringOrTemplateToken(char, js::frontend::Token::Modifier, js::frontend::TokenKind*)"
+   },
+   {
+    "time": 549.9125,
+    "cpu_ns": 1072300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitLexicalScope(js::frontend::LexicalScopeNode*) <- js::Nestable<js::frontend::TDZCheckCache>::Nestable(js::frontend::TDZCheckCache**) <- js::frontend::TDZCheckCache::TDZCheckCache(js::frontend::BytecodeEmitter*) <- mozilla::Maybe<js::frontend::TDZCheckCache>::emplace(js::frontend::BytecodeEmitter*&) <- js::frontend::LexicalScopeEmitter::emitEmptyScope()"
+   },
+   {
+    "time": 550.6286,
+    "cpu_ns": 576800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::ParserAtom *,18446744073709551615> const&, js::frontend::CompilationAtomCache&) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<JSAtom *> >::isFree() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(js::AtomHasher::Lookup const&, unsigned int) const <- mozilla::detail::HashTable<const js::WeakHeapPtr<JSAtom *>,mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::AtomHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<JSAtom *>,js::AtomHasher,js::SystemAllocPolicy>::lookupForAdd(js::AtomHasher::Lookup const&) <- js::AtomsTable::atomizeAndCopyCharsNonStaticValidLength(JSContext*, unsigned char const*, unsigned long long, mozilla::Maybe<unsigned int> const&, js::AtomHasher::Lookup const&) <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- js::AtomizeCharsNonStaticValidLength(JSContext*, unsigned int, unsigned char const*, unsigned long long) <- js::frontend::ParserAtom::instantiateAtom(JSContext*, js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ParserAtom>, js::frontend::CompilationAtomCache&) const"
+   },
+   {
+    "time": 551.8146,
+    "cpu_ns": 1067400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::CompilationStencil::instantiateStencilAfterPreparation(JSContext*, js::frontend::CompilationInput&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&) <- js::frontend::TaggedParserAtomIndex::isNull() const <- js::frontend::TaggedParserAtomIndex::operator bool() const <- LiftParserScopeData(JSContext*, js::frontend::CompilationAtomCache&, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) <- js::frontend::ScopeStencil::createSpecificScopeData(JSContext*, js::frontend::CompilationAtomCache&, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- js::frontend::ScopeStencil::createSpecificScope(JSContext*, js::frontend::CompilationAtomCache&, JS::Handle<js::Scope *>, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- js::frontend::ScopeStencil::createScope(JSContext*, js::frontend::CompilationAtomCache&, JS::Handle<js::Scope *>, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- js::frontend::ScopeStencil::createScope(JSContext*, js::frontend::CompilationInput&, js::frontend::CompilationGCOutput&, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- InstantiateScopes(JSContext*, js::frontend::CompilationInput&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&)"
+   },
+   {
+    "time": 552.5296,
+    "cpu_ns": 584400,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsJARURI::Mutator::QueryInterface(nsID const&, void**)"
+   },
+   {
+    "time": 553.7293,
+    "cpu_ns": 1080600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::assignExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::matchToken(bool*, js::frontend::TokenKind, js::frontend::Token::Modifier) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::condExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)"
+   },
+   {
+    "time": 554.9486,
+    "cpu_ns": 1071500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*)"
+   },
+   {
+    "time": 555.6637,
+    "cpu_ns": 580800,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff897f152c7"
+   },
+   {
+    "time": 556.3656,
+    "cpu_ns": 580600,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x366aff00650"
+   },
+   {
+    "time": 557.5647,
+    "cpu_ns": 1087000,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsTSubstring<char>::Assign(nsTSubstring<char> const&) <- nsTSubstring<char>::Assign(nsTSubstring<char> const&, std::nothrow_t const&)"
+   },
+   {
+    "time": 558.7855,
+    "cpu_ns": 1111900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::lookupForAdd(js::frontend::TaggedParserAtomIndex const&) <- mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::lookupForAdd(js::frontend::TaggedParserAtomIndex const&) <- js::frontend::UsedNameTracker::noteUse(js::FrontendContext*, js::frontend::TaggedParserAtomIndex, js::frontend::NameVisibility, unsigned int, unsigned int, mozilla::Maybe<js::frontend::TokenPos>) <- js::frontend::ParserBase::noteUsedNameInternal(js::frontend::TaggedParserAtomIndex, js::frontend::NameVisibility, mozilla::Maybe<js::frontend::TokenPos>) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::noteUsedName(js::frontend::TaggedParserAtomIndex, js::frontend::NameVisibility, mozilla::Maybe<js::frontend::TokenPos>) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newInternalDotName(js::frontend::TaggedParserAtomIndex) <- js::frontend::PerHandlerParser<js::frontend::FullParseHandler>::newThisName() <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::primaryExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)"
+   },
+   {
+    "time": 559.9827,
+    "cpu_ns": 1082700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 560.6546,
+    "cpu_ns": 571600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::unaryExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction, js::frontend::PrivateNameHandling) <- js::detail::BumpChunk::nextAllocEnd(unsigned char*, unsigned long long) <- js::detail::BumpChunk::tryAlloc(unsigned long long) <- js::LifoAlloc::allocImpl(unsigned long long) <- js::LifoAlloc::alloc(unsigned long long) <- js::frontend::ParseNodeAllocator::allocNode(unsigned long long) <- js::frontend::FullParseHandler::allocParseNode(unsigned long long) <- js::frontend::FullParseHandler::new_(js::frontend::ParseNodeKind&, js::frontend::TokenPos&, js::frontend::ParseNode*&) <- js::frontend::FullParseHandler::newResult(js::frontend::ParseNodeKind&, js::frontend::TokenPos&, js::frontend::ParseNode*&) <- js::frontend::FullParseHandler::newUpdate(js::frontend::ParseNodeKind, unsigned int, js::frontend::ParseNode*)"
+   },
+   {
+    "time": 561.8459,
+    "cpu_ns": 1079800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::statementList(js::frontend::YieldHandling) <- js::frontend::ParseNode::ParseNode(js::frontend::ParseNodeKind, js::frontend::TokenPos const&) <- js::frontend::TernaryNode::TernaryNode(js::frontend::ParseNodeKind, js::frontend::ParseNode*, js::frontend::ParseNode*, js::frontend::ParseNode*, js::frontend::TokenPos const&) <- js::frontend::TernaryNode::TernaryNode(js::frontend::ParseNodeKind, js::frontend::ParseNode*, js::frontend::ParseNode*, js::frontend::ParseNode*) <- js::frontend::FullParseHandler::new_(js::frontend::ParseNodeKind&&, js::frontend::ParseNode*&, js::frontend::ParseNode*&, js::frontend::ParseNode*&) <- js::frontend::FullParseHandler::newResult(js::frontend::ParseNodeKind&&, js::frontend::ParseNode*&, js::frontend::ParseNode*&, js::frontend::ParseNode*&) <- js::frontend::FullParseHandler::newIfStatement(unsigned int, js::frontend::ParseNode*, js::frontend::ParseNode*, js::frontend::ParseNode*) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::ifStatement(js::frontend::YieldHandling) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::statementListItem(js::frontend::YieldHandling, bool)"
+   },
+   {
+    "time": 562.5304,
+    "cpu_ns": 576400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visit(js::frontend::ParseNode*&) <- js::frontend::ListNode::accept(FoldVisitor&) <- js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visitLetDecl(js::frontend::ParseNode*&)"
+   },
+   {
+    "time": 563.7082,
+    "cpu_ns": 1078100,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 564.4038,
+    "cpu_ns": 587500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::EmitterScope::enterLexical(js::frontend::BytecodeEmitter*, js::ScopeKind, js::ParserScopeData<js::LexicalScope::SlotInfo>*, js::frontend::BlockKind) <- js::BaseAbstractBindingIter<js::frontend::TaggedParserAtomIndex>::increment() <- js::BaseAbstractBindingIter<js::frontend::TaggedParserAtomIndex>::operator++(int) <- PrepareScopeData(js::AbstractBindingIter<js::frontend::TaggedParserAtomIndex>&, js::ParserScopeData<js::LexicalScope::SlotInfo>*, unsigned int, mozilla::Maybe<unsigned int>*) <- js::LexicalScope::prepareForScopeCreation(js::ScopeKind, unsigned int, js::ParserScopeData<js::LexicalScope::SlotInfo>*, mozilla::Maybe<unsigned int>*) <- js::frontend::ScopeStencil::createForLexicalScope(js::FrontendContext*, js::frontend::CompilationState&, js::ScopeKind, js::ParserScopeData<js::LexicalScope::SlotInfo>*, unsigned int, mozilla::Maybe<js::ScopeIndex>, js::ScopeIndex*)"
+   },
+   {
+    "time": 565.5986,
+    "cpu_ns": 1079500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitPropertyList(js::frontend::ListNode*, js::frontend::PropertyEmitter&, js::frontend::PropListType) <- mozilla::detail::EntrySlot<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> > >::isFree() const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::frontend::TrivialTaggedParserAtomIndex const&) <- mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookupForAdd(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::lookupForAdd(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookupForAdd(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::frontend::RecyclableNameMap<unsigned int>::lookupForAdd(js::frontend::TaggedParserAtomIndex const&) <- js::frontend::BytecodeEmitter::makeAtomIndex(js::frontend::TaggedParserAtomIndex, js::frontend::ParserAtom::Atomize, js::GCThingIndex*) <- js::frontend::BytecodeEmitter::emitAtomOp(JSOp, js::frontend::TaggedParserAtomIndex) <- js::frontend::PropertyEmitter::emitInit(JSOp, js::frontend::TaggedParserAtomIndex) <- js::frontend::PropertyEmitter::emitInit(js::frontend::AccessorType, js::frontend::TaggedParserAtomIndex)"
+   },
+   {
+    "time": 566.8035,
+    "cpu_ns": 1093000,
+    "cat": "js_parse_or_jit",
+    "leaf": "JSScript::fromStencil(JSContext*, js::frontend::CompilationAtomCache&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- RefPtr<js::SharedImmutableScriptData>::assign_assuming_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::assign_with_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::operator=(js::SharedImmutableScriptData*) <- js::BaseScript::initSharedData(js::SharedImmutableScriptData*) <- JSScript::fullyInitFromStencil(JSContext*, js::frontend::CompilationAtomCache const&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, JS::Handle<JSScript *>, const js::frontend::TypedIndex<js::frontend::ScriptStencil>)"
+   },
+   {
+    "time": 567.4814,
+    "cpu_ns": 574600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::updateSourceCoordNotes(unsigned int) <- js::frontend::SourceCoords::indexFromOffset(unsigned int) const <- js::frontend::SourceCoords::lineToken(unsigned int) const <- js::frontend::TokenStreamAnyChars::lineToken(unsigned int) const <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::lineAt(unsigned long long) const <- js::frontend::BytecodeEmitter::updateLineNumberNotes(unsigned int)"
+   },
+   {
+    "time": 568.6631,
+    "cpu_ns": 1078900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*)"
+   },
+   {
+    "time": 569.8735,
+    "cpu_ns": 1017300,
+    "cat": "js_parse_or_jit",
+    "leaf": "xpc::DestructValue(nsXPTType const&, void*, unsigned int) <- xpc::InnerCleanupValue(nsXPTType const&, void*, unsigned int) <- xpc::CleanupValue(nsXPTType const&, void*, unsigned int)"
+   },
+   {
+    "time": 570.5875,
+    "cpu_ns": 619500,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898144055"
+   },
+   {
+    "time": 571.771,
+    "cpu_ns": 1081400,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsJARChannel::Open(nsIInputStream**) <- mozilla::StaticRefPtr<nsJARProtocolHandler>::get() const <- mozilla::StaticRefPtr<nsJARProtocolHandler>::operator nsJARProtocolHandler *() const <- nsJARProtocolHandler::GetJarCache()"
+   },
+   {
+    "time": 572.9223,
+    "cpu_ns": 1054500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::CompilationStencil::instantiateStencilAfterPreparation(JSContext*, js::frontend::CompilationInput&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&) <- mozilla::Vector<JSAtom *,8,js::TempAllocPolicy>::endNoCheck() <- mozilla::Vector<JSAtom *,8,js::TempAllocPolicy>::internalAppend(JSAtom*&) <- mozilla::Vector<JSAtom *,8,js::TempAllocPolicy>::infallibleAppend(JSAtom*&) <- JS::GCVector<JSAtom *,8,js::TempAllocPolicy>::infallibleAppend(JSAtom*&) <- js::MutableWrappedPtrOperations<JS::GCVector<JSAtom *,8,js::TempAllocPolicy>,JS::Rooted<JS::StackGCVector<JSAtom *,js::TempAllocPolicy> > >::infallibleAppend(JSAtom*&) <- LiftParserScopeData(JSContext*, js::frontend::CompilationAtomCache&, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) <- js::frontend::ScopeStencil::createSpecificScopeData(JSContext*, js::frontend::CompilationAtomCache&, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- js::frontend::ScopeStencil::createSpecificScope(JSContext*, js::frontend::CompilationAtomCache&, JS::Handle<js::Scope *>, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- js::frontend::ScopeStencil::createScope(JSContext*, js::frontend::CompilationAtomCache&, JS::Handle<js::Scope *>, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- js::frontend::ScopeStencil::createScope(JSContext*, js::frontend::CompilationInput&, js::frontend::CompilationGCOutput&, js::AbstractBaseScopeData<js::frontend::TaggedParserAtomIndex>*) const <- InstantiateScopes(JSContext*, js::frontend::CompilationInput&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&)"
+   },
+   {
+    "time": 573.5959,
+    "cpu_ns": 550900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::NameOpEmitter::emitGet()"
+   },
+   {
+    "time": 574.7946,
+    "cpu_ns": 1083600,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::ProfileBufferEntryWriter::WriteBytes(void const*, unsigned int)"
+   },
+   {
+    "time": 575.5691,
+    "cpu_ns": 596500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction)"
+   },
+   {
+    "time": 576.7492,
+    "cpu_ns": 1075700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote)"
+   },
+   {
+    "time": 577.9729,
+    "cpu_ns": 1119900,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 578.7167,
+    "cpu_ns": 620200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&) <- js::BaseScript::gcthings() const <- JSScript::getAtom(js::GCThingIndex) const <- JSScript::getAtom(unsigned char*) const <- JSScript::getName(unsigned char*) const"
+   },
+   {
+    "time": 579.9165,
+    "cpu_ns": 1103700,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::changeTableSize(unsigned int, mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::FailureBehavior) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::capacity() const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::slotForIndex(unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::findNonLiveSlot(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::changeTableSize::<lambda_1>::operator()(mozilla::detail::EntrySlot<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo> >&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::forEachSlot(char*, unsigned int, mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo>,mozilla::HashMap<js::frontend::TaggedParserAtomIndex,js::frontend::UsedNameTracker::UsedNameInfo,js::frontend::TaggedParserAtomIndexHasher,js::TempAllocPolicy>::MapHashPolicy,js::TempAllocPolicy>::changeTableSize::<lambda_1>&&)"
+   },
+   {
+    "time": 580.6171,
+    "cpu_ns": 582600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::frontend::EmitterScope::hasEnvironment() const <- js::frontend::EmitterScope::searchAndCache(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- js::frontend::EmitterScope::lookup(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::lookupName(js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::emitGetName(js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::emitGetName(js::frontend::NameNode*)"
+   },
+   {
+    "time": 581.7975,
+    "cpu_ns": 1074900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::ParserAtom *,18446744073709551615> const&, js::frontend::CompilationAtomCache&) <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- js::AtomizeCharsNonStaticValidLength(JSContext*, unsigned int, unsigned char const*, unsigned long long) <- js::frontend::ParserAtom::instantiateAtom(JSContext*, js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ParserAtom>, js::frontend::CompilationAtomCache&) const"
+   },
+   {
+    "time": 582.4927,
+    "cpu_ns": 590900,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::net::nsStandardURL::SetSpecWithEncoding(nsTSubstring<char> const&, mozilla::Encoding const*) <- nsBaseURLParser::ParseFilePath(char const*, int, unsigned int*, int*, unsigned int*, int*, unsigned int*, int*) <- nsBaseURLParser::ParseAll(char const*, int, URLParseResult&) <- mozilla::net::nsStandardURL::ParseURL(char const*, int)"
+   },
+   {
+    "time": 583.6983,
+    "cpu_ns": 1083500,
+    "cat": "unknown_or_wait",
+    "leaf": "0x7ff897f152c9"
+   },
+   {
+    "time": 584.876,
+    "cpu_ns": 1066600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::SpecificParserAtomLookup<unsigned char>::equalsEntry(js::frontend::ParserAtom const*) const <- js::frontend::ParserAtomLookupHasher::match(js::frontend::ParserAtom const*, js::frontend::ParserAtomLookup const&) <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::match(mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>&, js::frontend::ParserAtomLookup const&) <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::ParserAtomLookup const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex>,mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::frontend::ParserAtomLookup const&) <- mozilla::HashMap<const js::frontend::ParserAtom *,js::frontend::TaggedParserAtomIndex,js::frontend::ParserAtomLookupHasher,js::SystemAllocPolicy>::lookupForAdd(js::frontend::ParserAtomLookup const&) <- js::frontend::ParserAtomsTable::internLatin1(js::FrontendContext*, unsigned char const*, unsigned int) <- js::frontend::ParserAtomsTable::internUtf8(js::FrontendContext*, mozilla::Utf8Unit const*, unsigned int) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::atomizeSourceChars(mozilla::Span<const mozilla::Utf8Unit,18446744073709551615>) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 585.5354,
+    "cpu_ns": 543500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::frontend::RecyclableNameMap<js::frontend::NameLocation>::lookup(js::frontend::TaggedParserAtomIndex const&) <- js::frontend::EmitterScope::lookupInCache(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- js::frontend::EmitterScope::searchAndCache(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- js::frontend::EmitterScope::lookup(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::lookupName(js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::emitGetName(js::frontend::TaggedParserAtomIndex) <- js::frontend::BytecodeEmitter::emitGetName(js::frontend::NameNode*)"
+   },
+   {
+    "time": 586.7791,
+    "cpu_ns": 1081700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::assignExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::atEnd() const <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::peekCodeUnit() <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 587.4603,
+    "cpu_ns": 594800,
+    "cat": "browser_startup_other",
+    "leaf": "0x7ff8952fd400"
+   },
+   {
+    "time": 588.6644,
+    "cpu_ns": 1118300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 589.8457,
+    "cpu_ns": 1083400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberCall(js::frontend::TokenKind, js::frontend::ParseNode*, js::frontend::YieldHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::OptionalKind)"
+   },
+   {
+    "time": 590.5094,
+    "cpu_ns": 589500,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::changeTableSize(unsigned int, mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::FailureBehavior) <- mozilla::detail::EntrySlot<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> > >::operator++() <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::forEachSlot(char*, unsigned int, mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<unsigned int>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::changeTableSize::<lambda_1>&&)"
+   },
+   {
+    "time": 591.7285,
+    "cpu_ns": 1119800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote)"
+   },
+   {
+    "time": 592.9236,
+    "cpu_ns": 1100600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote) <- js::unicode::CountUTF16CodeUnits(mozilla::Utf8Unit const*, mozilla::Utf8Unit const*) <- js::frontend::TokenStreamAnyChars::computeColumnOffsetForUTF8<mozilla::Utf8Unit>::<lambda_1>::operator()(unsigned int, JS::ColumnNumberUnsignedOffset, js::frontend::UnitsType) const <- js::frontend::TokenStreamAnyChars::computeColumnOffsetForUTF8(const js::frontend::SourceCoords::LineToken, const unsigned int, const unsigned int, const unsigned int, js::frontend::SourceUnits<mozilla::Utf8Unit> const&) const <- js::frontend::TokenStreamAnyChars::computeColumnOffset(const js::frontend::SourceCoords::LineToken, const unsigned int, js::frontend::SourceUnits<mozilla::Utf8Unit> const&) const <- js::frontend::GeneralTokenStreamChars<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::computeColumn(js::frontend::SourceCoords::LineToken, unsigned int) const <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::columnAt(unsigned long long) const <- js::frontend::BytecodeEmitter::updateSourceCoordNotes(unsigned int) <- js::frontend::BytecodeEmitter::updateSourceCoordNotesIfNonLiteral(js::frontend::ParseNode*) <- js::frontend::BytecodeEmitter::emitArguments(js::frontend::ListNode*, bool, bool, js::frontend::CallOrNewEmitter&) <- js::frontend::BytecodeEmitter::emitCallOrNew(js::frontend::CallNode*, js::frontend::ValueUsage)"
+   },
+   {
+    "time": 593.6174,
+    "cpu_ns": 604600,
+    "cat": "unknown_or_wait",
+    "leaf": "0x7ff897f152c7"
+   },
+   {
+    "time": 594.8247,
+    "cpu_ns": 1117400,
+    "cat": "other",
+    "leaf": "0x7ff88909cc74"
+   },
+   {
+    "time": 595.5356,
+    "cpu_ns": 610600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- mozilla::PointerRangeSize(mozilla::Utf8Unit const*, mozilla::Utf8Unit const*) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::offset() const <- js::frontend::TokenStart::TokenStart(js::frontend::SourceUnits<mozilla::Utf8Unit> const&, long long) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getToken(js::frontend::TokenKind*, js::frontend::Token::Modifier)"
+   },
+   {
+    "time": 596.7409,
+    "cpu_ns": 1117300,
+    "cat": "other",
+    "leaf": "js::NativeObject::lookup(JSContext*, JS::PropertyKey) <- js::PropMap::lookupLinear(unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*)"
+   },
+   {
+    "time": 597.9443,
+    "cpu_ns": 1112800,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898144055"
+   },
+   {
+    "time": 598.6504,
+    "cpu_ns": 616700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff8952fd174"
+   },
+   {
+    "time": 599.7059,
+    "cpu_ns": 955700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::LinkedPropMap::createTable(JSContext*) <- mozilla::detail::EntrySlot<const js::MapAndIndex<js::PropMap> >::isLiveHash(unsigned int) <- mozilla::detail::EntrySlot<const js::MapAndIndex<js::PropMap> >::isLive() const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::findNonLiveSlot(unsigned int) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::putNewInfallibleInternal(unsigned int, js::MapAndIndex<js::PropMap>&&) <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::putNewInfallible(JS::PropertyKey const&, js::MapAndIndex<js::PropMap>&&) <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::putNewInfallible(JS::PropertyKey const&, js::MapAndIndex<js::PropMap>&&) <- js::PropMapTable::init(JSContext*, js::LinkedPropMap*)"
+   },
+   {
+    "time": 600.9067,
+    "cpu_ns": 1091700,
+    "cat": "js_parse_or_jit",
+    "leaf": "profiler_add_marker_impl<geckoprofiler::markers::HistogramMarker,mozilla::Telemetry::HistogramID,nsTString<char>,unsigned int>(mozilla::ProfilerStringView<char> const&, mozilla::MarkerCategory const&, mozilla::MarkerOptions&&, geckoprofiler::markers::HistogramMarker, mozilla::Telemetry::HistogramID const&, nsTString<char> const&, unsigned int const&)"
+   },
+   {
+    "time": 601.572,
+    "cpu_ns": 575900,
+    "cat": "other",
+    "leaf": "0x7ff895c32084"
+   },
+   {
+    "time": 602.7529,
+    "cpu_ns": 1032400,
+    "cat": "other",
+    "leaf": "0x7ff895c31444"
+   },
+   {
+    "time": 603.4315,
+    "cpu_ns": 565300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberExpr(js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::TokenKind, bool, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::ParseNode::ParseNode(js::frontend::ParseNodeKind, js::frontend::TokenPos const&) <- js::frontend::BinaryNode::BinaryNode(js::frontend::ParseNodeKind, js::frontend::TokenPos const&, js::frontend::ParseNode*, js::frontend::ParseNode*) <- js::frontend::PropertyAccessBase::PropertyAccessBase(js::frontend::ParseNodeKind, js::frontend::ParseNode*, js::frontend::NameNode*, unsigned int, unsigned int) <- js::frontend::NonOptionalPropertyAccessBase::PropertyAccessBase(js::frontend::ParseNodeKind, js::frontend::ParseNode*, js::frontend::NameNode*, unsigned int, unsigned int) <- js::frontend::PropertyAccess::PropertyAccess(js::frontend::ParseNode*, js::frontend::NameNode*, unsigned int, unsigned int) <- js::frontend::FullParseHandler::new_(js::frontend::ParseNode*&, js::frontend::NameNode*&, unsigned int&, unsigned int&) <- js::frontend::FullParseHandler::newResult(js::frontend::ParseNode*&, js::frontend::NameNode*&, unsigned int&, unsigned int&) <- js::frontend::FullParseHandler::newPropertyAccess(js::frontend::ParseNode*, js::frontend::NameNode*) <- js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::memberPropertyAccess(js::frontend::ParseNode*, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::OptionalKind)"
+   },
+   {
+    "time": 604.6332,
+    "cpu_ns": 1082300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::jit::DoGetPropFallback(JSContext*, js::jit::BaselineFrame*, js::jit::ICFallbackStub*, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>) <- mozilla::Span<JS::GCCellPtr,18446744073709551615>::storage_type<mozilla::span_details::extent_type<18446744073709551615> >::storage_type(JS::GCCellPtr*, unsigned long long) <- mozilla::Span<JS::GCCellPtr,18446744073709551615>::Span(JS::GCCellPtr*, unsigned long long) <- js::PrivateScriptData::gcthings() <- js::BaseScript::gcthings() const <- JSScript::getAtom(js::GCThingIndex) const <- JSScript::getAtom(unsigned char*) const <- JSScript::getName(unsigned char*) const"
+   },
+   {
+    "time": 605.8535,
+    "cpu_ns": 1094000,
+    "cat": "other",
+    "leaf": "0x7ff895c312c4"
+   },
+   {
+    "time": 606.54,
+    "cpu_ns": 589400,
+    "cat": "browser_startup_other",
+    "leaf": "mozilla::dom::Event_Binding::GetProtoObjectHandle(JSContext*)"
+   },
+   {
+    "time": 607.7593,
+    "cpu_ns": 1069700,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 608.9813,
+    "cpu_ns": 916400,
+    "cat": "unknown_or_wait",
+    "leaf": "0x7ff898042334"
+   },
+   {
+    "time": 610.8424,
+    "cpu_ns": 1054900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&) <- mozilla::Span<const JS::GCCellPtr,18446744073709551615>::operator[](unsigned long long) const <- JSScript::getAtom(js::GCThingIndex) const <- JSScript::getAtom(unsigned char*) const <- JSScript::getName(unsigned char*) const"
+   },
+   {
+    "time": 612.0285,
+    "cpu_ns": 1077400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitFunction(js::frontend::FunctionNode*, bool) <- mozilla::detail::MaybeStorage<js::frontend::DefaultEmitter,0>::~MaybeStorage() <- js::frontend::FunctionParamsEmitter::~FunctionParamsEmitter() <- js::frontend::BytecodeEmitter::emitFunctionFormalParameters(js::frontend::ParamsBodyNode*) <- js::frontend::BytecodeEmitter::emitFunctionScript(js::frontend::FunctionNode*)"
+   },
+   {
+    "time": 613.2371,
+    "cpu_ns": 1105000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NewFunctionByIdWithReserved(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), unsigned int, unsigned int, JS::PropertyKey) <- js::GlobalObject::getFunctionShapeWithDefaultProto(JSContext*, bool) <- js::NewFunctionWithProto(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), unsigned int, js::FunctionFlags, JS::Handle<JSObject *>, JS::Handle<JSAtom *>, JS::Handle<JSObject *>, js::gc::AllocKind, js::NewObjectKind)"
+   },
+   {
+    "time": 613.9266,
+    "cpu_ns": 602300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&)"
+   },
+   {
+    "time": 615.1577,
+    "cpu_ns": 1084300,
+    "cat": "js_parse_or_jit",
+    "leaf": "net_CoalesceDirs(char*)"
+   },
+   {
+    "time": 616.3417,
+    "cpu_ns": 1087600,
+    "cat": "other",
+    "leaf": "XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode) <- mozilla::detail::nsTStringRepr<char16_t>::nsTStringRepr(char16_t*, unsigned long long, mozilla::detail::StringDataFlags, mozilla::detail::StringClassFlags) <- nsTSubstring<char16_t>::nsTSubstring(mozilla::detail::StringClassFlags) <- nsTString<char16_t>::nsTString() <- xpc::InitializeValue(nsXPTType const&, void*) <- CallMethodHelper::InitializeDispatchParams() <- CallMethodHelper::Call()"
+   },
+   {
+    "time": 617.0267,
+    "cpu_ns": 604900,
+    "cat": "other",
+    "leaf": "0x366afef6410"
+   },
+   {
+    "time": 618.2755,
+    "cpu_ns": 1110600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::jit::GetNameIRGenerator::tryAttachStub() <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeObject::lookup(JSContext*, JS::PropertyKey) <- CanAttachGlobalName(JSContext*, js::GlobalLexicalEnvironmentObject*, JS::PropertyKey, js::NativeObject**, mozilla::Maybe<js::PropertyInfoBase<unsigned int> >*) <- js::jit::GetNameIRGenerator::tryAttachGlobalNameValue(js::jit::ObjOperandId, JS::Handle<JS::PropertyKey>)"
+   },
+   {
+    "time": 619.4572,
+    "cpu_ns": 1073200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&) <- js::gc::HeaderWord::get() const <- js::gc::CellWithTenuredGCPointer<js::gc::TenuredCell,js::BaseShape>::headerPtr() const <- js::Shape::base() const <- js::Shape::getObjectClass() const <- JSObject::getClass() const <- JSObject::is() const <- js::IsFunctionObject(JS::Value const&, JSFunction**)"
+   },
+   {
+    "time": 620.1714,
+    "cpu_ns": 605800,
+    "cat": "other",
+    "leaf": "0x366aff40838"
+   },
+   {
+    "time": 621.409,
+    "cpu_ns": 1133500,
+    "cat": "js_parse_or_jit",
+    "leaf": "WarpScriptOracle::createScriptSnapshot() <- WarpScriptOracle::findAliasedVarTarget(js::BytecodeLocation) <- WarpScriptOracle::maybeSnapshotGetAliasedVar(mozilla::LinkedList<js::jit::WarpOpSnapshot>&, js::BytecodeLocation)"
+   },
+   {
+    "time": 622.1102,
+    "cpu_ns": 603300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::EscapeRegExpPattern(JSContext*, JS::Handle<JSAtom *>) <- EscapeRegExpPattern(js::StringBuilder&, unsigned char const*, unsigned long long)"
+   },
+   {
+    "time": 623.3151,
+    "cpu_ns": 1089400,
+    "cat": "other",
+    "leaf": "0x366aff30b18"
+   },
+   {
+    "time": 624.0189,
+    "cpu_ns": 602200,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 625.2342,
+    "cpu_ns": 1116100,
+    "cat": "other",
+    "leaf": "XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode) <- JS::Value::unboxGCPointer() const <- JS::Value::toObject() const <- js::WrappedPtrOperations<JS::Value,JS::Handle<JS::Value>,void>::toObject() const <- XPCConvert::JSData2Native(JSContext*, void*, JS::Handle<JS::Value>, nsXPTType const&, nsID const*, unsigned int, nsresult*) <- CallMethodHelper::ConvertIndependentParam(unsigned char) <- CallMethodHelper::ConvertIndependentParams(bool*) <- CallMethodHelper::Call()"
+   },
+   {
+    "time": 626.4284,
+    "cpu_ns": 1101200,
+    "cat": "browser_startup_other",
+    "leaf": "XPCNativeInterface::GetNewOrUsed(JSContext*, nsID const*) <- mozilla::detail::EntrySlot<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *> >::matchHash(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::readonlyThreadsafeLookup(nsID const* const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- IID2NativeInterfaceMap::Find(nsID const&) const"
+   },
+   {
+    "time": 627.6122,
+    "cpu_ns": 1100400,
+    "cat": "zip_or_glob",
+    "leaf": "nsZipFind::FindNext(char const**, unsigned short*)"
+   },
+   {
+    "time": 628.2727,
+    "cpu_ns": 577500,
+    "cat": "zip_or_glob",
+    "leaf": "nsZipFind::FindNext(char const**, unsigned short*)"
+   },
+   {
+    "time": 628.9281,
+    "cpu_ns": 561500,
+    "cat": "other",
+    "leaf": "mozilla::RunMicroTask(JSContext*, mozilla::CycleCollectedJSContext*, JS::MutableHandle<mozilla::MustConsumeMicroTask>, bool) <- JS::JSMicroTaskRef::maybeGetHostDefinedData(JS::MutableHandle<JSObject *>, JS::MutableHandle<JSObject *>) <- mozilla::ExtractTaskData(JS::Handle<mozilla::MayConsumeMicroTask>, JS::MutableHandle<JSObject *>, JS::MutableHandle<JSObject *>, JS::MutableHandle<JSObject *>, JS::MutableHandle<JSObject *>) <- mozilla::RunJSMicroTask(JSContext*, mozilla::CycleCollectedJSContext*, JS::MutableHandle<mozilla::MustConsumeMicroTask>, bool)"
+   },
+   {
+    "time": 630.0916,
+    "cpu_ns": 1110500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::assignExpr(js::frontend::InHandling, js::frontend::YieldHandling, js::frontend::TripledotHandling, js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit>::PossibleError*, js::frontend::ParserBase::InvokedPrediction) <- js::frontend::FullParseHandler::newAssignment(js::frontend::ParseNodeKind, js::frontend::ParseNode*, js::frontend::ParseNode*)"
+   },
+   {
+    "time": 631.2645,
+    "cpu_ns": 1076700,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::loader::SyncModuleLoader::StartFetch(JS::loader::ModuleLoadRequest*) <- RefPtr<js::frontend::InitialStencilAndDelazifications>::assign_assuming_AddRef(js::frontend::InitialStencilAndDelazifications*) <- RefPtr<js::frontend::InitialStencilAndDelazifications>::operator=(already_AddRefed<js::frontend::InitialStencilAndDelazifications>&&) <- mozJSModuleLoader::GetScriptForLocation(JSContext*, ModuleLoaderInfo&, nsIFile*, bool, JS::MutableHandle<JSObject *>, char**) <- mozJSModuleLoader::LoadSingleModule(mozilla::loader::SyncModuleLoader*, JSContext*, JS::loader::ModuleLoadRequest*, JS::MutableHandle<JSObject *>)"
+   },
+   {
+    "time": 632.4955,
+    "cpu_ns": 1134000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&) <- js::gc::HeaderWord::get() const <- js::gc::TenuredCellWithNonGCPointer<const JSClass>::headerPtr() const <- js::BaseShape::clasp() const <- js::Shape::getObjectClass() const <- JSObject::getClass() const <- JSObject::getOpsGetProperty() const <- js::GetProperty(JSContext*, JS::Handle<JSObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- js::GetProperty(JSContext*, JS::Handle<JSObject *>, JS::Handle<JS::Value>, js::PropertyName*, JS::MutableHandle<JS::Value>) <- js::GetProperty(JSContext*, JS::Handle<JS::Value>, JS::Handle<js::PropertyName *>, JS::MutableHandle<JS::Value>)"
+   },
+   {
+    "time": 633.1907,
+    "cpu_ns": 602700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909bc6e"
+   },
+   {
+    "time": 634.4023,
+    "cpu_ns": 1097700,
+    "cat": "other",
+    "leaf": "nsTSubstring<char16_t>::Assign(nsTSubstring<char16_t>&&, std::nothrow_t const&)"
+   },
+   {
+    "time": 635.1066,
+    "cpu_ns": 615700,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsZipFind::FindNext(char const**, unsigned short*)"
+   },
+   {
+    "time": 636.3087,
+    "cpu_ns": 1104800,
+    "cat": "js_parse_or_jit",
+    "leaf": "?"
+   },
+   {
+    "time": 637.3039,
+    "cpu_ns": 881300,
+    "cat": "other",
+    "leaf": "0x7ff895c31444"
+   },
+   {
+    "time": 637.9943,
+    "cpu_ns": 598200,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 639.2554,
+    "cpu_ns": 1053500,
+    "cat": "js_parse_or_jit",
+    "leaf": "RegExpGlobalReplaceOptFunc (self-hosted:3371:36)"
+   },
+   {
+    "time": 640.5585,
+    "cpu_ns": 1223900,
+    "cat": "browser_startup_other",
+    "leaf": "0x7ff88909c9e9"
+   },
+   {
+    "time": 641.8312,
+    "cpu_ns": 1179800,
+    "cat": "browser_startup_other",
+    "leaf": "nsCategoryManager::QueryInterface(nsID const&, void**) <- NS_TableDrivenQI(void*, nsID const&, void**, QITableEntry const*)"
+   },
+   {
+    "time": 643.06,
+    "cpu_ns": 1133900,
+    "cat": "other",
+    "leaf": "stripDescriptions (resource://gre/modules/Schemas.sys.mjs:70:27)"
+   },
+   {
+    "time": 644.3277,
+    "cpu_ns": 1170200,
+    "cat": "zip_or_glob",
+    "leaf": "_valid_subexp<char>(char const*, char, char)"
+   },
+   {
+    "time": 645.5995,
+    "cpu_ns": 1174200,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x366afef1113"
+   },
+   {
+    "time": 646.2828,
+    "cpu_ns": 603800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- NativeGetPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, IsNameLookup, JS::MutableHandle<JS::Value>)"
+   },
+   {
+    "time": 647.4783,
+    "cpu_ns": 1103400,
+    "cat": "js_parse_or_jit",
+    "leaf": "Promise_catch_impl(JSContext*, unsigned int, JS::Value*, bool) <- IsPromiseWithDefaultProperties(js::PromiseObject*, JSContext*) <- CanCallOriginalPromiseThenBuiltin(JSContext*, JS::Handle<JS::Value>)"
+   },
+   {
+    "time": 648.1603,
+    "cpu_ns": 601300,
+    "cat": "zip_or_glob",
+    "leaf": "0x7ff88909bbcb"
+   },
+   {
+    "time": 649.3166,
+    "cpu_ns": 1069600,
+    "cat": "zip_or_glob",
+    "leaf": "0x7ff88909bbcb"
+   },
+   {
+    "time": 649.9822,
+    "cpu_ns": 586000,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 651.1757,
+    "cpu_ns": 1073700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909b6ab"
+   },
+   {
+    "time": 652.4204,
+    "cpu_ns": 1108100,
+    "cat": "zip_or_glob",
+    "leaf": "0x7ff88909bd2f"
+   },
+   {
+    "time": 653.591,
+    "cpu_ns": 1055200,
+    "cat": "zip_or_glob",
+    "leaf": "_shexp_match<char>(char const*, char const*, bool, unsigned int)"
+   },
+   {
+    "time": 654.2671,
+    "cpu_ns": 573100,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::ContentPrincipal::QueryInterface(nsID const&, void**) <- nsID::Equals(nsID const&) const"
+   },
+   {
+    "time": 655.4451,
+    "cpu_ns": 1064800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::LifoAlloc::ensureUnusedApproximateColdPath(unsigned long long, unsigned long long) <- js::detail::BumpChunk::unused() const"
+   },
+   {
+    "time": 656.1431,
+    "cpu_ns": 574700,
+    "cat": "browser_startup_other",
+    "leaf": "js::SetObject::values(JSContext*, unsigned int, JS::Value*) <- mozilla::detail::WrappingMultiplyHelper<unsigned int>::compute(unsigned int, unsigned int) <- mozilla::WrappingMultiply(unsigned int, unsigned int) <- mozilla::detail::AddU32ToHash(unsigned int, unsigned int) <- mozilla::detail::AddUintNToHash(unsigned int, unsigned long long) <- mozilla::AddToHash(unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, JS::Realm*, unsigned int) <- mozilla::AddToHash(unsigned int, JSClass const*, JS::Realm*, unsigned int) <- js::ShapeBaseHasher::hash(js::ShapeBaseHasher::Lookup const&) <- js::InitialShapeHasher::hash(js::InitialShapeHasher::Lookup const&) <- mozilla::FallibleHashMethods<js::InitialShapeHasher>::ensureHash(js::InitialShapeHasher::Lookup const&, unsigned int*) <- mozilla::EnsureHash(js::InitialShapeHasher::Lookup const&, unsigned int*) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >&, js::InitialShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >&, js::InitialShapeHasher::Lookup const&) <- js::SharedShape::getInitialShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, js::EnumFlags<js::ObjectFlag>) <- NewObject(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenProto(JSContext*, JS::Handle<JSObject *>, js::NewObjectOptions const&) <- js::SetIteratorObject::create(JSContext*, JS::Handle<js::SetObject *>, js::TableIteratorObject::Kind) <- js::SetObject::iterator(JSContext*, js::TableIteratorObject::Kind, JS::Handle<js::SetObject *>, JS::MutableHandle<JS::Value>) <- js::SetObject::iterator_impl(JSContext*, JS::CallArgs const&, js::TableIteratorObject::Kind) <- js::SetObject::values_impl(JSContext*, JS::CallArgs const&) <- JS::CallNonGenericMethod(JSContext*, bool (*)(JS::Handle<JS::Value>), bool (*)(JSContext*, JS::CallArgs const&), JS::CallArgs const&)"
+   },
+   {
+    "time": 657.3152,
+    "cpu_ns": 1049300,
+    "cat": "zip_or_glob",
+    "leaf": "_shexp_match<char>(char const*, char const*, bool, unsigned int)"
+   },
+   {
+    "time": 658.0068,
+    "cpu_ns": 577600,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsTSubstring<char>::Assign(nsTSubstring<char> const&) <- nsTSubstring<char>::Assign(nsTSubstring<char> const&, std::nothrow_t const&)"
+   },
+   {
+    "time": 659.1758,
+    "cpu_ns": 1075300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::jit::GetPropIRGenerator::tryAttachStub() <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::capacity() const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::slotForIndex(unsigned int) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&, unsigned int) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(JS::PropertyKey const&) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- js::PropMapTable::lookupRaw(JS::PropertyKey) const <- js::PropMapTable::lookup(js::PropMap*, unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, js::NativeObject* const&, JS::PropertyKey const&, js::PropertyResult*) <- js::NativeLookupPropertyInline(JSContext*, js::NativeObject* const&, JS::PropertyKey const&, js::FakeMutableHandle<js::NativeObject *>, js::PropertyResult*) <- js::LookupPropertyPure(JSContext*, JSObject*, JS::PropertyKey, js::NativeObject**, js::PropertyResult*) <- CanAttachNativeGetProp(JSContext*, JSObject*, JS::PropertyKey, js::NativeObject**, mozilla::Maybe<js::PropertyInfoBase<unsigned int> >*, unsigned char*) <- js::jit::GetPropIRGenerator::tryAttachNative(JS::Handle<JSObject *>, js::jit::ObjOperandId, JS::Handle<JS::PropertyKey>, js::jit::ValOperandId)"
+   },
+   {
+    "time": 660.3712,
+    "cpu_ns": 1115600,
+    "cat": "browser_startup_other",
+    "leaf": "js::MapObject::entries(JSContext*, unsigned int, JS::Value*) <- mozilla::detail::WrappingMultiplyHelper<unsigned int>::compute(unsigned int, unsigned int) <- mozilla::WrappingMultiply(unsigned int, unsigned int) <- mozilla::detail::AddU32ToHash(unsigned int, unsigned int) <- mozilla::detail::AddUintNToHash(unsigned int, unsigned long long) <- mozilla::AddToHash(unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, JS::Realm*, unsigned int) <- mozilla::AddToHash(unsigned int, JSClass const*, JS::Realm*, unsigned int) <- js::ShapeBaseHasher::hash(js::ShapeBaseHasher::Lookup const&) <- js::InitialShapeHasher::hash(js::InitialShapeHasher::Lookup const&) <- mozilla::FallibleHashMethods<js::InitialShapeHasher>::ensureHash(js::InitialShapeHasher::Lookup const&, unsigned int*) <- mozilla::EnsureHash(js::InitialShapeHasher::Lookup const&, unsigned int*) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::InitialShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >&, js::InitialShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::InitialShapeHasher,js::SystemAllocPolicy> >&, js::InitialShapeHasher::Lookup const&) <- js::SharedShape::getInitialShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, js::EnumFlags<js::ObjectFlag>) <- NewObject(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenProto(JSContext*, JS::Handle<JSObject *>, js::NewObjectOptions const&) <- js::MapIteratorObject::create(JSContext*, JS::Handle<js::MapObject *>, js::TableIteratorObject::Kind) <- js::MapObject::iterator(JSContext*, js::TableIteratorObject::Kind, JS::Handle<js::MapObject *>, JS::MutableHandle<JS::Value>) <- js::MapObject::iterator_impl(JSContext*, JS::CallArgs const&, js::TableIteratorObject::Kind) <- js::MapObject::entries_impl(JSContext*, JS::CallArgs const&) <- JS::CallNonGenericMethod(JSContext*, bool (*)(JS::Handle<JS::Value>), bool (*)(JSContext*, JS::CallArgs const&), JS::CallArgs const&)"
+   },
+   {
+    "time": 660.9018,
+    "cpu_ns": 446800,
+    "cat": "zip_or_glob",
+    "leaf": "_valid_subexp<char>(char const*, char, char)"
+   },
+   {
+    "time": 662.0715,
+    "cpu_ns": 1042300,
+    "cat": "zip_or_glob",
+    "leaf": "_shexp_match<char>(char const*, char const*, bool, unsigned int)"
+   },
+   {
+    "time": 663.3593,
+    "cpu_ns": 1184800,
+    "cat": "js_parse_or_jit",
+    "leaf": "FileUtils_getDir (resource://gre/modules/FileUtils.sys.mjs:27:36)"
+   },
+   {
+    "time": 664.0603,
+    "cpu_ns": 615100,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 665.2637,
+    "cpu_ns": 1112800,
+    "cat": "js_parse_or_jit",
+    "leaf": "StackPromiseReaction::embedInPromise(js::PromiseObject*) <- JS::Value::isGCThing() const <- js::InternalBarrierMethods<JS::Value,void>::preBarrier(JS::Value const&) <- js::HeapSlot::pre() <- js::HeapSlot::set(js::NativeObject*, js::HeapSlot::Kind, unsigned int, JS::Value const&) <- js::NativeObject::setFixedSlot(unsigned int, JS::Value const&)"
+   },
+   {
+    "time": 666.4605,
+    "cpu_ns": 1035300,
+    "cat": "unknown_or_wait",
+    "leaf": "0x7ff88909d8e4"
+   },
+   {
+    "time": 667.1926,
+    "cpu_ns": 523500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Watchtower::watchPropertyAddSlow(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>) <- mozilla::detail::EntrySlot<const js::MapAndIndex<js::PropMap> >::isFree() const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&, unsigned int) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(JS::PropertyKey const&) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- js::PropMapTable::lookupRaw(JS::PropertyKey) const <- js::PropMapTable::lookup(js::PropMap*, unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeObject::lookup(JSContext*, JS::PropertyKey) <- ReshapeForShadowedProp(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>)"
+   }
+  ]
+ },
+ "tx4": {
+  "start": 718.4784,
+  "end": 782.6493,
+  "duration": 64.17090000000007,
+  "categories": {
+   "js_parse_or_jit": 55,
+   "zip_or_glob": 1,
+   "browser_startup_other": 2,
+   "other": 4
+  },
+  "font_samples": [],
+  "sample_times": [
+   {
+    "time": 719.5482,
+    "cpu_ns": 1079800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&)"
+   },
+   {
+    "time": 720.079,
+    "cpu_ns": 419600,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsDocShell::Create(mozilla::dom::BrowsingContext*, unsigned long long) <- mozilla::RefPtrTraits<nsIDocShell>::AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::assign_with_AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::operator=(nsIDocShell*) <- mozilla::dom::BrowsingContext::SetDocShell(nsIDocShell*)"
+   },
+   {
+    "time": 721.3226,
+    "cpu_ns": 1087700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909d7a9"
+   },
+   {
+    "time": 722.5429,
+    "cpu_ns": 1101200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- JS::PropertyDescriptor::setSetter(JSObject*) <- js::MutableWrappedPtrOperations<JS::PropertyDescriptor,JS::MutableHandle<JS::PropertyDescriptor> >::setSetter(JSObject*) <- js::CompletePropertyDescriptor(JS::MutableHandle<JS::PropertyDescriptor>)"
+   },
+   {
+    "time": 723.2348,
+    "cpu_ns": 575900,
+    "cat": "zip_or_glob",
+    "leaf": "0x7ff88909bb8a"
+   },
+   {
+    "time": 724.4134,
+    "cpu_ns": 1070000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::MapObject::entries(JSContext*, unsigned int, JS::Value*) <- js::EnumFlags<js::ObjectFlag>::hasFlag(js::ObjectFlag) const <- js::Shape::hasObjectFlag(js::ObjectFlag) const <- JSObject::hasFlag(js::ObjectFlag) const <- JSObject::isUsedAsPrototype() const <- js::SharedShape::getInitialShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, js::EnumFlags<js::ObjectFlag>) <- NewObject(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenProto(JSContext*, JS::Handle<JSObject *>, js::NewObjectOptions const&) <- js::MapIteratorObject::create(JSContext*, JS::Handle<js::MapObject *>, js::TableIteratorObject::Kind) <- js::MapObject::iterator(JSContext*, js::TableIteratorObject::Kind, JS::Handle<js::MapObject *>, JS::MutableHandle<JS::Value>) <- js::MapObject::iterator_impl(JSContext*, JS::CallArgs const&, js::TableIteratorObject::Kind) <- js::MapObject::entries_impl(JSContext*, JS::CallArgs const&) <- JS::CallNonGenericMethod(JSContext*, bool (*)(JS::Handle<JS::Value>), bool (*)(JSContext*, JS::CallArgs const&), JS::CallArgs const&)"
+   },
+   {
+    "time": 725.1414,
+    "cpu_ns": 624800,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909b6ab"
+   },
+   {
+    "time": 726.3371,
+    "cpu_ns": 1082000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::SharedShape::getInitialOrPropMapShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >::isLiveHash(unsigned int) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >::isLive() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::Ptr::found() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::add(JSContext*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*)"
+   },
+   {
+    "time": 727.5616,
+    "cpu_ns": 1088600,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909d947"
+   },
+   {
+    "time": 728.2728,
+    "cpu_ns": 575200,
+    "cat": "js_parse_or_jit",
+    "leaf": "net_CoalesceDirs(char*)"
+   },
+   {
+    "time": 729.5093,
+    "cpu_ns": 1091100,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::GeckoProfilerRuntime::profileString(JSContext*, js::BaseScript*) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy> >,mozilla::HashMap<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy>,mozilla::DefaultHasher<js::HeapPtr<js::BaseScript *>,void>,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::BaseScript* const&) <- mozilla::HashMap<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy>,mozilla::DefaultHasher<js::HeapPtr<js::BaseScript *>,void>,js::SystemAllocPolicy>::lookupForAdd(js::BaseScript* const&)"
+   },
+   {
+    "time": 730.2162,
+    "cpu_ns": 587800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeSetProperty<1>(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::ObjectOpResult&) <- js::PropMap::lookupLinear(unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*)"
+   },
+   {
+    "time": 731.4626,
+    "cpu_ns": 1096500,
+    "cat": "js_parse_or_jit",
+    "leaf": "JSScript::fromStencil(JSContext*, js::frontend::CompilationAtomCache&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- mozilla::Span<const JS::GCCellPtr,18446744073709551615>::operator[](unsigned long long) const <- JSScript::getScope(js::GCThingIndex) const <- JSScript::bodyScope() const <- JSScript::fullyInitFromStencil(JSContext*, js::frontend::CompilationAtomCache const&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, JS::Handle<JSScript *>, const js::frontend::TypedIndex<js::frontend::ScriptStencil>)"
+   },
+   {
+    "time": 732.178,
+    "cpu_ns": 596300,
+    "cat": "browser_startup_other",
+    "leaf": "nsTSubstring<char16_t>::Assign(nsTSubstring<char16_t> const&) <- std::_Atomic_integral<unsigned int,4>::fetch_add(const unsigned int, const std::memory_order) <- mozilla::StringBuffer::AddRef() <- nsTSubstring<char16_t>::Assign(nsTSubstring<char16_t> const&, std::nothrow_t const&)"
+   },
+   {
+    "time": 733.3833,
+    "cpu_ns": 1098100,
+    "cat": "other",
+    "leaf": "__chkstk()"
+   },
+   {
+    "time": 734.5736,
+    "cpu_ns": 1054700,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::consumeKnownCodeUnit(mozilla::Utf8Unit) <- js::frontend::TokenStreamCharsBase<mozilla::Utf8Unit>::consumeKnownCodeUnit(int)"
+   },
+   {
+    "time": 735.332,
+    "cpu_ns": 624600,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::SourceUnits<mozilla::Utf8Unit>::offset() const <- js::frontend::TokenStart::TokenStart(js::frontend::SourceUnits<mozilla::Utf8Unit> const&, long long)"
+   },
+   {
+    "time": 736.2287,
+    "cpu_ns": 539200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitPropertyList(js::frontend::ListNode*, js::frontend::PropertyEmitter&, js::frontend::PropListType) <- js::frontend::BytecodeSection::updateDepth(JSOp, js::frontend::BytecodeOffset) <- js::frontend::BytecodeEmitter::emit1(JSOp) <- js::frontend::PropertyEmitter::prepareForSpreadOperand(unsigned int)"
+   },
+   {
+    "time": 737.4687,
+    "cpu_ns": 1075300,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeObject::addProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyFlags, unsigned int*) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::Ptr::isValid() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::Ptr::found() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::add(JSContext*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*)"
+   },
+   {
+    "time": 738.4914,
+    "cpu_ns": 899400,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::dom::CSSStyleProperties_Binding::set_width(JSContext*, JS::Handle<JSObject *>, void*, JSJitSetterCallArgs)"
+   },
+   {
+    "time": 739.1916,
+    "cpu_ns": 619200,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::SharedShape::getInitialOrPropMapShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>) <- mozilla::detail::AddU32ToHash(unsigned int, unsigned int) <- mozilla::detail::AddUintNToHash(unsigned int, unsigned long long) <- mozilla::AddToHash(unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, unsigned int, unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, js::SharedPropMap*, unsigned int, unsigned int, unsigned int) <- mozilla::AddToHash(unsigned int, js::BaseShape*, js::SharedPropMap*, unsigned int, unsigned int, unsigned int) <- mozilla::HashGeneric(js::BaseShape*, js::SharedPropMap*, unsigned int, unsigned int, unsigned int) <- js::PropMapShapeHasher::hash(js::PropMapShapeHasher::Lookup const&) <- mozilla::FallibleHashMethods<js::PropMapShapeHasher>::ensureHash(js::PropMapShapeHasher::Lookup const&, unsigned int*) <- mozilla::EnsureHash(js::PropMapShapeHasher::Lookup const&, unsigned int*) <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::lookupForAdd(js::PropMapShapeHasher::Lookup const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::DependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::MakeDependentAddPtr(JSContext const*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*)"
+   },
+   {
+    "time": 740.4286,
+    "cpu_ns": 1127000,
+    "cat": "js_parse_or_jit",
+    "leaf": "nsTSubstring<char>::Assign(nsTSubstring<char> const&) <- mozilla::StringBuffer::ConstructInPlace(void*, unsigned long long) <- mozilla::StringBuffer::Alloc(unsigned long long, mozilla::Maybe<unsigned long long>) <- nsTSubstring<char>::StartBulkWriteImpl(unsigned long long, unsigned long long, bool, unsigned long long, unsigned long long, unsigned long long) <- nsTSubstring<char>::Assign(char const*, unsigned long long, std::nothrow_t const&) <- nsTSubstring<char>::Assign(nsTSubstring<char> const&, std::nothrow_t const&)"
+   },
+   {
+    "time": 741.6185,
+    "cpu_ns": 1104600,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042614"
+   },
+   {
+    "time": 742.3056,
+    "cpu_ns": 581300,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff8952fd0d7"
+   },
+   {
+    "time": 743.5265,
+    "cpu_ns": 1113900,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff8952fd0c8"
+   },
+   {
+    "time": 744.1962,
+    "cpu_ns": 571200,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff8952fd0e6"
+   },
+   {
+    "time": 745.4303,
+    "cpu_ns": 1132800,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909b6ab"
+   },
+   {
+    "time": 746.1314,
+    "cpu_ns": 272700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 747.3435,
+    "cpu_ns": 1600,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 748.4576,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 749.0586,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 750.1622,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 751.2871,
+    "cpu_ns": 812900,
+    "cat": "js_parse_or_jit",
+    "leaf": "fluent_bundle::resource::FluentResource::try_new(alloc::string::String) <- core::slice::index::impl$2::get(unsigned long long, ref$<slice2$<u8> >) <- core::slice::impl$0::get(ref$<slice2$<u8> >, unsigned long long) <- fluent_syntax::parser::core::Parser<ref$<str$> >::get_identifier_unchecked() <- fluent_syntax::parser::core::Parser<ref$<str$> >::get_identifier() <- fluent_syntax::parser::core::Parser<ref$<str$> >::get_message(unsigned long long) <- fluent_syntax::parser::core::Parser<ref$<str$> >::get_entry_runtime(unsigned long long) <- fluent_syntax::parser::core::Parser<ref$<str$> >::parse_runtime(fluent_syntax::parser::core::Parser<ref$<str$> >) <- fluent_syntax::parser::parse_runtime(ref$<str$>) <- fluent_bundle::resource::impl$0::try_new::closure$0(fluent_bundle::resource::impl$0::try_new::closure_env$0, alloc::string::String*) <- fluent_bundle::resource::InnerFluentResource::new(alloc::string::String, fluent_bundle::resource::impl$0::try_new::closure_env$0)"
+   },
+   {
+    "time": 752.526,
+    "cpu_ns": 1127400,
+    "cat": "js_parse_or_jit",
+    "leaf": "?"
+   },
+   {
+    "time": 753.7951,
+    "cpu_ns": 1109700,
+    "cat": "other",
+    "leaf": "0x7ff897f2e8d9"
+   },
+   {
+    "time": 755.0257,
+    "cpu_ns": 1088700,
+    "cat": "js_parse_or_jit",
+    "leaf": "XPCWrappedNative::GetNewOrUsed(JSContext*, xpcObjectHelper&, XPCWrappedNativeScope*, XPCNativeInterface*, XPCWrappedNative**) <- mozilla::detail::EntrySlot<mozilla::HashMapEntry<nsISupports *,XPCWrappedNative *> >::isFree() const <- mozilla::detail::HashTable<mozilla::HashMapEntry<nsISupports *,XPCWrappedNative *>,mozilla::HashMap<nsISupports *,XPCWrappedNative *,mozilla::DefaultHasher<nsISupports *,void>,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsISupports* const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<nsISupports *,XPCWrappedNative *>,mozilla::HashMap<nsISupports *,XPCWrappedNative *,mozilla::DefaultHasher<nsISupports *,void>,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::readonlyThreadsafeLookup(nsISupports* const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<nsISupports *,XPCWrappedNative *>,mozilla::HashMap<nsISupports *,XPCWrappedNative *,mozilla::DefaultHasher<nsISupports *,void>,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsISupports* const&) const <- mozilla::HashMap<nsISupports *,XPCWrappedNative *,mozilla::DefaultHasher<nsISupports *,void>,mozilla::MallocAllocPolicy>::lookup(nsISupports* const&) const <- Native2WrappedNativeMap::Find(nsISupports*) const"
+   },
+   {
+    "time": 756.5112,
+    "cpu_ns": 1364700,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff897eee43b"
+   },
+   {
+    "time": 757.2537,
+    "cpu_ns": 612100,
+    "cat": "other",
+    "leaf": "0x7ff898042334"
+   },
+   {
+    "time": 758.4695,
+    "cpu_ns": 1068900,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_1>::operator()() const"
+   },
+   {
+    "time": 759.259,
+    "cpu_ns": 688500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::intoScriptStencil(js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- std::_Atomic_integral<unsigned int,4>::fetch_add(const unsigned int, const std::memory_order) <- mozilla::detail::IntrinsicAddSub<unsigned int,2>::add(std::atomic<unsigned int>&, unsigned int) <- mozilla::detail::IntrinsicIncDec<unsigned int,2>::inc(std::atomic<unsigned int>&) <- mozilla::detail::AtomicBaseIncDec<unsigned int,2>::operator++(int) <- js::SharedImmutableScriptData::AddRef() <- js::SharedImmutableScriptData::shareScriptData(js::FrontendContext*, RefPtr<js::SharedImmutableScriptData>&) <- js::frontend::SharedDataContainer::addAndShare(js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ScriptStencil>, js::SharedImmutableScriptData*)"
+   },
+   {
+    "time": 760.5167,
+    "cpu_ns": 928700,
+    "cat": "js_parse_or_jit",
+    "leaf": "XPCNativeSetKey::Hash() const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::slotForIndex(unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::readonlyThreadsafeLookup(nsID const* const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- IID2NativeInterfaceMap::Find(nsID const&) const <- XPCNativeInterface::GetNewOrUsed(JSContext*, nsID const*) <- XPCNativeInterface::GetISupports(JSContext*)"
+   },
+   {
+    "time": 761.2332,
+    "cpu_ns": 544300,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff8952fd152"
+   },
+   {
+    "time": 762.4242,
+    "cpu_ns": 964100,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- NativeGetPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, IsNameLookup, JS::MutableHandle<JS::Value>)"
+   },
+   {
+    "time": 763.6261,
+    "cpu_ns": 1086400,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 764.3638,
+    "cpu_ns": 598000,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeGetProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, JS::MutableHandle<JS::Value>) <- js::PropMap::lookupLinear(unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- NativeGetPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::Value>, JS::Handle<JS::PropertyKey>, IsNameLookup, JS::MutableHandle<JS::Value>)"
+   },
+   {
+    "time": 765.5561,
+    "cpu_ns": 1086200,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x366afef1604"
+   },
+   {
+    "time": 766.2632,
+    "cpu_ns": 603600,
+    "cat": "browser_startup_other",
+    "leaf": "mozilla::ReflowInput::ReflowInput(nsPresContext*, mozilla::ReflowInput const&, nsIFrame*, mozilla::LogicalSize const&, mozilla::Maybe<mozilla::LogicalSize> const&, mozilla::EnumSet<mozilla::ReflowInput::InitFlag,unsigned char>, mozilla::StyleSizeOverrides const&, mozilla::EnumSet<mozilla::ComputeSizeFlag,unsigned char>, mozilla::AnchorPosResolutionCache*) <- nsStyleDisplay::EffectiveAppearance() const <- nsStyleDisplay::HasNativeAppearance() const <- nsIFrame::IsThemed(nsStyleDisplay const*, nsITheme::Transparency*) const <- nsIFrame::IsThemed(nsITheme::Transparency*) const <- mozilla::SizeComputationInput::SizeComputationInput(nsIFrame*, gfxContext*, mozilla::AnchorPosResolutionCache*)"
+   },
+   {
+    "time": 767.4847,
+    "cpu_ns": 1117300,
+    "cat": "other",
+    "leaf": "0x7ff898144055"
+   },
+   {
+    "time": 768.8655,
+    "cpu_ns": 1219500,
+    "cat": "js_parse_or_jit",
+    "leaf": "encoding_c_mem::encoding_mem_convert_latin1_to_utf8_partial(unsigned char*, unsigned long long*, unsigned char*, unsigned long long*) <- core::iter::adapters::zip::impl$5::next(core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>,core::slice::iter::IterMut<u8> >*) <- core::iter::adapters::zip::impl$1::next(core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>,core::slice::iter::IterMut<u8> >*) <- encoding_rs::ascii::ascii_to_ascii_impl(ref$<slice2$<u8> >, ref_mut$<slice2$<u8> >) <- core::slice::index::impl$0::index(ref$<slice2$<u8> >, core::ops::range::RangeFrom<usize>, core::panic::location::Location*) <- encoding_rs::mem::convert_latin1_to_utf8_partial(ref$<slice2$<u8> >, ref_mut$<slice2$<u8> >)"
+   },
+   {
+    "time": 770.0608,
+    "cpu_ns": 1086100,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898144055"
+   },
+   {
+    "time": 771.2954,
+    "cpu_ns": 1122300,
+    "cat": "js_parse_or_jit",
+    "leaf": "JS_DefineProperties(JSContext*, JS::Handle<JSObject *>, JSPropertySpec const*) <- JS::Rooted<JS::PropertyDescriptor>::~Rooted() <- js::DefineAccessorProperty(JSContext*, JS::Handle<JSObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JSObject *>, JS::Handle<JSObject *>, unsigned int, JS::ObjectOpResult&) <- js::DefineAccessorProperty(JSContext*, JS::Handle<JSObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JSObject *>, JS::Handle<JSObject *>, unsigned int) <- DefineAccessorPropertyById(JSContext*, JS::Handle<JSObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JSObject *>, JS::Handle<JSObject *>, unsigned int) <- DefineAccessorPropertyById(JSContext*, JS::Handle<JSObject *>, JS::Handle<JS::PropertyKey>, JSNativeWrapper const&, JSNativeWrapper const&, unsigned int)"
+   },
+   {
+    "time": 772.4518,
+    "cpu_ns": 890100,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 773.1219,
+    "cpu_ns": 1000,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 774.2271,
+    "cpu_ns": 13100,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 775.4163,
+    "cpu_ns": 1000,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 776.5561,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 777.1653,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 778.2523,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 779.3383,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 780.4956,
+    "cpu_ns": 0,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898045ea4"
+   },
+   {
+    "time": 781.6395,
+    "cpu_ns": 363000,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 782.2647,
+    "cpu_ns": 538800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::Interpret(JSContext*, js::RunState&) <- js::NewObjectOperation(JSContext*, JS::Handle<JSScript *>, unsigned char const*)"
+   }
+  ]
+ },
+ "tx5": {
+  "start": 782.6621,
+  "end": 782.8723,
+  "duration": 0.21019999999998618,
+  "categories": {},
+  "font_samples": [],
+  "sample_times": []
+ },
+ "tx6": {
+  "start": 782.8742,
+  "end": 808.1012,
+  "duration": 25.226999999999975,
+  "categories": {
+   "js_parse_or_jit": 11,
+   "browser_startup_other": 3,
+   "other": 6
+  },
+  "font_samples": [],
+  "sample_times": [
+   {
+    "time": 783.8673,
+    "cpu_ns": 819700,
+    "cat": "js_parse_or_jit",
+    "leaf": "mozilla::detail::MaybeStorage<mozilla::ipc::CSPInfo,0>::~MaybeStorage() <- nsTSubstring<char16_t>::Finalize() <- nsTSubstring<char16_t>::~nsTSubstring() <- mozilla::ipc::ContentSecurityPolicy::~ContentSecurityPolicy() <- nsTArrayElementTraits<mozilla::ipc::ContentSecurityPolicy>::Destruct(mozilla::ipc::ContentSecurityPolicy*) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::DestructRange(unsigned long long, unsigned long long) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::ClearAndRetainStorage() <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::~nsTArray_Impl() <- mozilla::ipc::CSPInfo::~CSPInfo()"
+   },
+   {
+    "time": 785.6447,
+    "cpu_ns": 1590600,
+    "cat": "browser_startup_other",
+    "leaf": "mozilla::dom::KeyframeEffect::UpdateEffectSet(mozilla::EffectSet*) const <- mozilla::dom::EnumerateContinuationsOrIBSplitSiblings(nsIFrame*, mozilla::dom::KeyframeEffect::UpdateEffectSet::<lambda_22>&&)"
+   },
+   {
+    "time": 786.3218,
+    "cpu_ns": 541600,
+    "cat": "browser_startup_other",
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 787.872,
+    "cpu_ns": 1398400,
+    "cat": "other",
+    "leaf": "mozilla::ProfileChunkedBuffer::ReserveAndPutRaw<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:314:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:319:9'>(mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_1>&&, mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>&&, mozilla::baseprofiler::detail::BaseProfilerMaybeAutoLock&, unsigned long long) <- mozilla::ProfileChunkedBuffer::PutObjects<mozilla::ProfileBufferEntryKind,mozilla::MarkerOptions,mozilla::ProfilerStringView<char>,mozilla::MarkerCategory,unsigned char,mozilla::MarkerPayloadType,mozilla::ProfilerStringView<char>,unsigned int,unsigned long long,long long>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const <- mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const"
+   },
+   {
+    "time": 790.0265,
+    "cpu_ns": 1801400,
+    "cat": "other",
+    "leaf": "NS_URIChainHasFlags(nsIURI*, unsigned int, bool*) <- mozilla::AtomicRefCountDecrement(std::atomic<unsigned long long>&) <- mozilla::ThreadSafeAutoRefCnt::operator--() <- mozilla::net::nsIOService::Release() <- mozilla::RefPtrTraits<nsIIOService>::Release(nsIIOService*) <- nsCOMPtr<nsIIOService>::~nsCOMPtr() <- do_QueryInterface(nsCOMPtr<nsIIOService>) <- do_GetNetUtil(nsresult*)"
+   },
+   {
+    "time": 792.0403,
+    "cpu_ns": 1761700,
+    "cat": "js_parse_or_jit",
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 792.8812,
+    "cpu_ns": 728800,
+    "cat": "other",
+    "leaf": "nsQueryInterfaceISupports::operator()(nsID const&, void**) const"
+   },
+   {
+    "time": 794.1795,
+    "cpu_ns": 1187800,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::EmitterScope::lookup(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- mozilla::detail::WrappingMultiplyHelper<unsigned int>::compute(unsigned int, unsigned int) <- mozilla::WrappingMultiply(unsigned int, unsigned int) <- mozilla::ScrambleHashCode(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::prepareHash(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::frontend::RecyclableNameMap<js::frontend::NameLocation>::lookup(js::frontend::TaggedParserAtomIndex const&) <- js::frontend::EmitterScope::lookupInCache(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex)"
+   },
+   {
+    "time": 794.9461,
+    "cpu_ns": 655900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::jit::MaybeEnterJit(JSContext*, js::RunState&) <- CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript *>, js::AbstractFramePtr) <- js::jit::CanEnterBaselineMethod(JSContext*, js::RunState&)"
+   },
+   {
+    "time": 796.1832,
+    "cpu_ns": 1147400,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visit(js::frontend::ParseNode*&)"
+   },
+   {
+    "time": 796.9731,
+    "cpu_ns": 660900,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote)"
+   },
+   {
+    "time": 798.6265,
+    "cpu_ns": 1501500,
+    "cat": "js_parse_or_jit",
+    "leaf": "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- mozilla::detail::EntrySlot<const js::MapAndIndex<js::PropMap> >::isFree() const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&, unsigned int) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(JS::PropertyKey const&) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- js::PropMapTable::lookupRaw(JS::PropertyKey) const <- js::PropMapTable::lookup(js::PropMap*, unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- js::NativeLookupOwnProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*)"
+   },
+   {
+    "time": 800.0283,
+    "cpu_ns": 1240600,
+    "cat": "other",
+    "leaf": "0x7ff8952fd195"
+   },
+   {
+    "time": 801.2174,
+    "cpu_ns": 870500,
+    "cat": "other",
+    "leaf": "mozilla::net::nsStandardURL::SetSpecWithEncoding(nsTSubstring<char> const&, mozilla::Encoding const*) <- mozilla::StringBuffer::Alloc(unsigned long long, mozilla::Maybe<unsigned long long>) <- nsTSubstring<char>::StartBulkWriteImpl(unsigned long long, unsigned long long, bool, unsigned long long, unsigned long long, unsigned long long) <- nsTSubstring<char>::SetLength(unsigned long long, std::nothrow_t const&) <- mozilla::net::nsStandardURL::BuildNormalizedSpec(char const*, mozilla::Encoding const*)"
+   },
+   {
+    "time": 802.4645,
+    "cpu_ns": 1098000,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff88909bd3a"
+   },
+   {
+    "time": 803.142,
+    "cpu_ns": 590500,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff897eee467"
+   },
+   {
+    "time": 804.3215,
+    "cpu_ns": 1082200,
+    "cat": "js_parse_or_jit",
+    "leaf": "XPCConvert::NativeInterface2JSObject(JSContext*, JS::MutableHandle<JS::Value>, xpcObjectHelper&, nsID const*, bool, nsresult*) <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&, unsigned int) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::readonlyThreadsafeLookup(nsID const* const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<const nsID *,XPCNativeInterface *>,mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::MapHashPolicy,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- mozilla::HashMap<const nsID *,XPCNativeInterface *,IIDHasher,mozilla::MallocAllocPolicy>::lookup(nsID const* const&) const <- IID2NativeInterfaceMap::Find(nsID const&) const <- XPCNativeInterface::GetNewOrUsed(JSContext*, nsID const*)"
+   },
+   {
+    "time": 804.9766,
+    "cpu_ns": 508600,
+    "cat": "js_parse_or_jit",
+    "leaf": "0x7ff898043084"
+   },
+   {
+    "time": 806.162,
+    "cpu_ns": 1091700,
+    "cat": "other",
+    "leaf": "0x7ff88909d8e0"
+   },
+   {
+    "time": 806.983,
+    "cpu_ns": 715100,
+    "cat": "browser_startup_other",
+    "leaf": "PLDHashTable::Search(void const*) const <- PLDHashTable::Slot::IsFree() const <- PLDHashTable::SearchTable(void const*, unsigned int, PLDHashTable::Search::<lambda_4>&&, PLDHashTable::Search::<lambda_5>&&) const"
+   }
+  ]
+ }
+}
