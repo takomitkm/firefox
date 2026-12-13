@@ -1,0 +1,43 @@
+{
+ "total": {
+  "AddFamilyToFontList": 7,
+  "FindFontForChar": 197,
+  "SearchAllFontsForChar": 88
+ },
+ "per_tx": {
+  "tx1": {
+   "samples": 6,
+   "callers": {
+    "AddFamilyToFontList": 6
+   }
+  },
+  "tx2": {
+   "samples": 1,
+   "callers": {
+    "AddFamilyToFontList": 1
+   }
+  },
+  "tx3": {
+   "samples": 197,
+   "callers": {
+    "FindFontForChar": 197
+   }
+  },
+  "tx4": {
+   "samples": 64,
+   "callers": {
+    "SearchAllFontsForChar": 64
+   }
+  },
+  "tx5": {
+   "samples": 0,
+   "callers": {}
+  },
+  "tx6": {
+   "samples": 24,
+   "callers": {
+    "SearchAllFontsForChar": 24
+   }
+  }
+ }
+}

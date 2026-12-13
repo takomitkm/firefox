@@ -1,0 +1,456 @@
+{
+ "profile-cold_live_1.json": {
+  "transactions": [
+   {
+    "seq": -46,
+    "T2": 1245.1907,
+    "T4": 1251.5652,
+    "T8": 1251.6882,
+    "dispatch_delay": 6.374499999999898,
+    "handler": 0.1230000000000473,
+    "samples_in_delay": 4,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -50,
+    "T2": 1520.2309,
+    "T4": 1520.3371,
+    "T8": 1520.4241,
+    "dispatch_delay": 0.10619999999994434,
+    "handler": 0.08699999999998909,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -55,
+    "T2": 1560.3652,
+    "T4": 1757.4905,
+    "T8": 1757.5226,
+    "dispatch_delay": 197.12530000000015,
+    "handler": 0.03209999999990032,
+    "samples_in_delay": 196,
+    "loadcmaps_samples": 196,
+    "font_samples": 196
+   },
+   {
+    "seq": -57,
+    "T2": 1808.7946,
+    "T4": 1872.8233,
+    "T8": 1872.8277,
+    "dispatch_delay": 64.02870000000007,
+    "handler": 0.004400000000032378,
+    "samples_in_delay": 64,
+    "loadcmaps_samples": 61,
+    "font_samples": 61
+   },
+   {
+    "seq": -58,
+    "T2": 1872.9877,
+    "T4": 1873.0087,
+    "T8": 1873.0392,
+    "dispatch_delay": 0.021000000000185537,
+    "handler": 0.030499999999847205,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -59,
+    "T2": 1873.1802,
+    "T4": 1873.5709,
+    "T8": 1898.2626,
+    "dispatch_delay": 0.39069999999992433,
+    "handler": 24.691700000000083,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   }
+  ]
+ },
+ "profile-cold_live_2.json": {
+  "transactions": [
+   {
+    "seq": -46,
+    "T2": 1132.2354,
+    "T4": 1132.2509,
+    "T8": 1132.3497,
+    "dispatch_delay": 0.015499999999974534,
+    "handler": 0.0987999999999829,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -50,
+    "T2": 1142.9053,
+    "T4": 1143.0464,
+    "T8": 1143.1558,
+    "dispatch_delay": 0.1411000000000513,
+    "handler": 0.10940000000005057,
+    "samples_in_delay": 1,
+    "loadcmaps_samples": 0,
+    "font_samples": 1
+   },
+   {
+    "seq": -55,
+    "T2": 1462.9205,
+    "T4": 1464.1998,
+    "T8": 1464.2246,
+    "dispatch_delay": 1.2793000000001484,
+    "handler": 0.02479999999991378,
+    "samples_in_delay": 1,
+    "loadcmaps_samples": 1,
+    "font_samples": 1
+   },
+   {
+    "seq": -57,
+    "T2": 1465.7513,
+    "T4": 1466.0473,
+    "T8": 1466.049,
+    "dispatch_delay": 0.2960000000000491,
+    "handler": 0.0017000000000280124,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -58,
+    "T2": 1466.3707,
+    "T4": 1467.3737,
+    "T8": 1467.3885,
+    "dispatch_delay": 1.0030000000001564,
+    "handler": 0.014799999999922875,
+    "samples_in_delay": 1,
+    "loadcmaps_samples": 1,
+    "font_samples": 1
+   },
+   {
+    "seq": -59,
+    "T2": 1467.5252,
+    "T4": 1467.5793,
+    "T8": 1467.7892,
+    "dispatch_delay": 0.05410000000006221,
+    "handler": 0.2098999999998341,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   }
+  ]
+ },
+ "profile-cold_live_3.json": {
+  "transactions": [
+   {
+    "seq": -46,
+    "T2": 1242.188,
+    "T4": 1242.2543,
+    "T8": 1242.3579,
+    "dispatch_delay": 0.06629999999995562,
+    "handler": 0.10359999999991487,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -50,
+    "T2": 1252.658,
+    "T4": 1252.6843,
+    "T8": 1252.7256,
+    "dispatch_delay": 0.026299999999991996,
+    "handler": 0.04130000000009204,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -55,
+    "T2": 1507.0642,
+    "T4": 1508.4507,
+    "T8": 1508.4859,
+    "dispatch_delay": 1.3865000000000691,
+    "handler": 0.03519999999980428,
+    "samples_in_delay": 2,
+    "loadcmaps_samples": 1,
+    "font_samples": 1
+   },
+   {
+    "seq": -57,
+    "T2": 1509.8432,
+    "T4": 1511.2651,
+    "T8": 1511.2777,
+    "dispatch_delay": 1.4219000000000506,
+    "handler": 0.012600000000020373,
+    "samples_in_delay": 1,
+    "loadcmaps_samples": 1,
+    "font_samples": 1
+   },
+   {
+    "seq": -58,
+    "T2": 1511.4479,
+    "T4": 1511.5631,
+    "T8": 1511.8512,
+    "dispatch_delay": 0.11520000000018626,
+    "handler": 0.2880999999999858,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   }
+  ]
+ },
+ "profile-cold_repro_1.json": {
+  "transactions": [
+   {
+    "seq": -46,
+    "T2": 983.7665,
+    "T4": 985.5261,
+    "T8": 985.6199,
+    "dispatch_delay": 1.7596000000000913,
+    "handler": 0.09379999999998745,
+    "samples_in_delay": 2,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   }
+  ]
+ },
+ "profile-cold_repro_2.json": {
+  "transactions": [
+   {
+    "seq": -50,
+    "T2": 727.5758,
+    "T4": 731.5934,
+    "T8": 731.6839,
+    "dispatch_delay": 4.017600000000016,
+    "handler": 0.09050000000002001,
+    "samples_in_delay": 4,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   }
+  ]
+ },
+ "profile-cold_repro_3.json": {
+  "transactions": [
+   {
+    "seq": -50,
+    "T2": 746.8158,
+    "T4": 746.86,
+    "T8": 746.9517,
+    "dispatch_delay": 0.0442000000000462,
+    "handler": 0.09169999999994616,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   }
+  ]
+ },
+ "profile-local_live_1.json": {
+  "transactions": [
+   {
+    "seq": -46,
+    "T2": 28016.5556,
+    "T4": 28016.6201,
+    "T8": 28017.9145,
+    "dispatch_delay": 0.06450000000040745,
+    "handler": 1.2943999999988591,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -50,
+    "T2": 28023.4788,
+    "T4": 28023.5647,
+    "T8": 28024.9462,
+    "dispatch_delay": 0.08589999999821885,
+    "handler": 1.3814999999995052,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -55,
+    "T2": 28031.0493,
+    "T4": 28036.4401,
+    "T8": 28036.7107,
+    "dispatch_delay": 5.390800000001036,
+    "handler": 0.2705999999998312,
+    "samples_in_delay": 5,
+    "loadcmaps_samples": 5,
+    "font_samples": 5
+   },
+   {
+    "seq": -57,
+    "T2": 28037.6435,
+    "T4": 28040.3244,
+    "T8": 28040.3261,
+    "dispatch_delay": 2.680900000003021,
+    "handler": 0.0016999999970721547,
+    "samples_in_delay": 3,
+    "loadcmaps_samples": 3,
+    "font_samples": 3
+   },
+   {
+    "seq": -58,
+    "T2": 28040.4451,
+    "T4": 28050.2473,
+    "T8": 28050.2586,
+    "dispatch_delay": 9.802199999998265,
+    "handler": 0.011300000001938315,
+    "samples_in_delay": 10,
+    "loadcmaps_samples": 10,
+    "font_samples": 10
+   },
+   {
+    "seq": -59,
+    "T2": 28050.3734,
+    "T4": 28077.3963,
+    "T8": 28078.2396,
+    "dispatch_delay": 27.022899999999936,
+    "handler": 0.843300000000454,
+    "samples_in_delay": 27,
+    "loadcmaps_samples": 27,
+    "font_samples": 27
+   }
+  ]
+ },
+ "profile-local_live_2.json": {
+  "transactions": [
+   {
+    "seq": -47,
+    "T2": 27233.9175,
+    "T4": 27233.9751,
+    "T8": 27234.1099,
+    "dispatch_delay": 0.05760000000009313,
+    "handler": 0.13479999999981374,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -51,
+    "T2": 27241.7195,
+    "T4": 27241.7678,
+    "T8": 27242.3545,
+    "dispatch_delay": 0.04830000000220025,
+    "handler": 0.586699999999837,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -56,
+    "T2": 27250.2231,
+    "T4": 27259.7548,
+    "T8": 27259.7847,
+    "dispatch_delay": 9.531699999999546,
+    "handler": 0.02990000000136206,
+    "samples_in_delay": 9,
+    "loadcmaps_samples": 9,
+    "font_samples": 9
+   },
+   {
+    "seq": -58,
+    "T2": 27260.8664,
+    "T4": 27263.3145,
+    "T8": 27263.3168,
+    "dispatch_delay": 2.448100000001432,
+    "handler": 0.002300000000104774,
+    "samples_in_delay": 3,
+    "loadcmaps_samples": 2,
+    "font_samples": 2
+   },
+   {
+    "seq": -59,
+    "T2": 27263.4345,
+    "T4": 27272.5826,
+    "T8": 27272.5956,
+    "dispatch_delay": 9.14810000000216,
+    "handler": 0.01299999999901047,
+    "samples_in_delay": 9,
+    "loadcmaps_samples": 9,
+    "font_samples": 9
+   },
+   {
+    "seq": -60,
+    "T2": 27272.6968,
+    "T4": 27288.8497,
+    "T8": 27289.1553,
+    "dispatch_delay": 16.152899999997317,
+    "handler": 0.3055999999996857,
+    "samples_in_delay": 16,
+    "loadcmaps_samples": 16,
+    "font_samples": 16
+   }
+  ]
+ },
+ "profile-local_live_3.json": {
+  "transactions": [
+   {
+    "seq": -46,
+    "T2": 39091.3678,
+    "T4": 39091.5018,
+    "T8": 39096.5854,
+    "dispatch_delay": 0.13399999999819556,
+    "handler": 5.08360000000539,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -50,
+    "T2": 39101.2413,
+    "T4": 39101.3083,
+    "T8": 39101.3884,
+    "dispatch_delay": 0.0669999999954598,
+    "handler": 0.08010000000649597,
+    "samples_in_delay": 0,
+    "loadcmaps_samples": 0,
+    "font_samples": 0
+   },
+   {
+    "seq": -55,
+    "T2": 39107.2775,
+    "T4": 39117.2771,
+    "T8": 39120.9187,
+    "dispatch_delay": 9.999600000002829,
+    "handler": 3.6416000000026543,
+    "samples_in_delay": 10,
+    "loadcmaps_samples": 10,
+    "font_samples": 10
+   },
+   {
+    "seq": -57,
+    "T2": 39122.5135,
+    "T4": 39126.1681,
+    "T8": 39126.1705,
+    "dispatch_delay": 3.6546000000016647,
+    "handler": 0.0023999999975785613,
+    "samples_in_delay": 4,
+    "loadcmaps_samples": 4,
+    "font_samples": 4
+   },
+   {
+    "seq": -58,
+    "T2": 39126.3198,
+    "T4": 39136.8272,
+    "T8": 39137.2536,
+    "dispatch_delay": 10.507400000002235,
+    "handler": 0.42639999999664724,
+    "samples_in_delay": 11,
+    "loadcmaps_samples": 11,
+    "font_samples": 11
+   },
+   {
+    "seq": -59,
+    "T2": 39137.3428,
+    "T4": 39170.044,
+    "T8": 39170.6047,
+    "dispatch_delay": 32.701200000003155,
+    "handler": 0.5607000000018161,
+    "samples_in_delay": 33,
+    "loadcmaps_samples": 33,
+    "font_samples": 33
+   }
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "thread": "GeckoMain:7960",
+  "time": 439.0834,
+  "direction": "sending",
+  "side": "child",
+  "phase": "endpoint",
+  "type": "PContent::Msg_StartCmapLoading",
+  "seq": -52,
+  "sync": false
+ },
+ {
+  "thread": "GeckoMain:7960",
+  "time": 439.0877,
+  "direction": "sending",
+  "side": "unknown",
+  "phase": "transferStart",
+  "type": "PContent::Msg_StartCmapLoading",
+  "seq": -52,
+  "sync": false
+ },
+ {
+  "thread": "GeckoMain:7960",
+  "time": 439.1607,
+  "direction": "sending",
+  "side": "unknown",
+  "phase": "transferEnd",
+  "type": "PContent::Msg_StartCmapLoading",
+  "seq": -52,
+  "sync": false
+ },
+ {
+  "thread": "GeckoMain:7960",
+  "time": 470.0556,
+  "direction": "sending",
+  "side": "child",
+  "phase": "endpoint",
+  "type": "PContent::Msg_StartCmapLoading",
+  "seq": -54,
+  "sync": false
+ },
+ {
+  "thread": "GeckoMain:7960",
+  "time": 470.089,
+  "direction": "sending",
+  "side": "unknown",
+  "phase": "transferStart",
+  "type": "PContent::Msg_StartCmapLoading",
+  "seq": -54,
+  "sync": false
+ },
+ {
+  "thread": "GeckoMain:7960",
+  "time": 470.0942,
+  "direction": "sending",
+  "side": "unknown",
+  "phase": "transferEnd",
+  "type": "PContent::Msg_StartCmapLoading",
+  "seq": -54,
+  "sync": false
+ }
+]

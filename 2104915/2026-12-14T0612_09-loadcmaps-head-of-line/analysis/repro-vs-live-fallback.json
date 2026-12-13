@@ -1,0 +1,52 @@
+[
+ {
+  "profile": "profile-cold_live_1.json",
+  "content_callers": {
+   "AddFamilyToFontList": 7
+  },
+  "startcmaploading": 6,
+  "initfamily": 292,
+  "total_ipc": 30
+ },
+ {
+  "profile": "profile-cold_live_2.json",
+  "content_callers": {
+   "AddFamilyToFontList": 2
+  },
+  "startcmaploading": 6,
+  "initfamily": 5,
+  "total_ipc": 30
+ },
+ {
+  "profile": "profile-cold_live_3.json",
+  "content_callers": {},
+  "startcmaploading": 6,
+  "initfamily": 4,
+  "total_ipc": 25
+ },
+ {
+  "profile": "profile-cold_repro_1.json",
+  "content_callers": {
+   "AddFamilyToFontList": 2
+  },
+  "startcmaploading": 0,
+  "initfamily": 2,
+  "total_ipc": 5
+ },
+ {
+  "profile": "profile-cold_repro_2.json",
+  "content_callers": {
+   "AddFamilyToFontList": 4
+  },
+  "startcmaploading": 0,
+  "initfamily": 4,
+  "total_ipc": 5
+ },
+ {
+  "profile": "profile-cold_repro_3.json",
+  "content_callers": {},
+  "startcmaploading": 0,
+  "initfamily": 0,
+  "total_ipc": 5
+ }
+]

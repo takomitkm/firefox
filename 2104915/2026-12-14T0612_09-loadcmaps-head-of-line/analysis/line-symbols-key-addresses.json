@@ -1,0 +1,125 @@
+{
+ "0x7ff841f457f5": {
+  "frame": 0,
+  "module": "xul.dll",
+  "module_offset": "0x1857f5",
+  "function": "gfxFontGroup::AddFamilyToFontList(mozilla::fontlist::Family*, mozilla::StyleGenericFontFamily)",
+  "function_offset": "0x1b5",
+  "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+  "line": 2115
+ },
+ "0x7ff8446aeb88": {
+  "frame": 1,
+  "module": "xul.dll",
+  "module_offset": "0x28eeb88",
+  "function": "gfxFontGroup::FindFontForChar(unsigned int, unsigned int, unsigned int, mozilla::intl::Script, gfxFont*, FontMatchType*)",
+  "function_offset": "0x3388",
+  "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+  "line": 3601,
+  "inlines": [
+   {
+    "function": "gfxFontGroup::WhichPrefFontSupportsChar(unsigned int, unsigned int, FontPresentation)",
+    "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 4113
+   }
+  ]
+ },
+ "0x7ff8446aceeb": {
+  "frame": 2,
+  "module": "xul.dll",
+  "module_offset": "0x28eceeb",
+  "function": "gfxFontGroup::FindFontForChar(unsigned int, unsigned int, unsigned int, mozilla::intl::Script, gfxFont*, FontMatchType*)",
+  "function_offset": "0x16eb",
+  "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+  "line": 3647,
+  "inlines": [
+   {
+    "function": "RefPtr<gfxFontEntry>::operator bool() const",
+    "file": "git:github.com/mozilla-firefox/firefox:mfbt/RefPtr.h:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 338
+   },
+   {
+    "function": "gfxPlatformFontList::CommonFontFallback(FontVisibilityProvider*, unsigned int, unsigned int, mozilla::intl::Script, FontPresentation, gfxFontStyle const*, FontFamily&)",
+    "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxPlatformFontList.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 1396
+   },
+   {
+    "function": "gfxPlatformFontList::SystemFindFontForChar(FontVisibilityProvider*, unsigned int, unsigned int, mozilla::intl::Script, FontPresentation, gfxFontStyle const*, FontVisibility*)",
+    "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxPlatformFontList.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 1281
+   },
+   {
+    "function": "gfxFontGroup::WhichSystemFontSupportsChar(unsigned int, unsigned int, mozilla::intl::Script, FontPresentation)",
+    "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 4166
+   }
+  ]
+ },
+ "0x7ff8446b0324": {
+  "frame": 3,
+  "module": "xul.dll",
+  "module_offset": "0x28f0324",
+  "function": "mozilla::fontlist::Family::SearchAllFontsForChar(mozilla::fontlist::FontList*, GlobalFontMatch*)",
+  "function_offset": "0x1f4",
+  "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/SharedFontList.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+  "line": 517
+ },
+ "0x7ff842365df8": {
+  "frame": 4,
+  "module": "xul.dll",
+  "module_offset": "0x5a5df8",
+  "function": "gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool)",
+  "function_offset": "0x808",
+  "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxPlatformFontList.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+  "line": 1979,
+  "inlines": [
+   {
+    "function": "mozilla::dom::PContentChild::SendInitializeFamily(unsigned int const&, unsigned int const&, bool const&)",
+    "file": "s3:gecko-generated-sources:c410ad047f7b529b32533821e5b3e83be4e7ed26255aa887fbe69eabf212a3e5e5ade66b0abadb62205b72f42a2faced7c71a558b591649d9f751ab17ed97f38/ipc/ipdl/PContentChild.cpp:",
+    "line": 4715
+   }
+  ]
+ },
+ "0x7ff8446a5973": {
+  "frame": 5,
+  "module": "xul.dll",
+  "module_offset": "0x28e5973",
+  "function": "gfxFontGroup::InitScriptRun<unsigned char>(mozilla::gfx::DrawTarget*, gfxTextRun*, unsigned char const*, unsigned int, unsigned int, mozilla::intl::Script, gfxMissingFontRecorder*)",
+  "function_offset": "0x1703",
+  "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+  "line": 2940,
+  "inlines": [
+   {
+    "function": "mozilla::ArrayIterator<FamilyAndGeneric &,nsTArray_Impl<FamilyAndGeneric,nsTArrayInfallibleAllocator> >::operator++()",
+    "file": "git:github.com/mozilla-firefox/firefox:xpcom/ds/ArrayIterator.h:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 105
+   },
+   {
+    "function": "gfxFontGroup::EnsureFontList()",
+    "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 2049
+   },
+   {
+    "function": "gfxFontGroup::GetFirstValidFont(unsigned int, mozilla::StyleGenericFontFamily*, bool*)",
+    "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 2346
+   }
+  ]
+ },
+ "0x7ff84469b6c5": {
+  "frame": 6,
+  "module": "xul.dll",
+  "module_offset": "0x28db6c5",
+  "function": "gfxFontGroup::InitScriptRun<char16_t>(mozilla::gfx::DrawTarget*, gfxTextRun*, char16_t const*, unsigned int, unsigned int, mozilla::intl::Script, gfxMissingFontRecorder*)",
+  "function_offset": "0x1b5",
+  "file": "git:github.com/mozilla-firefox/firefox:gfx/thebes/gfxTextRun.cpp:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+  "line": 2959,
+  "inlines": [
+   {
+    "function": "nsTArray_base<nsTArray_RelocateUsingMemutils>::Length() const",
+    "file": "git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:e1faf9f52600559fe0ac1366c4f05c58cf746cd7",
+    "line": 365
+   }
+  ]
+ }
+}

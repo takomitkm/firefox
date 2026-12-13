@@ -1,0 +1,170 @@
+{
+ "tx1_dispatch": {
+  "window": [
+   1245.1907,
+   1251.5652
+  ],
+  "samples": 4,
+  "stage_by_leaf": [
+   {
+    "stage": "other",
+    "leaf_module": "xul.dll",
+    "samples": 2,
+    "cpu_ms": 3.5874
+   },
+   {
+    "stage": "other",
+    "leaf_module": "ucrtbase.dll",
+    "samples": 1,
+    "cpu_ms": 1.4118
+   },
+   {
+    "stage": "other",
+    "leaf_module": "ntdll.dll",
+    "samples": 1,
+    "cpu_ms": 0.8193
+   }
+  ]
+ },
+ "tx3_dispatch": {
+  "window": [
+   1560.3652,
+   1757.4905
+  ],
+  "samples": 196,
+  "stage_by_leaf": [
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "dwrite.dll",
+    "samples": 101,
+    "cpu_ms": 6.1579
+   },
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "ucrtbase.dll",
+    "samples": 63,
+    "cpu_ms": 3.0255
+   },
+   {
+    "stage": "CopyFontTable/GetFontTableInternal",
+    "leaf_module": "ucrtbase.dll",
+    "samples": 18,
+    "cpu_ms": 1.5763000000000003
+   },
+   {
+    "stage": "CopyFontTable/GetFontTableInternal",
+    "leaf_module": "VCRUNTIME140.dll",
+    "samples": 8,
+    "cpu_ms": 0.1718
+   },
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "ntdll.dll",
+    "samples": 2,
+    "cpu_ms": 1.2706
+   },
+   {
+    "stage": "LoadCmapsRunnable-other",
+    "leaf_module": "ntdll.dll",
+    "samples": 2,
+    "cpu_ms": 1.752
+   },
+   {
+    "stage": "LoadCmapsRunnable-other",
+    "leaf_module": "dwrite.dll",
+    "samples": 1,
+    "cpu_ms": 0.5395
+   },
+   {
+    "stage": "CopyFontTable/GetFontTableInternal",
+    "leaf_module": "ntdll.dll",
+    "samples": 1,
+    "cpu_ms": 0.8154
+   }
+  ]
+ },
+ "tx4_dispatch": {
+  "window": [
+   1808.7946,
+   1872.8233
+  ],
+  "samples": 64,
+  "stage_by_leaf": [
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "dwrite.dll",
+    "samples": 31,
+    "cpu_ms": 2.8057
+   },
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "ucrtbase.dll",
+    "samples": 19,
+    "cpu_ms": 0.9041
+   },
+   {
+    "stage": "CopyFontTable/GetFontTableInternal",
+    "leaf_module": "VCRUNTIME140.dll",
+    "samples": 6,
+    "cpu_ms": 0.0415
+   },
+   {
+    "stage": "CopyFontTable/GetFontTableInternal",
+    "leaf_module": "ucrtbase.dll",
+    "samples": 4,
+    "cpu_ms": 0.344
+   },
+   {
+    "stage": "LoadCmapsRunnable-other",
+    "leaf_module": "dwrite.dll",
+    "samples": 1,
+    "cpu_ms": 0.5313
+   },
+   {
+    "stage": "other",
+    "leaf_module": "win32u.dll",
+    "samples": 1,
+    "cpu_ms": 0.6457
+   },
+   {
+    "stage": "other",
+    "leaf_module": "VCRUNTIME140.dll",
+    "samples": 1,
+    "cpu_ms": 1.0431
+   },
+   {
+    "stage": "other",
+    "leaf_module": "ntdll.dll",
+    "samples": 1,
+    "cpu_ms": 0.9947
+   }
+  ]
+ },
+ "tx6_handler": {
+  "window": [
+   1873.5709,
+   1898.2626
+  ],
+  "samples": 24,
+  "stage_by_leaf": [
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "ucrtbase.dll",
+    "samples": 12,
+    "cpu_ms": 0.5735
+   },
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "dwrite.dll",
+    "samples": 11,
+    "cpu_ms": 1.0394999999999999
+   },
+   {
+    "stage": "CreateFontFace",
+    "leaf_module": "ntdll.dll",
+    "samples": 1,
+    "cpu_ms": 0.9928
+   }
+  ]
+ }
+}

@@ -1,0 +1,547 @@
+{
+ "string_table_hits": {
+  "generation_hint": [
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 1170,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 1171,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 3635,
+    "text": "javascript.options.mem.gc_generational"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 7217,
+    "text": "signon.generation.available"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 7218,
+    "text": "signon.generation.enabled"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 928,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 929,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3321,
+    "text": "javascript.options.mem.gc_generational"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 898,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 899,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3230,
+    "text": "javascript.options.mem.gc_generational"
+   },
+   {
+    "thread": "proc2/t0:GeckoMain:3884",
+    "string_index": 946,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc2/t0:GeckoMain:3884",
+    "string_index": 947,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc2/t0:GeckoMain:3884",
+    "string_index": 3278,
+    "text": "javascript.options.mem.gc_generational"
+   },
+   {
+    "thread": "proc3/t0:GeckoMain:6100",
+    "string_index": 936,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc3/t0:GeckoMain:6100",
+    "string_index": 937,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc3/t0:GeckoMain:6100",
+    "string_index": 3356,
+    "text": "javascript.options.mem.gc_generational"
+   },
+   {
+    "thread": "proc4/t0:GeckoMain:7200",
+    "string_index": 912,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc4/t0:GeckoMain:7200",
+    "string_index": 913,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc4/t0:GeckoMain:7200",
+    "string_index": 3345,
+    "text": "javascript.options.mem.gc_generational"
+   },
+   {
+    "thread": "proc5/t0:GeckoMain:7148",
+    "string_index": 938,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc5/t0:GeckoMain:7148",
+    "string_index": 939,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc5/t0:GeckoMain:7148",
+    "string_index": 3354,
+    "text": "javascript.options.mem.gc_generational"
+   },
+   {
+    "thread": "proc6/t0:GeckoMain:7960",
+    "string_index": 941,
+    "text": "dom.timeout.background_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc6/t0:GeckoMain:7960",
+    "string_index": 942,
+    "text": "dom.timeout.foreground_budget_regeneration_rate"
+   },
+   {
+    "thread": "proc6/t0:GeckoMain:7960",
+    "string_index": 3362,
+    "text": "javascript.options.mem.gc_generational"
+   }
+  ],
+  "known_font_names": [
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6045,
+    "text": "FangSong,Gulim,GulimChe,MingLiU,MingLiU-ExtB,MingLiU_HKSCS,MingLiU-HKSCS-ExtB,MS Gothic,MS Mincho,MS PGothic,MS PMincho,MS UI Gothic,PMingLiU,PMingLiU-ExtB,SimHei,SimSun,SimSun-ExtB,Hei,Kai,Apple LiGo"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6175,
+    "text": "Times New Roman"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6185,
+    "text": "Arial AMU"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6194,
+    "text": "NSimSun, SimSun, MS Song, SimSun-ExtB"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6201,
+    "text": "BIZ UDGothic, MS Gothic, MS Mincho, Meiryo, Yu Gothic, Yu Mincho"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6205,
+    "text": "Segoe UI Emoji, Twemoji Mozilla"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6209,
+    "text": "Arial"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6216,
+    "text": "Latin Modern Math, STIX Two Math, XITS Math, Cambria Math, Libertinus Math, DejaVu Math TeX Gyre, TeX Gyre Bonum Math, TeX Gyre Pagella Math, TeX Gyre Schola, TeX Gyre Termes Math, STIX Math, Asana Ma"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6222,
+    "text": "Microsoft YaHei, SimHei, Noto Sans CJK SC, Noto Sans SC"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6224,
+    "text": "Times New Roman, MingLiu_HKSCS, Ming(for ISO10646), MingLiU, MingLiU_HKSCS-ExtB, Noto Serif CJK HK, Noto Serif HK, Microsoft JhengHei"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6230,
+    "text": "Times New Roman, PMingLiu, MingLiU, MingLiU-ExtB, Noto Serif CJK TC, Noto Serif TC"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6242,
+    "text": "Malgun Gothic, Gulim, Noto Sans CJK KR, Noto Sans KR"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6249,
+    "text": "Yu Mincho, MS PMincho, MS Mincho, Noto Serif CJK JP, Noto Serif JP, Meiryo, Yu Gothic, MS PGothic, MS Gothic"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6260,
+    "text": "Segoe UI, Tahoma, Arial"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6275,
+    "text": "Guttman Yad, Ktav, Arial"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6280,
+    "text": "Arial, MingLiU_HKSCS, Ming(for ISO10646), MingLiU, MingLiU_HKSCS-ExtB, Microsoft JhengHei, Noto Sans CJK HK, Noto Sans HK"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6283,
+    "text": "SimSun, MS Song, SimSun-ExtB, Noto Serif CJK SC, Noto Serif SC"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6295,
+    "text": "Arial, Microsoft JhengHei, PMingLiU, MingLiU, MingLiU-ExtB, Noto Sans CJK TC, Noto Sans TC"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6297,
+    "text": "Fixed Miriam Transparent, Miriam Fixed, Rod, Consolas, Courier New"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6320,
+    "text": "Meiryo, Yu Gothic, MS PGothic, MS Gothic, Noto Sans CJK JP, Noto Sans JP"
+   },
+   {
+    "thread": "top0:GeckoMain:8580",
+    "string_index": 6324,
+    "text": "Batang, Noto Serif CJK KR, Noto Serif KR, Gulim"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3479,
+    "text": "FangSong,Gulim,GulimChe,MingLiU,MingLiU-ExtB,MingLiU_HKSCS,MingLiU-HKSCS-ExtB,MS Gothic,MS Mincho,MS PGothic,MS PMincho,MS UI Gothic,PMingLiU,PMingLiU-ExtB,SimHei,SimSun,SimSun-ExtB,Hei,Kai,Apple LiGo"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3606,
+    "text": "Guttman Yad, Ktav, Arial"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3623,
+    "text": "Segoe UI Emoji, Twemoji Mozilla"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3628,
+    "text": "Fixed Miriam Transparent, Miriam Fixed, Rod, Consolas, Courier New"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3630,
+    "text": "BIZ UDGothic, MS Gothic, MS Mincho, Meiryo, Yu Gothic, Yu Mincho"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3635,
+    "text": "Arial AMU"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3671,
+    "text": "NSimSun, SimSun, MS Song, SimSun-ExtB"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3677,
+    "text": "Segoe UI, Tahoma, Arial"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3679,
+    "text": "Arial"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3682,
+    "text": "Meiryo, Yu Gothic, MS PGothic, MS Gothic, Noto Sans CJK JP, Noto Sans JP"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3684,
+    "text": "Malgun Gothic, Gulim, Noto Sans CJK KR, Noto Sans KR"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3711,
+    "text": "Microsoft YaHei, SimHei, Noto Sans CJK SC, Noto Sans SC"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3713,
+    "text": "Arial, MingLiU_HKSCS, Ming(for ISO10646), MingLiU, MingLiU_HKSCS-ExtB, Microsoft JhengHei, Noto Sans CJK HK, Noto Sans HK"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3715,
+    "text": "Arial, Microsoft JhengHei, PMingLiU, MingLiU, MingLiU-ExtB, Noto Sans CJK TC, Noto Sans TC"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3717,
+    "text": "Times New Roman"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3722,
+    "text": "Yu Mincho, MS PMincho, MS Mincho, Noto Serif CJK JP, Noto Serif JP, Meiryo, Yu Gothic, MS PGothic, MS Gothic"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3724,
+    "text": "Batang, Noto Serif CJK KR, Noto Serif KR, Gulim"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3745,
+    "text": "Latin Modern Math, STIX Two Math, XITS Math, Cambria Math, Libertinus Math, DejaVu Math TeX Gyre, TeX Gyre Bonum Math, TeX Gyre Pagella Math, TeX Gyre Schola, TeX Gyre Termes Math, STIX Math, Asana Ma"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3755,
+    "text": "SimSun, MS Song, SimSun-ExtB, Noto Serif CJK SC, Noto Serif SC"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3757,
+    "text": "Times New Roman, MingLiu_HKSCS, Ming(for ISO10646), MingLiU, MingLiU_HKSCS-ExtB, Noto Serif CJK HK, Noto Serif HK, Microsoft JhengHei"
+   },
+   {
+    "thread": "proc0/t0:GeckoMain:9092",
+    "string_index": 3759,
+    "text": "Times New Roman, PMingLiu, MingLiU, MingLiU-ExtB, Noto Serif CJK TC, Noto Serif TC"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3379,
+    "text": "FangSong,Gulim,GulimChe,MingLiU,MingLiU-ExtB,MingLiU_HKSCS,MingLiU-HKSCS-ExtB,MS Gothic,MS Mincho,MS PGothic,MS PMincho,MS UI Gothic,PMingLiU,PMingLiU-ExtB,SimHei,SimSun,SimSun-ExtB,Hei,Kai,Apple LiGo"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3507,
+    "text": "Guttman Yad, Ktav, Arial"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3524,
+    "text": "Segoe UI Emoji, Twemoji Mozilla"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3529,
+    "text": "Fixed Miriam Transparent, Miriam Fixed, Rod, Consolas, Courier New"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3531,
+    "text": "BIZ UDGothic, MS Gothic, MS Mincho, Meiryo, Yu Gothic, Yu Mincho"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3536,
+    "text": "Arial AMU"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3572,
+    "text": "NSimSun, SimSun, MS Song, SimSun-ExtB"
+   },
+   {
+    "thread": "proc1/t0:GeckoMain:7388",
+    "string_index": 3578,
+    "text": "Segoe UI, Tahoma, Arial"
+   }
+  ]
+ },
+ "font_marker_hits": [
+  {
+   "thread": "proc6/t0:GeckoMain:7960",
+   "name": "PContent::Msg_InitializeFamily",
+   "count": 12
+  },
+  {
+   "thread": "top0:GeckoMain:8580",
+   "name": "nsNSSComponent::InitializeNSS",
+   "count": 2
+  }
+ ],
+ "loglike_marker_data": [],
+ "meta_configurations": {
+  "parent": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  },
+  "proc0": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  },
+  "proc1": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  },
+  "proc2": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  },
+  "proc3": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  },
+  "proc4": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  },
+  "proc5": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  },
+  "proc6": {
+   "features": [
+    "js",
+    "seqstyle",
+    "stackwalk",
+    "ipcmessages",
+    "processcpu"
+   ],
+   "threads": [
+    "GeckoMain",
+    "Compositor",
+    "Renderer",
+    "DOM Worker"
+   ],
+   "interval": 1,
+   "capacity": 33554432,
+   "activeTabID": 0
+  }
+ }
+}

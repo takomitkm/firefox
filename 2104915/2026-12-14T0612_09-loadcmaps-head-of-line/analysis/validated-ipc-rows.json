@@ -1,0 +1,1958 @@
+{
+ "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\profile-cold_live_1.json",
+ "sha256": "144ba5110418696dfcba63b614d9f7053725dfce6fba50a10e275b5961daadb3",
+ "parent_pid": 8580,
+ "parent_tid": 8312,
+ "content_pid": 7960,
+ "content_tid": 7928,
+ "meta_parent_startTime": 1797174454615.1326,
+ "seqnos": [
+  -59,
+  -58,
+  -57,
+  -55,
+  -50,
+  -46
+ ],
+ "transactions": {
+  "-59": {
+   "seqno": -59,
+   "content_named": [
+    {
+     "row": 6957,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 154.8063,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 6968,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 161.5139,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9312,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 429.9028,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9320,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 430.2758,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9348,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 470.0783,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9366,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 667.4346,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9377,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 718.4784,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9388,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.6493,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9389,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.6621,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9397,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.8723,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9398,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.8742,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9407,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 808.1012,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    }
+   ],
+   "content_ipc": [
+    {
+     "row": 9399,
+     "name": "IPC",
+     "startTime": 782.8749,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.8749,
+      "endTime": 782.8749,
+      "otherPid": 8580,
+      "messageSeqno": -59,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "child",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 9400,
+     "name": "IPC",
+     "startTime": 782.8895,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.8895,
+      "endTime": 782.8895,
+      "otherPid": 8580,
+      "messageSeqno": -59,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 9402,
+     "name": "IPC",
+     "startTime": 782.9324,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.9324,
+      "endTime": 782.9324,
+      "otherPid": 8580,
+      "messageSeqno": -59,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9404,
+     "name": "IPC",
+     "startTime": 808.0499,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 808.0499,
+      "endTime": 808.0499,
+      "otherPid": 8580,
+      "messageSeqno": -59,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9406,
+     "name": "IPC",
+     "startTime": 808.0992,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 808.0992,
+      "endTime": 808.0992,
+      "otherPid": 8580,
+      "messageSeqno": -59,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "child",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    }
+   ],
+   "parent_ipc": [
+    {
+     "row": 18339,
+     "name": "IPC",
+     "startTime": 1873.1802,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1873.1802,
+      "endTime": 1873.1802,
+      "otherPid": 7960,
+      "messageSeqno": -59,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    },
+    {
+     "row": 18343,
+     "name": "IPC",
+     "startTime": 1873.5709,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1873.5709,
+      "endTime": 1873.5709,
+      "otherPid": 7960,
+      "messageSeqno": -59,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "parent",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18347,
+     "name": "IPC",
+     "startTime": 1898.2626,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1898.2626,
+      "endTime": 1898.2626,
+      "otherPid": 7960,
+      "messageSeqno": -59,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "parent",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18348,
+     "name": "IPC",
+     "startTime": 1898.2702,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1898.2702,
+      "endTime": 1898.2702,
+      "otherPid": 7960,
+      "messageSeqno": -59,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 18349,
+     "name": "IPC",
+     "startTime": 1898.2944,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1898.2944,
+      "endTime": 1898.2944,
+      "otherPid": 7960,
+      "messageSeqno": -59,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    }
+   ]
+  },
+  "-58": {
+   "seqno": -58,
+   "content_named": [
+    {
+     "row": 6957,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 154.8063,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 6968,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 161.5139,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9312,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 429.9028,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9320,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 430.2758,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9348,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 470.0783,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9366,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 667.4346,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9377,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 718.4784,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9388,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.6493,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9389,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.6621,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9397,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.8723,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9398,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.8742,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9407,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 808.1012,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    }
+   ],
+   "content_ipc": [
+    {
+     "row": 9390,
+     "name": "IPC",
+     "startTime": 782.6634,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.6634,
+      "endTime": 782.6634,
+      "otherPid": 8580,
+      "messageSeqno": -58,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "child",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 9391,
+     "name": "IPC",
+     "startTime": 782.6668,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.6668,
+      "endTime": 782.6668,
+      "otherPid": 8580,
+      "messageSeqno": -58,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 9393,
+     "name": "IPC",
+     "startTime": 782.7149,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.7149,
+      "endTime": 782.7149,
+      "otherPid": 8580,
+      "messageSeqno": -58,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9394,
+     "name": "IPC",
+     "startTime": 782.8524,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.8524,
+      "endTime": 782.8524,
+      "otherPid": 8580,
+      "messageSeqno": -58,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9396,
+     "name": "IPC",
+     "startTime": 782.8714,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.8714,
+      "endTime": 782.8714,
+      "otherPid": 8580,
+      "messageSeqno": -58,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "child",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    }
+   ],
+   "parent_ipc": [
+    {
+     "row": 18332,
+     "name": "IPC",
+     "startTime": 1872.9877,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1872.9877,
+      "endTime": 1872.9877,
+      "otherPid": 7960,
+      "messageSeqno": -58,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    },
+    {
+     "row": 18334,
+     "name": "IPC",
+     "startTime": 1873.0087,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1873.0087,
+      "endTime": 1873.0087,
+      "otherPid": 7960,
+      "messageSeqno": -58,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "parent",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18335,
+     "name": "IPC",
+     "startTime": 1873.0392,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1873.0392,
+      "endTime": 1873.0392,
+      "otherPid": 7960,
+      "messageSeqno": -58,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "parent",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18336,
+     "name": "IPC",
+     "startTime": 1873.0421,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1873.0421,
+      "endTime": 1873.0421,
+      "otherPid": 7960,
+      "messageSeqno": -58,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 18338,
+     "name": "IPC",
+     "startTime": 1873.1014,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1873.1014,
+      "endTime": 1873.1014,
+      "otherPid": 7960,
+      "messageSeqno": -58,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    }
+   ]
+  },
+  "-57": {
+   "seqno": -57,
+   "content_named": [
+    {
+     "row": 6957,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 154.8063,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 6968,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 161.5139,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9312,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 429.9028,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9320,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 430.2758,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9348,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 470.0783,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9366,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 667.4346,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9377,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 718.4784,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9388,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.6493,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9389,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.6621,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9397,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.8723,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9398,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.8742,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9407,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 808.1012,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    }
+   ],
+   "content_ipc": [
+    {
+     "row": 9378,
+     "name": "IPC",
+     "startTime": 718.483,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 718.483,
+      "endTime": 718.483,
+      "otherPid": 8580,
+      "messageSeqno": -57,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "child",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 9379,
+     "name": "IPC",
+     "startTime": 718.4881,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 718.4881,
+      "endTime": 718.4881,
+      "otherPid": 8580,
+      "messageSeqno": -57,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 9381,
+     "name": "IPC",
+     "startTime": 718.5376,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 718.5376,
+      "endTime": 718.5376,
+      "otherPid": 8580,
+      "messageSeqno": -57,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9385,
+     "name": "IPC",
+     "startTime": 782.6102,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.6102,
+      "endTime": 782.6102,
+      "otherPid": 8580,
+      "messageSeqno": -57,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9387,
+     "name": "IPC",
+     "startTime": 782.6473,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 782.6473,
+      "endTime": 782.6473,
+      "otherPid": 8580,
+      "messageSeqno": -57,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "child",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    }
+   ],
+   "parent_ipc": [
+    {
+     "row": 18241,
+     "name": "IPC",
+     "startTime": 1808.7946,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1808.7946,
+      "endTime": 1808.7946,
+      "otherPid": 7960,
+      "messageSeqno": -57,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    },
+    {
+     "row": 18313,
+     "name": "IPC",
+     "startTime": 1872.8233,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1872.8233,
+      "endTime": 1872.8233,
+      "otherPid": 7960,
+      "messageSeqno": -57,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "parent",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18315,
+     "name": "IPC",
+     "startTime": 1872.8277,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1872.8277,
+      "endTime": 1872.8277,
+      "otherPid": 7960,
+      "messageSeqno": -57,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "parent",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18316,
+     "name": "IPC",
+     "startTime": 1872.83,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1872.83,
+      "endTime": 1872.83,
+      "otherPid": 7960,
+      "messageSeqno": -57,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 18318,
+     "name": "IPC",
+     "startTime": 1872.8621,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1872.8621,
+      "endTime": 1872.8621,
+      "otherPid": 7960,
+      "messageSeqno": -57,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    }
+   ]
+  },
+  "-55": {
+   "seqno": -55,
+   "content_named": [
+    {
+     "row": 6957,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 154.8063,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 6968,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 161.5139,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9312,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 429.9028,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9320,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 430.2758,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9348,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 470.0783,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9366,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 667.4346,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9377,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 718.4784,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9388,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.6493,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9389,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.6621,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9397,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.8723,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9398,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.8742,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9407,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 808.1012,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    }
+   ],
+   "content_ipc": [
+    {
+     "row": 9349,
+     "name": "IPC",
+     "startTime": 470.081,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 470.081,
+      "endTime": 470.081,
+      "otherPid": 8580,
+      "messageSeqno": -55,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "child",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 9354,
+     "name": "IPC",
+     "startTime": 470.0953,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 470.0953,
+      "endTime": 470.0953,
+      "otherPid": 8580,
+      "messageSeqno": -55,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9355,
+     "name": "IPC",
+     "startTime": 470.1049,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 470.1049,
+      "endTime": 470.1049,
+      "otherPid": 8580,
+      "messageSeqno": -55,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9363,
+     "name": "IPC",
+     "startTime": 667.3309,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 667.3309,
+      "endTime": 667.3309,
+      "otherPid": 8580,
+      "messageSeqno": -55,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9365,
+     "name": "IPC",
+     "startTime": 667.4312,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 667.4312,
+      "endTime": 667.4312,
+      "otherPid": 8580,
+      "messageSeqno": -55,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "child",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    }
+   ],
+   "parent_ipc": [
+    {
+     "row": 18186,
+     "name": "IPC",
+     "startTime": 1560.3652,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1560.3652,
+      "endTime": 1560.3652,
+      "otherPid": 7960,
+      "messageSeqno": -55,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    },
+    {
+     "row": 18217,
+     "name": "IPC",
+     "startTime": 1757.4905,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1757.4905,
+      "endTime": 1757.4905,
+      "otherPid": 7960,
+      "messageSeqno": -55,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "parent",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18218,
+     "name": "IPC",
+     "startTime": 1757.5226,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1757.5226,
+      "endTime": 1757.5226,
+      "otherPid": 7960,
+      "messageSeqno": -55,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "parent",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18219,
+     "name": "IPC",
+     "startTime": 1757.5272,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1757.5272,
+      "endTime": 1757.5272,
+      "otherPid": 7960,
+      "messageSeqno": -55,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 18221,
+     "name": "IPC",
+     "startTime": 1757.5735,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1757.5735,
+      "endTime": 1757.5735,
+      "otherPid": 7960,
+      "messageSeqno": -55,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    }
+   ]
+  },
+  "-50": {
+   "seqno": -50,
+   "content_named": [
+    {
+     "row": 6957,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 154.8063,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 6968,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 161.5139,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9312,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 429.9028,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9320,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 430.2758,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9348,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 470.0783,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9366,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 667.4346,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9377,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 718.4784,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9388,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.6493,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9389,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.6621,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9397,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.8723,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9398,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.8742,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9407,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 808.1012,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    }
+   ],
+   "content_ipc": [
+    {
+     "row": 9313,
+     "name": "IPC",
+     "startTime": 429.9067,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 429.9067,
+      "endTime": 429.9067,
+      "otherPid": 8580,
+      "messageSeqno": -50,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "child",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 9314,
+     "name": "IPC",
+     "startTime": 429.9122,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 429.9122,
+      "endTime": 429.9122,
+      "otherPid": 8580,
+      "messageSeqno": -50,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 9316,
+     "name": "IPC",
+     "startTime": 429.9725,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 429.9725,
+      "endTime": 429.9725,
+      "otherPid": 8580,
+      "messageSeqno": -50,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9317,
+     "name": "IPC",
+     "startTime": 430.2422,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 430.2422,
+      "endTime": 430.2422,
+      "otherPid": 8580,
+      "messageSeqno": -50,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 9319,
+     "name": "IPC",
+     "startTime": 430.2743,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 430.2743,
+      "endTime": 430.2743,
+      "otherPid": 8580,
+      "messageSeqno": -50,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "child",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    }
+   ],
+   "parent_ipc": [
+    {
+     "row": 18155,
+     "name": "IPC",
+     "startTime": 1520.2309,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1520.2309,
+      "endTime": 1520.2309,
+      "otherPid": 7960,
+      "messageSeqno": -50,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    },
+    {
+     "row": 18158,
+     "name": "IPC",
+     "startTime": 1520.3371,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1520.3371,
+      "endTime": 1520.3371,
+      "otherPid": 7960,
+      "messageSeqno": -50,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "parent",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18159,
+     "name": "IPC",
+     "startTime": 1520.4241,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1520.4241,
+      "endTime": 1520.4241,
+      "otherPid": 7960,
+      "messageSeqno": -50,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "parent",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 18160,
+     "name": "IPC",
+     "startTime": 1520.4279,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1520.4279,
+      "endTime": 1520.4279,
+      "otherPid": 7960,
+      "messageSeqno": -50,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 18162,
+     "name": "IPC",
+     "startTime": 1520.4861,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1520.4861,
+      "endTime": 1520.4861,
+      "otherPid": 7960,
+      "messageSeqno": -50,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    }
+   ]
+  },
+  "-46": {
+   "seqno": -46,
+   "content_named": [
+    {
+     "row": 6957,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 154.8063,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 6968,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 161.5139,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9312,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 429.9028,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9320,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 430.2758,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9348,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 470.0783,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9366,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 667.4346,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9377,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 718.4784,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9388,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.6493,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9389,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.6621,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9397,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 782.8723,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9398,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 782.8742,
+     "endTime": 0,
+     "phase": 2,
+     "data": {
+      "type": "StackMarker"
+     }
+    },
+    {
+     "row": 9407,
+     "name": "PContent::Msg_InitializeFamily",
+     "startTime": 0,
+     "endTime": 808.1012,
+     "phase": 3,
+     "data": {
+      "type": "StackMarker"
+     }
+    }
+   ],
+   "content_ipc": [
+    {
+     "row": 6958,
+     "name": "IPC",
+     "startTime": 154.8108,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 154.8108,
+      "endTime": 154.8108,
+      "otherPid": 8580,
+      "messageSeqno": -46,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "child",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 6959,
+     "name": "IPC",
+     "startTime": 154.815,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 154.815,
+      "endTime": 154.815,
+      "otherPid": 8580,
+      "messageSeqno": -46,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 6961,
+     "name": "IPC",
+     "startTime": 154.9226,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 154.9226,
+      "endTime": 154.9226,
+      "otherPid": 8580,
+      "messageSeqno": -46,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 6965,
+     "name": "IPC",
+     "startTime": 161.4909,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 161.4909,
+      "endTime": 161.4909,
+      "otherPid": 8580,
+      "messageSeqno": -46,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 7716
+     }
+    },
+    {
+     "row": 6967,
+     "name": "IPC",
+     "startTime": 161.5124,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 161.5124,
+      "endTime": 161.5124,
+      "otherPid": 8580,
+      "messageSeqno": -46,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "child",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    }
+   ],
+   "parent_ipc": [
+    {
+     "row": 17216,
+     "name": "IPC",
+     "startTime": 1245.1907,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1245.1907,
+      "endTime": 1245.1907,
+      "otherPid": 7960,
+      "messageSeqno": -46,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "unknown",
+      "direction": "receiving",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    },
+    {
+     "row": 17300,
+     "name": "IPC",
+     "startTime": 1251.5652,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1251.5652,
+      "endTime": 1251.5652,
+      "otherPid": 7960,
+      "messageSeqno": -46,
+      "messageType": "PContent::Msg_InitializeFamily",
+      "side": "parent",
+      "direction": "receiving",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 17301,
+     "name": "IPC",
+     "startTime": 1251.6882,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1251.6882,
+      "endTime": 1251.6882,
+      "otherPid": 7960,
+      "messageSeqno": -46,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "parent",
+      "direction": "sending",
+      "phase": "endpoint",
+      "sync": true
+     }
+    },
+    {
+     "row": 17302,
+     "name": "IPC",
+     "startTime": 1251.6917,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1251.6917,
+      "endTime": 1251.6917,
+      "otherPid": 7960,
+      "messageSeqno": -46,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferStart",
+      "sync": true
+     }
+    },
+    {
+     "row": 17304,
+     "name": "IPC",
+     "startTime": 1251.7393,
+     "endTime": 0,
+     "phase": 0,
+     "data": {
+      "type": "IPC",
+      "startTime": 1251.7393,
+      "endTime": 1251.7393,
+      "otherPid": 7960,
+      "messageSeqno": -46,
+      "messageType": "PContent::Reply_InitializeFamily",
+      "side": "unknown",
+      "direction": "sending",
+      "phase": "transferEnd",
+      "sync": true,
+      "threadId": 2480
+     }
+    }
+   ]
+  }
+ }
+}

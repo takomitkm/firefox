@@ -1,0 +1,92 @@
+{
+ "profile-cold_live_1.json": {
+  "samples_by_key": {
+   "loadcmaps": 872,
+   "readcmap": 364,
+   "createface": 319
+  },
+  "loadcmaps_time_range": [
+   1529.5934,
+   2699.5483
+  ]
+ },
+ "profile-cold_live_2.json": {
+  "samples_by_key": {
+   "loadcmaps": 661,
+   "readcmap": 52,
+   "createface": 49
+  },
+  "loadcmaps_time_range": [
+   1462.219,
+   2268.4031
+  ]
+ },
+ "profile-cold_live_3.json": {
+  "samples_by_key": {
+   "loadcmaps": 686,
+   "readcmap": 121,
+   "createface": 98
+  },
+  "loadcmaps_time_range": [
+   1507.1475,
+   2398.6237
+  ]
+ },
+ "profile-cold_repro_1.json": {
+  "samples_by_key": {
+   "loadcmaps": 0,
+   "readcmap": 0,
+   "createface": 44
+  },
+  "loadcmaps_time_range": null
+ },
+ "profile-cold_repro_2.json": {
+  "samples_by_key": {
+   "loadcmaps": 0,
+   "readcmap": 0,
+   "createface": 0
+  },
+  "loadcmaps_time_range": null
+ },
+ "profile-cold_repro_3.json": {
+  "samples_by_key": {
+   "loadcmaps": 0,
+   "readcmap": 0,
+   "createface": 0
+  },
+  "loadcmaps_time_range": null
+ },
+ "profile-local_live_1.json": {
+  "samples_by_key": {
+   "loadcmaps": 505,
+   "readcmap": 29,
+   "createface": 13
+  },
+  "loadcmaps_time_range": [
+   28031.8331,
+   28568.9205
+  ]
+ },
+ "profile-local_live_2.json": {
+  "samples_by_key": {
+   "loadcmaps": 410,
+   "readcmap": 25,
+   "createface": 20
+  },
+  "loadcmaps_time_range": [
+   27248.8319,
+   27696.9606
+  ]
+ },
+ "profile-local_live_3.json": {
+  "samples_by_key": {
+   "loadcmaps": 438,
+   "readcmap": 28,
+   "createface": 20
+  },
+  "loadcmaps_time_range": [
+   39107.1138,
+   39583.7345
+  ]
+ }
+}

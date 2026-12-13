@@ -1,0 +1,1062 @@
+{
+ "generated": "2026-12-14",
+ "count": 176,
+ "entries": [
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-parent-investigation\\evidence\\hash-manifest.json",
+   "sha256": "1320a9dc4d61c14a70fc4aed10100f2979dea7d4acb7035076eb38bb7444e0b3",
+   "bytes": 1212,
+   "mtime": 1797184247.7172596
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\content-callpath-reconciliation.md",
+   "sha256": "ebcb36e7bd078db1053fec95ed284385736873127d3f34674dd763f95162ff14",
+   "bytes": 4549,
+   "mtime": 1797196882.7782445
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\ipc-dispatch-timeline.md",
+   "sha256": "b233631c578e7efda81a78d2bf7fce97a9da84a0242bb00f07f243f52be634d6",
+   "bytes": 5782,
+   "mtime": 1797196893.7816043
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\numeric-reconciliation.md",
+   "sha256": "3a6fc48026b4559dace0a1bf5e9678385d5029703f655908bbc62c5452cb0b9b",
+   "bytes": 2698,
+   "mtime": 1797196901.3453143
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-decode-js.log",
+   "sha256": "c643667ec716db9de9adc0a1f5ac21c7323219e2bb89fc3a2409fd6734e36979",
+   "bytes": 143665,
+   "mtime": 1797195181.8621497
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-decode-js2.log",
+   "sha256": "7b9b2ca8cc2f32592073a76ecf436ceda5ddf2a6f384257a4867f25eb255ffc2",
+   "bytes": 10813,
+   "mtime": 1797195263.3835914
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-eventloop.json",
+   "sha256": "642fea20cdf46e45a93df1ab046021bc7147b453ccc2573c4748b87492606f59",
+   "bytes": 15247,
+   "mtime": 1797195323.803752
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-eventloop.log",
+   "sha256": "12361ccf07dd54aa40d666610237730e93d9de2435ac904c8e1b379e1333c7e4",
+   "bytes": 14499,
+   "mtime": 1797195323.8663654
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-ipc-markers.log",
+   "sha256": "d031e4180e4b1b468daf67ea749f063225934fc061090e191da87b0834f308d4",
+   "bytes": 5227,
+   "mtime": 1797195387.3318214
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-ipc-raw.log",
+   "sha256": "55ddd0762c5d6591d682f266fd98541ad674c381e57a072bb48975dec526414d",
+   "bytes": 5060,
+   "mtime": 1797195613.2774408
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-ipc-threads.log",
+   "sha256": "87de4adfdfe5f2daa406db4e54fe3e289fb7517f6aee5e095e8824604edd8b33",
+   "bytes": 8455,
+   "mtime": 1797195676.822275
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-parent-js-identity.json",
+   "sha256": "6eaf952e24f0ab8b72a315314ca8ad75d47768d71c9fc4a7cd858422bfcd072b",
+   "bytes": 16418,
+   "mtime": 1797195263.1352644
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-parent-js-raw.json",
+   "sha256": "01c6891408538ddd8c9dda7431ca68d5c3ae653f67b71a3a79a8e7f8a5188011",
+   "bytes": 50773,
+   "mtime": 1797195181.2136467
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-schema.txt",
+   "sha256": "f113c74010625290e99fdc7e2fec842289b5e8cd777ba2cfed4095e7ab12d376",
+   "bytes": 2431,
+   "mtime": 1797195113.4503138
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p0-survey.txt",
+   "sha256": "8b15c9df4188e2cff43070f21713e8ad22d1dbffbe765c8c6677b783ad77eab1",
+   "bytes": 6847,
+   "mtime": 1797195146.5694451
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p1-content-callpath.json",
+   "sha256": "33b7c45a260b77925dbb25c71b95c95fd0a235c978630f74825a98df69c0fcea",
+   "bytes": 57693,
+   "mtime": 1797196790.2206492
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p1-content-callpath.log",
+   "sha256": "88af01d64527f5f9c5ea86a5f37d068bcf8a7d8798c0a9741ae3a4ce555754e5",
+   "bytes": 16973,
+   "mtime": 1797196790.3727183
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-deep-stacks.log",
+   "sha256": "43168b95ef3c201cefa78f7d6e86e0d8f564f4538d883cb2176e14b1575f5607",
+   "bytes": 34246,
+   "mtime": 1797196290.4673333
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-dispatch-marker.log",
+   "sha256": "861b5478476d4a225b5e5d472931e32aba958bc6ebd93e36a04eaeab65b84b09",
+   "bytes": 16686,
+   "mtime": 1797195906.018063
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-dispatch-timeline.json",
+   "sha256": "39ddacd62d730e06419142406fb2dad3cd98bc22b133508d9a96576d9de4bc18",
+   "bytes": 23529,
+   "mtime": 1797196057.536211
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-module-stacks.json",
+   "sha256": "13f4234c611fed021b48055bc136641714073697740a1d3bd8839f8b891e54b1",
+   "bytes": 13071,
+   "mtime": 1797196233.9325452
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-module-stacks.log",
+   "sha256": "c90d1b81d0b84f04ec7f7f22b9219a42ddd143db4b12040d94fcb3d0a3164182",
+   "bytes": 8293,
+   "mtime": 1797196233.9867978
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-symbolize-windows.log",
+   "sha256": "631972497b1cb7fa6419e46ef8200178ef15b19323fc2b9794da7268a6a10952",
+   "bytes": 4984,
+   "mtime": 1797196161.3094766
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-timeline.log",
+   "sha256": "1df675960dfdb1151f2e120d346b6c9e8f6855330c280dcf8bab0749a84dd381",
+   "bytes": 3847,
+   "mtime": 1797196057.5851662
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p2-window-stacks.json",
+   "sha256": "fd1096a8474a2525d87d21a72453a994fcd18dbb05b238738f12c419e3d2128b",
+   "bytes": 8594,
+   "mtime": 1797196161.2598197
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p3-numeric-reconciliation.json",
+   "sha256": "6582d38a538c4eeeb980cb775dc0f2fe7de9c6a6b1b242283145a730b7889ea7",
+   "bytes": 2358,
+   "mtime": 1797196825.6584742
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p3-reconcile.log",
+   "sha256": "e9b23c62de2a99b6eebfd548bf7eca837b90ea9a559789890b0d8c928c867ce2",
+   "bytes": 1531,
+   "mtime": 1797196825.705265
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p4-boundaries.log",
+   "sha256": "e3b80ec6fa7c57f13772998313b3b1d2f6a503c8cfc6b063e0213f4161f4c1c2",
+   "bytes": 3907,
+   "mtime": 1797196848.7686257
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\p4-ipc-origin.log",
+   "sha256": "46f0eab06bd8124cdfed5f86335b8b8c6184575e1d784344c338b4605fd0b6a0",
+   "bytes": 8017,
+   "mtime": 1797195812.655406
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\analysis\\parent-js-identity.md",
+   "sha256": "0d6dece477ac45f92f9d84204f977c342fde6f3db825b595697b03df9390e7ef",
+   "bytes": 5079,
+   "mtime": 1797196872.9318047
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\evidence\\prior-evidence-inventory.json",
+   "sha256": "efde31ce6b2326e02a7833307f2ef98beae074a3090b6db66047a048eb3a4b0a",
+   "bytes": 33187,
+   "mtime": 1797195072.5620027
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\reports\\PATH-B-DISPATCH-ROOT-CAUSE-REVIEW.md",
+   "sha256": "521c559cd542963063e905a7a3c19caf80c73d5b9ba0fe5a5e7cb94572705da1",
+   "bytes": 8675,
+   "mtime": 1797196914.363264
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\inventory_sha256.py",
+   "sha256": "74a10c4ab440688b4e3ad15acd473cdd7d85b440164c7d580284ea5abaeecc52",
+   "bytes": 1610,
+   "mtime": 1797194981.6255877
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_decode_js.py",
+   "sha256": "55bfbba780fae93074d44bdfb21720e6f5755f09d373bce608e9bb388301f1ed",
+   "bytes": 7452,
+   "mtime": 1797195162.6623921
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_decode_js2.py",
+   "sha256": "e6879b27447cf3b71c8797072b344ca9cfe9e6d5beba6411667ea0b6b4c1a1a7",
+   "bytes": 9163,
+   "mtime": 1797195237.3430574
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_eventloop.py",
+   "sha256": "ed983f1eaf92281d1f30a9cb7cf199e19ca21bbdb837b0605b9b06d80c447050",
+   "bytes": 7788,
+   "mtime": 1797195291.292333
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_ipc_markers.py",
+   "sha256": "0881cad6ef784fccf71a12cc7c9a655dffd8ebd9d262e5cbdb4bf5a852bda50b",
+   "bytes": 3757,
+   "mtime": 1797195348.9722223
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_ipc_raw.py",
+   "sha256": "e7715fd3fc294988204b93ce70bca544bfaaa4720ff22e75f55320140739f4be",
+   "bytes": 3909,
+   "mtime": 1797195587.5955987
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_ipc_threads.py",
+   "sha256": "4b995b6b1204fc7bb0c969e4d8b3b820fe6ce1bb53c432c7e9e55eb40b19c1a4",
+   "bytes": 3051,
+   "mtime": 1797195641.695942
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_schema.py",
+   "sha256": "f87a405212309a86aef4085c0043531da42a5cd0c81475b7d7268c66fd37216a",
+   "bytes": 2068,
+   "mtime": 1797195088.8963294
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p0_survey.py",
+   "sha256": "3f28fe4e5b59148cd34538bc42518481673da6f077a20cf094047857b93ceba9",
+   "bytes": 3133,
+   "mtime": 1797195129.999345
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p1_content_callpath.py",
+   "sha256": "7b05459107a3eb6631ea83fb4a49729dbae0e851e1adadc9e5cd8ef871d8db2f",
+   "bytes": 7378,
+   "mtime": 1797196699.601335
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p2_deep_stacks.py",
+   "sha256": "2f6fc2866c99fad78931cffb449869ee4e4232f1e1a292e1e8e71921a9d6821b",
+   "bytes": 5980,
+   "mtime": 1797196259.114291
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p2_dispatch_marker.py",
+   "sha256": "c97105939ea72a0e5865734decde69acf6b0e2cd1560059b2d34f628f98fd63a",
+   "bytes": 3842,
+   "mtime": 1797195874.4600656
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p2_module_stacks.py",
+   "sha256": "93d24bc01ac6ac1f90abed8cef727947643401aabbe48fc41aae0c8133339628",
+   "bytes": 7342,
+   "mtime": 1797196196.1169682
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p2_symbolize_windows.py",
+   "sha256": "b004d621692235f4d0478e6110f597ca9f6a08d9a86b37253c5974c0011cc8ed",
+   "bytes": 6751,
+   "mtime": 1797196082.5792272
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p2_timeline.py",
+   "sha256": "869b84d12d069f5c23589ae6d5ab1dfb49657049b3ddfa03e7fd69e24540ad8b",
+   "bytes": 10797,
+   "mtime": 1797196021.1553175
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p3_reconcile.py",
+   "sha256": "b8f9f51063c16be4f9b8d5710f4a76cce903a61169b0c5c5ff17361fa173ef36",
+   "bytes": 6978,
+   "mtime": 1797196768.153305
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p4_boundaries.py",
+   "sha256": "df8658b8bd714a4a7a00c7b3729dbca7e63a9ad629bcebaa56e2497ce7f1859b",
+   "bytes": 4235,
+   "mtime": 1797196833.9133718
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-dispatch-investigation\\scripts\\p4_ipc_origin.py",
+   "sha256": "020435fb26519ec7d0149b34c61040810d60cd9739ccafe3297e850cd3a3075c",
+   "bytes": 3941,
+   "mtime": 1797195770.9729283
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\CAPTURE-METHOD-AUDIT.md",
+   "sha256": "7041fea738797f55f2fc91f70f0834a16c2fb0ce04a9a79462f1a42e84d24053",
+   "bytes": 20128,
+   "mtime": 1797191751.3616054
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\SOURCE-RECEIVER-AND-CMAPS.md",
+   "sha256": "2e25e615c54c5f8cc8c6810a37c10d62014a9354324a99051d0f890e5b97cc58",
+   "bytes": 28989,
+   "mtime": 1797192633.7083688
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-content-caller-stacks.json",
+   "sha256": "0dd8b825b58c001f6cb20e52a84e9a3e110e3d110605e8cb2942cc34b145ab73",
+   "bytes": 18108,
+   "mtime": 1797192303.2329721
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-correlation-summary.txt",
+   "sha256": "a1c15d8c30106bdf3727adadccc65fc4a614ea929f7398ae7273bec3a7cda4ce",
+   "bytes": 13800,
+   "mtime": 1797191724.3945334
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-detailed-classification.json",
+   "sha256": "a4af51130c3e4039c944f94a6623cba0a543ba6b03d1e98145c8746c1417e59b",
+   "bytes": 174272,
+   "mtime": 1797192401.3772514
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-exact-intervals.json",
+   "sha256": "29b5b5ffc7a784abd9ac667f0edf76e88c6cee3f504735a0f6ea937c7e8a286a",
+   "bytes": 2219,
+   "mtime": 1797191670.7609434
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-font-sample-map.json",
+   "sha256": "7959f3cf8fd7875f49db8d99e10f36af8c677754f806a743dc4bb6b32a80a608",
+   "bytes": 373486,
+   "mtime": 1797192402.8420422
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-parent-correlation.json",
+   "sha256": "321000ba5cc3bd824a66ab8c02b5bf6203e3c309c869a92086992b8525251fc6",
+   "bytes": 129782,
+   "mtime": 1797191670.766937
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-parent-symbols.json",
+   "sha256": "c2cbebbd7fc585eba6e52e6d71787fca27c176e00ce1ddfe39a4cd9d43584cf6",
+   "bytes": 871552,
+   "mtime": 1797196790.0423663
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA-transaction-table.md",
+   "sha256": "ad133522d5ec8c30032c4d990d2d824f6272fa5a5564f862edb39dc934e8e225",
+   "bytes": 1894,
+   "mtime": 1797192446.7025383
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA01-topology.txt",
+   "sha256": "09e23c41f4d40261a72c5cb65faed1078a18932c762010be24d9230b18455b46",
+   "bytes": 5271,
+   "mtime": 1797190452.094504
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA02-run.log",
+   "sha256": "ad80dc30edcf4fa556e2dfaf75bce8a5f80abdf40586607f24122c22b6547044",
+   "bytes": 475,
+   "mtime": 1797191670.7699528
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA03-detail.log",
+   "sha256": "703851b5e4ab022c6c52d9b9177b8b332f113b8c73adbd8bea98a6e737d7fcd9",
+   "bytes": 5131,
+   "mtime": 1797191948.2357693
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA04-font-map.log",
+   "sha256": "5b66c778e837e5f2a80ce6bffc26abf5caf17af0b34f4107b0594c7b32d3a591",
+   "bytes": 57433,
+   "mtime": 1797192007.068013
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA05-content-caller.log",
+   "sha256": "14e728c248cd5ff42e51fcdc945cac98090b2743fb689bc13348c853b8fcfd38",
+   "bytes": 1573,
+   "mtime": 1797192303.331742
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseA05-content-symbolize.log",
+   "sha256": "2a92ddeb01aaa51576d4cd8c8563ded4d843f0cab2fe342e15a3b5e91cc86f0f",
+   "bytes": 541,
+   "mtime": 1797192383.7751696
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseD-all-intervals.json",
+   "sha256": "5b0d497809dcc67dc8146e5d371d36502992d1089913c48e3f3ca5aa0eba8f8f",
+   "bytes": 3717,
+   "mtime": 1797192190.4255598
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\analysis\\phaseD-intervals.log",
+   "sha256": "d2f4e4110cc3de3783927c79d48add2fc63cf91be190eabcb3c53a6740fead5e",
+   "bytes": 1147,
+   "mtime": 1797192190.5263183
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\local-correlation.log",
+   "sha256": "14676c275d1a0a20e1a6286c85be5ce9994ac30427130099cd820722355bda42",
+   "bytes": 902,
+   "mtime": 1797192848.6542437
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\local-matrix.log",
+   "sha256": "c46e7f2297a3683017e85a176234ccf906fb4a9b12e97add9a523c179e19fcb8",
+   "bytes": 2629,
+   "mtime": 1797192813.005223
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\local-warm-parent-correlation.json",
+   "sha256": "9890a66c1bcfe90f19808da36ede3b22a12f535674c869c72ab6e5768a9976ea",
+   "bytes": 3683,
+   "mtime": 1797192848.5832815
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\profile-local_live_1.json",
+   "sha256": "05b08bcedc0a76e127546e23e4ebc1df54790d6dfe1a6a6ddfcb8da5c547241e",
+   "bytes": 33871923,
+   "mtime": 1797192663.971005
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\profile-local_live_2.json",
+   "sha256": "95978e2dea3e13bc030090fcaadc107ce067a85bc2f24709a00fe8cc5b75d751",
+   "bytes": 38054364,
+   "mtime": 1797192752.775399
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\profile-local_live_3.json",
+   "sha256": "147bc014153501ce7793feb60bbc678075e0eea707291c3f32c5b60573f90356",
+   "bytes": 28484775,
+   "mtime": 1797192811.1330397
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\run-local_live_1.json",
+   "sha256": "88985e081e299a8e347757cfd58ef78d6142a8c5da69421876891cc610285300",
+   "bytes": 469,
+   "mtime": 1797192666.0352552
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\run-local_live_2.json",
+   "sha256": "bbfe1c9ca339594467d739d4349a4c02f51d566c9c3ae8a8f1b767d0ceeb4efc",
+   "bytes": 469,
+   "mtime": 1797192757.182209
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\captures\\warm\\run-local_live_3.json",
+   "sha256": "3e9105de4b23809cb6fceab682531923b44b7a993dc7a35e14098c8429594ed3",
+   "bytes": 470,
+   "mtime": 1797192812.8507485
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\evidence\\original-evidence-inventory.json",
+   "sha256": "2ef3052fb2843139b2590aaf5a5070903ddc82d80d7160ccfa907b4e309ecdf1",
+   "bytes": 292448,
+   "mtime": 1797190153.8286016
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\DIAGNOSTIC-PLAN.md",
+   "sha256": "c94c492249b94fe60051fc0252fb1e3e7376f4d2458a72e69d5acc59c9603860",
+   "bytes": 13614,
+   "mtime": 1797192661.9350364
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\.github\\workflows\\font-cold.yml",
+   "sha256": "8452cb14fac37947cdf9982a4d0105a7c2bdb949f75ad1c57ea01436ca26783c",
+   "bytes": 3046,
+   "mtime": 1797174418.0
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\fixtures\\live-contributors-2026-12-13.html",
+   "sha256": "c34aadb56d7c56e5bf1b59f63ec1112830b49dbfa167e5defa1e63083d7be20d",
+   "bytes": 3652513,
+   "mtime": 1797174418.0
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\fixtures\\repro.html",
+   "sha256": "05a19ec1903d570d6c7e2b68cbd529aed83e7bf885ea501e45a42a26e90a7f00",
+   "bytes": 1066093,
+   "mtime": 1797174418.0
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\repro-zip\\metrics-summary.json",
+   "sha256": "d9f7c2ea3ee716728c83bd6f7cdd8c109d79400a354ed0aaa204e9fe6fae07ca",
+   "bytes": 722,
+   "mtime": 1797191655.0394723
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\repro-zip\\profile-cold_repro_1.json",
+   "sha256": "d66ddd65f526be565678038c5f79fb30f5e9d5c7b0e984845f6d41853602b4b3",
+   "bytes": 19696325,
+   "mtime": 1797191655.2006838
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\repro-zip\\profile-cold_repro_2.json",
+   "sha256": "ffad178ba10f9db0d1e637a2b7879ad554aad14fb1dbdaf77c3ff42f942b0926",
+   "bytes": 11820813,
+   "mtime": 1797191655.4299886
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\repro-zip\\profile-cold_repro_3.json",
+   "sha256": "9cc84251d23c1665b1946b157aa9617e7de1ec9d56a4c2a45f1b6d821e5a6ea8",
+   "bytes": 13820627,
+   "mtime": 1797191655.7786195
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\repro-zip\\run-cold_repro_1.json",
+   "sha256": "66e04b6bb37bac09e959bb08ee553d2e3d344b6ceaccf892fa8783668442c030",
+   "bytes": 446,
+   "mtime": 1797191655.780625
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\repro-zip\\run-cold_repro_2.json",
+   "sha256": "bfdb38739a47b516d960def5994d8869e47d5d82e2eef4e65d71b8621405c360",
+   "bytes": 446,
+   "mtime": 1797191656.1554778
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\repro-zip\\run-cold_repro_3.json",
+   "sha256": "8036af610967ca26d06aff4a108db07aeb3a560fd7bebad5f7cfa3c20e8d4bc8",
+   "bytes": 445,
+   "mtime": 1797191656.373018
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\scripts\\extract_font_metrics.py",
+   "sha256": "484cd2148270c1d1f9d0d2e4fbbdaee526e4cb8da8db980cf48095b66e2b4488",
+   "bytes": 2850,
+   "mtime": 1797174418.0
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\instrumentation\\gha-repro-extract\\scripts\\run_cold.py",
+   "sha256": "5909ca40fa88c046fd629369a6c8e93389c8b325012bcd6badbaf7fba7be3f28",
+   "bytes": 2397,
+   "mtime": 1797174418.0
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\reports\\PATH-B-COLD-FONT-INITIALIZATION-ROOT-CAUSE.md",
+   "sha256": "157e16adf9126aab8fd0ac6f79cc27ee724e5fa208691439fa75d80a247df7b0",
+   "bytes": 22144,
+   "mtime": 1797192945.8444161
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\__pycache__\\phaseD_intervals.cpython-312.pyc",
+   "sha256": "4b371d4d2702ffe36c4f3a8744584984904a94a0dc50bde66435e6540b2448f7",
+   "bytes": 4472,
+   "mtime": 1797192825.7654154
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\inventory_sha256.py",
+   "sha256": "4bbe7ef5af449832d40250d77b3ac468ea504c3050ae027d137909cd4409250d",
+   "bytes": 2322,
+   "mtime": 1797189925.5323868
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseA01_topology.py",
+   "sha256": "93d9ec664cab553c4f7248f53fbbf2b6a888e1f0a0274df856cde2d1bc65a689",
+   "bytes": 2909,
+   "mtime": 1797190380.6848931
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseA02_correlate.py",
+   "sha256": "a05df0361de8a7b4c5941bd332343990488da1117fd0fe6a9fd3a55d4cf1b79b",
+   "bytes": 10880,
+   "mtime": 1797191573.6606877
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseA03_detail.py",
+   "sha256": "703a1af866d25588579f121c2f344152e2805d13414630c802d69cdae4228bb3",
+   "bytes": 4827,
+   "mtime": 1797191907.8167026
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseA04_font_map.py",
+   "sha256": "0aa61faf532a825212a95d681d2856faced29efe679d2c433cccc32225358ebf",
+   "bytes": 4140,
+   "mtime": 1797191994.1788385
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseA05_content_caller.py",
+   "sha256": "2efb1eaeb985245b0a3787ae26b916f991e94435af70917c2145222003948fe4",
+   "bytes": 3975,
+   "mtime": 1797192280.4385624
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseA_table.py",
+   "sha256": "a275615e8afd70672ea1c4ded0c43df20f1621027bf172c29f68e21bd86d8a3f",
+   "bytes": 2901,
+   "mtime": 1797192435.8088086
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseD-local-correlate.py",
+   "sha256": "8aa2a828cbf555125c1df6e3435822e2ce96514558846c179d85b0474ffdcc49",
+   "bytes": 3941,
+   "mtime": 1797192834.4119694
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\phaseD_intervals.py",
+   "sha256": "86a852f0d619d30bb041865f49b1095439a495b29987d6ef513784db88805e34",
+   "bytes": 2705,
+   "mtime": 1797192151.8497305
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\run_cold_gha_copy.py",
+   "sha256": "5909ca40fa88c046fd629369a6c8e93389c8b325012bcd6badbaf7fba7be3f28",
+   "bytes": 2397,
+   "mtime": 1797192566.582566
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\scripts\\verify_original_hashes.py",
+   "sha256": "823e50a0e62616e7a9f6b0a33c477519dc4c925a2263694e5f2259501673ac49",
+   "bytes": 940,
+   "mtime": 1797192872.016195
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\dom\\ipc\\ContentChild.cpp",
+   "sha256": "945a1dd0ac9e27f80e0f5dc601cf31a0ba46fd43633e65f4e3a0fd3dd81821fd",
+   "bytes": 183934,
+   "mtime": 1797190769.6383066
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\dom\\ipc\\ContentChild.h",
+   "sha256": "039b9261824d23abffee4fa3c841f190acbbe859f1bb9ebf717ea5539861c9fc",
+   "bytes": 38562,
+   "mtime": 1797190777.043206
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\dom\\ipc\\ContentParent.cpp",
+   "sha256": "6198a5b0f3604559e27c0c258edad5cb286480ee9081cc137efe5a517ceb9813",
+   "bytes": 292196,
+   "mtime": 1797190564.1262631
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\dom\\ipc\\ContentParent.h",
+   "sha256": "baf462687e12cf5e160c0aa8dcd3ac3895407f997dfb6432b9ec43d523a92f23",
+   "bytes": 71372,
+   "mtime": 1797190572.3959863
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\dom\\ipc\\ContentProcess.cpp",
+   "sha256": "9265033548829163025cacf1ccd33e3e459b4928103ee7d9ac1b4b335f28a099",
+   "bytes": 6515,
+   "mtime": 1797190763.0521913
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\dom\\ipc\\PContent.ipdl",
+   "sha256": "b4e634646f21a62f4d31fff47fc815b2ee82acdfd69544a1fac2fd881e37359f",
+   "bytes": 87055,
+   "mtime": 1797190673.6028392
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\PrintTargetRecording.h",
+   "sha256": "e5a3b9c27ef1514d2b072829b662b9ca73e232026105abbd42ba7371e8afa32e",
+   "bytes": 1151,
+   "mtime": 1797191338.4807162
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\SharedFontList-impl.h",
+   "sha256": "c4359e82b6e15550c3c4d72b51e0311a5e77bcd46ecbf14398921c74dab085d1",
+   "bytes": 15409,
+   "mtime": 1797191484.604738
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\SharedFontList.cpp",
+   "sha256": "58a13fc4f4a2472c295ccff8843f9b230fec2db92fea664f9b1c9cdfdc51158f",
+   "bytes": 51051,
+   "mtime": 1797190601.0269327
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\SharedFontList.h",
+   "sha256": "d84c998bb52240571b4051b1a671dbf143b04e9ea35114bec5106c9160b3989b",
+   "bytes": 14889,
+   "mtime": 1797190609.2133298
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxDWriteFontList.cpp",
+   "sha256": "0997d445635d2f22a38eea86e29dd28abafdf739b942cd738f4ea04bc769e78c",
+   "bytes": 96457,
+   "mtime": 1797190617.367205
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxDWriteFontList.h",
+   "sha256": "4a0fc9218b58f4b65d7e461536441948acc1da5355d41901e7df895d46538eb7",
+   "bytes": 17226,
+   "mtime": 1797190809.3609073
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxDWriteFonts.cpp",
+   "sha256": "f7d333ecea33fea0f8ba89a62f922ec7784e9686b95cb4fcd86f9da3c66d8cb4",
+   "bytes": 27145,
+   "mtime": 1797190625.3785026
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxDWriteFonts.h",
+   "sha256": "d4cae436c885ea36029b02e2651cb8951c49130d85b0de2ad609101798e63f93",
+   "bytes": 4053,
+   "mtime": 1797190817.1267588
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxFcPlatformFontList.cpp",
+   "sha256": "5a03ddaf98e6e32a38ec0efa47f6ac1cb955e465575fdcca2a490054bb00363b",
+   "bytes": 112747,
+   "mtime": 1797190842.597409
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxFont.cpp",
+   "sha256": "8e7a8009e794f3729853c07257ce84020e5c5ebccd01c0c8e75c62ecb469b0b7",
+   "bytes": 201159,
+   "mtime": 1797190634.0624342
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxFont.h",
+   "sha256": "30d5810710ec3aaa6ca7b33f3de044020bd6aebf5e2378dcaede6fa87a1ba7dc",
+   "bytes": 104953,
+   "mtime": 1797190793.781505
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxFontEntry.cpp",
+   "sha256": "c16121b9cd67d159c4883f8a45f95c3398499086f005ff7eec725671ccd3915e",
+   "bytes": 79297,
+   "mtime": 1797190639.5542028
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxFontEntry.h",
+   "sha256": "be63bdd6bd3ebcb11f5d1599bd4659ff60ccb18b9184c4a00c8c48ba7c761bec",
+   "bytes": 52070,
+   "mtime": 1797190791.5964878
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxFontUtils.cpp",
+   "sha256": "ad2c4e5acb9f3b0fe6ae1b83e9f5fae2f1f93bee1e8855e22d342884e1911eb5",
+   "bytes": 78958,
+   "mtime": 1797191330.6851852
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxFontUtils.h",
+   "sha256": "75ee93d93068155b3e818a61f13e959a9733aee4d9a0d738b5ba666de2e03602",
+   "bytes": 28053,
+   "mtime": 1797191321.2967436
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxPlatform.cpp",
+   "sha256": "5a3b8261e2ee1d084d84902e866d3e94cb67ed2ba38efe40e667ba497370ffdd",
+   "bytes": 151592,
+   "mtime": 1797190853.6398141
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxPlatform.h",
+   "sha256": "d9ddf35daf7123adfef9415e8472b94ff9d036d6d460773f267e4c74490dc542",
+   "bytes": 35130,
+   "mtime": 1797190859.136069
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxPlatformFontList.cpp",
+   "sha256": "3c719c866fbe08637aee4a8f2a057b2cc84e01dabcc953ffbbc5964e5c7b6697",
+   "bytes": 121128,
+   "mtime": 1797190586.530138
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxPlatformFontList.h",
+   "sha256": "86dc0a8e4dc52b3739136bc588e23a66d8df3d830507eb076bc8550aed5108b9",
+   "bytes": 45622,
+   "mtime": 1797190592.4053738
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxSparseBitSet.h",
+   "sha256": "9d91110570d76164a9313570645a28645da59e2abfa6d060ac5f8621806f62e0",
+   "bytes": 15770,
+   "mtime": 1797191369.6449819
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\gfx\\thebes\\gfxTextRun.cpp",
+   "sha256": "69db6be76e05136d0a55afe4d7063112b3b44d5334aa8b44bffc11b519a37947",
+   "bytes": 163554,
+   "mtime": 1797190647.526975
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\chromium\\src\\base\\message_loop.cc",
+   "sha256": "2319e826a19a619ccdfc6d51e21d2d68fdd53e4206ade68e27c3ba00828880e8",
+   "bytes": 23300,
+   "mtime": 1797191222.4134095
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\chromium\\src\\base\\message_loop.h",
+   "sha256": "7c927addc37f39c29e9e42f91475728d03cbebcdd017f1c19bd80e0282dc2edc",
+   "bytes": 21684,
+   "mtime": 1797191737.6909974
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\glue\\IPCMessageUtils.h",
+   "sha256": "0b7ce4e9281d48a048334400b6600fd26a57571099113930195e797ceb1f00e5",
+   "bytes": 9790,
+   "mtime": 1797191727.2369776
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\glue\\MessageChannel.cpp",
+   "sha256": "ba6ab0ff1eac8128942bf47507a0c40985aa211c8481fd7542b908a95bc5464a",
+   "bytes": 85020,
+   "mtime": 1797191211.6028752
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\glue\\MessageChannel.h",
+   "sha256": "3b8bb1e4a0d057e17654fc4b71caca50be69175bd8bcaf888a42aba225cba5f4",
+   "bytes": 31538,
+   "mtime": 1797196549.5871987
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\glue\\MessageLink.h",
+   "sha256": "b248dfe9df38641bd8c6a15393556d85f9bea38319863395c9e8ca93c62a0545",
+   "bytes": 2649,
+   "mtime": 1797191664.5577755
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\glue\\MessagePump.cpp",
+   "sha256": "721eab7f63fd4bd4a35f9f3960dc90cb40daff46c5d0138935915ce91c9a3730",
+   "bytes": 9818,
+   "mtime": 1797191216.8705456
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\glue\\MessagePump.h",
+   "sha256": "5bac4ef98903757905488a12249089c058b636aff18e0423237c946f8c42fcb7",
+   "bytes": 5661,
+   "mtime": 1797191732.6519632
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl.py",
+   "sha256": "2dd08ac62f8b60bdd163915039814d62b902eabe6143f47a5831088f87770e3a",
+   "bytes": 13147,
+   "mtime": 1797191766.59297
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\__init__.py",
+   "sha256": "525c0c8d533c20534fc116f75646e20283a7f30b1cc7400b9d7afd4b62d90106",
+   "bytes": 2677,
+   "mtime": 1797191829.0759132
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\ast.py",
+   "sha256": "af3bb4053902149013f5d48ff6fd0f5c5265d88832fad44a31333f3f7bc658e5",
+   "bytes": 12524,
+   "mtime": 1797191774.2492943
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\builtin.py",
+   "sha256": "209f8fd82cd058b403e0f79b091287e0dbf983108baa1e9990d2f2e303d68d6b",
+   "bytes": 2030,
+   "mtime": 1797191836.9239037
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\cgen.py",
+   "sha256": "d887b6765a2bd04d318add1376428c81987228d462742f0b2df13f17b2ff1cd5",
+   "bytes": 3254,
+   "mtime": 1797191845.1583688
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\checker.py",
+   "sha256": "b56faac6a03799cd694aadaf510134e68a5c49f601518bac2989ded296ae13c2",
+   "bytes": 2629,
+   "mtime": 1797191850.7589743
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\exporter.py",
+   "sha256": "fa2cc60e48fd8753a5f7f47b7288a067eeb04a20df7b24357baa987bc4bf2693",
+   "bytes": 1835,
+   "mtime": 1797191855.9589546
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\lower.py",
+   "sha256": "6e7ac372925e44ec267c8c09f0337b1ae61b142b3cebac08135dc35e620a10af",
+   "bytes": 178933,
+   "mtime": 1797191861.4663723
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\parser.py",
+   "sha256": "d9b0e965562f57fabfa75a8590cb01bf3f735675c968b9259ed622c4e37afd1f",
+   "bytes": 15211,
+   "mtime": 1797191782.4668417
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\type.py",
+   "sha256": "a2ec2fdaa047c4d9bc7c61c8c43b0756da6a820c764b45e9d9d8e4de358718c3",
+   "bytes": 52198,
+   "mtime": 1797191866.7851906
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\ipc\\ipdl\\ipdl\\util.py",
+   "sha256": "93e10e773cf19ba1e9642aaf8fb5e41f2c022bf9717fe4f890de09c464448e0c",
+   "bytes": 397,
+   "mtime": 1797191871.9973905
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\mfbt\\Atomics.h",
+   "sha256": "1098f2e8de3b5a0cebace7e7882973e2334281366e955c0b3e2b16b47df87bce",
+   "bytes": 21450,
+   "mtime": 1797192408.990588
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\modules\\libpref\\init\\StaticPrefList.yaml",
+   "sha256": "81f0367fc8f0259c58b3cd020a8dc886f6076b655d48ada5eee5250c780fa76e",
+   "bytes": 667754,
+   "mtime": 1797190664.467725
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\tools\\profiler\\public\\ProfilerLabels.h",
+   "sha256": "e893692e1a979bb4b44e4fd0f10a124c19136725519653f58e8a6b250ee24aa9",
+   "bytes": 15361,
+   "mtime": 1797192076.5201283
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\tools\\profiler\\public\\ProfilerMarkerTypes.h",
+   "sha256": "da6e170c2312812791f4e50bdc42b4a45b1f7219265ac24c11ad6b6885b26fb2",
+   "bytes": 1758,
+   "mtime": 1797192068.1516716
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\xpcom\\base\\Logging.h",
+   "sha256": "077b74a7dc21ae2099479161d1b3549d08c9e9ed5445396aa74c459d17c68c0d",
+   "bytes": 12860,
+   "mtime": 1797192463.6307964
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\xpcom\\threads\\nsThread.h",
+   "sha256": "10c43d1f0d46736a51a02b231dab09ad08c458c5c5567195d6f72cd0bd0d74b1",
+   "bytes": 13612,
+   "mtime": 1797192374.2791066
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-path-b-investigation\\source\\xpcom\\threads\\nsThreadUtils.h",
+   "sha256": "7de675304b3675ce70ec18dc83825a3220d02269e25ea392e1cb7660ac97bff2",
+   "bytes": 65241,
+   "mtime": 1797192365.6733649
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\metrics-summary.json",
+   "sha256": "df54d9c16c18b8f944e72cf90d1ae71019a86944e987c852e96818b3b75f9a03",
+   "bytes": 756,
+   "mtime": 1797174683.861535
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\profile-cold_live_1.json",
+   "sha256": "144ba5110418696dfcba63b614d9f7053725dfce6fba50a10e275b5961daadb3",
+   "bytes": 21134851,
+   "mtime": 1797174684.0341733
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\profile-cold_live_2.json",
+   "sha256": "c50338ea49c91c9c4bb9810be89470143fe7f358caeb6ffc583f778c8fc0a9e2",
+   "bytes": 23203597,
+   "mtime": 1797174683.909073
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\profile-cold_live_3.json",
+   "sha256": "7e0ee47cedd96de07b0ad4b58a560c35329fecec177b94d79602fba386bb4f24",
+   "bytes": 23249194,
+   "mtime": 1797174684.830133
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\run-cold_live_1.json",
+   "sha256": "ea988774a66be7e5027a14825b5da2d1ce6f6e2a996959e8c418298c36bbdc98",
+   "bytes": 468,
+   "mtime": 1797174685.183299
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\run-cold_live_2.json",
+   "sha256": "9dc2cf01c70f076237ba888212c091f6b1551b14df7ccf3b84ee6e41a8048e37",
+   "bytes": 468,
+   "mtime": 1797174685.4830508
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\run-cold_live_3.json",
+   "sha256": "3baa4a45ce13bf2daf8710e7a332c135afe2fceab8b7f83f512f3631000b29eb",
+   "bytes": 468,
+   "mtime": 1797174685.575707
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-repro\\metrics-summary.json",
+   "sha256": "d9f7c2ea3ee716728c83bd6f7cdd8c109d79400a354ed0aaa204e9fe6fae07ca",
+   "bytes": 722,
+   "mtime": 1797175620.4528632
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-repro\\profile-cold_repro_1.json",
+   "sha256": "d66ddd65f526be565678038c5f79fb30f5e9d5c7b0e984845f6d41853602b4b3",
+   "bytes": 19696325,
+   "mtime": 1797175620.5959475
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-repro\\profile-cold_repro_2.json",
+   "sha256": "ffad178ba10f9db0d1e637a2b7879ad554aad14fb1dbdaf77c3ff42f942b0926",
+   "bytes": 11820813,
+   "mtime": 1797175620.8135438
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-repro\\profile-cold_repro_3.json",
+   "sha256": "9cc84251d23c1665b1946b157aa9617e7de1ec9d56a4c2a45f1b6d821e5a6ea8",
+   "bytes": 13820627,
+   "mtime": 1797175620.9160395
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-repro\\run-cold_repro_1.json",
+   "sha256": "66e04b6bb37bac09e959bb08ee553d2e3d344b6ceaccf892fa8783668442c030",
+   "bytes": 446,
+   "mtime": 1797175620.9160395
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-repro\\run-cold_repro_2.json",
+   "sha256": "bfdb38739a47b516d960def5994d8869e47d5d82e2eef4e65d71b8621405c360",
+   "bytes": 446,
+   "mtime": 1797175621.0471854
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-repro\\run-cold_repro_3.json",
+   "sha256": "8036af610967ca26d06aff4a108db07aeb3a560fd7bebad5f7cfa3c20e8d4bc8",
+   "bytes": 445,
+   "mtime": 1797175621.098202
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\live-init-chains.json",
+   "sha256": "ec449b29961096974e80c7e9b3c428c03f864267c1c916b22ad4d4b6366a17ac",
+   "bytes": 7323,
+   "mtime": 1797179524.5724394
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\live-symbolized.json",
+   "sha256": "fd325adba4014c5a7d1c20f56ef987e96cc5a9ab3afc0ed7a19a88f8d4ef192c",
+   "bytes": 8052,
+   "mtime": 1797175303.7555332
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\repro-symbolized.json",
+   "sha256": "f3d829ebc884cf2ebf5d353340a641a198f4f25951fe066d0042938634c9198b",
+   "bytes": 4768,
+   "mtime": 1797175806.789706
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\repro.zip",
+   "sha256": "2f3b5f8c088594ec4f162ce19df26b760f3dfae756a01b9de2ba760942b52539",
+   "bytes": 4606733,
+   "mtime": 1797175619.9726725
+  },
+  {
+   "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\profile-runr1.json",
+   "sha256": "c0f5113ab2448d075f8bb1f09c9af59811df95484b489e1c40a7d8ee607aaed4",
+   "bytes": 336793684,
+   "mtime": 1797046976.631891
+  }
+ ]
+}
