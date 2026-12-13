@@ -1,0 +1,385 @@
+{
+ "tx1_dispatch": {
+  "start": 1245.1907,
+  "end": 1251.5652,
+  "samples": 4,
+  "cpu_ms": 5.8185,
+  "leaf": [
+   [
+    "0x7ff8952fd199",
+    1
+   ],
+   [
+    "0x7ff898042354",
+    1
+   ],
+   [
+    "js::LifoAlloc::release(js::LifoAlloc::Mark) <- std::exchange(js::detail::BumpChunk*&, js::detail::BumpChunk*&)",
+    1
+   ],
+   [
+    "XPCConvert::JSData2Native(JSContext*, void*, JS::Handle<JS::Value>, nsXPTType const&, nsID const*, unsigned in",
+    1
+   ]
+  ],
+  "font_leaf": [],
+  "top_stacks": [
+   [
+    "0x7ff8952fd199 <- nsPrefBranch::GetChildList(char const*, nsTArray<nsTString<char> >&) <- mozilla::HashBytes(unsigned char const*, unsigned long long, unsigned int) <- mozilla::HashBytes(void const*, unsigned long long, unsigned int) <- mozilla::HashString(char const*, unsigned long long) <- PrefHasher::hash(char const* const) <- mozilla::FallibleHashMethods<PrefHasher>::maybeGetHash(char const* c",
+    1
+   ],
+   [
+    "0x7ff898042354 <- 0x7ff89558203a <- IPC::ChannelWin::Send(std::unique_ptr<IPC::Message,std::default_delete<IPC::Message> >) <- mozilla::PopSuspendLateWriteChecks() <- IPC::ChannelWin::ProcessOutgoingMessages(base::MessagePumpForIO::IOContext*, unsigned long, bool) <- mozilla::ipc::NodeController::ForwardEvent(mojo::core::ports::NodeName const&, std::unique_ptr<mojo::core::ports::Event,std::default",
+    1
+   ],
+   [
+    "js::LifoAlloc::release(js::LifoAlloc::Mark) <- std::exchange(js::detail::BumpChunk*&, js::detail::BumpChunk*&) <- std::unique_ptr<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >::reset(js::detail::BumpChunk*) <- std::unique_ptr<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >::operator=(std::unique_ptr<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >&&",
+    1
+   ],
+   [
+    "XPCConvert::JSData2Native(JSContext*, void*, JS::Handle<JS::Value>, nsXPTType const&, nsID const*, unsigned int, nsresult*) <- mozilla::StringBuffer::ConstructInPlace(void*, unsigned long long) <- mozilla::StringBuffer::Alloc(unsigned long long, mozilla::Maybe<unsigned long long>) <- nsTSubstring<char>::StartBulkWriteImpl(unsigned long long, unsigned long long, bool, unsigned long long, unsigned l",
+    1
+   ]
+  ]
+ },
+ "tx3_dispatch": {
+  "start": 1560.3652,
+  "end": 1757.4905,
+  "samples": 196,
+  "cpu_ms": 15.309,
+  "leaf": [
+   [
+    "0x7ff8952fdc03",
+    81
+   ],
+   [
+    "0x7ff890844971",
+    25
+   ],
+   [
+    "0x7ff8907c3e3e",
+    18
+   ],
+   [
+    "0x7ff890817513",
+    16
+   ],
+   [
+    "0x7ff89088fcfb",
+    13
+   ],
+   [
+    "0x7ff890819182",
+    7
+   ],
+   [
+    "0x7ff89081768c",
+    7
+   ],
+   [
+    "0x7ff8907c2789",
+    7
+   ],
+   [
+    "0x7ff88909bbc7",
+    6
+   ],
+   [
+    "0x7ff89083ee52",
+    4
+   ],
+   [
+    "0x7ff898042cf4",
+    3
+   ],
+   [
+    "0x7ff89083ede2",
+    3
+   ],
+   [
+    "0x7ff88909b6ab",
+    2
+   ],
+   [
+    "0x7ff8907d9b94",
+    1
+   ],
+   [
+    "0x7ff898045e24",
+    1
+   ]
+  ],
+  "font_leaf": [
+   [
+    "0x7ff8952fdc03",
+    81
+   ],
+   [
+    "0x7ff890844971",
+    25
+   ],
+   [
+    "0x7ff8907c3e3e",
+    18
+   ],
+   [
+    "0x7ff890817513",
+    16
+   ],
+   [
+    "0x7ff89088fcfb",
+    13
+   ],
+   [
+    "0x7ff890819182",
+    7
+   ],
+   [
+    "0x7ff89081768c",
+    7
+   ],
+   [
+    "0x7ff8907c2789",
+    7
+   ],
+   [
+    "0x7ff88909bbc7",
+    6
+   ],
+   [
+    "0x7ff89083ee52",
+    4
+   ],
+   [
+    "0x7ff898042cf4",
+    3
+   ],
+   [
+    "0x7ff89083ede2",
+    3
+   ],
+   [
+    "0x7ff88909b6ab",
+    2
+   ],
+   [
+    "0x7ff8907d9b94",
+    1
+   ],
+   [
+    "0x7ff898045e24",
+    1
+   ]
+  ],
+  "top_stacks": [
+   [
+    "0x7ff8952fdc03 <- 0x7ff8907f6144 <- 0x7ff8907f5ee1 <- 0x7ff890817ad9 <- 0x7ff8908178b3 <- 0x7ff8908174da",
+    63
+   ],
+   [
+    "0x7ff890844971 <- 0x7ff8908429c1 <- 0x7ff89084221e <- 0x7ff8907c1a8f <- 0x7ff8907c1088 <- 0x7ff8907c44bb",
+    25
+   ],
+   [
+    "0x7ff8907c3e3e <- 0x7ff8907c4124 <- 0x7ff8907c4803 <- 0x7ff8907c2fc7 <- 0x7ff8907c2ef8 <- 0x7ff8907fd581",
+    18
+   ],
+   [
+    "0x7ff8952fdc03 <- 0x7ff8907f6144 <- 0x7ff8907f5ee1 <- 0x7ff8907f5db8 <- 0x7ff8908a484e <- gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&)",
+    18
+   ],
+   [
+    "0x7ff890817513 <- 0x7ff8907c6d62 <- 0x7ff8907c6be4 <- 0x7ff8907c65f7 <- 0x7ff8907c2ec0 <- 0x7ff8907fd581",
+    16
+   ],
+   [
+    "0x7ff89088fcfb <- 0x7ff89088fcbd <- 0x7ff8907c1164 <- 0x7ff8907c1048 <- 0x7ff8907c44bb <- 0x7ff8907c2fc7",
+    13
+   ],
+   [
+    "0x7ff890819182 <- 0x7ff890817c95 <- 0x7ff8908178b3 <- 0x7ff8908174da <- 0x7ff8907c6d62 <- 0x7ff8907c6be4",
+    7
+   ],
+   [
+    "0x7ff89081768c <- 0x7ff8907c6d62 <- 0x7ff8907c6be4 <- 0x7ff8907c65f7 <- 0x7ff8907c2ec0 <- 0x7ff8907fd581",
+    7
+   ]
+  ]
+ },
+ "tx4_dispatch": {
+  "start": 1808.7946,
+  "end": 1872.8233,
+  "samples": 64,
+  "cpu_ms": 7.3100999999999985,
+  "leaf": [
+   [
+    "0x7ff8952fdc03",
+    23
+   ],
+   [
+    "0x7ff8907c2789",
+    13
+   ],
+   [
+    "0x7ff88909b6ab",
+    7
+   ],
+   [
+    "0x7ff8907cfb25",
+    7
+   ],
+   [
+    "0x7ff8907c3e3e",
+    7
+   ],
+   [
+    "0x7ff8908428aa",
+    3
+   ],
+   [
+    "0x7ff8907cce69",
+    1
+   ],
+   [
+    "0x7ff8907cf4d4",
+    1
+   ],
+   [
+    "0x7ff895c312c4",
+    1
+   ],
+   [
+    "0x7ff898045ea4",
+    1
+   ]
+  ],
+  "font_leaf": [
+   [
+    "0x7ff8952fdc03",
+    23
+   ],
+   [
+    "0x7ff8907c2789",
+    13
+   ],
+   [
+    "0x7ff8907cfb25",
+    7
+   ],
+   [
+    "0x7ff8907c3e3e",
+    7
+   ],
+   [
+    "0x7ff88909b6ab",
+    6
+   ],
+   [
+    "0x7ff8908428aa",
+    3
+   ],
+   [
+    "0x7ff8907cce69",
+    1
+   ],
+   [
+    "0x7ff8907cf4d4",
+    1
+   ]
+  ],
+  "top_stacks": [
+   [
+    "0x7ff8952fdc03 <- 0x7ff8907f6144 <- 0x7ff8907f5ee1 <- 0x7ff890817ad9 <- 0x7ff8908178b3 <- 0x7ff8908174da",
+    19
+   ],
+   [
+    "0x7ff8907c2789 <- 0x7ff8907c1058 <- 0x7ff8907c44bb <- 0x7ff8907c2fc7 <- 0x7ff8907c2ef8 <- 0x7ff8907fd581",
+    13
+   ],
+   [
+    "0x7ff8907cfb25 <- 0x7ff8907cf8e6 <- 0x7ff8907c1040 <- 0x7ff8907c44bb <- 0x7ff8907c2fc7 <- 0x7ff8907c2ef8",
+    7
+   ],
+   [
+    "0x7ff8907c3e3e <- 0x7ff8907c4124 <- 0x7ff8907c4803 <- 0x7ff8907c2fc7 <- 0x7ff8907c2ef8 <- 0x7ff8907fd581",
+    7
+   ],
+   [
+    "0x7ff88909b6ab <- gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&) <- gfxFontEntry::GetFontTableInternal(unsigned int) <- gfxDWriteFontEntry::ReadCMAP(FontInfoData*) <- gfxDWriteFontEntry::ReadCMAP <- gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool) <- std::_Atomic_integral<unsigned long long,8>::fetch_add(const unsigned long long, const std::memory_",
+    6
+   ],
+   [
+    "0x7ff8952fdc03 <- 0x7ff8907f6144 <- 0x7ff8907f5ee1 <- 0x7ff8907f5db8 <- 0x7ff8908a484e <- gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&)",
+    4
+   ],
+   [
+    "0x7ff8908428aa <- 0x7ff89084221e <- 0x7ff8907c1a26 <- 0x7ff8907c1088 <- 0x7ff8907c44bb <- 0x7ff8907c2fc7",
+    3
+   ],
+   [
+    "0x7ff8907cce69 <- 0x7ff8907cce03 <- GetNameAsUtf8(nsTSubstring<char>&, IDWriteLocalizedStrings*, unsigned int) <- GetEnglishOrFirstName(nsTSubstring<char>&, IDWriteLocalizedStrings*) <- gfxDWriteFontList::CreateFontEntry(mozilla::fontlist::Face*, mozilla::fontlist::Family const*) <- gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool) <- already_AddRefed<gfxFontEntry>::take() <-",
+    1
+   ]
+  ]
+ },
+ "tx6_handler": {
+  "start": 1873.5709,
+  "end": 1898.2626,
+  "samples": 24,
+  "cpu_ms": 2.6058000000000003,
+  "leaf": [
+   [
+    "0x7ff8952fdc03",
+    12
+   ],
+   [
+    "0x7ff8907cfb25",
+    7
+   ],
+   [
+    "0x7ff89088fcfb",
+    4
+   ],
+   [
+    "0x7ff898042cf4",
+    1
+   ]
+  ],
+  "font_leaf": [
+   [
+    "0x7ff8952fdc03",
+    12
+   ],
+   [
+    "0x7ff8907cfb25",
+    7
+   ],
+   [
+    "0x7ff89088fcfb",
+    4
+   ],
+   [
+    "0x7ff898042cf4",
+    1
+   ]
+  ],
+  "top_stacks": [
+   [
+    "0x7ff8952fdc03 <- 0x7ff8907f6144 <- 0x7ff8907f5ee1 <- 0x7ff890817ad9 <- 0x7ff8908178b3 <- 0x7ff8908174da",
+    12
+   ],
+   [
+    "0x7ff8907cfb25 <- 0x7ff8907cf8e6 <- 0x7ff8907c1040 <- 0x7ff8907c44bb <- 0x7ff8907c2fc7 <- 0x7ff8907c2ef8",
+    7
+   ],
+   [
+    "0x7ff89088fcfb <- 0x7ff89088fcbd <- 0x7ff8907c1164 <- 0x7ff8907c1048 <- 0x7ff8907c44bb <- 0x7ff8907c2fc7",
+    4
+   ],
+   [
+    "0x7ff898042cf4 <- 0x7ff895507397 <- 0x7ff895508c87 <- 0x7ff890808e93 <- 0x7ff890808dba <- 0x7ff8908077f9",
+    1
+   ]
+  ]
+ }
+}

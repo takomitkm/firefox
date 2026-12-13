@@ -1,0 +1,94 @@
+=== top-level pages ===
+  {'tabID': 1, 'innerWindowID': 2, 'url': 'chrome://gfxsanity/content/sanityparent.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}
+  {'tabID': 2, 'innerWindowID': 4, 'url': 'chrome://global/content/win.xhtml', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}
+  {'tabID': 3, 'innerWindowID': 6, 'url': 'chrome://extensions/content/dummy.xhtml', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}
+
+=== processes pages ===
+ proc0: [{'tabID': 4, 'innerWindowID': 8, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}]
+ proc1: [{'tabID': 5, 'innerWindowID': 10, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 5, 'innerWindowID': 6442450945, 'url': 'resource://gfxsanity/sanitytest.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}]
+ proc2: [{'tabID': 6, 'innerWindowID': 12, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 7, 'innerWindowID': 14, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 8, 'innerWindowID': 16, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 9, 'innerWindowID': 18, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 10, 'innerWindowID': 20, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 11, 'innerWindowID': 22, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 11, 'innerWindowID': 8589934598, 'url': 'moz-extension://9a310967-e580-48bf-b3e8-4eafebbc122d/_generated_background_page.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 10, 'innerWindowID': 8589934597, 'url': 'moz-extension://029e4be5-6661-4ae4-8278-e68eff5a6797/_generated_background_page.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 6, 'innerWindowID': 8589934593, 'url': 'moz-extension://b9b26e6d-6e75-4c50-ada0-2fb2f615e177/_generated_background_page.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 9, 'innerWindowID': 8589934596, 'url': 'moz-extension://10881eca-2221-4f7f-98c8-196c2e5784e3/_generated_background_page.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 8, 'innerWindowID': 8589934595, 'url': 'moz-extension://12cb726a-37c5-457f-a4ec-2aae6f256fa7/_generated_background_page.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 7, 'innerWindowID': 8589934594, 'url': 'moz-extension://e6181a8c-19b8-4849-9dd2-167e7ce61401/_generated_background_page.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}]
+ proc3: []
+ proc4: []
+ proc5: []
+ proc6: [{'tabID': 4, 'innerWindowID': 24, 'url': 'about:blank', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}, {'tabID': 4, 'innerWindowID': 10737418241, 'url': 'http://127.0.0.1:9189/live-contributors-2026-12-13.html', 'embedderInnerWindowID': 0, 'isPrivateBrowsing': False}]
+
+=== sources ===
+type: dict len: 2
+   schema -> {"id": 0, "filename": 1, "startLine": 2, "startColumn": 3, "sourceMapURL": 4}
+   data -> []
+
+=== per-thread JS frame survey ===
+ top0       name='GeckoMain'    pid=8580 frames=7330 js_frames=404 relevantForJS=194 innerWindowIDs=[2, 4, 6] funcTable=False resourceTable=False
+ top1       name='Renderer'     pid=8580 frames=115 js_frames=0 relevantForJS=0 innerWindowIDs=[] funcTable=False resourceTable=False
+ top2       name='WinCompositor' pid=8580 frames=18 js_frames=0 relevantForJS=0 innerWindowIDs=[] funcTable=False resourceTable=False
+ top3       name='Compositor'   pid=8580 frames=74 js_frames=0 relevantForJS=0 innerWindowIDs=[] funcTable=False resourceTable=False
+ top4       name='DOM Worker'   pid=8580 frames=443 js_frames=84 relevantForJS=10 innerWindowIDs=[18446744073709552000] funcTable=False resourceTable=False
+ proc0/t0   name='GeckoMain'    pid=9092 frames=692 js_frames=1 relevantForJS=5 innerWindowIDs=[] funcTable=False resourceTable=False
+ proc1/t0   name='GeckoMain'    pid=7388 frames=1269 js_frames=0 relevantForJS=27 innerWindowIDs=[] funcTable=False resourceTable=False
+ proc2/t0   name='GeckoMain'    pid=3884 frames=2361 js_frames=318 relevantForJS=73 innerWindowIDs=[8589934593, 8589934594, 8589934595, 8589934596, 8589934597, 8589934598] funcTable=False resourceTable=False
+ proc3/t0   name='GeckoMain'    pid=6100 frames=626 js_frames=3 relevantForJS=7 innerWindowIDs=[] funcTable=False resourceTable=False
+ proc4/t0   name='GeckoMain'    pid=7200 frames=668 js_frames=6 relevantForJS=10 innerWindowIDs=[] funcTable=False resourceTable=False
+ proc5/t0   name='GeckoMain'    pid=7148 frames=704 js_frames=5 relevantForJS=10 innerWindowIDs=[] funcTable=False resourceTable=False
+ proc6/t0   name='GeckoMain'    pid=7960 frames=3020 js_frames=30 relevantForJS=52 innerWindowIDs=[10737418241] funcTable=False resourceTable=False
+
+=== parent GeckoMain marker names (top 60) ===
+    8798 IPC
+    4082 Preference Read
+    3454 WindowProc
+    1659 EventQueueInternal::PutEvent
+    1310 Perform microtasks
+    1154 DOMEvent
+     874 Counter::add
+     735 Awake
+     670 TaskController::AddTask
+     481 NotifyObservers
+     408 ReceiveMessage
+     361 ModuleEvaluation
+     361 ChromeUtils.importESModule
+     306 Histogram::Add
+     281 ChromeUtils.importESModule static import
+     281 ScriptLoadRequestList::AppendElement
+     194 DllLoad
+     193 TimingDistribution::accumulate
+     175 TaskQueue::DispatchLocked
+     174 GetService
+     142 ExtensionParent
+     136 CustomDistribution::accumulate
+     136 SendAsyncMessage
+     125 ClearOnShutdownEntry
+     103 nsDirectoryService::Get
+      89 AsyncShutdown blocker
+      67 Preference Write
+      66 ExtensionSchemas
+      64 nsContentUtils::AddScriptRunner
+      63 SimpleTaskQueue::AddTask
+      61 MemoryDistribution::accumulate
+      56 SetNeedStyleFlush
+      54 AsyncShutdown blocker wait
+      51 Quantity::set
+      48 SpinEventLoop
+      46 Boolean::set
+      45 NewThread
+      41 SubScript
+      38 Bailout
+      33 TimingDistribution::start
+      33 TimingDistribution::stop
+      33 RefreshDriverTick
+      30 Styles
+      30 DoFlushPendingNotifications
+      27 String::set
+      27 Subprocess Priority
+      26 Category observer notification
+      24 Object::set
+      21 AdvanceShutdownPhase
+      20 Reflow (interruptible)
+      20 KillClearOnShutdown
+      18 DeferredTask
+      18 ProcessNewTransaction
+      18 DispatchTransaction
+      18 AntiTrackingChannelClassifier::CheckChannelHelper
+      18 ShutdownNotifyObservers
+      18 ShutdownDrainBeforePhase
+      18 ShutdownDrainAfterKillClearOnShutdown
+      17 Scalar::Set
+      17 nsHttpChannel::OnDataAvailable

@@ -1,0 +1,866 @@
+{
+ "transactions": [
+  {
+   "tx": 1,
+   "seqno": -46,
+   "content_start": 154.8063,
+   "content_end": 161.5139,
+   "content_dur": 6.7076000000000136,
+   "parent_transferStart": null,
+   "parent_transferEnd_T2": 1245.1907,
+   "parent_dispatch_T4": 1251.5652,
+   "parent_reply_T8": 1251.6882,
+   "parent_reply_transferEnd": 1251.7393,
+   "dispatch_delay_T2_T4": 6.374499999999898,
+   "handler_T4_T8": 0.1230000000000473,
+   "wire_before_T2": null,
+   "dispatch_window_analysis": {
+    "start": 1245.1907,
+    "end": 1251.5652,
+    "samples": 4,
+    "cpu_ms": 5.8185,
+    "categories": {
+     "js_engine": 4
+    },
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [
+     [
+      "resource://gre/modules/ExtensionCommon.sys.mjs",
+      4
+     ],
+     [
+      "moz-src:///toolkit/components/kvstore/kvstore.sys.mjs",
+      2
+     ],
+     [
+      "resource://gre/modules/ExtensionParent.sys.mjs",
+      1
+     ]
+    ],
+    "top_js_funcs": [
+     [
+      "registerEventListener (resource://gre/modules/ExtensionCommon.sys.mjs:447:24)",
+      1
+     ],
+     [
+      "EventManager/this.register (resource://gre/modules/ExtensionCommon.sys.mjs:2360:23)",
+      1
+     ],
+     [
+      "addListener (resource://gre/modules/ExtensionCommon.sys.mjs:2792:14)",
+      1
+     ],
+     [
+      "addListener (resource://gre/modules/ExtensionCommon.sys.mjs:3024:20)",
+      1
+     ],
+     [
+      "recvAddListener (resource://gre/modules/ExtensionParent.sys.mjs:1357:24)",
+      1
+     ],
+     [
+      "promisify/< (moz-src:///toolkit/components/kvstore/kvstore.sys.mjs:21:22)",
+      1
+     ],
+     [
+      "promisify (moz-src:///toolkit/components/kvstore/kvstore.sys.mjs:20:19)",
+      1
+     ]
+    ],
+    "top_leaves": [
+     [
+      "0x7ff8952fd199",
+      1
+     ],
+     [
+      "0x7ff898042354",
+      1
+     ],
+     [
+      "0x7ff844e39e28",
+      1
+     ],
+     [
+      "0x7ff8444f2fcc",
+      1
+     ]
+    ]
+   },
+   "handler_window_analysis": {
+    "start": 1251.5652,
+    "end": 1251.6882,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   }
+  },
+  {
+   "tx": 2,
+   "seqno": -50,
+   "content_start": 429.9028,
+   "content_end": 430.2758,
+   "content_dur": 0.37299999999999045,
+   "parent_transferStart": null,
+   "parent_transferEnd_T2": 1520.2309,
+   "parent_dispatch_T4": 1520.3371,
+   "parent_reply_T8": 1520.4241,
+   "parent_reply_transferEnd": 1520.4861,
+   "dispatch_delay_T2_T4": 0.10619999999994434,
+   "handler_T4_T8": 0.08699999999998909,
+   "wire_before_T2": null,
+   "dispatch_window_analysis": {
+    "start": 1520.2309,
+    "end": 1520.3371,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   },
+   "handler_window_analysis": {
+    "start": 1520.3371,
+    "end": 1520.4241,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   }
+  },
+  {
+   "tx": 3,
+   "seqno": -55,
+   "content_start": 470.0783,
+   "content_end": 667.4346,
+   "content_dur": 197.35630000000003,
+   "parent_transferStart": null,
+   "parent_transferEnd_T2": 1560.3652,
+   "parent_dispatch_T4": 1757.4905,
+   "parent_reply_T8": 1757.5226,
+   "parent_reply_transferEnd": 1757.5735,
+   "dispatch_delay_T2_T4": 197.12530000000015,
+   "handler_T4_T8": 0.03209999999990032,
+   "wire_before_T2": null,
+   "dispatch_window_analysis": {
+    "start": 1560.3652,
+    "end": 1757.4905,
+    "samples": 196,
+    "cpu_ms": 15.309,
+    "categories": {
+     "font": 193,
+     "other": 3
+    },
+    "font_sample_count": 193,
+    "font_samples": [
+     {
+      "time": 1561.1699,
+      "stack": [
+       "0x7ff88909b6ab",
+       "0x7ff84221fa60",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)",
+       "MessageLoop::RunHandler() <- MessageLoop::RunInternal()",
+       "nsAppShell::Run() <- MessageLoop::AutoRunState::~AutoRunState() <- MessageLoop::Run() <- nsBaseAppShell::Run()",
+       "nsAppStartup::Run()",
+       "XREMain::XRE_mainRun()"
+      ]
+     },
+     {
+      "time": 1562.2233,
+      "stack": [
+       "0x7ff88909b6ab",
+       "0x7ff84221fa60",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)",
+       "MessageLoop::RunHandler() <- MessageLoop::RunInternal()",
+       "nsAppShell::Run() <- MessageLoop::AutoRunState::~AutoRunState() <- MessageLoop::Run() <- nsBaseAppShell::Run()",
+       "nsAppStartup::Run()",
+       "XREMain::XRE_mainRun()"
+      ]
+     },
+     {
+      "time": 1564.4672,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1565.1149,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1566.1554,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1567.1957,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1568.2545,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1568.8583,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     }
+    ],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": [
+     [
+      "0x7ff8952fdc03",
+      81
+     ],
+     [
+      "0x7ff890844971",
+      25
+     ],
+     [
+      "0x7ff8907c3e3e",
+      18
+     ],
+     [
+      "0x7ff890817513",
+      16
+     ],
+     [
+      "0x7ff89088fcfb",
+      13
+     ],
+     [
+      "0x7ff890819182",
+      7
+     ],
+     [
+      "0x7ff89081768c",
+      7
+     ],
+     [
+      "0x7ff8907c2789",
+      7
+     ],
+     [
+      "0x7ff88909bbc7",
+      6
+     ],
+     [
+      "0x7ff89083ee52",
+      4
+     ]
+    ]
+   },
+   "handler_window_analysis": {
+    "start": 1757.4905,
+    "end": 1757.5226,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   }
+  },
+  {
+   "tx": 4,
+   "seqno": -57,
+   "content_start": 718.4784,
+   "content_end": 782.6493,
+   "content_dur": 64.17090000000007,
+   "parent_transferStart": null,
+   "parent_transferEnd_T2": 1808.7946,
+   "parent_dispatch_T4": 1872.8233,
+   "parent_reply_T8": 1872.8277,
+   "parent_reply_transferEnd": 1872.8621,
+   "dispatch_delay_T2_T4": 64.02870000000007,
+   "handler_T4_T8": 0.004400000000032378,
+   "wire_before_T2": null,
+   "dispatch_window_analysis": {
+    "start": 1808.7946,
+    "end": 1872.8233,
+    "samples": 64,
+    "cpu_ms": 7.3100999999999985,
+    "categories": {
+     "font": 60,
+     "other": 3,
+     "unknown": 1
+    },
+    "font_sample_count": 60,
+    "font_samples": [
+     {
+      "time": 1809.1994,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff8907f5db8",
+       "0x7ff8908a484e",
+       "0x7ff84221f9f7",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)"
+      ]
+     },
+     {
+      "time": 1810.2649,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff8907f5db8",
+       "0x7ff8908a484e",
+       "0x7ff84221f9f7",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)"
+      ]
+     },
+     {
+      "time": 1811.4036,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff8907f5db8",
+       "0x7ff8908a484e",
+       "0x7ff84221f9f7",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)"
+      ]
+     },
+     {
+      "time": 1812.0288,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff8907f5db8",
+       "0x7ff8908a484e",
+       "0x7ff84221f9f7",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)"
+      ]
+     },
+     {
+      "time": 1813.0653,
+      "stack": [
+       "0x7ff88909b6ab",
+       "0x7ff84221fa60",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)",
+       "MessageLoop::RunHandler() <- MessageLoop::RunInternal()",
+       "nsAppShell::Run() <- MessageLoop::AutoRunState::~AutoRunState() <- MessageLoop::Run() <- nsBaseAppShell::Run()",
+       "nsAppStartup::Run()",
+       "XREMain::XRE_mainRun()"
+      ]
+     },
+     {
+      "time": 1814.1131,
+      "stack": [
+       "0x7ff88909b6ab",
+       "0x7ff84221fa60",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)",
+       "MessageLoop::RunHandler() <- MessageLoop::RunInternal()",
+       "nsAppShell::Run() <- MessageLoop::AutoRunState::~AutoRunState() <- MessageLoop::Run() <- nsBaseAppShell::Run()",
+       "nsAppStartup::Run()",
+       "XREMain::XRE_mainRun()"
+      ]
+     },
+     {
+      "time": 1815.2024,
+      "stack": [
+       "0x7ff88909b6ab",
+       "0x7ff84221fa60",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)",
+       "MessageLoop::RunHandler() <- MessageLoop::RunInternal()",
+       "nsAppShell::Run() <- MessageLoop::AutoRunState::~AutoRunState() <- MessageLoop::Run() <- nsBaseAppShell::Run()",
+       "nsAppStartup::Run()",
+       "XREMain::XRE_mainRun()"
+      ]
+     },
+     {
+      "time": 1816.2736,
+      "stack": [
+       "0x7ff88909b6ab",
+       "0x7ff84221fa60",
+       "0x7ff84221f59a",
+       "0x7ff842372754",
+       "gfxDWriteFontEntry::ReadCMAP",
+       "0x7ff842365c54",
+       "0x7ff8434871dd",
+       "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRunnable>::operator=(void*) <- mozilla::RunnableTask::Run() <- mozilla::TaskController::RunTask(mozilla::Task*)",
+       "0x7ff8442b44ed",
+       "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)",
+       "MessageLoop::RunHandler() <- MessageLoop::RunInternal()",
+       "nsAppShell::Run() <- MessageLoop::AutoRunState::~AutoRunState() <- MessageLoop::Run() <- nsBaseAppShell::Run()",
+       "nsAppStartup::Run()",
+       "XREMain::XRE_mainRun()"
+      ]
+     }
+    ],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": [
+     [
+      "0x7ff8952fdc03",
+      23
+     ],
+     [
+      "0x7ff8907c2789",
+      13
+     ],
+     [
+      "0x7ff88909b6ab",
+      7
+     ],
+     [
+      "0x7ff8907cfb25",
+      7
+     ],
+     [
+      "0x7ff8907c3e3e",
+      7
+     ],
+     [
+      "0x7ff8908428aa",
+      3
+     ],
+     [
+      "0x7ff8907cce69",
+      1
+     ],
+     [
+      "0x7ff8907cf4d4",
+      1
+     ],
+     [
+      "0x7ff895c312c4",
+      1
+     ],
+     [
+      "0x7ff898045ea4",
+      1
+     ]
+    ]
+   },
+   "handler_window_analysis": {
+    "start": 1872.8233,
+    "end": 1872.8277,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   }
+  },
+  {
+   "tx": 5,
+   "seqno": -58,
+   "content_start": 782.6621,
+   "content_end": 782.8723,
+   "content_dur": 0.21019999999998618,
+   "parent_transferStart": null,
+   "parent_transferEnd_T2": 1872.9877,
+   "parent_dispatch_T4": 1873.0087,
+   "parent_reply_T8": 1873.0392,
+   "parent_reply_transferEnd": 1873.1014,
+   "dispatch_delay_T2_T4": 0.021000000000185537,
+   "handler_T4_T8": 0.030499999999847205,
+   "wire_before_T2": null,
+   "dispatch_window_analysis": {
+    "start": 1872.9877,
+    "end": 1873.0087,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   },
+   "handler_window_analysis": {
+    "start": 1873.0087,
+    "end": 1873.0392,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   }
+  },
+  {
+   "tx": 6,
+   "seqno": -59,
+   "content_start": 782.8742,
+   "content_end": 808.1012,
+   "content_dur": 25.226999999999975,
+   "parent_transferStart": null,
+   "parent_transferEnd_T2": 1873.1802,
+   "parent_dispatch_T4": 1873.5709,
+   "parent_reply_T8": 1898.2626,
+   "parent_reply_transferEnd": 1898.2944,
+   "dispatch_delay_T2_T4": 0.39069999999992433,
+   "handler_T4_T8": 24.691700000000083,
+   "wire_before_T2": null,
+   "dispatch_window_analysis": {
+    "start": 1873.1802,
+    "end": 1873.5709,
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "categories": {},
+    "font_sample_count": 0,
+    "font_samples": [],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": []
+   },
+   "handler_window_analysis": {
+    "start": 1873.5709,
+    "end": 1898.2626,
+    "samples": 24,
+    "cpu_ms": 2.6058000000000003,
+    "categories": {
+     "font": 24
+    },
+    "font_sample_count": 24,
+    "font_samples": [
+     {
+      "time": 1873.6829,
+      "stack": [
+       "0x7ff898042cf4",
+       "0x7ff895507397",
+       "0x7ff895508c87",
+       "0x7ff890808e93",
+       "0x7ff890808dba",
+       "0x7ff8908077f9",
+       "0x7ff89080766f",
+       "0x7ff8907f63ee",
+       "0x7ff8907c67c0",
+       "0x7ff89088f935",
+       "0x7ff890857483",
+       "0x7ff8907ef4a3",
+       "0x7ff8907ca90b",
+       "0x7ff8907f0f7d"
+      ]
+     },
+     {
+      "time": 1875.3142,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1876.4249,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1877.0619,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1878.1515,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1879.2858,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1880.3554,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     },
+     {
+      "time": 1881.5335,
+      "stack": [
+       "0x7ff8952fdc03",
+       "0x7ff8907f6144",
+       "0x7ff8907f5ee1",
+       "0x7ff890817ad9",
+       "0x7ff8908178b3",
+       "0x7ff8908174da",
+       "0x7ff8907c6d62",
+       "0x7ff8907c6be4",
+       "0x7ff8907c65f7",
+       "0x7ff8907c2ec0",
+       "0x7ff8907fd581",
+       "0x7ff8907fd28e",
+       "0x7ff8907fd1f5",
+       "0x7ff89085766f"
+      ]
+     }
+    ],
+    "top_js_urls": [],
+    "top_js_funcs": [],
+    "top_leaves": [
+     [
+      "0x7ff8952fdc03",
+      12
+     ],
+     [
+      "0x7ff8907cfb25",
+      7
+     ],
+     [
+      "0x7ff89088fcfb",
+      4
+     ],
+     [
+      "0x7ff898042cf4",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

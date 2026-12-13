@@ -1,0 +1,784 @@
+{
+ "tx1": {
+  "start": 154.8063,
+  "end": 161.5139,
+  "samples": 7,
+  "samples_with_js": 0,
+  "implementations": {},
+  "innerWindowID_counts": {},
+  "innerWindowID_pages": {},
+  "js_by_url": [],
+  "js_by_func": [],
+  "examples": []
+ },
+ "tx3": {
+  "start": 470.0783,
+  "end": 667.4346,
+  "samples": 194,
+  "samples_with_js": 56,
+  "implementations": {
+   "blinterp": 113,
+   "baseline": 162,
+   "ion": 10
+  },
+  "innerWindowID_counts": {
+   "0": 285
+  },
+  "innerWindowID_pages": {
+   "0": "chrome-module/no-window"
+  },
+  "js_by_url": [
+   [
+    "resource://gre/modules/Schemas.sys.mjs",
+    152
+   ],
+   [
+    "resource://gre/modules/Extension.sys.mjs",
+    65
+   ],
+   [
+    "self-hosted",
+    10
+   ],
+   [
+    "resource://gre/modules/ExtensionParent.sys.mjs",
+    10
+   ],
+   [
+    "resource://gre/modules/ExtensionCommon.sys.mjs",
+    9
+   ],
+   [
+    "resource://gre/modules/third_party/fathom/fathom.mjs",
+    8
+   ],
+   [
+    "resource://gre/modules/NetUtil.sys.mjs",
+    6
+   ],
+   [
+    "resource://gre/modules/shared/NewPasswordModel.sys.mjs",
+    5
+   ],
+   [
+    "resource://gre/modules/XPCOMUtils.sys.mjs",
+    4
+   ],
+   [
+    "resource://gre/modules/BrowserUtils.sys.mjs",
+    3
+   ],
+   [
+    "resource://gre/modules/FileUtils.sys.mjs",
+    2
+   ],
+   [
+    "moz-src:///browser/components/sessionstore/SessionStore.sys.mjs",
+    2
+   ],
+   [
+    "resource://gre/modules/Log.sys.mjs",
+    2
+   ],
+   [
+    "resource://gre/modules/DeferredTask.sys.mjs",
+    1
+   ],
+   [
+    "resource://gre/modules/Console.sys.mjs",
+    1
+   ],
+   [
+    "resource://nimbus/ExperimentAPI.sys.mjs",
+    1
+   ],
+   [
+    "moz-src:///browser/components/customizableui/CustomizableUI.sys.mjs",
+    1
+   ],
+   [
+    "moz-src:///toolkit/components/cleardata/ClearDataService.sys.mjs",
+    1
+   ],
+   [
+    "resource://gre/modules/ExtensionTaskScheduler.sys.mjs",
+    1
+   ],
+   [
+    "resource://gre/modules/ExtensionProcessScript.sys.mjs",
+    1
+   ]
+  ],
+  "js_by_func": [
+   {
+    "func": "anonymous",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 1731,
+    "count": 15
+   },
+   {
+    "func": "suppressWarnings",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 689,
+    "count": 15
+   },
+   {
+    "func": "anonymous",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 1723,
+    "count": 15
+   },
+   {
+    "func": "withChoices",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 727,
+    "count": 15
+   },
+   {
+    "func": "normalize",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 1719,
+    "count": 15
+   },
+   {
+    "func": "normalize",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 1836,
+    "count": 14
+   },
+   {
+    "func": "withPath",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 770,
+    "count": 11
+   },
+   {
+    "func": "parseManifest",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 1810,
+    "count": 11
+   },
+   {
+    "func": "_readDirectory",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 1068,
+    "count": 11
+   },
+   {
+    "func": "_promiseLocaleMap",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 2512,
+    "count": 11
+   },
+   {
+    "func": "normalize",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 2282,
+    "count": 10
+   },
+   {
+    "func": "get",
+    "url": "resource://gre/modules/ExtensionParent.sys.mjs",
+    "line": 2417,
+    "count": 10
+   },
+   {
+    "func": "checkProperty/r<",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 2251,
+    "count": 8
+   },
+   {
+    "func": "checkProperty",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 2211,
+    "count": 8
+   },
+   {
+    "func": "runManifest",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 3954,
+    "count": 6
+   },
+   {
+    "func": "addStartupStatePromise",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 3600,
+    "count": 6
+   },
+   {
+    "func": "mergePaths",
+    "url": "resource://gre/modules/ExtensionCommon.sys.mjs",
+    "line": 1220,
+    "count": 5
+   },
+   {
+    "func": "normalize",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 1923,
+    "count": 4
+   },
+   {
+    "func": "normalize",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 3931,
+    "count": 4
+   },
+   {
+    "func": "normalize",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 4149,
+    "count": 4
+   },
+   {
+    "func": "_getNormalizedManifest",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 1697,
+    "count": 4
+   },
+   {
+    "func": "callSingleListener",
+    "url": "resource://gre/modules/BrowserUtils.sys.mjs",
+    "line": 887,
+    "count": 3
+   },
+   {
+    "func": "readJSON/<",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 1122,
+    "count": 3
+   },
+   {
+    "func": "readJSON",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 1121,
+    "count": 3
+   },
+   {
+    "func": "normalize/element<",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 2578,
+    "count": 3
+   },
+   {
+    "func": "normalize",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 2562,
+    "count": 3
+   },
+   {
+    "func": "FileUtils_getDir",
+    "url": "resource://gre/modules/FileUtils.sys.mjs",
+    "line": 27,
+    "count": 2
+   },
+   {
+    "func": "makeRuleset",
+    "url": "resource://gre/modules/shared/NewPasswordModel.sys.mjs",
+    "line": 130,
+    "count": 2
+   },
+   {
+    "func": "anonymous",
+    "url": "resource://gre/modules/shared/NewPasswordModel.sys.mjs",
+    "line": null,
+    "count": 2
+   },
+   {
+    "func": "defineLazyPreferenceGetter/<",
+    "url": "resource://gre/modules/XPCOMUtils.sys.mjs",
+    "line": 271,
+    "count": 2
+   },
+   {
+    "func": "init",
+    "url": "moz-src:///browser/components/sessionstore/SessionStore.sys.mjs",
+    "line": 770,
+    "count": 2
+   },
+   {
+    "func": "map",
+    "url": "self-hosted",
+    "line": 125,
+    "count": 2
+   },
+   {
+    "func": "normalizeBase",
+    "url": "resource://gre/modules/Schemas.sys.mjs",
+    "line": 1662,
+    "count": 2
+   },
+   {
+    "func": "NetUtil_asyncFetch",
+    "url": "resource://gre/modules/NetUtil.sys.mjs",
+    "line": 99,
+    "count": 2
+   },
+   {
+    "func": "broadcast/<",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 3885,
+    "count": 2
+   },
+   {
+    "func": "lazyInit",
+    "url": "resource://gre/modules/ExtensionCommon.sys.mjs",
+    "line": 1959,
+    "count": 2
+   },
+   {
+    "func": "arm",
+    "url": "resource://gre/modules/DeferredTask.sys.mjs",
+    "line": 277,
+    "count": 1
+   },
+   {
+    "func": "get maxLogLevel",
+    "url": "resource://gre/modules/Console.sys.mjs",
+    "line": 742,
+    "count": 1
+   },
+   {
+    "func": "SetConstructorInit",
+    "url": "self-hosted",
+    "line": 4627,
+    "count": 1
+   },
+   {
+    "func": "NiceSet",
+    "url": "resource://gre/modules/third_party/fathom/fathom.mjs",
+    "line": 300,
+    "count": 1
+   }
+  ],
+  "examples": [
+   {
+    "time": 472.3495,
+    "cpu_ns": 575000,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "arm (resource://gre/modules/DeferredTask.sys.mjs:277:6)",
+      "line": 288,
+      "col": 23,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 483.6211,
+    "cpu_ns": 584300,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "get maxLogLevel (resource://gre/modules/Console.sys.mjs:742:18)",
+      "line": 743,
+      "col": 5,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 486.725,
+    "cpu_ns": 1125800,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "FileUtils_getDir (resource://gre/modules/FileUtils.sys.mjs:27:36)",
+      "line": 28,
+      "col": 31,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 521.5626,
+    "cpu_ns": 728700,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "SetConstructorInit (self-hosted:4627:28)",
+      "line": 4627,
+      "col": 28,
+      "win": 0
+     },
+     {
+      "impl": "blinterp",
+      "loc": "NiceSet (resource://gre/modules/third_party/fathom/fathom.mjs:300:1)",
+      "line": 300,
+      "col": 1,
+      "win": 0
+     },
+     {
+      "impl": "blinterp",
+      "loc": "InwardRhs (resource://gre/modules/third_party/fathom/fathom.mjs:1566:16)",
+      "line": 1569,
+      "col": 23,
+      "win": 0
+     },
+     {
+      "impl": "blinterp",
+      "loc": "_asSide (resource://gre/modules/third_party/fathom/fathom.mjs:1992:12)",
+      "line": 1994,
+      "col": 37,
+      "win": 0
+     },
+     {
+      "impl": "blinterp",
+      "loc": "asRhs (resource://gre/modules/third_party/fathom/fathom.mjs:1988:10)",
+      "line": 1989,
+      "col": 21,
+      "win": 0
+     },
+     {
+      "impl": "blinterp",
+      "loc": "Rule (resource://gre/modules/third_party/fathom/fathom.mjs:2197:16)",
+      "line": 2199,
+      "col": 24,
+      "win": 0
+     }
+    ]
+   }
+  ]
+ },
+ "tx4": {
+  "start": 718.4784,
+  "end": 782.6493,
+  "samples": 62,
+  "samples_with_js": 17,
+  "implementations": {
+   "blinterp": 19,
+   "baseline": 3
+  },
+  "innerWindowID_counts": {
+   "0": 16,
+   "2": 6
+  },
+  "innerWindowID_pages": {
+   "0": "chrome-module/no-window",
+   "2": "chrome://gfxsanity/content/sanityparent.html"
+  },
+  "js_by_url": [
+   [
+    "chrome://global/content/customElements.js",
+    6
+   ],
+   [
+    "resource://gre/modules/ExtensionCommon.sys.mjs",
+    4
+   ],
+   [
+    "resource://gre/modules/Extension.sys.mjs",
+    4
+   ],
+   [
+    "resource://gre/modules/addons/XPIDatabase.sys.mjs",
+    2
+   ],
+   [
+    "resource://gre/modules/NetUtil.sys.mjs",
+    1
+   ],
+   [
+    "resource://gre/modules/ExtensionParent.sys.mjs",
+    1
+   ],
+   [
+    "resource://gre/modules/ExtensionProcessScript.sys.mjs",
+    1
+   ],
+   [
+    "resource://gre/modules/AddonManager.sys.mjs",
+    1
+   ],
+   [
+    "self-hosted",
+    1
+   ],
+   [
+    "moz-src:///browser/components/sessionstore/SessionFile.sys.mjs",
+    1
+   ]
+  ],
+  "js_by_func": [
+   {
+    "func": "anonymous",
+    "url": "chrome://global/content/customElements.js",
+    "line": 13,
+    "count": 5
+   },
+   {
+    "func": "asyncEmitManifestEntry",
+    "url": "resource://gre/modules/ExtensionCommon.sys.mjs",
+    "line": 1610,
+    "count": 2
+   },
+   {
+    "func": "asyncGetAPI",
+    "url": "resource://gre/modules/ExtensionCommon.sys.mjs",
+    "line": 1664,
+    "count": 1
+   },
+   {
+    "func": "onStopRequest",
+    "url": "resource://gre/modules/NetUtil.sys.mjs",
+    "line": 120,
+    "count": 1
+   },
+   {
+    "func": "_readDirectory",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 1068,
+    "count": 1
+   },
+   {
+    "func": "_promiseLocaleMap",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 2512,
+    "count": 1
+   },
+   {
+    "func": "get",
+    "url": "resource://gre/modules/ExtensionParent.sys.mjs",
+    "line": 2417,
+    "count": 1
+   },
+   {
+    "func": "initExtensionPolicy",
+    "url": "resource://gre/modules/ExtensionProcessScript.sys.mjs",
+    "line": 114,
+    "count": 1
+   },
+   {
+    "func": "runManifest",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 3954,
+    "count": 1
+   },
+   {
+    "func": "addStartupStatePromise",
+    "url": "resource://gre/modules/Extension.sys.mjs",
+    "line": 3600,
+    "count": 1
+   },
+   {
+    "func": "implementCustomInterface",
+    "url": "chrome://global/content/customElements.js",
+    "line": 636,
+    "count": 1
+   },
+   {
+    "func": "getRepositoryAddon",
+    "url": "resource://gre/modules/addons/XPIDatabase.sys.mjs",
+    "line": 215,
+    "count": 1
+   },
+   {
+    "func": "anonymous",
+    "url": "resource://gre/modules/addons/XPIDatabase.sys.mjs",
+    "line": 1665,
+    "count": 1
+   },
+   {
+    "func": "_updateAddons/activeAddonsGlean<",
+    "url": "resource://gre/modules/AddonManager.sys.mjs",
+    "line": 5152,
+    "count": 1
+   },
+   {
+    "func": "map",
+    "url": "self-hosted",
+    "line": 125,
+    "count": 1
+   },
+   {
+    "func": "#readInternal",
+    "url": "moz-src:///browser/components/sessionstore/SessionFile.sys.mjs",
+    "line": 190,
+    "count": 1
+   },
+   {
+    "func": "onStartup/<",
+    "url": "resource://gre/modules/ExtensionCommon.sys.mjs",
+    "line": 1472,
+    "count": 1
+   }
+  ],
+  "examples": [
+   {
+    "time": 719.5482,
+    "cpu_ns": 1079800,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "asyncGetAPI (resource://gre/modules/ExtensionCommon.sys.mjs:1664:20)",
+      "line": 1681,
+      "col": 15,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 720.079,
+    "cpu_ns": 419600,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "asyncEmitManifestEntry (resource://gre/modules/ExtensionCommon.sys.mjs:1610:31)",
+      "line": 1614,
+      "col": 18,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 721.3226,
+    "cpu_ns": 1087700,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "asyncEmitManifestEntry (resource://gre/modules/ExtensionCommon.sys.mjs:1610:31)",
+      "line": 1614,
+      "col": 18,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 722.5429,
+    "cpu_ns": 1101200,
+    "js": [
+     {
+      "impl": "baseline",
+      "loc": "onStopRequest (resource://gre/modules/NetUtil.sys.mjs:120:20)",
+      "line": 121,
+      "col": 9,
+      "win": 0
+     }
+    ]
+   }
+  ]
+ },
+ "tx6": {
+  "start": 782.8742,
+  "end": 808.1012,
+  "samples": 20,
+  "samples_with_js": 8,
+  "implementations": {
+   "blinterp": 10
+  },
+  "innerWindowID_counts": {
+   "0": 10
+  },
+  "innerWindowID_pages": {
+   "0": "chrome-module/no-window"
+  },
+  "js_by_url": [
+   [
+    "resource://gre/modules/ExtensionCommon.sys.mjs",
+    7
+   ],
+   [
+    "resource://gre/modules/AddonManager.sys.mjs",
+    2
+   ],
+   [
+    "resource://gre/modules/XPCOMUtils.sys.mjs",
+    1
+   ]
+  ],
+  "js_by_func": [
+   {
+    "func": "onStartup/<",
+    "url": "resource://gre/modules/ExtensionCommon.sys.mjs",
+    "line": 1472,
+    "count": 6
+   },
+   {
+    "func": "defineLazyPreferenceGetter/<",
+    "url": "resource://gre/modules/XPCOMUtils.sys.mjs",
+    "line": 271,
+    "count": 1
+   },
+   {
+    "func": "asyncEmitManifestEntry",
+    "url": "resource://gre/modules/ExtensionCommon.sys.mjs",
+    "line": 1610,
+    "count": 1
+   },
+   {
+    "func": "getActiveAddons",
+    "url": "resource://gre/modules/AddonManager.sys.mjs",
+    "line": 3103,
+    "count": 1
+   },
+   {
+    "func": "_getActiveAddons",
+    "url": "resource://gre/modules/AddonManager.sys.mjs",
+    "line": 5177,
+    "count": 1
+   }
+  ],
+  "examples": [
+   {
+    "time": 792.0403,
+    "cpu_ns": 1761700,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "line": 1474,
+      "col": 17,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 792.8812,
+    "cpu_ns": 728800,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "defineLazyPreferenceGetter/< (resource://gre/modules/XPCOMUtils.sys.mjs:271:18)",
+      "line": 272,
+      "col": 22,
+      "win": 0
+     },
+     {
+      "impl": "blinterp",
+      "loc": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "line": 1474,
+      "col": 17,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 794.1795,
+    "cpu_ns": 1187800,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "line": 1474,
+      "col": 17,
+      "win": 0
+     }
+    ]
+   },
+   {
+    "time": 794.9461,
+    "cpu_ns": 655900,
+    "js": [
+     {
+      "impl": "blinterp",
+      "loc": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "line": 1474,
+      "col": 17,
+      "win": 0
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+top keys: ['libs', 'meta', 'pages', 'counters', 'sources', 'threads', 'pausedRanges', 'profilingLog', 'processes']
+
+--- pages ---
+type: list len: 3
+first entries: [
+ {
+  "tabID": 1,
+  "innerWindowID": 2,
+  "url": "chrome://gfxsanity/content/sanityparent.html",
+  "embedderInnerWindowID": 0,
+  "isPrivateBrowsing": false
+ },
+ {
+  "tabID": 2,
+  "innerWindowID": 4,
+  "url": "chrome://global/content/win.xhtml",
+  "embedderInnerWindowID": 0,
+  "isPrivateBrowsing": false
+ },
+ {
+  "tabID": 3,
+  "innerWindowID": 6,
+  "url": "chrome://extensions/content/dummy.xhtml",
+  "embedderInnerWindowID": 0,
+  "isPrivateBrowsing": false
+ }
+]
+
+--- frameTable ---
+schema: {'location': 0, 'relevantForJS': 1, 'innerWindowID': 2, 'implementation': 3, 'line': 4, 'column': 5, 'category': 6, 'subcategory': 7}
+rows: 7330
+sample rows: [[74, False, 0], [75, False, 0, None, None, None, 1, 0], [80, False, 0], [82, False, 0], [84, False, 0]]
+
+--- funcTable ---
+exists: False
+
+--- resourceTable ---
+exists: False
+
+--- stackTable ---
+schema: {'prefix': 0, 'frame': 1} rows: 20063 sample: [[None, 0], [0, 1], [1, 2]]
+
+--- samples ---
+schema: {'stack': 0, 'time': 1, 'eventDelay': 2, 'argumentValues': 3, 'threadCPUDelta': 4}
+first rows: [[2, 12.5328], [3, 13.6726], [4, 14.8739]]
+
+--- thread keys ---
+['processType', 'name', 'processName', 'registerTime', 'unregisterTime', 'samples', 'markers', 'pid', 'tid', 'stackTable', 'frameTable', 'stringTable', 'tracedObjectShapes', 'tracedValues']
+
+--- process 0 keys / pages? ---
+['libs', 'meta', 'pages', 'counters', 'sources', 'threads', 'pausedRanges', 'profilingLog', 'processes']
+process pages: [{"tabID": 4, "innerWindowID": 8, "url": "about:blank", "embedderInnerWindowID": 0, "isPrivateBrowsing": false}]
+
+--- meta.markerSchema sample ---
+[
+ {
+  "name": "Text",
+  "chartLabel": "{marker.data.name}",
+  "tableLabel": "{marker.name} - {marker.data.name}",
+  "display": [
+   "marker-chart",
+   "marker-table"
+  ],
+  "data": [
+   {
+    "key": "name",
+    "label": "Details",
+    "format": "unique-string"
+   }
+  ]
+ },
+ {
+  "name": "TextStack",
+  "chartLabel": "{marker.data.name}",
+  "tableLabel": "{marker.name} - {marker.data.name}",
+  "isStackBased": true,
+  "display": [
+   "marker-chart",
+   "marker-table"
+  ],
+  "data": [
+   {
+    "key": "name",
+    "label": "Details",
+    "format": "unique-string"
+   }
+  ]
+ }
+]

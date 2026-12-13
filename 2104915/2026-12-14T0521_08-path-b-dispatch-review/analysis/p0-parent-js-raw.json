@@ -1,0 +1,970 @@
+{
+ "tx3": {
+  "start": 470.0783,
+  "end": 667.4346,
+  "samples": 194,
+  "samples_with_js": 56,
+  "js_functions": [
+   {
+    "name": "resource://gre/modules/Schemas.sys.mjs:1731:74",
+    "line": "layout.accessiblecaret.enabled",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)",
+    "count": 15
+   },
+   {
+    "name": "suppressWarnings (resource://gre/modules/Schemas.sys.mjs:689:19)",
+    "line": "browser.opaqueResponseBlocking.filterFetchResponse",
+    "column": "resource://gre/modules/Schemas.sys.mjs:1731:74",
+    "count": 15
+   },
+   {
+    "name": "resource://gre/modules/Schemas.sys.mjs:1723:51",
+    "line": "layers.shared-buffer-provider.enabled",
+    "column": "registerEvent (chrome://extensions/content/parent/ext-webRequest.js:36:23)",
+    "count": 15
+   },
+   {
+    "name": "withChoices (resource://gre/modules/Schemas.sys.mjs:727:14)",
+    "line": "devtools.console.stdout.content",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:1923:12)",
+    "count": 15
+   },
+   {
+    "name": "normalize (resource://gre/modules/Schemas.sys.mjs:1719:12)",
+    "line": "layers.gpu-process.max_restarts",
+    "column": "test (self-hosted:3911:20)",
+    "count": 15
+   },
+   {
+    "name": "normalize (resource://gre/modules/Schemas.sys.mjs:1836:12)",
+    "line": "layout.css.scroll-snap.prediction-max-velocity",
+    "column": "get choicePath (resource://gre/modules/Schemas.sys.mjs:473:17)",
+    "count": 14
+   },
+   {
+    "name": "withPath (resource://gre/modules/Schemas.sys.mjs:770:11)",
+    "line": "dom.document.domcontentloaded.synchronous.enabled",
+    "column": "withChoices (resource://gre/modules/Schemas.sys.mjs:727:14)",
+    "count": 11
+   },
+   {
+    "name": "_readDirectory (resource://gre/modules/Extension.sys.mjs:1068:23)",
+    "line": "dom.security.sanitizer.while-parsing",
+    "column": "onStopRequest (resource://gre/modules/NetUtil.sys.mjs:120:20)",
+    "count": 11
+   },
+   {
+    "name": "_promiseLocaleMap (resource://gre/modules/Extension.sys.mjs:2512:26)",
+    "line": "network.trr.retry-timeout-ms",
+    "column": "NetUtil_newChannel (resource://gre/modules/NetUtil.sys.mjs:222:42)",
+    "count": 11
+   },
+   {
+    "name": "get (resource://gre/modules/ExtensionParent.sys.mjs:2417:12)",
+    "line": "network.dns.disabled",
+    "column": "preprocess (resource://gre/modules/Schemas.sys.mjs:1471:13)",
+    "count": 10
+   },
+   {
+    "name": "checkProperty/r< (resource://gre/modules/Schemas.sys.mjs:2251:40)",
+    "line": "mousewheel.allow_scrolling_more_than_one_page",
+    "column": "suppressWarnings (resource://gre/modules/Schemas.sys.mjs:689:19)",
+    "count": 8
+   },
+   {
+    "name": "checkProperty (resource://gre/modules/Schemas.sys.mjs:2211:16)",
+    "line": "80",
+    "column": "defineLazy (resource://gre/modules/XPCOMUtils.sys.mjs:336:13)",
+    "count": 8
+   },
+   {
+    "name": "normalize (resource://gre/modules/Schemas.sys.mjs:2282:12)",
+    "line": "network.http.origin.useTriggeringPrincipal",
+    "column": "withChoices (resource://gre/modules/Schemas.sys.mjs:727:14)",
+    "count": 8
+   },
+   {
+    "name": "parseManifest (resource://gre/modules/Extension.sys.mjs:1810:22)",
+    "line": "layout.css.stylo-local-work-queue.in-worker",
+    "column": "replace (self-hosted:4207:24)",
+    "count": 6
+   },
+   {
+    "name": "addStartupStatePromise (resource://gre/modules/Extension.sys.mjs:3600:31)",
+    "line": "0x7ff8438cb22a",
+    "column": "checkProperty/r< (resource://gre/modules/Schemas.sys.mjs:2251:40)",
+    "count": 6
+   },
+   {
+    "name": "normalize (resource://gre/modules/Schemas.sys.mjs:3931:12)",
+    "line": "0x7ff844d66362",
+    "column": "normalize/element< (resource://gre/modules/Schemas.sys.mjs:2578:45)",
+    "count": 4
+   },
+   {
+    "name": "normalize (resource://gre/modules/Schemas.sys.mjs:4149:12)",
+    "line": "0x7ff841f083e5",
+    "column": "get choicePath (resource://gre/modules/Schemas.sys.mjs:473:17)",
+    "count": 4
+   },
+   {
+    "name": "_getNormalizedManifest (resource://gre/modules/Extension.sys.mjs:1697:31)",
+    "line": "layers.deaa.enabled",
+    "column": "defineLazy (resource://gre/modules/XPCOMUtils.sys.mjs:336:13)",
+    "count": 4
+   },
+   {
+    "name": "callSingleListener (resource://gre/modules/BrowserUtils.sys.mjs:887:36)",
+    "line": "dom.input_events.security.isUserInputHandlingDelayTest",
+    "column": "resource://gre/modules/Schemas.sys.mjs:1723:51",
+    "count": 3
+   },
+   {
+    "name": "readJSON (resource://gre/modules/Extension.sys.mjs:1121:11)",
+    "line": "dom.serviceWorkers.testing.enabled",
+    "column": "withPath (resource://gre/modules/Schemas.sys.mjs:770:11)",
+    "count": 3
+   },
+   {
+    "name": "normalize/element< (resource://gre/modules/Schemas.sys.mjs:2578:45)",
+    "line": "network.http.http3.use_nspr_for_io",
+    "column": "normalize/element< (resource://gre/modules/Schemas.sys.mjs:2578:45)",
+    "count": 3
+   },
+   {
+    "name": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)",
+    "line": "network.http.http3.recvBufferSize",
+    "column": "defineLazy (resource://gre/modules/XPCOMUtils.sys.mjs:336:13)",
+    "count": 3
+   },
+   {
+    "name": "mergePaths (resource://gre/modules/ExtensionCommon.sys.mjs:1220:20)",
+    "line": "dom.w3c_touch_events.legacy_apis.enabled",
+    "column": "resource://gre/modules/Schemas.sys.mjs:1723:51",
+    "count": 3
+   },
+   {
+    "name": "resource://gre/modules/shared/NewPasswordModel.sys.mjs",
+    "line": "browser.tabs.loadInBackground",
+    "column": "mergePaths (resource://gre/modules/ExtensionCommon.sys.mjs:1220:20)",
+    "count": 2
+   },
+   {
+    "name": "init (moz-src:///browser/components/sessionstore/SessionStore.sys.mjs:770:7)",
+    "line": "dom.window_print.fuzzing.block_while_printing",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:1923:12)",
+    "count": 2
+   },
+   {
+    "name": "map (self-hosted:125:18)",
+    "line": "OLEAUT32.dll",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)",
+    "count": 2
+   },
+   {
+    "name": "normalize (resource://gre/modules/Schemas.sys.mjs:1923:12)",
+    "line": "layout.css.modern-range-pseudos.enabled",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)",
+    "count": 2
+   },
+   {
+    "name": "readJSON/< (resource://gre/modules/Extension.sys.mjs:1122:24)",
+    "line": "dom.storage.enabled",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:1923:12)",
+    "count": 2
+   },
+   {
+    "name": "parseManifest (resource://gre/modules/Extension.sys.mjs:1810:22)",
+    "line": "media.navigator.audio.use_fec",
+    "column": "preprocess (resource://gre/modules/Schemas.sys.mjs:1471:13)",
+    "count": 2
+   },
+   {
+    "name": "runManifest (resource://gre/modules/Extension.sys.mjs:3954:14)",
+    "line": "7b3cb3e391fe41210",
+    "column": "mergePaths (resource://gre/modules/ExtensionCommon.sys.mjs:1220:20)",
+    "count": 2
+   },
+   {
+    "name": "lazyInit (resource://gre/modules/ExtensionCommon.sys.mjs:1959:17)",
+    "line": "30",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:1836:12)",
+    "count": 2
+   },
+   {
+    "name": "arm (resource://gre/modules/DeferredTask.sys.mjs:277:6)",
+    "line": "afterProfileLocked",
+    "column": "normalize/element< (resource://gre/modules/Schemas.sys.mjs:2578:45)",
+    "count": 1
+   },
+   {
+    "name": "get maxLogLevel (resource://gre/modules/Console.sys.mjs:742:18)",
+    "line": "dom.audio_session.state_enabled",
+    "column": "ion",
+    "count": 1
+   },
+   {
+    "name": "FileUtils_getDir (resource://gre/modules/FileUtils.sys.mjs:27:36)",
+    "line": "get choicePath (resource://gre/modules/Schemas.sys.mjs:473:17)",
+    "column": "NetUtil_newURI (resource://gre/modules/NetUtil.sys.mjs:170:34)",
+    "count": 1
+   },
+   {
+    "name": "SetConstructorInit (self-hosted:4627:28)",
+    "line": "0x7ff842959631",
+    "column": "get choicePath (resource://gre/modules/Schemas.sys.mjs:473:17)",
+    "count": 1
+   },
+   {
+    "name": "NiceSet (resource://gre/modules/third_party/fathom/fathom.mjs:300:1)",
+    "line": "0x7ff842aa3c07",
+    "column": "baseline",
+    "count": 1
+   },
+   {
+    "name": "InwardRhs (resource://gre/modules/third_party/fathom/fathom.mjs:1566:16)",
+    "line": "image.downscale-during-decode.enabled",
+    "column": "normalize/element< (resource://gre/modules/Schemas.sys.mjs:2578:45)",
+    "count": 1
+   },
+   {
+    "name": "_asSide (resource://gre/modules/third_party/fathom/fathom.mjs:1992:12)",
+    "line": "media.eme.video.blank",
+    "column": "runManifest (resource://gre/modules/Extension.sys.mjs:3954:14)",
+    "count": 1
+   },
+   {
+    "name": "asRhs (resource://gre/modules/third_party/fathom/fathom.mjs:1988:10)",
+    "line": "media.mediasource.mp3.enabled",
+    "column": "normalizeBase (resource://gre/modules/Schemas.sys.mjs:1662:16)",
+    "count": 1
+   },
+   {
+    "name": "Rule (resource://gre/modules/third_party/fathom/fathom.mjs:2197:16)",
+    "line": "media.webrtc.hw.h264.enabled",
+    "column": "resource://nimbus/ExperimentAPI.sys.mjs",
+    "count": 1
+   }
+  ],
+  "implementations": {
+   "blinterp": 113,
+   "baseline": 162,
+   "ion": 10
+  },
+  "innerWindowID_counts": {
+   "0": 285
+  },
+  "page_urls": {
+   "0": "UNKNOWN"
+  },
+  "native_leaves": [
+   [
+    "<unknown in xul.pdb>",
+    17
+   ],
+   [
+    "0x7ff898042554",
+    5
+   ],
+   [
+    "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote)",
+    3
+   ],
+   [
+    "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier)",
+    3
+   ],
+   [
+    "nsZipFind::FindNext(char const**, unsigned short*)",
+    3
+   ],
+   [
+    "_shexp_match<char>(char const*, char const*, bool, unsigned int)",
+    3
+   ],
+   [
+    "js::frontend::InstantiateMarkedAtoms(JSContext*, js::FrontendContext*, mozilla::Span<js::frontend::ParserAtom *,18446744073709551615> const&, js::frontend::CompilationAtomCache&) <- AtomizeAndCopyCharsNonStaticValidLengthFromLookup(JSContext*, unsigned char const*, unsigned long long, js::AtomHasher::Lookup const&, mozilla::Maybe<unsigned int> const&) <- js::AtomizeCharsNonStaticValidLength(JSContext*, unsigned int, unsigned char const*, unsigned long long) <- js::frontend::ParserAtom::instantiateAtom(JSContext*, js::FrontendContext*, js::frontend::TypedIndex<js::frontend::ParserAtom>, js::frontend::CompilationAtomCache&) const",
+    2
+   ],
+   [
+    "JSScript::fromStencil(JSContext*, js::frontend::CompilationAtomCache&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- RefPtr<js::SharedImmutableScriptData>::assign_assuming_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::assign_with_AddRef(js::SharedImmutableScriptData*) <- RefPtr<js::SharedImmutableScriptData>::operator=(js::SharedImmutableScriptData*) <- js::BaseScript::initSharedData(js::SharedImmutableScriptData*) <- JSScript::fullyInitFromStencil(JSContext*, js::frontend::CompilationAtomCache const&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, JS::Handle<JSScript *>, const js::frontend::TypedIndex<js::frontend::ScriptStencil>)",
+    2
+   ],
+   [
+    "js::Interpret(JSContext*, js::RunState&)",
+    2
+   ],
+   [
+    "js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visit(js::frontend::ParseNode*&)",
+    2
+   ],
+   [
+    "0x7ff898042bb4",
+    2
+   ],
+   [
+    "0x7ff898042354",
+    2
+   ],
+   [
+    "0x7ff8952fd174",
+    2
+   ],
+   [
+    "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getStringOrTemplateToken(char, js::frontend::Token::Modifier, js::frontend::TokenKind*)",
+    2
+   ],
+   [
+    "js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::getTokenInternal(js::frontend::TokenKind* const, const js::frontend::Token::Modifier) <- js::frontend::TokenStreamSpecific<mozilla::Utf8Unit,js::frontend::ParserAnyCharsAccess<js::frontend::GeneralParser<js::frontend::FullParseHandler,mozilla::Utf8Unit> > >::identifierName(js::frontend::TokenStart, mozilla::Utf8Unit const*, js::frontend::IdentifierEscapes, js::frontend::Token::Modifier, js::frontend::NameVisibility, js::frontend::TokenKind*)",
+    2
+   ]
+  ],
+  "examples": [
+   {
+    "time": 472.3495,
+    "cpu_ns": 575000,
+    "js": [
+     {
+      "name": "arm (resource://gre/modules/DeferredTask.sys.mjs:277:6)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "afterProfileLocked",
+      "column": "normalize/element< (resource://gre/modules/Schemas.sys.mjs:2578:45)"
+     }
+    ],
+    "leaf": "js::NativeSetProperty<1>(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::ObjectOpResult&) <- JS::Rooted<js::NativeObject *>::~Rooted()"
+   },
+   {
+    "time": 483.6211,
+    "cpu_ns": 584300,
+    "js": [
+     {
+      "name": "get maxLogLevel (resource://gre/modules/Console.sys.mjs:742:18)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "dom.audio_session.state_enabled",
+      "column": "ion"
+     }
+    ],
+    "leaf": "0x366afef10e0"
+   },
+   {
+    "time": 486.725,
+    "cpu_ns": 1125800,
+    "js": [
+     {
+      "name": "FileUtils_getDir (resource://gre/modules/FileUtils.sys.mjs:27:36)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "get choicePath (resource://gre/modules/Schemas.sys.mjs:473:17)",
+      "column": "NetUtil_newURI (resource://gre/modules/NetUtil.sys.mjs:170:34)"
+     }
+    ],
+    "leaf": "0x7ff898042514"
+   },
+   {
+    "time": 521.5626,
+    "cpu_ns": 728700,
+    "js": [
+     {
+      "name": "SetConstructorInit (self-hosted:4627:28)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "0x7ff842959631",
+      "column": "get choicePath (resource://gre/modules/Schemas.sys.mjs:473:17)"
+     },
+     {
+      "name": "NiceSet (resource://gre/modules/third_party/fathom/fathom.mjs:300:1)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "0x7ff842aa3c07",
+      "column": "baseline"
+     },
+     {
+      "name": "InwardRhs (resource://gre/modules/third_party/fathom/fathom.mjs:1566:16)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "image.downscale-during-decode.enabled",
+      "column": "normalize/element< (resource://gre/modules/Schemas.sys.mjs:2578:45)"
+     },
+     {
+      "name": "_asSide (resource://gre/modules/third_party/fathom/fathom.mjs:1992:12)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "media.eme.video.blank",
+      "column": "runManifest (resource://gre/modules/Extension.sys.mjs:3954:14)"
+     },
+     {
+      "name": "asRhs (resource://gre/modules/third_party/fathom/fathom.mjs:1988:10)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "media.mediasource.mp3.enabled",
+      "column": "normalizeBase (resource://gre/modules/Schemas.sys.mjs:1662:16)"
+     },
+     {
+      "name": "Rule (resource://gre/modules/third_party/fathom/fathom.mjs:2197:16)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "media.webrtc.hw.h264.enabled",
+      "column": "resource://nimbus/ExperimentAPI.sys.mjs"
+     },
+     {
+      "name": "InwardRule (resource://gre/modules/third_party/fathom/fathom.mjs:2304:1)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "network.cookie.sameSite.noneRequiresSecure",
+      "column": "baseline"
+     },
+     {
+      "name": "rule (resource://gre/modules/third_party/fathom/fathom.mjs:2175:14)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "media.webrtc.capture.window.allow-wgc",
+      "column": "withPath (resource://gre/modules/Schemas.sys.mjs:770:11)"
+     }
+    ],
+    "leaf": "0x7ff898042554"
+   },
+   {
+    "time": 522.7836,
+    "cpu_ns": 1036800,
+    "js": [
+     {
+      "name": "Ruleset (resource://gre/modules/third_party/fathom/fathom.mjs:2506:16)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "network.trr.async_connInfo",
+      "column": "[Symbol.replace] (self-hosted:3009:23)"
+     },
+     {
+      "name": "makeRuleset (resource://gre/modules/shared/NewPasswordModel.sys.mjs:130:21)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "apz.overscroll.spring_stiffness",
+      "column": "mergePaths (resource://gre/modules/ExtensionCommon.sys.mjs:1220:20)"
+     },
+     {
+      "name": "resource://gre/modules/shared/NewPasswordModel.sys.mjs",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "browser.tabs.loadInBackground",
+      "column": "mergePaths (resource://gre/modules/ExtensionCommon.sys.mjs:1220:20)"
+     }
+    ],
+    "leaf": "mozilla::Vector<js::jit::PerfSpewer::DebugEntry,0,js::SystemAllocPolicy>::emplaceBack<unsigned int &,unsigned int &,unsigned int &>(unsigned int&, unsigned int&, unsigned int&) <- js::jit::PerfSpewer::DebugEntry::DebugEntry(unsigned int, unsigned int, unsigned int) <- mozilla::detail::VectorImpl<js::jit::PerfSpewer::DebugEntry,0,js::SystemAllocPolicy,0>::new_(js::jit::PerfSpewer::DebugEntry*, unsigned int&, unsigned int&, unsigned int&)"
+   }
+  ]
+ },
+ "tx4": {
+  "start": 718.4784,
+  "end": 782.6493,
+  "samples": 62,
+  "samples_with_js": 17,
+  "js_functions": [
+   {
+    "name": "chrome://global/content/customElements.js:13:2",
+    "line": "dom.navigation.object_embed.allow_retargeting",
+    "column": "NetUtil_asyncFetch (resource://gre/modules/NetUtil.sys.mjs:99:42)",
+    "count": 5
+   },
+   {
+    "name": "asyncEmitManifestEntry (resource://gre/modules/ExtensionCommon.sys.mjs:1610:31)",
+    "line": "javascript.options.baselinejit.threshold",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)",
+    "count": 2
+   },
+   {
+    "name": "asyncGetAPI (resource://gre/modules/ExtensionCommon.sys.mjs:1664:20)",
+    "line": "javascript.options.wasm_cont_stack_size",
+    "column": "resource://gre/modules/Schemas.sys.mjs:1723:51",
+    "count": 1
+   },
+   {
+    "name": "onStopRequest (resource://gre/modules/NetUtil.sys.mjs:120:20)",
+    "line": "0x7ff897e275fd",
+    "column": "error (resource://gre/modules/Schemas.sys.mjs:571:8)",
+    "count": 1
+   },
+   {
+    "name": "_readDirectory (resource://gre/modules/Extension.sys.mjs:1068:23)",
+    "line": "dom.security.sanitizer.while-parsing",
+    "column": "onStopRequest (resource://gre/modules/NetUtil.sys.mjs:120:20)",
+    "count": 1
+   },
+   {
+    "name": "_promiseLocaleMap (resource://gre/modules/Extension.sys.mjs:2512:26)",
+    "line": "network.trr.retry-timeout-ms",
+    "column": "NetUtil_newChannel (resource://gre/modules/NetUtil.sys.mjs:222:42)",
+    "count": 1
+   },
+   {
+    "name": "get (resource://gre/modules/ExtensionParent.sys.mjs:2417:12)",
+    "line": "network.dns.disabled",
+    "column": "preprocess (resource://gre/modules/Schemas.sys.mjs:1471:13)",
+    "count": 1
+   },
+   {
+    "name": "initExtensionPolicy (resource://gre/modules/ExtensionProcessScript.sys.mjs:114:22)",
+    "line": "0x7ff7a52c6833",
+    "column": "test (self-hosted:3911:20)",
+    "count": 1
+   },
+   {
+    "name": "runManifest (resource://gre/modules/Extension.sys.mjs:3954:14)",
+    "line": "resource://gre/modules/nsAsyncShutdown.sys.mjs",
+    "column": "ion",
+    "count": 1
+   },
+   {
+    "name": "addStartupStatePromise (resource://gre/modules/Extension.sys.mjs:3600:31)",
+    "line": "0x7ff8438cb22a",
+    "column": "checkProperty/r< (resource://gre/modules/Schemas.sys.mjs:2251:40)",
+    "count": 1
+   },
+   {
+    "name": "implementCustomInterface (chrome://global/content/customElements.js:636:38)",
+    "line": "5000",
+    "column": "recvAPICall/result</< (resource://gre/modules/ExtensionParent.sys.mjs:1317:59)",
+    "count": 1
+   },
+   {
+    "name": "getRepositoryAddon (resource://gre/modules/addons/XPIDatabase.sys.mjs:215:34)",
+    "line": "Transition from Base to Gecko Profiler, some data may be missing",
+    "column": "parseMatchPatterns (resource://gre/modules/ExtensionUtils.sys.mjs:286:28)",
+    "count": 1
+   },
+   {
+    "name": "resource://gre/modules/addons/XPIDatabase.sys.mjs:1665:46",
+    "line": "javascript.options.wasm_stack_switching",
+    "column": "error (resource://gre/modules/Schemas.sys.mjs:571:8)",
+    "count": 1
+   },
+   {
+    "name": "_updateAddons/activeAddonsGlean< (resource://gre/modules/AddonManager.sys.mjs:5152:7)",
+    "line": "0x366afef86e8",
+    "column": "map (self-hosted:125:18)",
+    "count": 1
+   },
+   {
+    "name": "map (self-hosted:125:18)",
+    "line": "OLEAUT32.dll",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)",
+    "count": 1
+   },
+   {
+    "name": "#readInternal (moz-src:///browser/components/sessionstore/SessionFile.sys.mjs:190:29)",
+    "line": "0x7ff895521e08",
+    "column": "next (self-hosted:4668:25)",
+    "count": 1
+   },
+   {
+    "name": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+    "line": "gfx.vsync.force-disable-waitforvblank",
+    "column": "resource://gre/modules/Schemas.sys.mjs:1731:74",
+    "count": 1
+   }
+  ],
+  "implementations": {
+   "blinterp": 19,
+   "baseline": 3
+  },
+  "innerWindowID_counts": {
+   "0": 16,
+   "2": 6
+  },
+  "page_urls": {
+   "0": "UNKNOWN",
+   "2": "chrome://gfxsanity/content/sanityparent.html"
+  },
+  "native_leaves": [
+   [
+    "0x7ff898045ea4",
+    14
+   ],
+   [
+    "0x7ff88909b6ab",
+    2
+   ],
+   [
+    "0x7ff898144055",
+    2
+   ],
+   [
+    "js::Interpret(JSContext*, js::RunState&)",
+    1
+   ],
+   [
+    "nsDocShell::Create(mozilla::dom::BrowsingContext*, unsigned long long) <- mozilla::RefPtrTraits<nsIDocShell>::AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::assign_with_AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::operator=(nsIDocShell*) <- mozilla::dom::BrowsingContext::SetDocShell(nsIDocShell*)",
+    1
+   ],
+   [
+    "0x7ff88909d7a9",
+    1
+   ],
+   [
+    "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- JS::PropertyDescriptor::setSetter(JSObject*) <- js::MutableWrappedPtrOperations<JS::PropertyDescriptor,JS::MutableHandle<JS::PropertyDescriptor> >::setSetter(JSObject*) <- js::CompletePropertyDescriptor(JS::MutableHandle<JS::PropertyDescriptor>)",
+    1
+   ],
+   [
+    "0x7ff88909bb8a",
+    1
+   ],
+   [
+    "js::MapObject::entries(JSContext*, unsigned int, JS::Value*) <- js::EnumFlags<js::ObjectFlag>::hasFlag(js::ObjectFlag) const <- js::Shape::hasObjectFlag(js::ObjectFlag) const <- JSObject::hasFlag(js::ObjectFlag) const <- JSObject::isUsedAsPrototype() const <- js::SharedShape::getInitialShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, js::EnumFlags<js::ObjectFlag>) <- NewObject(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JSClass const*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenTaggedProto(JSContext*, JS::Handle<js::TaggedProto>, js::NewObjectOptions const&) <- js::NewObjectWithGivenProto(JSContext*, JS::Handle<JSObject *>, js::NewObjectOptions const&) <- js::MapIteratorObject::create(JSContext*, JS::Handle<js::MapObject *>, js::TableIteratorObject::Kind) <- js::MapObject::iterator(JSContext*, js::TableIteratorObject::Kind, JS::Handle<js::MapObject *>, JS::MutableHandle<JS::Value>) <- js::MapObject::iterator_impl(JSContext*, JS::CallArgs const&, js::TableIteratorObject::Kind) <- js::MapObject::entries_impl(JSContext*, JS::CallArgs const&) <- JS::CallNonGenericMethod(JSContext*, bool (*)(JS::Handle<JS::Value>), bool (*)(JSContext*, JS::CallArgs const&), JS::CallArgs const&)",
+    1
+   ],
+   [
+    "js::SharedShape::getInitialOrPropMapShape(JSContext*, JSClass const*, JS::Realm*, js::TaggedProto, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >::isLiveHash(unsigned int) <- mozilla::detail::EntrySlot<const js::WeakHeapPtr<js::SharedShape *> >::isLive() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::Ptr::found() const <- mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >::relookupOrAdd(mozilla::detail::HashTable<const js::WeakHeapPtr<js::SharedShape *>,mozilla::HashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::AddPtr&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- js::DependentAddPtr<JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> > >::add(JSContext*, JS::WeakCache<JS::GCHashSet<js::WeakHeapPtr<js::SharedShape *>,js::PropMapShapeHasher,js::SystemAllocPolicy> >&, js::PropMapShapeHasher::Lookup const&, js::SharedShape* const&) <- js::SharedShape::getPropMapShape(JSContext*, js::BaseShape*, unsigned long long, JS::Handle<js::SharedPropMap *>, unsigned int, js::EnumFlags<js::ObjectFlag>, bool*)",
+    1
+   ],
+   [
+    "0x7ff88909d947",
+    1
+   ],
+   [
+    "net_CoalesceDirs(char*)",
+    1
+   ],
+   [
+    "js::GeckoProfilerRuntime::profileString(JSContext*, js::BaseScript*) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy> >,mozilla::HashMap<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy>,mozilla::DefaultHasher<js::HeapPtr<js::BaseScript *>,void>,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookupForAdd(js::BaseScript* const&) <- mozilla::HashMap<js::HeapPtr<js::BaseScript *>,std::unique_ptr<char[],JS::FreePolicy>,mozilla::DefaultHasher<js::HeapPtr<js::BaseScript *>,void>,js::SystemAllocPolicy>::lookupForAdd(js::BaseScript* const&)",
+    1
+   ],
+   [
+    "js::NativeSetProperty<1>(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::ObjectOpResult&) <- js::PropMap::lookupLinear(unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*)",
+    1
+   ],
+   [
+    "JSScript::fromStencil(JSContext*, js::frontend::CompilationAtomCache&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, js::frontend::TypedIndex<js::frontend::ScriptStencil>) <- mozilla::Span<const JS::GCCellPtr,18446744073709551615>::operator[](unsigned long long) const <- JSScript::getScope(js::GCThingIndex) const <- JSScript::bodyScope() const <- JSScript::fullyInitFromStencil(JSContext*, js::frontend::CompilationAtomCache const&, js::frontend::CompilationStencil const&, js::frontend::CompilationGCOutput&, JS::Handle<JSScript *>, const js::frontend::TypedIndex<js::frontend::ScriptStencil>)",
+    1
+   ]
+  ],
+  "examples": [
+   {
+    "time": 719.5482,
+    "cpu_ns": 1079800,
+    "js": [
+     {
+      "name": "asyncGetAPI (resource://gre/modules/ExtensionCommon.sys.mjs:1664:20)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "javascript.options.wasm_cont_stack_size",
+      "column": "resource://gre/modules/Schemas.sys.mjs:1723:51"
+     }
+    ],
+    "leaf": "js::Interpret(JSContext*, js::RunState&)"
+   },
+   {
+    "time": 720.079,
+    "cpu_ns": 419600,
+    "js": [
+     {
+      "name": "asyncEmitManifestEntry (resource://gre/modules/ExtensionCommon.sys.mjs:1610:31)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "javascript.options.baselinejit.threshold",
+      "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)"
+     }
+    ],
+    "leaf": "nsDocShell::Create(mozilla::dom::BrowsingContext*, unsigned long long) <- mozilla::RefPtrTraits<nsIDocShell>::AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::assign_with_AddRef(nsIDocShell*) <- nsCOMPtr<nsIDocShell>::operator=(nsIDocShell*) <- mozilla::dom::BrowsingContext::SetDocShell(nsIDocShell*)"
+   },
+   {
+    "time": 721.3226,
+    "cpu_ns": 1087700,
+    "js": [
+     {
+      "name": "asyncEmitManifestEntry (resource://gre/modules/ExtensionCommon.sys.mjs:1610:31)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "javascript.options.baselinejit.threshold",
+      "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)"
+     }
+    ],
+    "leaf": "0x7ff88909d7a9"
+   },
+   {
+    "time": 722.5429,
+    "cpu_ns": 1101200,
+    "js": [
+     {
+      "name": "onStopRequest (resource://gre/modules/NetUtil.sys.mjs:120:20)",
+      "is_js": true,
+      "implementation": "baseline",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "0x7ff897e275fd",
+      "column": "error (resource://gre/modules/Schemas.sys.mjs:571:8)"
+     }
+    ],
+    "leaf": "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- JS::PropertyDescriptor::setSetter(JSObject*) <- js::MutableWrappedPtrOperations<JS::PropertyDescriptor,JS::MutableHandle<JS::PropertyDescriptor> >::setSetter(JSObject*) <- js::CompletePropertyDescriptor(JS::MutableHandle<JS::PropertyDescriptor>)"
+   },
+   {
+    "time": 723.2348,
+    "cpu_ns": 575900,
+    "js": [
+     {
+      "name": "_readDirectory (resource://gre/modules/Extension.sys.mjs:1068:23)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "dom.security.sanitizer.while-parsing",
+      "column": "onStopRequest (resource://gre/modules/NetUtil.sys.mjs:120:20)"
+     },
+     {
+      "name": "_promiseLocaleMap (resource://gre/modules/Extension.sys.mjs:2512:26)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "network.trr.retry-timeout-ms",
+      "column": "NetUtil_newChannel (resource://gre/modules/NetUtil.sys.mjs:222:42)"
+     },
+     {
+      "name": "get (resource://gre/modules/ExtensionParent.sys.mjs:2417:12)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "network.dns.disabled",
+      "column": "preprocess (resource://gre/modules/Schemas.sys.mjs:1471:13)"
+     }
+    ],
+    "leaf": "0x7ff88909bb8a"
+   }
+  ]
+ },
+ "tx6": {
+  "start": 782.8742,
+  "end": 808.1012,
+  "samples": 20,
+  "samples_with_js": 8,
+  "js_functions": [
+   {
+    "name": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+    "line": "gfx.vsync.force-disable-waitforvblank",
+    "column": "resource://gre/modules/Schemas.sys.mjs:1731:74",
+    "count": 6
+   },
+   {
+    "name": "defineLazyPreferenceGetter/< (resource://gre/modules/XPCOMUtils.sys.mjs:271:18)",
+    "line": "0x7ff84241184f",
+    "column": "preprocess (resource://gre/modules/Schemas.sys.mjs:1471:13)",
+    "count": 1
+   },
+   {
+    "name": "asyncEmitManifestEntry (resource://gre/modules/ExtensionCommon.sys.mjs:1610:31)",
+    "line": "javascript.options.baselinejit.threshold",
+    "column": "normalize (resource://gre/modules/Schemas.sys.mjs:2562:12)",
+    "count": 1
+   },
+   {
+    "name": "getActiveAddons (resource://gre/modules/AddonManager.sys.mjs:3103:24)",
+    "line": "widget.prefer_windows_on_current_virtual_desktop",
+    "column": "resource://gre/modules/Schemas.sys.mjs:1731:74",
+    "count": 1
+   },
+   {
+    "name": "_getActiveAddons (resource://gre/modules/AddonManager.sys.mjs:5177:25)",
+    "line": "0x7ff844dce84d",
+    "column": "bulkOperationHelper (resource://services-settings/IDBHelpers.sys.mjs:36:29)",
+    "count": 1
+   }
+  ],
+  "implementations": {
+   "blinterp": 10
+  },
+  "innerWindowID_counts": {
+   "0": 10
+  },
+  "page_urls": {
+   "0": "UNKNOWN"
+  },
+  "native_leaves": [
+   [
+    "mozilla::detail::MaybeStorage<mozilla::ipc::CSPInfo,0>::~MaybeStorage() <- nsTSubstring<char16_t>::Finalize() <- nsTSubstring<char16_t>::~nsTSubstring() <- mozilla::ipc::ContentSecurityPolicy::~ContentSecurityPolicy() <- nsTArrayElementTraits<mozilla::ipc::ContentSecurityPolicy>::Destruct(mozilla::ipc::ContentSecurityPolicy*) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::DestructRange(unsigned long long, unsigned long long) <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::ClearAndRetainStorage() <- nsTArray_Impl<mozilla::ipc::ContentSecurityPolicy,nsTArrayInfallibleAllocator>::~nsTArray_Impl() <- mozilla::ipc::CSPInfo::~CSPInfo()",
+    1
+   ],
+   [
+    "mozilla::dom::KeyframeEffect::UpdateEffectSet(mozilla::EffectSet*) const <- mozilla::dom::EnumerateContinuationsOrIBSplitSiblings(nsIFrame*, mozilla::dom::KeyframeEffect::UpdateEffectSet::<lambda_22>&&)",
+    1
+   ],
+   [
+    "0x7ff898042554",
+    1
+   ],
+   [
+    "mozilla::ProfileChunkedBuffer::ReserveAndPutRaw<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:314:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:319:9'>(mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_1>&&, mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>&&, mozilla::baseprofiler::detail::BaseProfilerMaybeAutoLock&, unsigned long long) <- mozilla::ProfileChunkedBuffer::PutObjects<mozilla::ProfileBufferEntryKind,mozilla::MarkerOptions,mozilla::ProfilerStringView<char>,mozilla::MarkerCategory,unsigned char,mozilla::MarkerPayloadType,mozilla::ProfilerStringView<char>,unsigned int,unsigned long long,long long>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const <- mozilla::ProfileChunkedBuffer::ReserveAndPut<`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:355:9',`lambda at /builds/worker/workspace/obj-build/dist/include/mozilla/ProfileChunkedBuffer.h:356:9'>::<lambda_2>::operator()(mozilla::Maybe<mozilla::ProfileBufferEntryWriter>&) const",
+    1
+   ],
+   [
+    "NS_URIChainHasFlags(nsIURI*, unsigned int, bool*) <- mozilla::AtomicRefCountDecrement(std::atomic<unsigned long long>&) <- mozilla::ThreadSafeAutoRefCnt::operator--() <- mozilla::net::nsIOService::Release() <- mozilla::RefPtrTraits<nsIIOService>::Release(nsIIOService*) <- nsCOMPtr<nsIIOService>::~nsCOMPtr() <- do_QueryInterface(nsCOMPtr<nsIIOService>) <- do_GetNetUtil(nsresult*)",
+    1
+   ],
+   [
+    "<unknown in xul.pdb>",
+    1
+   ],
+   [
+    "nsQueryInterfaceISupports::operator()(nsID const&, void**) const",
+    1
+   ],
+   [
+    "js::frontend::EmitterScope::lookup(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- mozilla::detail::WrappingMultiplyHelper<unsigned int>::compute(unsigned int, unsigned int) <- mozilla::WrappingMultiply(unsigned int, unsigned int) <- mozilla::ScrambleHashCode(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::prepareHash(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::frontend::RecyclableNameMap<js::frontend::NameLocation>::lookup(js::frontend::TaggedParserAtomIndex const&) <- js::frontend::EmitterScope::lookupInCache(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex)",
+    1
+   ],
+   [
+    "js::jit::MaybeEnterJit(JSContext*, js::RunState&) <- CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript *>, js::AbstractFramePtr) <- js::jit::CanEnterBaselineMethod(JSContext*, js::RunState&)",
+    1
+   ],
+   [
+    "js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visit(js::frontend::ParseNode*&)",
+    1
+   ],
+   [
+    "js::frontend::BytecodeEmitter::emitTree(js::frontend::ParseNode*, js::frontend::ValueUsage, js::frontend::BytecodeEmitter::EmitLineNumberNote)",
+    1
+   ],
+   [
+    "js::NativeDefineProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, JS::ObjectOpResult&) <- mozilla::detail::EntrySlot<const js::MapAndIndex<js::PropMap> >::isFree() const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&, unsigned int) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(JS::PropertyKey const&) const <- mozilla::detail::HashTable<const js::MapAndIndex<js::PropMap>,mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::SetHashPolicy,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- mozilla::HashSet<js::MapAndIndex<js::PropMap>,js::PropMapTable::Hasher,js::SystemAllocPolicy>::lookup(JS::PropertyKey const&) const <- js::PropMapTable::lookupRaw(JS::PropertyKey) const <- js::PropMapTable::lookup(js::PropMap*, unsigned int, JS::PropertyKey, unsigned int*) <- js::PropMap::lookup(JSContext*, unsigned int, JS::PropertyKey, unsigned int*) <- js::NativeShape::lookup(JSContext*, JS::PropertyKey, unsigned int*) <- js::NativeLookupOwnPropertyInline(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*) <- js::NativeLookupOwnProperty(JSContext*, JS::Handle<js::NativeObject *>, JS::Handle<JS::PropertyKey>, js::PropertyResult*)",
+    1
+   ],
+   [
+    "0x7ff8952fd195",
+    1
+   ],
+   [
+    "mozilla::net::nsStandardURL::SetSpecWithEncoding(nsTSubstring<char> const&, mozilla::Encoding const*) <- mozilla::StringBuffer::Alloc(unsigned long long, mozilla::Maybe<unsigned long long>) <- nsTSubstring<char>::StartBulkWriteImpl(unsigned long long, unsigned long long, bool, unsigned long long, unsigned long long, unsigned long long) <- nsTSubstring<char>::SetLength(unsigned long long, std::nothrow_t const&) <- mozilla::net::nsStandardURL::BuildNormalizedSpec(char const*, mozilla::Encoding const*)",
+    1
+   ],
+   [
+    "0x7ff88909bd3a",
+    1
+   ]
+  ],
+  "examples": [
+   {
+    "time": 792.0403,
+    "cpu_ns": 1761700,
+    "js": [
+     {
+      "name": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "gfx.vsync.force-disable-waitforvblank",
+      "column": "resource://gre/modules/Schemas.sys.mjs:1731:74"
+     }
+    ],
+    "leaf": "<unknown in xul.pdb>"
+   },
+   {
+    "time": 792.8812,
+    "cpu_ns": 728800,
+    "js": [
+     {
+      "name": "defineLazyPreferenceGetter/< (resource://gre/modules/XPCOMUtils.sys.mjs:271:18)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "0x7ff84241184f",
+      "column": "preprocess (resource://gre/modules/Schemas.sys.mjs:1471:13)"
+     },
+     {
+      "name": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "gfx.vsync.force-disable-waitforvblank",
+      "column": "resource://gre/modules/Schemas.sys.mjs:1731:74"
+     }
+    ],
+    "leaf": "nsQueryInterfaceISupports::operator()(nsID const&, void**) const"
+   },
+   {
+    "time": 794.1795,
+    "cpu_ns": 1187800,
+    "js": [
+     {
+      "name": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "gfx.vsync.force-disable-waitforvblank",
+      "column": "resource://gre/modules/Schemas.sys.mjs:1731:74"
+     }
+    ],
+    "leaf": "js::frontend::EmitterScope::lookup(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex) <- mozilla::detail::WrappingMultiplyHelper<unsigned int>::compute(unsigned int, unsigned int) <- mozilla::WrappingMultiply(unsigned int, unsigned int) <- mozilla::ScrambleHashCode(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::prepareHash(unsigned int) <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::readonlyThreadsafeLookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::detail::HashTable<mozilla::HashMapEntry<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation> >,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::MapHashPolicy,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) const <- js::detail::InlineTable<js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::InlineEntry,js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::Entry,mozilla::HashMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy,24>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::InlineMap<js::frontend::TrivialTaggedParserAtomIndex,js::frontend::RecyclableAtomMapValueWrapper<js::frontend::NameLocation>,24,js::frontend::TrivialTaggedParserAtomIndexHasher,js::SystemAllocPolicy>::lookup(js::frontend::TrivialTaggedParserAtomIndex const&) <- js::frontend::RecyclableNameMap<js::frontend::NameLocation>::lookup(js::frontend::TaggedParserAtomIndex const&) <- js::frontend::EmitterScope::lookupInCache(js::frontend::BytecodeEmitter*, js::frontend::TaggedParserAtomIndex)"
+   },
+   {
+    "time": 794.9461,
+    "cpu_ns": 655900,
+    "js": [
+     {
+      "name": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "gfx.vsync.force-disable-waitforvblank",
+      "column": "resource://gre/modules/Schemas.sys.mjs:1731:74"
+     }
+    ],
+    "leaf": "js::jit::MaybeEnterJit(JSContext*, js::RunState&) <- CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript *>, js::AbstractFramePtr) <- js::jit::CanEnterBaselineMethod(JSContext*, js::RunState&)"
+   },
+   {
+    "time": 796.1832,
+    "cpu_ns": 1147400,
+    "js": [
+     {
+      "name": "onStartup/< (resource://gre/modules/ExtensionCommon.sys.mjs:1472:67)",
+      "is_js": true,
+      "implementation": "blinterp",
+      "relevantForJS": false,
+      "innerWindowID": 0,
+      "line": "gfx.vsync.force-disable-waitforvblank",
+      "column": "resource://gre/modules/Schemas.sys.mjs:1731:74"
+     }
+    ],
+    "leaf": "js::frontend::RewritingParseNodeVisitor<FoldVisitor>::visit(js::frontend::ParseNode*&)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "tx1_dispatch": {
+  "start": 1245.1907,
+  "end": 1251.5652,
+  "samples": 4,
+  "cpu_ms": 5.8185,
+  "leaf_modules": [
+   [
+    "ucrtbase.dll",
+    1
+   ],
+   [
+    "ntdll.dll",
+    1
+   ],
+   [
+    "js::LifoAlloc::release(js::LifoAlloc::Mark) <",
+    1
+   ],
+   [
+    "XPCConvert::JSData2Native(JSContext*, void*, ",
+    1
+   ]
+  ],
+  "font_frames": [],
+  "top_stacks": [
+   [
+    "ucrtbase.dll+0xed199 <- nsPrefBranch::GetChildList(char const*, nsTArray<nsTString<char> >&) <- mozilla::HashBytes(unsigned char const*, unsigned long long, unsigned int) <- mozilla::HashBytes(void const*, unsigned long long, unsigned int) <- mozilla::HashString(char const*, unsigned long long) <- PrefHasher::hash(char const* const) <- mozilla::FallibleHashMethods<PrefHasher>::maybeGetHash(char const* const&, unsigned int*) <- mozilla::MaybeGetHash(char const* const&, unsigned int*) <- mozilla::detail::HashTable<const std::unique_ptr<Pref,std::default_delete<Pref> >,mozilla::HashSet<std::unique_ptr<Pref,std::default_delete<Pref> >,PrefHasher,mozilla::MallocAllocPolicy>::SetHashPolicy,mozilla",
+    1
+   ],
+   [
+    "ntdll.dll+0x162354 <- KERNELBASE.dll+0xb203a <- IPC::ChannelWin::Send(std::unique_ptr<IPC::Message,std::default_delete<IPC::Message> >) <- mozilla::PopSuspendLateWriteChecks() <- IPC::ChannelWin::ProcessOutgoingMessages(base::MessagePumpForIO::IOContext*, unsigned long, bool) <- mozilla::ipc::NodeController::ForwardEvent(mojo::core::ports::NodeName const&, std::unique_ptr<mojo::core::ports::Event,std::default_delete<mojo::core::ports::Event> >) <- mozilla::ipc::NodeChannel::SendMessage(std::unique_ptr<IPC::Message,std::default_delete<IPC::Message> >) <- mozilla::ipc::NodeChannel::SendEventMessage(std::unique_ptr<IPC::Message,std::default_delete<IPC::Message> >) <- mozilla::ipc::NodeControlle",
+    1
+   ],
+   [
+    "js::LifoAlloc::release(js::LifoAlloc::Mark) <- std::exchange(js::detail::BumpChunk*&, js::detail::BumpChunk*&) <- std::unique_ptr<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >::reset(js::detail::BumpChunk*) <- std::unique_ptr<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >::operator=(std::unique_ptr<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >&&) <- js::detail::SingleLinkedList<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >::appendAll(js::detail::SingleLinkedList<js::detail::BumpChunk,JS::DeletePolicy<js::detail::BumpChunk> >&&) <- ParseModuleToStencilAndMaybeInstantiate<mozilla::Utf8Unit>(JSContext*, js::FrontendContext*,",
+    1
+   ],
+   [
+    "XPCConvert::JSData2Native(JSContext*, void*, JS::Handle<JS::Value>, nsXPTType const&, nsID const*, unsigned int, nsresult*) <- mozilla::StringBuffer::ConstructInPlace(void*, unsigned long long) <- mozilla::StringBuffer::Alloc(unsigned long long, mozilla::Maybe<unsigned long long>) <- nsTSubstring<char>::StartBulkWriteImpl(unsigned long long, unsigned long long, bool, unsigned long long, unsigned long long, unsigned long long) <- nsTSubstring<char>::BulkWrite(unsigned long long, unsigned long long, bool) <- AssignJSString(JSContext*, nsTSubstring<char>&, JSString*) <- nsXPCWrappedJS::CallMethod(unsigned short, nsXPTMethodInfo const*, nsXPTCMiniVariant*) <- JS::Rooted<JS::Value>::~Rooted() <- ",
+    1
+   ]
+  ]
+ },
+ "tx3_dispatch": {
+  "start": 1560.3652,
+  "end": 1757.4905,
+  "samples": 196,
+  "cpu_ms": 15.309,
+  "leaf_modules": [
+   [
+    "dwrite.dll",
+    102
+   ],
+   [
+    "ucrtbase.dll",
+    81
+   ],
+   [
+    "VCRUNTIME140.dll",
+    8
+   ],
+   [
+    "ntdll.dll",
+    5
+   ]
+  ],
+  "font_frames": [
+   [
+    "gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRITE_FONT_SIMULATIONS, nsTArray<mozilla::St",
+    166
+   ],
+   [
+    "gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&)",
+    27
+   ],
+   [
+    "gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool)",
+    2
+   ],
+   [
+    "gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool) <- already_AddRefed<gfxFontEntry>::take() <- Ref",
+    1
+   ]
+  ],
+  "top_stacks": [
+   [
+    "ucrtbase.dll+0xedc03 <- dwrite.dll+0x46144 <- dwrite.dll+0x45ee1 <- dwrite.dll+0x67ad9 <- dwrite.dll+0x678b3 <- dwrite.dll+0x674da <- dwrite.dll+0x16d62 <- dwrite.dll+0x16be4 <- dwrite.dll+0x165f7",
+    63
+   ],
+   [
+    "dwrite.dll+0x94971 <- dwrite.dll+0x929c1 <- dwrite.dll+0x9221e <- dwrite.dll+0x11a8f <- dwrite.dll+0x11088 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581",
+    25
+   ],
+   [
+    "dwrite.dll+0x13e3e <- dwrite.dll+0x14124 <- dwrite.dll+0x14803 <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5 <- dwrite.dll+0xa766f",
+    18
+   ],
+   [
+    "ucrtbase.dll+0xedc03 <- dwrite.dll+0x46144 <- dwrite.dll+0x45ee1 <- dwrite.dll+0x45db8 <- dwrite.dll+0xf484e <- gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&) <- gfxFontEntry::GetFontTableInternal(unsigned int) <- gfxDWriteFontEntry::ReadCMAP(FontInfoData*) <- gfxDWriteFontEntry::ReadCMAP",
+    18
+   ],
+   [
+    "dwrite.dll+0x67513 <- dwrite.dll+0x16d62 <- dwrite.dll+0x16be4 <- dwrite.dll+0x165f7 <- dwrite.dll+0x12ec0 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5 <- dwrite.dll+0xa766f",
+    16
+   ],
+   [
+    "dwrite.dll+0xdfcfb <- dwrite.dll+0xdfcbd <- dwrite.dll+0x11164 <- dwrite.dll+0x11048 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e",
+    13
+   ],
+   [
+    "dwrite.dll+0x69182 <- dwrite.dll+0x67c95 <- dwrite.dll+0x678b3 <- dwrite.dll+0x674da <- dwrite.dll+0x16d62 <- dwrite.dll+0x16be4 <- dwrite.dll+0x165f7 <- dwrite.dll+0x12ec0 <- dwrite.dll+0x4d581",
+    7
+   ],
+   [
+    "dwrite.dll+0x6768c <- dwrite.dll+0x16d62 <- dwrite.dll+0x16be4 <- dwrite.dll+0x165f7 <- dwrite.dll+0x12ec0 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5 <- dwrite.dll+0xa766f",
+    7
+   ],
+   [
+    "dwrite.dll+0x12789 <- dwrite.dll+0x11058 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5 <- dwrite.dll+0xa766f",
+    7
+   ],
+   [
+    "VCRUNTIME140.dll+0x1bbc7 <- gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&) <- gfxFontEntry::GetFontTableInternal(unsigned int) <- gfxDWriteFontEntry::ReadCMAP(FontInfoData*) <- gfxDWriteFontEntry::ReadCMAP <- gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool) <- std::_Atomic_integral<unsigned long long,8>::fetch_add(const unsigned long long, const std::memory_order) <- std::_Atomic_integral_facade<unsigned long long>::fetch_sub(const unsigned long long, const std::memory_order) <- mozilla::AtomicRefCountDecrement(std::atomic<unsigned long long>&) <- mozilla::ThreadSafeAutoRefCnt::operator--() <- gfxFontEntry::Release() <- mozilla::RefPtrTraits<",
+    6
+   ]
+  ]
+ },
+ "tx4_dispatch": {
+  "start": 1808.7946,
+  "end": 1872.8233,
+  "samples": 64,
+  "cpu_ms": 7.3100999999999985,
+  "leaf_modules": [
+   [
+    "dwrite.dll",
+    32
+   ],
+   [
+    "ucrtbase.dll",
+    23
+   ],
+   [
+    "VCRUNTIME140.dll",
+    7
+   ],
+   [
+    "win32u.dll",
+    1
+   ],
+   [
+    "ntdll.dll",
+    1
+   ]
+  ],
+  "font_frames": [
+   [
+    "gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRITE_FONT_SIMULATIONS, nsTArray<mozilla::St",
+    50
+   ],
+   [
+    "gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&)",
+    10
+   ],
+   [
+    "gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool) <- already_AddRefed<gfxFontEntry>::take() <- Ref",
+    1
+   ]
+  ],
+  "top_stacks": [
+   [
+    "ucrtbase.dll+0xedc03 <- dwrite.dll+0x46144 <- dwrite.dll+0x45ee1 <- dwrite.dll+0x67ad9 <- dwrite.dll+0x678b3 <- dwrite.dll+0x674da <- dwrite.dll+0x16d62 <- dwrite.dll+0x16be4 <- dwrite.dll+0x165f7",
+    19
+   ],
+   [
+    "dwrite.dll+0x12789 <- dwrite.dll+0x11058 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5 <- dwrite.dll+0xa766f",
+    13
+   ],
+   [
+    "dwrite.dll+0x1fb25 <- dwrite.dll+0x1f8e6 <- dwrite.dll+0x11040 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5",
+    7
+   ],
+   [
+    "dwrite.dll+0x13e3e <- dwrite.dll+0x14124 <- dwrite.dll+0x14803 <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5 <- dwrite.dll+0xa766f",
+    7
+   ],
+   [
+    "VCRUNTIME140.dll+0x1b6ab <- gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&) <- gfxFontEntry::GetFontTableInternal(unsigned int) <- gfxDWriteFontEntry::ReadCMAP(FontInfoData*) <- gfxDWriteFontEntry::ReadCMAP <- gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool) <- std::_Atomic_integral<unsigned long long,8>::fetch_add(const unsigned long long, const std::memory_order) <- std::_Atomic_integral_facade<unsigned long long>::fetch_sub(const unsigned long long, const std::memory_order) <- mozilla::AtomicRefCountDecrement(std::atomic<unsigned long long>&) <- mozilla::ThreadSafeAutoRefCnt::operator--() <- gfxFontEntry::Release() <- mozilla::RefPtrTraits<",
+    6
+   ],
+   [
+    "ucrtbase.dll+0xedc03 <- dwrite.dll+0x46144 <- dwrite.dll+0x45ee1 <- dwrite.dll+0x45db8 <- dwrite.dll+0xf484e <- gfxDWriteFontEntry::CopyFontTable(unsigned int, nsTArray<unsigned char>&) <- gfxFontEntry::GetFontTableInternal(unsigned int) <- gfxDWriteFontEntry::ReadCMAP(FontInfoData*) <- gfxDWriteFontEntry::ReadCMAP",
+    4
+   ],
+   [
+    "dwrite.dll+0x928aa <- dwrite.dll+0x9221e <- dwrite.dll+0x11a26 <- dwrite.dll+0x11088 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e",
+    3
+   ],
+   [
+    "dwrite.dll+0x1ce69 <- dwrite.dll+0x1ce03 <- GetNameAsUtf8(nsTSubstring<char>&, IDWriteLocalizedStrings*, unsigned int) <- GetEnglishOrFirstName(nsTSubstring<char>&, IDWriteLocalizedStrings*) <- gfxDWriteFontList::CreateFontEntry(mozilla::fontlist::Face*, mozilla::fontlist::Family const*) <- gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool) <- already_AddRefed<gfxFontEntry>::take() <- RefPtr<gfxFontEntry>::RefPtr(already_AddRefed<gfxFontEntry>&&) <- LoadCmapsRunnable::Run() <- mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&) <- RefPtr<nsIRunnable>::assign_assuming_AddRef(nsIRunnable*) <- RefPtr<nsIRu",
+    1
+   ],
+   [
+    "dwrite.dll+0x1f4d4 <- dwrite.dll+0x1ef02 <- dwrite.dll+0x1f957 <- dwrite.dll+0x11040 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e",
+    1
+   ],
+   [
+    "win32u.dll+0x12c4 <- user32.dll+0xdd9f <- user32.dll+0xdd28 <- NS_ProcessNextEvent(nsIThread*, bool) <- mozilla::widget::WinUtils::PeekMessage(tagMSG*, HWND__*, unsigned int, unsigned int, unsigned int) <- nsAppShell::ProcessNextNativeEvent(bool) <- nsBaseAppShell::DoProcessNextNativeEvent(bool) <- nsBaseAppShell::OnProcessNextEvent(nsIThreadInternal*, bool) <- nsThread::ProcessNextEvent(bool, bool*) <- mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*) <- MessageLoop::RunHandler() <- MessageLoop::RunInternal() <- nsAppShell::Run() <- MessageLoop::AutoRunState::~AutoRunState() <- MessageLoop::Run() <- nsBaseAppShell::Run() <- nsAppStartup::Run() <- XREMain::XRE_mainRun()",
+    1
+   ]
+  ]
+ },
+ "tx6_handler": {
+  "start": 1873.5709,
+  "end": 1898.2626,
+  "samples": 24,
+  "cpu_ms": 2.6058000000000003,
+  "leaf_modules": [
+   [
+    "ucrtbase.dll",
+    12
+   ],
+   [
+    "dwrite.dll",
+    11
+   ],
+   [
+    "ntdll.dll",
+    1
+   ]
+  ],
+  "font_frames": [
+   [
+    "gfxDWriteFontEntry::CreateFontFace(IDWriteFontFace**, gfxFontStyle const*, DWRITE_FONT_SIMULATIONS, nsTArray<mozilla::St",
+    24
+   ]
+  ],
+  "top_stacks": [
+   [
+    "ucrtbase.dll+0xedc03 <- dwrite.dll+0x46144 <- dwrite.dll+0x45ee1 <- dwrite.dll+0x67ad9 <- dwrite.dll+0x678b3 <- dwrite.dll+0x674da <- dwrite.dll+0x16d62 <- dwrite.dll+0x16be4 <- dwrite.dll+0x165f7",
+    12
+   ],
+   [
+    "dwrite.dll+0x1fb25 <- dwrite.dll+0x1f8e6 <- dwrite.dll+0x11040 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e <- dwrite.dll+0x4d1f5",
+    7
+   ],
+   [
+    "dwrite.dll+0xdfcfb <- dwrite.dll+0xdfcbd <- dwrite.dll+0x11164 <- dwrite.dll+0x11048 <- dwrite.dll+0x144bb <- dwrite.dll+0x12fc7 <- dwrite.dll+0x12ef8 <- dwrite.dll+0x4d581 <- dwrite.dll+0x4d28e",
+    4
+   ],
+   [
+    "ntdll.dll+0x162cf4 <- KERNELBASE.dll+0x37397 <- KERNELBASE.dll+0x38c87 <- dwrite.dll+0x58e93 <- dwrite.dll+0x58dba <- dwrite.dll+0x577f9 <- dwrite.dll+0x5766f <- dwrite.dll+0x463ee <- dwrite.dll+0x167c0",
+    1
+   ]
+  ]
+ }
+}

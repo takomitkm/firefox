@@ -1,0 +1,126 @@
+{
+ "readcmap": {
+  "unique_samples_with_frame": 358,
+  "frame_occurrences_in_stacks": 716,
+  "samples_with_both_readcmap_and_createface": 298,
+  "samples_with_createface": 319,
+  "first_font_function": {
+   "CreateFontFace": 319,
+   "Other": 60
+  },
+  "time_range": [
+   1531.1595,
+   1897.6832
+  ]
+ },
+ "cpu_old_unaligned": {
+  "tx1": {
+   "samples": 7,
+   "cpu_ms": 6.2232,
+   "zero_or_missing_cpu": 0
+  },
+  "tx2": {
+   "samples": 0,
+   "cpu_ms": 0.0,
+   "zero_or_missing_cpu": 0
+  },
+  "tx3": {
+   "samples": 194,
+   "cpu_ms": 173.77490000000012,
+   "zero_or_missing_cpu": 0
+  },
+  "tx4": {
+   "samples": 62,
+   "cpu_ms": 43.9285,
+   "zero_or_missing_cpu": 8
+  },
+  "tx5": {
+   "samples": 0,
+   "cpu_ms": 0.0,
+   "zero_or_missing_cpu": 0
+  },
+  "tx6": {
+   "samples": 20,
+   "cpu_ms": 20.9929,
+   "zero_or_missing_cpu": 0
+  }
+ },
+ "cpu_old_unaligned_sum": 244.9195000000001,
+ "cpu_old_without_tx1": 238.69630000000012,
+ "cpu_new_aligned": {
+  "tx1": {
+   "dispatch": {
+    "samples": 4,
+    "cpu_ms": 5.8185,
+    "zero_or_missing_cpu": 0
+   },
+   "handler": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   }
+  },
+  "tx2": {
+   "dispatch": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   },
+   "handler": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   }
+  },
+  "tx3": {
+   "dispatch": {
+    "samples": 196,
+    "cpu_ms": 15.309,
+    "zero_or_missing_cpu": 148
+   },
+   "handler": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   }
+  },
+  "tx4": {
+   "dispatch": {
+    "samples": 64,
+    "cpu_ms": 7.3100999999999985,
+    "zero_or_missing_cpu": 44
+   },
+   "handler": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   }
+  },
+  "tx5": {
+   "dispatch": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   },
+   "handler": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   }
+  },
+  "tx6": {
+   "dispatch": {
+    "samples": 0,
+    "cpu_ms": 0.0,
+    "zero_or_missing_cpu": 0
+   },
+   "handler": {
+    "samples": 24,
+    "cpu_ms": 2.6058000000000003,
+    "zero_or_missing_cpu": 16
+   }
+  }
+ },
+ "cpu_new_dispatch_sum": 28.437599999999996,
+ "cpu_new_handler_sum": 2.6058000000000003
+}

@@ -1,0 +1,690 @@
+{
+ "tx_marker_counts": {
+  "tx3": {
+   "ScriptLoadRequestList::AppendElement": 93,
+   "Histogram::Add": 95,
+   "Counter::add": 105,
+   "ChromeUtils.importESModule static import": 92,
+   "Preference Read": 219,
+   "ModuleEvaluation": 91,
+   "ChromeUtils.importESModule": 90,
+   "DeferredTask": 5,
+   "DllLoad": 10,
+   "GetService": 43,
+   "String::set": 13,
+   "Boolean::set": 18,
+   "UserIdle::AddObserver": 2,
+   "Object::set": 14,
+   "Quantity::set": 14,
+   "StringList::set": 1,
+   "TaskQueue::DispatchLocked": 25,
+   "EventQueueInternal::PutEvent": 117,
+   "nsDirectoryService::Get": 26,
+   "Category observer notification": 7,
+   "Preference Write": 15,
+   "CustomDistribution::accumulate": 5,
+   "NotifyObservers": 43,
+   "sessionRestoreInit": 1,
+   "TaskController::AddTask": 78,
+   "nsNSSComponent::InitializeNSS": 2,
+   "Load 2: https://location.services.mozilla.com/v1/country?key=7e40f68c-7938-4c5d-9f95-e61647c213eb": 2,
+   "NewThread": 3,
+   "nsHttpChannel::AsyncOpenFinal": 1,
+   "nsHttpChannel::AsyncOpen": 1,
+   "TimingDistribution::accumulate": 15,
+   "MemoryDistribution::accumulate": 1,
+   "GCMinor": 1,
+   "NewThread (non-main thread)": 2,
+   "ScheduleCallbackSweep": 1,
+   "CreateAboutBlankDocumentViewer": 1,
+   "Navigation::Start": 2,
+   "IPC": 158,
+   "nsContentUtils::AddScriptRunner": 6,
+   "SetNeedStyleFlush": 10,
+   "nsRefreshDriver": 3,
+   "DOMEvent": 68,
+   "Scalar::Set": 4,
+   "WindowProc": 181,
+   "RefreshDriverTick": 8,
+   "Perform microtasks": 98,
+   "Event": 5,
+   "Event::record": 5,
+   "SpeculativeConnect": 1,
+   "nsHttpChannel::ConnectOnTailUnblock": 1,
+   "nsHttpHandler::AddAcceptAndDictionaryHeaders": 1,
+   "nsHttpChannel::BeginConnect": 1,
+   "Ping::submit": 1,
+   "SimpleTaskQueue::AddTask": 4,
+   "nsHttpChannel::ContinueConnect": 1,
+   "nsHttpChannel::OnCacheEntryAvailable": 1,
+   "ProcessNewTransaction": 1,
+   "Bailout": 13,
+   "Invalidate": 2,
+   "SendAsyncMessage": 7,
+   "WorkerPrivate::DispatchLockHeld": 7,
+   "Worker.postMessage": 6,
+   "ReceiveMessage": 2,
+   "TimingDistribution::start": 2,
+   "Unload": 4,
+   "Native DNS Lookup": 2,
+   "DispatchTransaction": 1,
+   "SubScript": 1,
+   "AsyncShutdown blocker": 9
+  },
+  "tx4": {
+   "ScriptLoadRequestList::AppendElement": 9,
+   "GetService": 7,
+   "TaskController::AddTask": 40,
+   "ModuleEvaluation": 34,
+   "EventQueueInternal::PutEvent": 43,
+   "Perform microtasks": 16,
+   "WindowProc": 44,
+   "ReceiveMessage": 7,
+   "SendAsyncMessage": 3,
+   "ChromeUtils.importESModule": 33,
+   "Preference Read": 75,
+   "TimingDistribution::start": 12,
+   "NotifyObservers": 35,
+   "CreateAboutBlankDocumentViewer": 1,
+   "Navigation::Start": 3,
+   "IPC": 118,
+   "nsContentUtils::AddScriptRunner": 11,
+   "SetNeedStyleFlush": 14,
+   "nsRefreshDriver": 1,
+   "DOMEvent": 39,
+   "Bailout": 1,
+   "SubScript": 20,
+   "Counter::add": 17,
+   "HTMLParserTreeOps": 1,
+   "Navigation::DOMInteractive": 1,
+   "DOMContentLoaded": 2,
+   "Styles": 8,
+   "DoFlushPendingNotifications": 8,
+   "Navigation::DOMComplete": 2,
+   "Load": 3,
+   "Histogram::Add": 7,
+   "ChromeUtils.importESModule static import": 8,
+   "NewThread": 5,
+   "Awake": 10,
+   "Process Immediate Launch": 2,
+   "DllLoad": 4,
+   "nsDirectoryService::Get": 4,
+   "Preference Write": 3,
+   "Subprocess Priority": 4,
+   "TimingDistribution::accumulate": 6,
+   "SpeculativeConnect": 1,
+   "~nsHttpChannel": 1,
+   "Quantity::set": 1,
+   "TaskQueue::DispatchLocked": 4,
+   "Load 6: http://127.0.0.1:9189/live-contributors-2026-12-13.html": 2,
+   "AntiTrackingChannelClassifier::CheckChannelHelper": 1,
+   "nsHttpChannel::AsyncOpenFinal": 1,
+   "nsHttpChannel::AsyncOpen": 1,
+   "Object::set": 3,
+   "Reflow (interruptible)": 12,
+   "ViewManagerFlush": 2,
+   "RefreshDriverTick": 3,
+   "MemoryDistribution::accumulate": 1,
+   "UnsuppressAndInvalidate": 1,
+   "Event": 1,
+   "Event::record": 1,
+   "Process": 1,
+   "AsyncShutdown blocker": 11
+  },
+  "tx6": {
+   "Awake": 3,
+   "IPC": 277,
+   "PWebRenderBridge::Msg_EnsureConnected": 1,
+   "TaskController::AddTask": 42,
+   "EventQueueInternal::PutEvent": 52,
+   "PCompositorBridge::Msg_NotifyChildCreated": 2,
+   "NotifyObservers": 24,
+   "ModuleEvaluation": 13,
+   "ChromeUtils.importESModule": 13,
+   "Preference Read": 37,
+   "Preference Write": 4,
+   "Perform microtasks": 31,
+   "DOMEvent": 51,
+   "Load": 1,
+   "Counter::add": 19,
+   "MemoryDistribution::accumulate": 1,
+   "DllLoad": 2,
+   "Quantity::set": 3,
+   "WindowProc": 134,
+   "TimingDistribution::accumulate": 9,
+   "Styles": 2,
+   "Reflow (interruptible)": 4,
+   "nsContentUtils::AddScriptRunner": 3,
+   "SetNeedStyleFlush": 7,
+   "DoFlushPendingNotifications": 2,
+   "UnsuppressAndInvalidate": 1,
+   "TimingDistribution::start": 1,
+   "DisplayList": 2,
+   "TimingDistribution::stop": 3,
+   "WrDisplayList": 2,
+   "WebRenderCommandBuilder::CreateWebRenderCommands fallback": 2,
+   "WebRender blob images": 1,
+   "ForwardDPTransaction": 2,
+   "DisplayListResources": 2,
+   "ViewManagerFlush": 1,
+   "RefreshDriverTick": 3,
+   "AntiTrackingChannelClassifier::CheckChannelHelper": 1,
+   "CustomDistribution::accumulate": 4,
+   "SpeculativeConnect": 1,
+   "nsHttpChannel::ConnectOnTailUnblock": 1,
+   "nsHttpHandler::AddAcceptAndDictionaryHeaders": 1,
+   "GetService": 1,
+   "nsHttpChannel::Suspend": 1,
+   "nsHttpChannel::BeginConnect": 1,
+   "TaskQueue::DispatchLocked": 8,
+   "CacheDisposition": 1,
+   "nsHttpChannel::OnStartRequest": 1,
+   "Event": 1,
+   "Event::record": 2,
+   "Histogram::Add": 7,
+   "ChromeUtils.importESModule static import": 4,
+   "ScriptLoadRequestList::AppendElement": 4,
+   "Boolean::set": 1,
+   "SimpleTaskQueue::AddTask": 2,
+   "ReceiveMessage": 1,
+   "nsHttpChannel::ContinueConnect": 1,
+   "nsHttpChannel::OnCacheEntryAvailable": 1,
+   "nsHttpChannel::Resume": 1,
+   "nsHttpChannel::ContinueOnStopRequest": 1,
+   "nsHttpChannel::OnStopRequest": 1,
+   "~nsHttpChannel": 1,
+   "Worker.postMessage": 2,
+   "Object::set": 3,
+   "ProcessNewTransaction": 1,
+   "DispatchTransaction": 1,
+   "nsDirectoryService::Get": 1,
+   "Unload": 2,
+   "nsRefreshDriver": 1,
+   "SubScript": 1
+  }
+ },
+ "js_activity_bins": {
+  "350": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 0.010299999999999998
+  },
+  "360": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 0.007200000000000001
+  },
+  "370": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 0.023999999999999997
+  },
+  "380": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 0.1197
+  },
+  "390": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 0.0089
+  },
+  "400": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 0.008400000000000001
+  },
+  "410": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 3.3268000000000004
+  },
+  "420": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 7.9036
+  },
+  "430": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 10,
+   "cpu_ms": 5.037800000000001
+  },
+  "440": {
+   "samples": 7,
+   "js_frames": 0,
+   "js_engine": 7,
+   "cpu_ms": 5.1638
+  },
+  "450": {
+   "samples": 8,
+   "js_frames": 0,
+   "js_engine": 8,
+   "cpu_ms": 4.9657
+  },
+  "460": {
+   "samples": 10,
+   "js_frames": 5,
+   "js_engine": 9,
+   "cpu_ms": 8.897799999999998
+  },
+  "470": {
+   "samples": 10,
+   "js_frames": 8,
+   "js_engine": 10,
+   "cpu_ms": 8.9176
+  },
+  "480": {
+   "samples": 10,
+   "js_frames": 8,
+   "js_engine": 8,
+   "cpu_ms": 9.018699999999999
+  },
+  "490": {
+   "samples": 10,
+   "js_frames": 10,
+   "js_engine": 10,
+   "cpu_ms": 9.0509
+  },
+  "500": {
+   "samples": 10,
+   "js_frames": 10,
+   "js_engine": 10,
+   "cpu_ms": 7.163
+  },
+  "510": {
+   "samples": 9,
+   "js_frames": 4,
+   "js_engine": 9,
+   "cpu_ms": 8.8929
+  },
+  "520": {
+   "samples": 10,
+   "js_frames": 9,
+   "js_engine": 10,
+   "cpu_ms": 8.995899999999999
+  },
+  "530": {
+   "samples": 9,
+   "js_frames": 9,
+   "js_engine": 9,
+   "cpu_ms": 8.0723
+  },
+  "540": {
+   "samples": 11,
+   "js_frames": 10,
+   "js_engine": 11,
+   "cpu_ms": 9.774700000000001
+  },
+  "550": {
+   "samples": 10,
+   "js_frames": 10,
+   "js_engine": 10,
+   "cpu_ms": 8.823699999999999
+  },
+  "560": {
+   "samples": 10,
+   "js_frames": 10,
+   "js_engine": 10,
+   "cpu_ms": 8.7367
+  },
+  "570": {
+   "samples": 10,
+   "js_frames": 9,
+   "js_engine": 10,
+   "cpu_ms": 8.905899999999999
+  },
+  "580": {
+   "samples": 10,
+   "js_frames": 10,
+   "js_engine": 8,
+   "cpu_ms": 8.8202
+  },
+  "590": {
+   "samples": 10,
+   "js_frames": 8,
+   "js_engine": 8,
+   "cpu_ms": 8.945
+  },
+  "600": {
+   "samples": 9,
+   "js_frames": 3,
+   "js_engine": 4,
+   "cpu_ms": 8.017100000000001
+  },
+  "610": {
+   "samples": 9,
+   "js_frames": 7,
+   "js_engine": 9,
+   "cpu_ms": 8.8002
+  },
+  "620": {
+   "samples": 10,
+   "js_frames": 9,
+   "js_engine": 9,
+   "cpu_ms": 8.4909
+  },
+  "630": {
+   "samples": 10,
+   "js_frames": 8,
+   "js_engine": 9,
+   "cpu_ms": 9.2751
+  },
+  "640": {
+   "samples": 10,
+   "js_frames": 8,
+   "js_engine": 8,
+   "cpu_ms": 9.846099999999998
+  },
+  "650": {
+   "samples": 9,
+   "js_frames": 7,
+   "js_engine": 9,
+   "cpu_ms": 8.1518
+  },
+  "660": {
+   "samples": 10,
+   "js_frames": 7,
+   "js_engine": 9,
+   "cpu_ms": 8.731
+  },
+  "670": {
+   "samples": 10,
+   "js_frames": 9,
+   "js_engine": 10,
+   "cpu_ms": 8.9659
+  },
+  "680": {
+   "samples": 9,
+   "js_frames": 9,
+   "js_engine": 9,
+   "cpu_ms": 9.340300000000001
+  },
+  "690": {
+   "samples": 10,
+   "js_frames": 2,
+   "js_engine": 2,
+   "cpu_ms": 4.179600000000001
+  },
+  "700": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 0,
+   "cpu_ms": 2.3348
+  },
+  "710": {
+   "samples": 10,
+   "js_frames": 3,
+   "js_engine": 3,
+   "cpu_ms": 5.6556
+  },
+  "720": {
+   "samples": 10,
+   "js_frames": 10,
+   "js_engine": 10,
+   "cpu_ms": 8.716099999999999
+  },
+  "730": {
+   "samples": 10,
+   "js_frames": 7,
+   "js_engine": 8,
+   "cpu_ms": 8.191099999999999
+  },
+  "740": {
+   "samples": 10,
+   "js_frames": 10,
+   "js_engine": 10,
+   "cpu_ms": 5.905100000000001
+  },
+  "750": {
+   "samples": 9,
+   "js_frames": 6,
+   "js_engine": 9,
+   "cpu_ms": 7.8729000000000005
+  },
+  "760": {
+   "samples": 9,
+   "js_frames": 5,
+   "js_engine": 8,
+   "cpu_ms": 8.1481
+  },
+  "770": {
+   "samples": 10,
+   "js_frames": 1,
+   "js_engine": 10,
+   "cpu_ms": 3.1136
+  },
+  "780": {
+   "samples": 7,
+   "js_frames": 1,
+   "js_engine": 4,
+   "cpu_ms": 5.2521
+  },
+  "790": {
+   "samples": 8,
+   "js_frames": 6,
+   "js_engine": 7,
+   "cpu_ms": 9.4454
+  },
+  "800": {
+   "samples": 10,
+   "js_frames": 2,
+   "js_engine": 5,
+   "cpu_ms": 9.5325
+  },
+  "810": {
+   "samples": 10,
+   "js_frames": 8,
+   "js_engine": 8,
+   "cpu_ms": 4.8149
+  },
+  "820": {
+   "samples": 10,
+   "js_frames": 7,
+   "js_engine": 9,
+   "cpu_ms": 9.245199999999999
+  },
+  "830": {
+   "samples": 6,
+   "js_frames": 1,
+   "js_engine": 1,
+   "cpu_ms": 5.323599999999999
+  },
+  "840": {
+   "samples": 7,
+   "js_frames": 2,
+   "js_engine": 2,
+   "cpu_ms": 2.4178
+  },
+  "850": {
+   "samples": 8,
+   "js_frames": 0,
+   "js_engine": 0,
+   "cpu_ms": 0.31489999999999996
+  },
+  "860": {
+   "samples": 4,
+   "js_frames": 0,
+   "js_engine": 0,
+   "cpu_ms": 0.1114
+  },
+  "870": {
+   "samples": 6,
+   "js_frames": 0,
+   "js_engine": 0,
+   "cpu_ms": 0.7784
+  },
+  "880": {
+   "samples": 8,
+   "js_frames": 0,
+   "js_engine": 0,
+   "cpu_ms": 0.5787
+  },
+  "890": {
+   "samples": 10,
+   "js_frames": 0,
+   "js_engine": 0,
+   "cpu_ms": 0.5271
+  }
+ },
+ "top_module_markers": [
+  {
+   "duration": 29.677900000000022,
+   "start": 527.8373,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 26.053200000000004,
+   "start": 208.3919,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 20.14650000000006,
+   "start": 537.3616,
+   "name": "ModuleEvaluation"
+  },
+  {
+   "duration": 19.343000000000302,
+   "start": 2702.1618,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 18.59989999999999,
+   "start": 492.7926,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 18.012699999999995,
+   "start": 538.1443,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 16.840000000000146,
+   "start": 2737.3006,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 15.8827,
+   "start": 540.2678,
+   "name": "ModuleEvaluation"
+  },
+  {
+   "duration": 15.027199999999993,
+   "start": 496.3408,
+   "name": "ModuleEvaluation"
+  },
+  {
+   "duration": 13.500999999999976,
+   "start": 583.8921,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 11.920100000000048,
+   "start": 511.4362,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 11.73849999999993,
+   "start": 2723.0958,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 10.736899999999991,
+   "start": 223.5624,
+   "name": "ModuleEvaluation"
+  },
+  {
+   "duration": 10.329800000000006,
+   "start": 154.6735,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 9.983499999999935,
+   "start": 557.9527,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 8.080800000000067,
+   "start": 540.3434,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 6.585299999999961,
+   "start": 541.8324,
+   "name": "ModuleEvaluation"
+  },
+  {
+   "duration": 6.430399999999992,
+   "start": 224.1708,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 6.314999999999998,
+   "start": 201.2023,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 5.386199999999917,
+   "start": 1142.1391,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 5.368199999999888,
+   "start": 2748.7703,
+   "name": "ModuleEvaluation"
+  },
+  {
+   "duration": 4.913900000000012,
+   "start": 1165.0788,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 4.457599999999985,
+   "start": 186.3503,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 4.27940000000001,
+   "start": 542.1347,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 4.2029,
+   "start": 172.9552,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 3.929200000000037,
+   "start": 472.4541,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 3.4401000000000295,
+   "start": 1201.9008,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 3.4061000000001513,
+   "start": 1148.0419,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 3.3874999999999886,
+   "start": 138.7134,
+   "name": "ChromeUtils.importESModule"
+  },
+  {
+   "duration": 3.286999999999807,
+   "start": 2767.4794,
+   "name": "ChromeUtils.importESModule"
+  }
+ ]
+}
