@@ -1,0 +1,28 @@
+=== primary classification (first matching pattern) ===
+    738 WebSocket
+    184 Statement::Execute
+      1 MessagePump
+      1 ContentParent
+
+=== any-hit (not exclusive) ===
+    924 MessagePump
+    738 WebSocket
+    738 CreateAndDispatchMessageEvent
+    738 StartupCache
+    185 ContentParent
+    184 Statement::Execute
+    184 EnsureBookmarkRoots
+    184 GetDBConn
+    184 VisitURI
+
+=== by 100ms ===
+   5900 {'Statement::Execute': 87}
+   6000 {'Statement::Execute': 97, 'MessagePump': 1, 'ContentParent': 1}
+   6100 {'WebSocket': 101}
+   6200 {'WebSocket': 99}
+   6300 {'WebSocket': 100}
+   6400 {'WebSocket': 101}
+   6500 {'WebSocket': 100}
+   6600 {'WebSocket': 99}
+   6700 {'WebSocket': 100}
+   6800 {'WebSocket': 38}

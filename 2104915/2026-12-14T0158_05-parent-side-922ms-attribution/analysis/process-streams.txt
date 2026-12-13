@@ -1,0 +1,33 @@
+=== profile top-level keys: ['libs', 'meta', 'pages', 'counters', 'sources', 'threads', 'pausedRanges', 'profilingLog', 'processes']
+processes: 10
+
+--- proc0 meta.product=None type=2 pid=3920 threads=1 ---
+  t0 name=GeckoMain        samples=  1923 first=    17.5 last=  1940.2 reg=16.1896 unreg=None IPCmarkers=0
+
+--- proc1 meta.product=None type=2 pid=33424 threads=1 ---
+  t0 name=GeckoMain        samples=271065 first=    16.9 last=273037.3 reg=15.6056 unreg=None IPCmarkers=0
+
+--- proc2 meta.product=None type=2 pid=28980 threads=1 ---
+  t0 name=GeckoMain        samples=272339 first=    16.2 last=274305.2 reg=14.7076 unreg=None IPCmarkers=2
+
+--- proc3 meta.product=None type=2 pid=32624 threads=1 ---
+  t0 name=GeckoMain        samples=272552 first=    19.8 last=274525.7 reg=17.9671 unreg=None IPCmarkers=0
+
+--- proc4 meta.product=None type=2 pid=28768 threads=1 ---
+  t0 name=GeckoMain        samples=270752 first=    19.1 last=272679.4 reg=17.728299999999997 unreg=None IPCmarkers=18
+
+--- proc5 meta.product=None type=2 pid=10280 threads=1 ---
+  t0 name=GeckoMain        samples=264839 first=    18.5 last=266818.3 reg=17.0919 unreg=None IPCmarkers=0
+
+--- proc6 meta.product=None type=2 pid=492 threads=1 ---
+  t0 name=GeckoMain        samples=271681 first=    18.7 last=273651.4 reg=17.1468 unreg=None IPCmarkers=0
+
+--- proc7 meta.product=None type=2 pid=31940 threads=1 ---
+  t0 name=GeckoMain        samples=271700 first=    18.1 last=273661.4 reg=16.648300000000003 unreg=None IPCmarkers=0
+
+--- proc8 meta.product=None type=2 pid=13488 threads=2 ---
+  t0 name=GeckoMain        samples=271966 first=    18.7 last=273944.9 reg=17.1726 unreg=None IPCmarkers=0
+  t1 name=DOM Worker       samples=257427 first= 14565.9 last=273944.9 reg=14564.8966 unreg=None IPCmarkers=0
+
+--- proc9 meta.product=None type=11 pid=19752 threads=1 ---
+  t0 name=GeckoMain        samples=275645 first=    18.5 last=277616.6 reg=16.8706 unreg=None IPCmarkers=0

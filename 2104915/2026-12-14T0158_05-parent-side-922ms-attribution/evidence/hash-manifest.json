@@ -1,0 +1,27 @@
+{
+ "r1_profile": {
+  "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\profile-runr1.json",
+  "sha256": "c0f5113ab2448d075f8bb1f09c9af59811df95484b489e1c40a7d8ee607aaed4",
+  "bytes": 336793684
+ },
+ "prior_verdict": {
+  "path": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-investigation-a\\FINAL-VERDICT.md",
+  "sha256": "64870ecdb0140e7b287642d4f8beaa5653fa5c0eb3baad4d0ce7d959bb6560a2",
+  "bytes": 27123
+ },
+ "r1_sym_929": {
+  "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\symbols\\r1-window-929-sym.json",
+  "sha256": "e9718436b2aab717d892fbf34bc569d2d88b63fff8fb8a731e0b00bc356c2252",
+  "bytes": 12937
+ },
+ "r1_sym_font": {
+  "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\symbols\\r1-window-font-sym.json",
+  "sha256": "10b8b028d4e4b2feef7bdf225b4118b3f396167bdf95b2af1bd529717107fe15",
+  "bytes": 36630
+ },
+ "gha_live_profile": {
+  "path": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\gha-results\\49125630223\\font-cold-live\\profile-cold_live_1.json",
+  "sha256": "144ba5110418696dfcba63b614d9f7053725dfce6fba50a10e275b5961daadb3",
+  "bytes": 21134851
+ }
+}
