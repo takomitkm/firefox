@@ -1,0 +1,80 @@
+{
+ "content_ipc": {
+  "start": 5914.0468,
+  "end": 6836.9573,
+  "duration": 922.9105,
+  "all_starts_last": [
+   5298.1669,
+   5300.8569,
+   5303.0403,
+   5337.7966,
+   5914.0468
+  ],
+  "all_ends_last": [
+   5300.853,
+   5301.8062,
+   5304.9033,
+   5339.2558,
+   6836.9573
+  ]
+ },
+ "doflush_long": [
+  [
+   5910.5692,
+   6840.0562,
+   929.4870000000001
+  ]
+ ],
+ "parent": {
+  "pid": 25476,
+  "name": "GeckoMain",
+  "samples": 280406,
+  "first": 20.267,
+  "last": 282694.7557,
+  "samples_in_window": 924
+ },
+ "proc0": {
+  "pid": 3920,
+  "last": 1940.1883
+ },
+ "parent_classification": {
+  "counts": {
+   "Statement::Execute": 184,
+   "other": 1,
+   "ContentParent": 1,
+   "WebSocket": 738
+  },
+  "ranges": {
+   "Statement::Execute": [
+    5914.1037,
+    6096.9136
+   ],
+   "other": [
+    6097.9665,
+    6097.9665
+   ],
+   "ContentParent": [
+    6099.0273,
+    6099.0273
+   ],
+   "WebSocket": [
+    6100.0587,
+    6836.8224
+   ]
+  },
+  "cpu_ns": {
+   "all": 6825996,
+   "Statement::Execute": 4434900,
+   "other": 924300,
+   "ContentParent": 652200,
+   "WebSocket": 814596
+  },
+  "cpu_ms": {
+   "all": 6.825996,
+   "Statement::Execute": 4.4349,
+   "other": 0.9243,
+   "ContentParent": 0.6522,
+   "WebSocket": 0.814596
+  }
+ }
+}

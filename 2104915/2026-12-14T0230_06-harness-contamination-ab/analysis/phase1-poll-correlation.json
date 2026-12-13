@@ -1,0 +1,38 @@
+{
+ "ipc_window": [
+  5914.0468,
+  6836.9573
+ ],
+ "polls": [
+  [
+   5438,
+   5.541,
+   "complete",
+   "BEFORE"
+  ],
+  [
+   5863,
+   5.968,
+   "complete",
+   "BEFORE"
+  ],
+  [
+   6306,
+   6.424,
+   "complete",
+   "INSIDE"
+  ],
+  [
+   6752,
+   6.86,
+   "complete",
+   "INSIDE"
+  ],
+  [
+   7179,
+   7.281,
+   "complete",
+   "AFTER"
+  ]
+ ]
+}
