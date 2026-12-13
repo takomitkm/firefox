@@ -1,0 +1,188 @@
+[
+ {
+  "profile": "profile-cold_repro_1.json",
+  "breakpad": "1E17D5D760F3980C4C4C44205044422E1",
+  "threads": {
+   "0/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 0,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 0,
+     "DoFlushPendingNotifications": 0
+    },
+    "cpu_ms": 42.0
+   },
+   "1/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 2,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 2,
+     "DoFlushPendingNotifications": 2
+    },
+    "cpu_ms": 67.9
+   },
+   "2/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 4,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 1,
+     "DoFlushPendingNotifications": 1
+    },
+    "cpu_ms": 226.7
+   },
+   "3/0": {
+    "hits": {
+     "InitializeFamily": 2,
+     "FindFontForChar": 0,
+     "MakeTextRun": 187,
+     "BuildTextRunsScanner": 187,
+     "nsTableWrapperFrame::Reflow": 116,
+     "ContentRangeInserted": 0,
+     "DetermineProximityToViewport": 2,
+     "ProcessReflowCommands": 191,
+     "DoFlushPendingNotifications": 417
+    },
+    "cpu_ms": 382.3
+   }
+  }
+ },
+ {
+  "profile": "profile-cold_repro_2.json",
+  "breakpad": "1E17D5D760F3980C4C4C44205044422E1",
+  "threads": {
+   "0/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 0,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 0,
+     "DoFlushPendingNotifications": 0
+    },
+    "cpu_ms": 38.2
+   },
+   "1/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 1,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 0,
+     "DoFlushPendingNotifications": 1
+    },
+    "cpu_ms": 75.9
+   },
+   "2/0": {
+    "hits": {
+     "InitializeFamily": 4,
+     "FindFontForChar": 0,
+     "MakeTextRun": 15,
+     "BuildTextRunsScanner": 15,
+     "nsTableWrapperFrame::Reflow": 12,
+     "ContentRangeInserted": 1,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 22,
+     "DoFlushPendingNotifications": 179
+    },
+    "cpu_ms": 290.3
+   },
+   "3/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 2,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 3,
+     "DoFlushPendingNotifications": 3
+    },
+    "cpu_ms": 243.4
+   }
+  }
+ },
+ {
+  "profile": "profile-cold_repro_3.json",
+  "breakpad": "1E17D5D760F3980C4C4C44205044422E1",
+  "threads": {
+   "0/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 0,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 0,
+     "DoFlushPendingNotifications": 0
+    },
+    "cpu_ms": 42.6
+   },
+   "1/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 2,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 2,
+     "DoFlushPendingNotifications": 2
+    },
+    "cpu_ms": 71.4
+   },
+   "2/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 0,
+     "BuildTextRunsScanner": 0,
+     "nsTableWrapperFrame::Reflow": 0,
+     "ContentRangeInserted": 1,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 1,
+     "DoFlushPendingNotifications": 2
+    },
+    "cpu_ms": 233.9
+   },
+   "3/0": {
+    "hits": {
+     "InitializeFamily": 0,
+     "FindFontForChar": 0,
+     "MakeTextRun": 8,
+     "BuildTextRunsScanner": 8,
+     "nsTableWrapperFrame::Reflow": 9,
+     "ContentRangeInserted": 1,
+     "DetermineProximityToViewport": 0,
+     "ProcessReflowCommands": 12,
+     "DoFlushPendingNotifications": 136
+    },
+    "cpu_ms": 275.4
+   }
+  }
+ }
+]

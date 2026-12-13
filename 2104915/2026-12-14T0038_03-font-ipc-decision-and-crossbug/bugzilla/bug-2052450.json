@@ -1,0 +1,31 @@
+{
+ "bugs": [
+  {
+   "blocks": [
+    1800713
+   ],
+   "cf_last_resolved": null,
+   "component": "Layout: Text and Fonts",
+   "creation_time": "2026-07-03T07:49:56Z",
+   "depends_on": [],
+   "id": 2052450,
+   "keywords": [],
+   "last_change_time": "2026-10-31T02:51:48Z",
+   "priority": "--",
+   "product": "Core",
+   "resolution": "",
+   "see_also": [
+    "https://bugzilla.mozilla.org/show_bug.cgi?id=2052443",
+    "https://bugzilla.mozilla.org/show_bug.cgi?id=2052499"
+   ],
+   "severity": "--",
+   "status": "NEW",
+   "summary": "Font-fallback sync IPC from reflow during setup (run 0?) on Svelte-complex-dom run in dev mode",
+   "target_milestone": "---",
+   "type": "enhancement",
+   "version": "unspecified",
+   "whiteboard": ""
+  }
+ ],
+ "faults": []
+}

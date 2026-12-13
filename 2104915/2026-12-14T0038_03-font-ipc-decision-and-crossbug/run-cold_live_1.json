@@ -1,0 +1,9 @@
+{
+ "tag": "cold_live_1",
+ "page": "live-contributors-2026-12-13.html",
+ "rc": 0,
+ "wall": 3.58,
+ "profile": true,
+ "profile_mb": 21.1,
+ "stderr": "re-symbolicate profiles.\n  *Note* This will add a significant pause when gathering data, and\n  is intended mainly for local development.\n\n  MOZ_PROFILER_LUL_TEST\n  If set to any value, runs LUL unit tests at startup.\n\n  This platform supports native unwinding.\n\n*** You are running in headless mode.\n"
+}

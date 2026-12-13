@@ -1,0 +1,28 @@
+{
+ "bugs": [
+  {
+   "blocks": [],
+   "cf_last_resolved": "2020-12-31T21:18:24Z",
+   "component": "Layout: Text and Fonts",
+   "creation_time": "2020-11-12T21:50:12Z",
+   "depends_on": [
+    1680234
+   ],
+   "id": 1676966,
+   "keywords": [],
+   "last_change_time": "2025-04-18T02:53:37Z",
+   "priority": "--",
+   "product": "Core",
+   "resolution": "FIXED",
+   "see_also": [],
+   "severity": "S3",
+   "status": "RESOLVED",
+   "summary": "Fenix takes longer to reflow wikipedia.org than Fennec, partially due to font initialization",
+   "target_milestone": "86 Branch",
+   "type": "defect",
+   "version": "Trunk",
+   "whiteboard": "[bhr:ContentParent::RecvInitializeFamily]"
+  }
+ ],
+ "faults": []
+}

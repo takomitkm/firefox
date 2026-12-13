@@ -1,0 +1,173 @@
+{
+ "profile": "profile-cold_live_1.json",
+ "breakpad": "1E17D5D760F3980C4C4C44205044422E1",
+ "counts": {
+  "OTHER": 292
+ },
+ "examples": {
+  "OTHER": [
+   "0x7ff898045ea4",
+   "0x7ff897f152e3",
+   "0x7ff8955afe28",
+   "<unknown in xul.pdb>",
+   "mozilla::ipc::IProtocol::ChannelSend(std::unique_ptr<IPC::Message,std::default_delete<IPC::Message> >, std::unique_ptr<IPC::Message,std::default_delete<IPC::Message> >*)",
+   "gfxPlatformFontList::InitializeFamily(mozilla::fontlist::Family*, bool)",
+   "PContent::Msg_InitializeFamily",
+   "gfxFontGroup::AddFamilyToFontList(mozilla::fontlist::Family*, mozilla::StyleGenericFontFamily)",
+   "gfxFontGroup::InitScriptRun<unsigned char>(mozilla::gfx::DrawTarget*, gfxTextRun*, unsigned char const*, unsigned int, unsigned int, mozilla::intl::Script, gfxMissingFontRecorder*)",
+   "gfxFontGroup::MakeTextRun<unsigned char>(unsigned char const*, unsigned int, gfxTextRunFactory::Parameters const*, mozilla::gfx::ShapedTextFlags, nsTextFrameUtils::Flags, gfxMissingFontRecorder*)",
+   "BuildTextRunsScanner::BuildTextRunForFrames(void*)",
+   "nsTextFrame::EnsureTextRun(nsTextFrame::TextRunType, mozilla::gfx::DrawTarget*, nsIFrame*, GenericLineListIterator<nsLineLink,0> const*, unsigned int*)",
+   "nsTextFrame::AddInlinePrefISizeForFlow(gfxContext*, nsIFrame::InlinePrefISizeData*, nsTextFrame::TextRunType)",
+   "nsBlockFrame::PrefISize(mozilla::IntrinsicSizeInput const&)",
+   "nsLayoutUtils::IntrinsicForAxis(mozilla::PhysicalAxis, gfxContext*, nsIFrame*, mozilla::IntrinsicISizeType, mozilla::Maybe<mozilla::LogicalSize> const&, unsigned int, int, mozilla::StyleSizeOverrides const&)",
+   "nsFlexContainerFrame::ComputeIntrinsicISize(mozilla::IntrinsicSizeInput const&, mozilla::IntrinsicISizeType)",
+   "nsFlexContainerFrame::IntrinsicISize(mozilla::IntrinsicSizeInput const&, mozilla::IntrinsicISizeType)",
+   "mozilla::ReflowInput::ReflowInput(nsPresContext*, mozilla::ReflowInput const&, nsIFrame*, mozilla::LogicalSize const&, mozilla::Maybe<mozilla::LogicalSize> const&, mozilla::EnumSet<mozilla::ReflowInput::InitFlag,unsigned char>, mozilla::StyleSizeOverrides const&, mozilla::EnumSet<mozilla::ComputeSizeFlag,unsigned char>, mozilla::AnchorPosResolutionCache*)",
+   "nsFlexContainerFrame::DoFlexLayout(mozilla::ReflowInput const&, const int, const int, nsFlexContainerFrame::FlexboxAxisTracker const&, int, int, nsTArray<nsFlexContainerFrame::StrutInfo>&, ComputedFlexContainerInfo* const)",
+   "nsFlexContainerFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&)",
+   "nsBlockFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&)",
+   "nsBlockFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&)",
+   "nsBlockFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&)",
+   "nsContainerFrame::ReflowChild(nsIFrame*, nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, mozilla::WritingMode const&, mozilla::LogicalPoint const&, nsSize const&, nsIFrame::ReflowChildFlags, nsReflowStatus&, nsOverflowContinuationTracker*)",
+   "nsCanvasFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&)",
+   "mozilla::ScrollContainerFrame::ReflowScrolledFrame(mozilla::ScrollReflowInput&, bool, bool, mozilla::ReflowOutput*)",
+   "mozilla::ScrollContainerFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&)",
+   "mozilla::ViewportFrame::Reflow(nsPresContext*, mozilla::ReflowOutput&, mozilla::ReflowInput const&, nsReflowStatus&)",
+   "mozilla::PresShell::DoReflow(nsIFrame*, bool, mozilla::OverflowChangedTracker*)",
+   "Reflow http://127.0.0.1:9189/live-contributors-2026-12-13.html",
+   "mozilla::PresShell::ProcessReflowCommands(bool)",
+   "mozilla::PresShell::DoFlushPendingNotifications(mozilla::ChangesToFlush)",
+   "PresShell::DoFlushPendingNotifications InterruptibleLayout",
+   "nsRefreshDriver::Tick(mozilla::layers::BaseTransactionId<mozilla::VsyncIdType>, mozilla::TimeStamp, nsRefreshDriver::IsExtraTick)",
+   "Update the rendering Layout, content-visibility and resize observers",
+   "RefreshDriver tick",
+   "mozilla::RefreshDriverTimer::TickRefreshDrivers(mozilla::layers::BaseTransactionId<mozilla::VsyncIdType>, mozilla::TimeStamp, nsTArray<RefPtr<nsRefreshDriver> >&)",
+   "mozilla::RefreshDriverTimer::Tick(mozilla::layers::BaseTransactionId<mozilla::VsyncIdType>, mozilla::TimeStamp)",
+   "mozilla::VsyncRefreshDriverTimer::TickRefreshDriver(mozilla::layers::BaseTransactionId<mozilla::VsyncIdType>, mozilla::TimeStamp)",
+   "mozilla::VsyncRefreshDriverTimer::NotifyVsyncOnMainThread(mozilla::VsyncEvent const&)",
+   "mozilla::VsyncRefreshDriverTimer::RefreshDriverVsyncObserver::NotifyVsyncTimerOnMainThread()",
+   "mozilla::dom::VsyncMainChild::RecvNotify(mozilla::VsyncEvent const&, float const&)",
+   "mozilla::dom::PVsyncChild::OnMessageReceived(IPC::Message const&)",
+   "PVsync::Msg_Notify",
+   "mozilla::ipc::PBackgroundChild::OnMessageReceived(IPC::Message const&)",
+   "mozilla::ipc::MessageChannel::MessageTask::Run()",
+   "mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex &> const&)",
+   "NS_ProcessNextEvent(nsIThread*, bool)",
+   "mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)",
+   "MessageLoop::RunHandler()",
+   "nsAppShell::Run()",
+   "mozilla::ipc::MessagePumpForChildProcess::Run(base::MessagePump::Delegate*)",
+   "MessageLoop::RunHandler()",
+   "mozilla::BootstrapImpl::XRE_InitChildProcess(int, char**, XREChildData const*)",
+   "XRE_InitChildProcess",
+   "0x7ff7a52c12b3",
+   "0x7ff7a52dbe1f",
+   "0x7ff895cddd37",
+   "0x7ff897f1f2bc",
+   "(root)"
+  ]
+ },
+ "sample_times": [
+  {
+   "time": 155.7644,
+   "kind": "OTHER",
+   "cpu_ns": 722800
+  },
+  {
+   "time": 156.9644,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 158.0214,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 159.1625,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 159.7293,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 160.8605,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 430.0862,
+   "kind": "OTHER",
+   "cpu_ns": 791800
+  },
+  {
+   "time": 470.9158,
+   "kind": "OTHER",
+   "cpu_ns": 110900
+  },
+  {
+   "time": 471.9821,
+   "kind": "OTHER",
+   "cpu_ns": 1200
+  },
+  {
+   "time": 473.1611,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 474.2301,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 474.8435,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 475.9001,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 476.9421,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 478.0309,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 478.6056,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 479.6659,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 480.7228,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 481.7952,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  },
+  {
+   "time": 482.8441,
+   "kind": "OTHER",
+   "cpu_ns": 0
+  }
+ ]
+}

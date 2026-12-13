@@ -1,0 +1,26 @@
+{
+ "bugs": [
+  {
+   "blocks": [],
+   "cf_last_resolved": null,
+   "component": "Layout",
+   "creation_time": "2026-12-12T21:06:08Z",
+   "depends_on": [],
+   "id": 2104915,
+   "keywords": [],
+   "last_change_time": "2026-12-13T13:09:30Z",
+   "priority": "--",
+   "product": "Core",
+   "resolution": "",
+   "see_also": [],
+   "severity": "--",
+   "status": "UNCONFIRMED",
+   "summary": "content-visibility:auto does not skip off-screen tables during first layout: ~3,500-row DOM reflows in one 929ms stall (Blink: 104 small Layouts)",
+   "target_milestone": "---",
+   "type": "defect",
+   "version": "Firefox 162",
+   "whiteboard": "[content-visibility][large-dom][reflow]"
+  }
+ ],
+ "faults": []
+}
