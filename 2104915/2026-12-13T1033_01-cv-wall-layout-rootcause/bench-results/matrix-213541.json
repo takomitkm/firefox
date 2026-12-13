@@ -1,0 +1,167 @@
+{
+ "run": "213541",
+ "results": [
+  {
+   "tag": "m213541_r1_f_original",
+   "variant": "f_original",
+   "rep": 1,
+   "wall": 17.81,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r1_f_original.json",
+   "profile_mb": 23.2,
+   "cpu_load": "14"
+  },
+  {
+   "tag": "m213541_r1_f_nojs",
+   "variant": "f_nojs",
+   "rep": 1,
+   "wall": 13.13,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r1_f_nojs.json",
+   "profile_mb": 22.0,
+   "cpu_load": "9"
+  },
+  {
+   "tag": "m213541_r1_f_nowall",
+   "variant": "f_nowall",
+   "rep": 1,
+   "wall": 17.09,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r1_f_nowall.json",
+   "profile_mb": 20.5,
+   "cpu_load": "4"
+  },
+  {
+   "tag": "m213541_r1_f_visible",
+   "variant": "f_visible",
+   "rep": 1,
+   "wall": 12.65,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r1_f_visible.json",
+   "profile_mb": 17.6,
+   "cpu_load": "0"
+  },
+  {
+   "tag": "m213541_r1_f_fixedcis",
+   "variant": "f_fixedcis",
+   "rep": 1,
+   "wall": 12.85,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r1_f_fixedcis.json",
+   "profile_mb": 17.9,
+   "cpu_load": "9"
+  },
+  {
+   "tag": "m213541_r1_f_strip",
+   "variant": "f_strip",
+   "rep": 1,
+   "wall": 12.71,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r1_f_strip.json",
+   "profile_mb": 19.9,
+   "cpu_load": "0"
+  },
+  {
+   "tag": "m213541_r2_f_strip",
+   "variant": "f_strip",
+   "rep": 2,
+   "wall": 13.23,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r2_f_strip.json",
+   "profile_mb": 17.2,
+   "cpu_load": "2"
+  },
+  {
+   "tag": "m213541_r2_f_fixedcis",
+   "variant": "f_fixedcis",
+   "rep": 2,
+   "wall": 13.17,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r2_f_fixedcis.json",
+   "profile_mb": 22.7,
+   "cpu_load": "1"
+  },
+  {
+   "tag": "m213541_r2_f_visible",
+   "variant": "f_visible",
+   "rep": 2,
+   "wall": 12.97,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r2_f_visible.json",
+   "profile_mb": 22.8,
+   "cpu_load": "4"
+  },
+  {
+   "tag": "m213541_r2_f_nowall",
+   "variant": "f_nowall",
+   "rep": 2,
+   "wall": 16.99,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r2_f_nowall.json",
+   "profile_mb": 23.1,
+   "cpu_load": "2"
+  },
+  {
+   "tag": "m213541_r2_f_nojs",
+   "variant": "f_nojs",
+   "rep": 2,
+   "wall": 12.03,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r2_f_nojs.json",
+   "profile_mb": 21.8,
+   "cpu_load": "1"
+  },
+  {
+   "tag": "m213541_r2_f_original",
+   "variant": "f_original",
+   "rep": 2,
+   "wall": 13.93,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r2_f_original.json",
+   "profile_mb": 22.9,
+   "cpu_load": "1"
+  },
+  {
+   "tag": "m213541_r3_f_original",
+   "variant": "f_original",
+   "rep": 3,
+   "wall": 14.25,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r3_f_original.json",
+   "profile_mb": 23.0,
+   "cpu_load": "3"
+  },
+  {
+   "tag": "m213541_r3_f_nojs",
+   "variant": "f_nojs",
+   "rep": 3,
+   "wall": 16.66,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r3_f_nojs.json",
+   "profile_mb": 22.7,
+   "cpu_load": "1"
+  },
+  {
+   "tag": "m213541_r3_f_nowall",
+   "variant": "f_nowall",
+   "rep": 3,
+   "wall": 14.43,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r3_f_nowall.json",
+   "profile_mb": 20.2,
+   "cpu_load": "1"
+  },
+  {
+   "tag": "m213541_r3_f_visible",
+   "variant": "f_visible",
+   "rep": 3,
+   "wall": 14.44,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r3_f_visible.json",
+   "profile_mb": 23.0,
+   "cpu_load": "9"
+  },
+  {
+   "tag": "m213541_r3_f_fixedcis",
+   "variant": "f_fixedcis",
+   "rep": 3,
+   "wall": 20.42,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r3_f_fixedcis.json",
+   "profile_mb": 24.6,
+   "cpu_load": "0"
+  },
+  {
+   "tag": "m213541_r3_f_strip",
+   "variant": "f_strip",
+   "rep": 3,
+   "wall": 13.75,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-m213541_r3_f_strip.json",
+   "profile_mb": 20.8,
+   "cpu_load": "5"
+  }
+ ]
+}

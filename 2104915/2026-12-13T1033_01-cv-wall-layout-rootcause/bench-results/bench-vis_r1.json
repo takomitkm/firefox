@@ -1,0 +1,23 @@
+{
+ "run": "vis_r1",
+ "url": "http://127.0.0.1:9492/index.html",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/variants/cvvisible",
+ "data": {
+  "rs": "complete",
+  "nav": {
+   "resp": 56,
+   "dcl": 2044,
+   "dcle": 2045,
+   "load": 2052,
+   "le": 2052
+  },
+  "paint": [
+   {
+    "n": "first-contentful-paint",
+    "t": 1991
+   }
+  ],
+  "parts": 88,
+  "rows": 3493
+ }
+}

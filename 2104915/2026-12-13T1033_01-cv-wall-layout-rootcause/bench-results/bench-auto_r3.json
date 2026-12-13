@@ -1,0 +1,23 @@
+{
+ "run": "auto_r3",
+ "url": "http://127.0.0.1:9476/live-contributors-2026-12-13.html",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/evidence-snapshot",
+ "data": {
+  "rs": "complete",
+  "nav": {
+   "resp": 55,
+   "dcl": 3889,
+   "dcle": 3890,
+   "load": 3911,
+   "le": 3911
+  },
+  "paint": [
+   {
+    "n": "first-contentful-paint",
+    "t": 3844
+   }
+  ],
+  "parts": 88,
+  "rows": 3493
+ }
+}

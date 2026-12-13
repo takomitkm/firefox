@@ -1,0 +1,30 @@
+{
+ "run": "225118",
+ "mode": "repro",
+ "results": [
+  {
+   "tag": "font225118_repro_r1",
+   "mode": "repro",
+   "page": "repro.html",
+   "rep": 1,
+   "wall": 9.18,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-font225118_repro_r1.json"
+  },
+  {
+   "tag": "font225118_repro_r2",
+   "mode": "repro",
+   "page": "repro.html",
+   "rep": 2,
+   "wall": 9.11,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-font225118_repro_r2.json"
+  },
+  {
+   "tag": "font225118_repro_r3",
+   "mode": "repro",
+   "page": "repro.html",
+   "rep": 3,
+   "wall": 8.54,
+   "profile": "S:\\apps\\llm\\agentwork\\artifacts\\firefox-wall-diagnostic\\bug-2104915\\bench-results\\profile-font225118_repro_r3.json"
+  }
+ ]
+}

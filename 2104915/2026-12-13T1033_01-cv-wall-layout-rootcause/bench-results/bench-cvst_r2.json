@@ -1,0 +1,65 @@
+{
+ "run": "cvst_r2",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/evidence-snapshot",
+ "data": {
+  "cv": 88,
+  "cvNotSkipped": 1,
+  "cvFirst": [
+   {
+    "t": 1808,
+    "skipped": false,
+    "el": "cw-part"
+   },
+   {
+    "t": 1861,
+    "skipped": true,
+    "el": "cw-part"
+   },
+   {
+    "t": 1861,
+    "skipped": true,
+    "el": "cw-part"
+   },
+   {
+    "t": 1861,
+    "skipped": true,
+    "el": "cw-part"
+   },
+   {
+    "t": 1861,
+    "skipped": true,
+    "el": "cw-part"
+   },
+   {
+    "t": 1861,
+    "skipped": true,
+    "el": "cw-part"
+   },
+   {
+    "t": 1861,
+    "skipped": true,
+    "el": "cw-part"
+   },
+   {
+    "t": 1862,
+    "skipped": true,
+    "el": "cw-part"
+   }
+  ],
+  "lt": [],
+  "marks": [
+   {
+    "n": "DCL",
+    "t": 1907
+   },
+   {
+    "n": "load",
+    "t": 1978
+   }
+  ],
+  "nav": {
+   "dcl": 1907,
+   "load": 1978
+  }
+ }
+}

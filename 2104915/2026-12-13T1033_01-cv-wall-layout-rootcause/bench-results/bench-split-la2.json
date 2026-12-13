@@ -1,0 +1,28 @@
+{
+ "run": "la2",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/evidence-snapshot",
+ "page": "live-contributors-2026-12-13.html",
+ "data": {
+  "nav": {
+   "resp": 53,
+   "dcl": 912,
+   "load": 967
+  },
+  "lt": [],
+  "marks": [
+   [
+    "DCL",
+    912
+   ],
+   [
+    "load",
+    967
+   ]
+  ],
+  "parts": 88,
+  "rows": 3493,
+  "details": 634,
+  "imgs": 2331,
+  "desc": 82282
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "run": "fixed_r3",
+ "url": "http://127.0.0.1:9486/index.html",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/variants/cisfixed",
+ "data": {
+  "rs": "complete",
+  "nav": {
+   "resp": 57,
+   "dcl": 3326,
+   "dcle": 3327,
+   "load": 3353,
+   "le": 3353
+  },
+  "paint": [
+   {
+    "n": "first-contentful-paint",
+    "t": 3254
+   }
+  ],
+  "parts": 88,
+  "rows": 3493
+ }
+}

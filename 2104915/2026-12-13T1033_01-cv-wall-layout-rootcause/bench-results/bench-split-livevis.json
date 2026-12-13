@@ -1,0 +1,28 @@
+{
+ "run": "livevis",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/variants/cvvisible",
+ "page": "index.html",
+ "data": {
+  "nav": {
+   "resp": 202,
+   "dcl": 2567,
+   "load": 2837
+  },
+  "lt": [],
+  "marks": [
+   [
+    "DCL",
+    2567
+   ],
+   [
+    "load",
+    2837
+   ]
+  ],
+  "parts": 88,
+  "rows": 3493,
+  "details": 634,
+  "imgs": 2331,
+  "desc": 82282
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "run": "m_visible",
+ "page": "visible.html",
+ "data": {
+  "gapsMax": 42,
+  "gapsTop": [
+   42,
+   21,
+   4,
+   4,
+   4
+  ],
+  "cv": [],
+  "nav": {
+   "dcl": 120,
+   "load": 161,
+   "resp": 62
+  }
+ }
+}

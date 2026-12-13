@@ -1,0 +1,24 @@
+{
+ "run": "auto_88x40",
+ "url": "http://127.0.0.1:9301/bench_auto.html",
+ "html": "bench_auto.html",
+ "data": {
+  "rs": "complete",
+  "nav": {
+   "resp": 59,
+   "dcl": 92,
+   "dcle": 93,
+   "load": 114,
+   "le": 114
+  },
+  "paint": [
+   {
+    "n": "first-contentful-paint",
+    "t": 118
+   }
+  ],
+  "rows": 3520,
+  "parts": 88,
+  "longtasks": []
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "run": "lt_auto",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/evidence-snapshot",
+ "data": {
+  "lt": [],
+  "marks": [
+   {
+    "n": "DCL",
+    "t": 2180
+   },
+   {
+    "n": "load",
+    "t": 2249
+   }
+  ],
+  "nav": {
+   "dcl": 2180,
+   "load": 2249,
+   "resp": 54
+  },
+  "parts": 88
+ }
+}

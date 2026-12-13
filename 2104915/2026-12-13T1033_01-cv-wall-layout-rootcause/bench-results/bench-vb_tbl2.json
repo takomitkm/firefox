@@ -1,0 +1,23 @@
+{
+ "run": "vb_tbl2",
+ "url": "http://127.0.0.1:9761/cv_on_table.html",
+ "dir": "S:/apps/llm/agentwork/artifacts/firefox-wall-diagnostic/bug-2104915/micro",
+ "data": {
+  "rs": "complete",
+  "nav": {
+   "resp": 53,
+   "dcl": 79,
+   "dcle": 81,
+   "load": 116,
+   "le": 116
+  },
+  "paint": [
+   {
+    "n": "first-contentful-paint",
+    "t": 119
+   }
+  ],
+  "parts": 0,
+  "rows": 2000
+ }
+}

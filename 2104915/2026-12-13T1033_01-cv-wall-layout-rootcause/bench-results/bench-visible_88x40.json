@@ -1,0 +1,24 @@
+{
+ "run": "visible_88x40",
+ "url": "http://127.0.0.1:9305/bench_visible.html",
+ "html": "bench_visible.html",
+ "data": {
+  "rs": "complete",
+  "nav": {
+   "resp": 59,
+   "dcl": 145,
+   "dcle": 147,
+   "load": 208,
+   "le": 208
+  },
+  "paint": [
+   {
+    "n": "first-contentful-paint",
+    "t": 211
+   }
+  ],
+  "rows": 3520,
+  "parts": 88,
+  "longtasks": []
+ }
+}
