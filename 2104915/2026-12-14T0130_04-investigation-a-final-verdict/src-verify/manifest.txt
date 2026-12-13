@@ -1,0 +1,2108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<head>
+<link rel="icon" href="/static/e5b18c0c8e0c/hgicon.png" type="image/png" />
+<meta name="robots" content="index, nofollow"/>
+<link rel="stylesheet" href="/static/e5b18c0c8e0c/style-gitweb.css" type="text/css" />
+
+<style type="text/css">
+div.feed {
+  float: right;
+}
+a img {
+  border-width: 0px;
+}
+div.log_link {
+  width: 80px;
+  background-color: white;
+}
+
+div.log_body {
+  padding-left: 96px;
+}
+</style>
+<script type="text/javascript" src="/static/e5b18c0c8e0c/mercurial.js"></script>
+
+<meta property="og:image" content="/static/e5b18c0c8e0c/moz-logo-bw-rgb.svg"/>
+<meta property="og:type" content="website"/>
+
+<title>mozilla-central: files</title>
+<link rel="alternate" type="application/atom+xml"
+   href="/mozilla-central/atom-log" title="Atom feed for mozilla-central"/>
+<link rel="alternate" type="application/rss+xml"
+   href="/mozilla-central/rss-log" title="RSS feed for mozilla-central"/>
+
+<meta property="og:title" content="mozilla-central @ 37cde210054934bf909a7b6bb83a4c3e51441d0f files manifest" />
+<meta property="og:url" content="/mozilla-central/help" />
+<meta property="og:description" content="Files present in mozilla-central" />
+
+</head>
+<body>
+
+
+<div class="page_header">
+<div class="logo">
+    <a href="https://firefox-source-docs.mozilla.org/contributing/vcs/mercurial.html">
+        <img src="/static/e5b18c0c8e0c/moz-logo-bw-rgb.svg" alt="mercurial" />
+    </a>
+</div>
+<a href="/">Mercurial</a> &gt; <a href="/mozilla-central">mozilla-central</a>  / files
+</div>
+
+<div class="page_nav">
+<div>
+<a href="/mozilla-central/summary">summary</a> |
+<a href="/mozilla-central/shortlog">shortlog</a> |
+<a href="/mozilla-central/log">changelog</a> |
+<a href="/mozilla-central/pushloghtml">pushlog</a> |
+<a href="/mozilla-central/graph">graph</a> |
+<a href="/mozilla-central/tags">tags</a> |
+<a href="/mozilla-central/bookmarks">bookmarks</a> |
+<a href="/mozilla-central/branches">branches</a> |
+files |
+<a href="/mozilla-central/rev/37cde210054934bf909a7b6bb83a4c3e51441d0f">changeset</a>  | <a href="/mozilla-central/archive/37cde210054934bf909a7b6bb83a4c3e51441d0f.zip/gfx/thebes/">zip</a>  |
+<a href="/mozilla-central/help">help</a>
+</div>
+
+<div class="search">
+<form id="searchform" action="/mozilla-central/log">
+
+<input name="rev" type="text" value="" size="40" />
+<div id="hint">Find changesets by keywords (author, files, the commit message), revision
+number or hash, or <a href="/mozilla-central/help/revsets">revset expression</a>.</div>
+</form>
+</div>
+</div>
+
+<div class="title">/gfx/thebes/ <span class="logtags"></span></div>
+<table cellspacing="0">
+
+<tr class="parity0">
+<td style="font-family:monospace">drwxr-xr-x</td>
+<td style="font-family:monospace"></td>
+<td style="font-family:monospace"></td>
+<td>
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/">[up]</a>
+</td>
+<td class="link">&nbsp;</td>
+</tr>
+
+
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1175</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.cpp">AndroidSystemFontIterator.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1129</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.h">AndroidSystemFontIterator.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/AndroidSystemFontIterator.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>38151</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CJKCompatSVS.cpp">CJKCompatSVS.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CJKCompatSVS.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CJKCompatSVS.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CJKCompatSVS.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>96798</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.cpp">COLRFonts.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4950</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.h">COLRFonts.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/COLRFonts.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>70633</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.cpp">CoreTextFontList.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>10525</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.h">CoreTextFontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/CoreTextFontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>17134</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.cpp">D3D11Checks.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1623</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.h">D3D11Checks.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/D3D11Checks.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>50648</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.cpp">DeviceManagerDx.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>9014</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.h">DeviceManagerDx.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DeviceManagerDx.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2785</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.cpp">DisplayConfigWindows.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1042</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.h">DisplayConfigWindows.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DisplayConfigWindows.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>881</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DrawMode.h">DrawMode.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DrawMode.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DrawMode.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/DrawMode.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1803</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontData.h">FontData.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontData.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontData.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontData.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1333</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.cpp">FontPaletteCache.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2272</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.h">FontPaletteCache.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPaletteCache.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>7392</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.cpp">FontPathSet.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2908</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.h">FontPathSet.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/FontPathSet.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1065</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.h">IOSPlatformFontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>744</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.mm">IOSPlatformFontList.mm</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.mm">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.mm">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/IOSPlatformFontList.mm">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1701</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/LICENSE-NOTICE.txt">LICENSE-NOTICE.txt</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/LICENSE-NOTICE.txt">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/LICENSE-NOTICE.txt">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/LICENSE-NOTICE.txt">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>562</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintPromise.h">PrintPromise.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintPromise.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintPromise.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintPromise.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1972</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.cpp">PrintTarget.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4675</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.h">PrintTarget.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTarget.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1194</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.cpp">PrintTargetRecording.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1151</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.h">PrintTargetRecording.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetRecording.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>11274</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.cpp">PrintTargetSkPDF.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1557</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.h">PrintTargetSkPDF.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetSkPDF.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>9258</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.cpp">PrintTargetWindows.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1931</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.h">PrintTargetWindows.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/PrintTargetWindows.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>15409</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList-impl.h">SharedFontList-impl.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList-impl.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList-impl.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList-impl.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>51051</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.cpp">SharedFontList.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>14889</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.h">SharedFontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SharedFontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>783</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.cpp">SkMemoryReporter.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>698</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.h">SkMemoryReporter.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SkMemoryReporter.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4270</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.cpp">SoftwareVsyncSource.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1721</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.h">SoftwareVsyncSource.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/SoftwareVsyncSource.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>5763</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-android.inc">StandardFonts-android.inc</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-android.inc">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-android.inc">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-android.inc">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>24936</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-linux.inc">StandardFonts-linux.inc</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-linux.inc">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-linux.inc">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-linux.inc">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>6951</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-macos.inc">StandardFonts-macos.inc</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-macos.inc">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-macos.inc">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-macos.inc">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>11814</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-win10.inc">StandardFonts-win10.inc</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-win10.inc">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-win10.inc">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/StandardFonts-win10.inc">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1074</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBox.h">ThebesRLBox.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBox.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBox.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBox.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>438</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBoxTypes.h">ThebesRLBoxTypes.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBoxTypes.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBoxTypes.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/ThebesRLBoxTypes.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4597</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.cpp">VsyncSource.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>3864</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.h">VsyncSource.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/VsyncSource.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>975</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.cpp">XlibDisplay.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1116</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.h">XlibDisplay.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/XlibDisplay.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>3789</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/d3dkmtQueryStatistics.h">d3dkmtQueryStatistics.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/d3dkmtQueryStatistics.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/d3dkmtQueryStatistics.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/d3dkmtQueryStatistics.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2222</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/genLanguageTagList.pl">genLanguageTagList.pl</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/genLanguageTagList.pl">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/genLanguageTagList.pl">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/genLanguageTagList.pl">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2740</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gencjkcisvs.py">gencjkcisvs.py</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gencjkcisvs.py">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gencjkcisvs.py">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gencjkcisvs.py">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>3352</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfx2DGlue.h">gfx2DGlue.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfx2DGlue.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfx2DGlue.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfx2DGlue.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>18141</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.cpp">gfxAndroidPlatform.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2240</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.h">gfxAndroidPlatform.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxAndroidPlatform.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>45686</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.cpp">gfxBlur.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>7638</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.h">gfxBlur.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxBlur.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2074</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxColor.h">gfxColor.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxColor.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxColor.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxColor.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>18127</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.cpp">gfxContext.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>22710</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.h">gfxContext.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxContext.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4634</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.cpp">gfxDWriteCommon.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>6974</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.h">gfxDWriteCommon.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteCommon.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>96457</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.cpp">gfxDWriteFontList.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>17226</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.h">gfxDWriteFontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>27145</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.cpp">gfxDWriteFonts.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4053</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.h">gfxDWriteFonts.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDWriteFonts.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>7689</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.cpp">gfxDrawable.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>6085</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.h">gfxDrawable.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxDrawable.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4270</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxEnv.h">gfxEnv.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxEnv.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxEnv.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxEnv.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>31391</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.cpp">gfxFT2FontBase.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>5771</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.h">gfxFT2FontBase.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontBase.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>66837</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.cpp">gfxFT2FontList.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>10157</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.h">gfxFT2FontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2FontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1668</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.cpp">gfxFT2Fonts.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>945</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.h">gfxFT2Fonts.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Fonts.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>5256</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.cpp">gfxFT2Utils.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2466</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.h">gfxFT2Utils.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFT2Utils.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>602</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFailure.h">gfxFailure.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFailure.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFailure.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFailure.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>112747</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.cpp">gfxFcPlatformFontList.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>15410</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.h">gfxFcPlatformFontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFcPlatformFontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>201159</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.cpp">gfxFont.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>104953</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.h">gfxFont.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFont.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>3008</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontConstants.h">gfxFontConstants.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontConstants.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontConstants.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontConstants.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>79297</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.cpp">gfxFontEntry.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>52070</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.h">gfxFontEntry.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontEntry.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1657</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.cpp">gfxFontFeatures.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2884</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.h">gfxFontFeatures.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontFeatures.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>9432</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.cpp">gfxFontInfoLoader.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>6345</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.h">gfxFontInfoLoader.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontInfoLoader.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>21004</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.cpp">gfxFontMissingGlyphs.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1676</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.h">gfxFontMissingGlyphs.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontMissingGlyphs.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1649</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontPrefLangList.inc">gfxFontPrefLangList.inc</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontPrefLangList.inc">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontPrefLangList.inc">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontPrefLangList.inc">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>937</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.cpp">gfxFontSrcPrincipal.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1481</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.h">gfxFontSrcPrincipal.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcPrincipal.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2915</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.cpp">gfxFontSrcURI.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2016</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.h">gfxFontSrcURI.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontSrcURI.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>78958</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.cpp">gfxFontUtils.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>28053</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.h">gfxFontUtils.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontUtils.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1207</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontVariations.h">gfxFontVariations.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontVariations.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontVariations.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxFontVariations.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4843</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.cpp">gfxGlyphExtents.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>5455</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.h">gfxGlyphExtents.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGlyphExtents.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>9746</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.cpp">gfxGradientCache.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>724</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.h">gfxGradientCache.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGradientCache.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>20090</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.cpp">gfxGraphiteShaper.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2600</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.h">gfxGraphiteShaper.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxGraphiteShaper.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>68351</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.cpp">gfxHarfBuzzShaper.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>12467</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.h">gfxHarfBuzzShaper.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxHarfBuzzShaper.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>442244</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLanguageTagList.cpp">gfxLanguageTagList.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLanguageTagList.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLanguageTagList.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLanguageTagList.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2641</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLineSegment.h">gfxLineSegment.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLineSegment.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLineSegment.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxLineSegment.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>15169</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.cpp">gfxMacFont.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2767</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.h">gfxMacFont.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacFont.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1430</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.h">gfxMacPlatformFontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>14045</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.mm">gfxMacPlatformFontList.mm</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.mm">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.mm">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacPlatformFontList.mm">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>974</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.cpp">gfxMacUtils.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>592</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.h">gfxMacUtils.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMacUtils.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>6904</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.cpp">gfxMathTable.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4948</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.h">gfxMathTable.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMathTable.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>358</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMatrix.h">gfxMatrix.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMatrix.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMatrix.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxMatrix.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>9074</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxOTSUtils.h">gfxOTSUtils.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxOTSUtils.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxOTSUtils.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxOTSUtils.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>6890</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.cpp">gfxPattern.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2659</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.h">gfxPattern.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPattern.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>151592</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.cpp">gfxPlatform.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>35130</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.h">gfxPlatform.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatform.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>121128</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.cpp">gfxPlatformFontList.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>45622</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.h">gfxPlatformFontList.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformFontList.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>36151</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.cpp">gfxPlatformGtk.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2478</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.h">gfxPlatformGtk.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformGtk.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>35141</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.cpp">gfxPlatformMac.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>3310</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.h">gfxPlatformMac.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformMac.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1806</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.cpp">gfxPlatformWorker.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1081</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.h">gfxPlatformWorker.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPlatformWorker.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>391</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPoint.h">gfxPoint.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPoint.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPoint.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxPoint.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>1559</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuad.h">gfxQuad.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuad.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuad.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuad.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2821</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.cpp">gfxQuartzNativeDrawing.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>2330</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.h">gfxQuartzNativeDrawing.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuartzNativeDrawing.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>3139</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuaternion.h">gfxQuaternion.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuaternion.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuaternion.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxQuaternion.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>389</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxRect.h">gfxRect.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxRect.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxRect.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxRect.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>15891</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.cpp">gfxSVGGlyphs.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>5209</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.h">gfxSVGGlyphs.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSVGGlyphs.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>9081</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.cpp">gfxScriptItemizer.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>5924</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.h">gfxScriptItemizer.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxScriptItemizer.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4611</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.cpp">gfxSkipChars.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>8785</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.h">gfxSkipChars.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSkipChars.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>15770</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSparseBitSet.h">gfxSparseBitSet.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSparseBitSet.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSparseBitSet.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxSparseBitSet.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>163554</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.cpp">gfxTextRun.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>62920</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.h">gfxTextRun.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTextRun.h">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>4479</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTypes.h">gfxTypes.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTypes.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTypes.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxTypes.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>56228</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.cpp">gfxUserFontSet.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>31186</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.h">gfxUserFontSet.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUserFontSet.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>60754</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.cpp">gfxUtils.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>24378</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.h">gfxUtils.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxUtils.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>63725</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.cpp">gfxWindowsPlatform.cpp</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.cpp">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.cpp">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.cpp">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>5873</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.h">gfxWindowsPlatform.h</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.h">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.h">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/gfxWindowsPlatform.h">annotate</a>
+</td>
+</tr>
+<tr class="parity1">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>7281</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/moz.build">moz.build</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/moz.build">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/moz.build">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/moz.build">annotate</a>
+</td>
+</tr>
+<tr class="parity0">
+<td style="font-family:monospace">-rw-r--r--</td>
+<td style="font-family:monospace" align=right>2026-12-12 06:49 +0000</td>
+<td style="font-family:monospace" align=right>366</td>
+<td class="list">
+<a class="list" href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/nsIFontLoadCompleteCallback.idl">nsIFontLoadCompleteCallback.idl</a>
+</td>
+<td class="link">
+<a href="/mozilla-central/file/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/nsIFontLoadCompleteCallback.idl">file</a> |
+<a href="/mozilla-central/log/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/nsIFontLoadCompleteCallback.idl">revisions</a> |
+<a href="/mozilla-central/annotate/37cde210054934bf909a7b6bb83a4c3e51441d0f/gfx/thebes/nsIFontLoadCompleteCallback.idl">annotate</a>
+</td>
+</tr>
+</table>
+
+<div class="page_footer">
+<div class="page_footer_text">mozilla-central</div>
+<div class="page_footer_text" style="padding-left: 10px">Deployed from <a href="https://hg.mozilla.org/hgcustom/version-control-tools/rev/e5b18c0c8e0c">e5b18c0c8e0c</a> at 2026-12-03T18:38:57Z.</div>
+<div class="rss_logo">
+<a href="/mozilla-central/rss-log">RSS</a>
+<a href="/mozilla-central/atom-log">Atom</a>
+</div>
+<br />
+
+</div>
+</body>
+</html>
+
