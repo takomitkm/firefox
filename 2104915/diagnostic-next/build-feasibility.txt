@@ -1,0 +1,46 @@
+Optimized Firefox diagnostic build feasibility — checked 2026-12-15 (read-only recon)
+
+RESULT: BLOCKED on this host. No optimized diagnostic build can be produced here.
+
+Findings (read-only recon, 2026-12-15):
+- MSVC cl.exe / link.exe: NOT FOUND (vswhere.exe also NOT FOUND; VS dirs present
+  but contain no toolchain binaries; `link` in PATH is MSYS /usr/bin/link)
+- clang-cl: NOT FOUND (not in PATH, not under Program Files LLVM)
+- mozbuild: NOT FOUND (ModuleNotFoundError under both python and python3)
+- mach / bootstrap.py: NOT FOUND under S:/apps or C:/Users/takomi
+- Firefox / mozilla-central source tree: NOT FOUND on local disks
+- Rust rustc/cargo 1.100.1 installed at C:/Users/takomi/.cargo/bin (off PATH,
+  rustup shims; stable MSVC + GNU toolchains present)
+- Python 3.13.17 available (C:/Users/takomi/AppData/Local/Programs/Python/Python313/python.exe)
+- git 2.55.0.windows.3 at C:/msys64/mingw64/bin/git
+- Stock Firefox 162.0 installed at C:/Program Files/Mozilla Firefox/firefox.exe
+- WPR available at C:/Windows/System32/wpr.exe (System32 wrapper)
+- OS build 10.0.26300.10251
+
+Correction to prior notes: `S:/.../fontipc-2104915-etw/evidence-gecko/` does NOT
+exist locally; several `REV_*` files in evidence/ are 100-130 byte error
+placeholders ("not found in manifest @37cde210..."), not source. Real pinned
+FF162 sources live in C:/Users/takomi/AppData/Local/Temp/bug2104915-src/ and
+repo session 14 gecko-sources/ (12 files; note gfxPlatformFontList.cpp itself
+is only in session 10 modified-tree and bug2104915-src, not session 14).
+
+Supplemental confirmation scan (read-only): no `mach` file and no mozilla/firefox
+source directory under S:\apps; the only matching names under C:\Users\takomi are
+user-data locations (.firefox-devtools-mcp, AppData\Local\Mozilla,
+AppData\Roaming\Mozilla, Desktop\Old Firefox Data) — none are source trees.
+`import mozbuild` fails explicitly under both available Python 3.13 interpreters.
+Deep full-disk scans were terminated by time limits, not by positive results.
+
+Historical project note (from memory): "本机无工具链、实测构建须去校机" (2026-12-14).
+The school machine is explicitly OUT OF SCOPE for this task (§0/§6 do not authorize
+school access; prior phases also forbade it).
+
+Consequence: §5.3 optimized diagnostic build = BLOCKED; therefore §6 unique cold-start
+capture with diagnostic instrumentation = NOT RUN. Per §10 these items must be marked
+BLOCKED/NOT VERIFIED, not checked off. No Debug/non-optimized build will be substituted.
+
+Available alternative (NOT a substitute for the required build/capture):
+- v3 diagnostic patch (fontinit-diagnostic.v3.patch, 1091 lines, marker coverage via
+  PROFILER_MARKER_FMT) exists in session 12; it was never compiled and has a known
+  aStartIndex compile error per prior audit. Local pinned FF162 sources exist in
+  C:/Users/takomi/AppData/Local/Temp/bug2104915-src and repo session 14.

@@ -1,0 +1,45 @@
+=== InitializeFamily ===
+gfxDWriteFontList.cpp:1718:    if (!InitializeFamily(aFamily)) {
+gfxPlatformFontList.cpp:865:      (void)InitializeFamily(fam.mShared);
+gfxPlatformFontList.cpp:1685:      (void)pfl->InitializeFamily(&family, true);
+gfxPlatformFontList.cpp:2000:    if (!InitializeFamily(family)) {
+=== Msg_InitializeFamily ===
+=== RecvInitializeFamily ===
+=== FindFontForChar ===
+gfxPlatformFontList.cpp:1254:already_AddRefed<gfxFont> gfxPlatformFontList::SystemFindFontForChar(
+gfxPlatformFontList.cpp:1425:      fallback->FindFontForChar(&data);
+gfxPlatformFontList.cpp:1528:      family->FindFontForChar(&data);
+=== SearchAllFontsForChar ===
+gfxPlatformFontList.cpp:1410:      family->SearchAllFontsForChar(SharedFontList(), &data);
+gfxPlatformFontList.cpp:1508:          family.SearchAllFontsForChar(SharedFontList(), &data);
+gfxPlatformFontList.cpp:2109:    // child process is doing SearchAllFontsForChar, to have the parent load
+=== CommonFontFallback ===
+gfxPlatformFontList.cpp:1297:      CommonFontFallback(aFontVisibilityProvider, aCh, aNextCh, aRunScript,
+gfxPlatformFontList.cpp:1367:already_AddRefed<gfxFont> gfxPlatformFontList::CommonFontFallback(
+=== GlobalFontFallback ===
+gfxDWriteFontList.cpp:2460:gfxFontEntry* gfxDWriteFontList::PlatformGlobalFontFallback(
+gfxPlatformFontList.cpp:1316:    font = GlobalFontFallback(aFontVisibilityProvider, aCh, aNextCh, aRunScript,
+gfxPlatformFontList.cpp:1446:already_AddRefed<gfxFont> gfxPlatformFontList::GlobalFontFallback(
+gfxPlatformFontList.cpp:1458:    gfxFontEntry* fe = PlatformGlobalFontFallback(
+=== AddFamilyToFontList ===
+=== BuildFontList ===
+=== ReadCMAP ===
+gfxPlatformFontList.cpp:90:// and so should be masked out by ReadCMAP if the necessary layout tables
+gfxPlatformFontList.cpp:2127:              fe->ReadCMAP();
+gfxDWriteFontList.cpp:527:nsresult gfxDWriteFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
+gfxDWriteFontList.cpp:528:  AUTO_PROFILER_LABEL("gfxDWriteFontEntry::ReadCMAP", GRAPHICS);
+=== gfxPlatformFontList ===
+gfxDWriteFontList.cpp:155:  gfxPlatformFontList* fp = gfxPlatformFontList::PlatformFontList();
+gfxDWriteFontList.cpp:268:void gfxDWriteFontFamily::ReadFaceNames(gfxPlatformFontList* aPlatformFontList,
+gfxDWriteFontList.cpp:579:    gfxPlatformFontList* pfl = gfxPlatformFontList::PlatformFontList();
+gfxDWriteFontList.cpp:2360:  return gfxPlatformFontList::FindAndAddFamiliesLocked(
+=== LoadCmapsRunnable ===
+gfxPlatformFontList.cpp:1596:class LoadCmapsRunnable final : public IdleRunnable {
+gfxPlatformFontList.cpp:1598:  LoadCmapsRunnable(uint32_t aGeneration, uint32_t aFamilyIndex)
+gfxPlatformFontList.cpp:1599:      : IdleRunnable("gfxPlatformFontList::LoadCmapsRunnable"),
+gfxPlatformFontList.cpp:1721:  ~LoadCmapsRunnable() override = default;
+=== StartCmapLoading ===
+gfxPlatformFontList.cpp:1506:          StartCmapLoadingFromFamily(i);
+gfxPlatformFontList.cpp:1545:class StartCmapLoadingRunnable : public mozilla::Runnable {
+gfxPlatformFontList.cpp:1547:  explicit StartCmapLoadingRunnable(uint32_t aStartIndex)
+gfxPlatformFontList.cpp:1548:      : Runnable("gfxPlatformFontList::StartCmapLoadingRunnable"),

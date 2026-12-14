@@ -1,0 +1,203 @@
+[
+  {
+    "file": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-2104915-etw\\etl\\ffipc-b1-warm-r1.etl",
+    "TRACE_LOGFILE_HEADER": {
+      "BufferSize": 1048576,
+      "Version": 131082,
+      "VersionDetail": {
+        "Major": 10,
+        "Minor": 0,
+        "Sub": 2,
+        "SubMinor": 0
+      },
+      "ProviderVersion": 26300,
+      "NumberOfProcessors": 16,
+      "EndTime": 134417356273119326,
+      "TimerResolution": 156250,
+      "MaximumFileSize": 0,
+      "LogFileMode": "0x4010001",
+      "BuffersWritten": 570,
+      "LogInstanceGuid": "{00000001-0008-0000-0000-0000d10e0000}",
+      "StartBuffers": 1,
+      "PointerSize": 8,
+      "EventsLost": 0,
+      "CpuSpeedInMHz": 3793,
+      "LoggerName": null,
+      "LogFileName": null,
+      "TimeZone": {
+        "Bias": -480,
+        "StandardName": "@tzres.dll,-602",
+        "StandardDate": {
+          "wYear": 0,
+          "wMonth": 0,
+          "wDayOfWeek": 0,
+          "wDay": 0,
+          "wHour": 0,
+          "wMinute": 0,
+          "wSecond": 0,
+          "wMilliseconds": 0
+        },
+        "StandardBias": 0,
+        "DaylightName": "@tzres.dll,-601",
+        "DaylightDate": {
+          "wYear": 0,
+          "wMonth": 0,
+          "wDayOfWeek": 0,
+          "wDay": 0,
+          "wHour": 0,
+          "wMinute": 0,
+          "wSecond": 0,
+          "wMilliseconds": 0
+        },
+        "DaylightBias": -60
+      },
+      "BootTime": 134414992895000000,
+      "PerfFreq": 10000000,
+      "StartTime": 134417356112245029,
+      "ReservedFlags": 1,
+      "BuffersLost": 0
+    },
+    "EVENT_TRACE_LOGFILEW": {
+      "ProcessTraceMode": 67174401,
+      "IsKernelTrace": 0,
+      "BuffersRead": 0,
+      "CurrentTime": 0
+    },
+    "clock_type": "QPC",
+    "timestamp_scale": 1.0
+  },
+  {
+    "file": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-2104915-etw\\etl\\ffipc-b1-warm-r2.etl",
+    "TRACE_LOGFILE_HEADER": {
+      "BufferSize": 1048576,
+      "Version": 131082,
+      "VersionDetail": {
+        "Major": 10,
+        "Minor": 0,
+        "Sub": 2,
+        "SubMinor": 0
+      },
+      "ProviderVersion": 26300,
+      "NumberOfProcessors": 16,
+      "EndTime": 134417356974401699,
+      "TimerResolution": 156250,
+      "MaximumFileSize": 0,
+      "LogFileMode": "0x4010001",
+      "BuffersWritten": 654,
+      "LogInstanceGuid": "{00000001-0008-0000-0000-0000d10e0000}",
+      "StartBuffers": 1,
+      "PointerSize": 8,
+      "EventsLost": 0,
+      "CpuSpeedInMHz": 3793,
+      "LoggerName": null,
+      "LogFileName": null,
+      "TimeZone": {
+        "Bias": -480,
+        "StandardName": "@tzres.dll,-602",
+        "StandardDate": {
+          "wYear": 0,
+          "wMonth": 0,
+          "wDayOfWeek": 0,
+          "wDay": 0,
+          "wHour": 0,
+          "wMinute": 0,
+          "wSecond": 0,
+          "wMilliseconds": 0
+        },
+        "StandardBias": 0,
+        "DaylightName": "@tzres.dll,-601",
+        "DaylightDate": {
+          "wYear": 0,
+          "wMonth": 0,
+          "wDayOfWeek": 0,
+          "wDay": 0,
+          "wHour": 0,
+          "wMinute": 0,
+          "wSecond": 0,
+          "wMilliseconds": 0
+        },
+        "DaylightBias": -60
+      },
+      "BootTime": 134414992895000000,
+      "PerfFreq": 10000000,
+      "StartTime": 134417356801369704,
+      "ReservedFlags": 1,
+      "BuffersLost": 0
+    },
+    "EVENT_TRACE_LOGFILEW": {
+      "ProcessTraceMode": 67174401,
+      "IsKernelTrace": 0,
+      "BuffersRead": 0,
+      "CurrentTime": 0
+    },
+    "clock_type": "QPC",
+    "timestamp_scale": 1.0
+  },
+  {
+    "file": "S:\\apps\\llm\\agentwork\\.tmp\\fontipc-2104915-etw\\etl\\ffipc-b1-warm-r3.etl",
+    "TRACE_LOGFILE_HEADER": {
+      "BufferSize": 1048576,
+      "Version": 131082,
+      "VersionDetail": {
+        "Major": 10,
+        "Minor": 0,
+        "Sub": 2,
+        "SubMinor": 0
+      },
+      "ProviderVersion": 26300,
+      "NumberOfProcessors": 16,
+      "EndTime": 134417357303877993,
+      "TimerResolution": 156250,
+      "MaximumFileSize": 0,
+      "LogFileMode": "0x4010001",
+      "BuffersWritten": 596,
+      "LogInstanceGuid": "{00000001-0008-0000-0000-0000d10e0000}",
+      "StartBuffers": 1,
+      "PointerSize": 8,
+      "EventsLost": 0,
+      "CpuSpeedInMHz": 3793,
+      "LoggerName": null,
+      "LogFileName": null,
+      "TimeZone": {
+        "Bias": -480,
+        "StandardName": "@tzres.dll,-602",
+        "StandardDate": {
+          "wYear": 0,
+          "wMonth": 0,
+          "wDayOfWeek": 0,
+          "wDay": 0,
+          "wHour": 0,
+          "wMinute": 0,
+          "wSecond": 0,
+          "wMilliseconds": 0
+        },
+        "StandardBias": 0,
+        "DaylightName": "@tzres.dll,-601",
+        "DaylightDate": {
+          "wYear": 0,
+          "wMonth": 0,
+          "wDayOfWeek": 0,
+          "wDay": 0,
+          "wHour": 0,
+          "wMinute": 0,
+          "wSecond": 0,
+          "wMilliseconds": 0
+        },
+        "DaylightBias": -60
+      },
+      "BootTime": 134414992895000000,
+      "PerfFreq": 10000000,
+      "StartTime": 134417357134363234,
+      "ReservedFlags": 1,
+      "BuffersLost": 0
+    },
+    "EVENT_TRACE_LOGFILEW": {
+      "ProcessTraceMode": 67174401,
+      "IsKernelTrace": 0,
+      "BuffersRead": 0,
+      "CurrentTime": 0
+    },
+    "clock_type": "QPC",
+    "timestamp_scale": 1.0
+  }
+]

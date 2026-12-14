@@ -1,0 +1,19 @@
+git state at task start (2026-12-15, local inspection):
+branch: bug-2104915-artifacts
+HEAD: 67f6fc03342e3951d725976f66869285e2373df8
+worktree status --porcelain: (clean)
+remote origin URL: https://github.com/takomitkm/firefox.git
+origin/bug-2104915-artifacts (local cached ref): 67f6fc03342e3951d725976f66869285e2373df8
+divergence HEAD...origin/bug-2104915-artifacts (local refs): 0	0
+
+NOTE: `git fetch --all --prune` was attempted with the proxy but timed out;
+the remote-tracking ref above is the local cache from the previous successful fetch.
+No commit/push performed (per task §0: 不擅自 commit、push).
+
+recent commits:
+67f6fc03342e 2104915: add artifacts from session 2026-12-15T0440_21-qpc-native-clock
+891a4c08afaf 2104915: add artifacts from session 2026-12-15T0225_20-clock-bridge-correction
+abb3f7c14cd0 2104915: add artifacts from session 2026-12-15T0045_19-gha-cold-matched-etw
+7147dac0b051 2104915: add artifacts from session 2026-12-14T2150_18-cswitch-schema-provenance
+5e9b67d088f1 2104915: add artifacts from session 2026-12-14T2210_17-cswitch-decoder-audit
+4c7fb173f643 docs(2104915): refresh dir-16 report + fixed workflow
