@@ -1,0 +1,7 @@
+tx,window_start_ms,window_end_ms,ready_parent_GM,ready_content_GM,note
+1,2026-12-14T09:24:55.068253+07:59,2026-12-14T09:24:55.068967+07:59,2,3,"NO CSwitch in trace; ReadyThread = became-runnable only, wait reason UNKNOWN"
+2,2026-12-14T09:24:55.075412+07:59,2026-12-14T09:24:55.078331+07:59,10,3,"NO CSwitch in trace; ReadyThread = became-runnable only, wait reason UNKNOWN"
+3,2026-12-14T09:24:55.085306+07:59,2026-12-14T09:24:55.093524+07:59,16,4,"NO CSwitch in trace; ReadyThread = became-runnable only, wait reason UNKNOWN"
+4,2026-12-14T09:24:55.094888+07:59,2026-12-14T09:24:55.096668+07:59,3,3,"NO CSwitch in trace; ReadyThread = became-runnable only, wait reason UNKNOWN"
+5,2026-12-14T09:24:55.096681+07:59,2026-12-14T09:24:55.108956+07:59,21,3,"NO CSwitch in trace; ReadyThread = became-runnable only, wait reason UNKNOWN"
+6,2026-12-14T09:24:55.108960+07:59,2026-12-14T09:24:55.128162+07:59,40,3,"NO CSwitch in trace; ReadyThread = became-runnable only, wait reason UNKNOWN"

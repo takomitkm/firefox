@@ -16,3 +16,7 @@ Raw evidence profiles (large .json) intentionally excluded.
 - `2026-12-14T0612_09-loadcmaps-head-of-line/` — fontipc-loadcmaps-investigation: LoadCmapsRunnable head-of-line blocking (40 files, 22247 KB)
 - `2026-12-14T0735_10-loadcmaps-diagnostic-patch/` — fontipc-loadcmaps-diagnostic: diagnostic instrumentation patch (22 files, 856 KB)
 - `2026-12-14T1058_11-stock-release-etw-capture/` — fontipc-2104915-etw: stock FF162 ETW capture + patch audit v2 (83 files, 6611 KB)
+- `2026-12-14T1430_12-etw-evidence-closure/` — fontipc-2104915-etw: ETW evidence closure — negctl validity corrected, FileObject->FileRundown mapping PROVEN, CSwitch=0, clock calibration, v3 patch + metadata (26 files, 345 KB)
+- `2026-12-14T1830_13-evidence-reconcile-expdesign/` — Bugzilla Comment #5 reconciliation + cold/warm x BiDi experiment design + revised gates (9 evidence gates) + verbatim bug comments (5 files, 89 KB)
+- `2026-12-14T1940_14-source-rootcause/` — source-level LoadCmapsRunnable root cause at pinned 935724ec422 (call graph, TX3/TX4 vs TX6, evidence matrix, v3 coverage, runbooks A/B) + pinned gecko sources (13 files, 944 KB)
+- `2026-12-14T2010_15-source-revision-corrections/` — source-revision corrections (family identity NOT VERIFIED, TX3 path fix, aLoadCmaps guard fix, HOL=run-to-completion) + amended source report + verified gfxTextRun anchors (5 files, 209 KB)

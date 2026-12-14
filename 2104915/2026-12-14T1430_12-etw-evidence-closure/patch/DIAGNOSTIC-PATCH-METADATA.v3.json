@@ -1,0 +1,78 @@
+{
+  "schema": "fontinit-diagnostic-metadata/v1",
+  "bug": "2104915",
+  "purpose": "diagnostic-only LoadCmapsRunnable/InitializeFamily instrumentation; no optimization, no production change",
+  "patch_generation": "v3",
+  "v3_changes": [
+    "7.1 MarkerTaskEvent: undeclared aStartIndex -> aIndex (fixes deterministic compile error)",
+    "7.1 comment: channelHash documented as the 64-bit LossyNarrowChannelId xor-fold (was: '32-bit narrowing'); collision bound documented; stale diagIpcId() reference removed",
+    "7.2 outer publish-end in gfxPlatformFontList::InitializeFamily renamed init-publish (AddFaces keeps publish-begin/end); no duplicate event name",
+    "7.3 create-face-end now emitted on CreateFontFace failure (v1=0, v2=HRESULT)",
+    "7.4 ipc task-post / ipc task-run now carry chan= compound identity"
+  ],
+  "hg_changeset": "37cde210054934bf909a7b6bb83a4c3e51441d0f",
+  "base_commit_upstream": "935724ec422abe78319df96b43da22a28b2f6b7d",
+  "base_commit_url": "https://github.com/mozilla-firefox/firefox/commit/935724ec422abe78319df96b43da22a28b2f6b7d",
+  "mapping_note": "37cde210 is an hg mozilla-central changeset; it is not a git object in either gecko-dev or mozilla-firefox/firefox. Canonical git commit 935724ec422 carries content-identical (byte-for-byte, verified by git blob id) versions of every file patched here.",
+  "patch_file": "diagnostic/fontinit-diagnostic.patch",
+  "patch_sha256": "1055ae9f6ccec938bfc19808e8cd6d9600eeedac996f9559d8f891ef97c7d6a6",
+  "supersedes_patch_sha256": "fa8640ee8062e537e1917b9f56c631fc199ceecdac5dd2c6423c76293bea5517",
+  "files": [
+    {
+      "path": "gfx/thebes/FontInitDiagnostics.h",
+      "added_by_patch": true,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": null,
+      "patched_blob": "ef5604cbc9099228375b38cbbd2c690f0ea63f3c"
+    },
+    {
+      "path": "gfx/thebes/moz.build",
+      "added_by_patch": false,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": "4449e43fd4042668f9a634c69daf624affd7fd6a",
+      "patched_blob": "63df49c3a13425b0b010084a47b03109dffcf5b3"
+    },
+    {
+      "path": "gfx/thebes/gfxPlatformFontList.cpp",
+      "added_by_patch": false,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": "ccadef1bcde76bb87a13ccaf4e21c145fee283d2",
+      "patched_blob": "2f35877c8ae6e97f13efafeb95e9225bbb1c2bcc"
+    },
+    {
+      "path": "gfx/thebes/gfxDWriteFontList.cpp",
+      "added_by_patch": false,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": "2c9728e256e8e62a52968491e874572add97ca9a",
+      "patched_blob": "0f3b90cdda102e32a5b23ef4188338e69d1bcc42"
+    },
+    {
+      "path": "gfx/thebes/SharedFontList.cpp",
+      "added_by_patch": false,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": "3cc37300e75a6ef5c95c2c3c9f7cc913e9745518",
+      "patched_blob": "7db1f253f0ff9d34458829c7dcbaec1a23de3713"
+    },
+    {
+      "path": "dom/ipc/ContentParent.cpp",
+      "added_by_patch": false,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": "4d06c53243a2757be4d6eba22a51a1595bbde914",
+      "patched_blob": "ee6a4445d41fe277dcc6c82f17d422b5f365de46"
+    },
+    {
+      "path": "ipc/glue/MessageChannel.cpp",
+      "added_by_patch": false,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": "d7630207d4d046593ba808b0ee2cd4677f85eeae",
+      "patched_blob": "0bebd1147867598e38b0634bbb79621765f36540"
+    },
+    {
+      "path": "ipc/glue/MessageChannel.h",
+      "added_by_patch": false,
+      "base_rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+      "base_blob": "af8ff29d548ce85de6db46beb9afd6d967ac849d",
+      "patched_blob": "43e5a4dc7277188ccfb730fffcfc5b1224750fba"
+    }
+  ]
+}

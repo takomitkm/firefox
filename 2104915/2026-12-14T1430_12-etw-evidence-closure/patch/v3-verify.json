@@ -1,0 +1,6 @@
+{
+ "note": "v3 blob verification: applying fontinit-diagnostic.v3.patch to patch-tree/orig in a throwaway git repo produced blobs identical to patch-tree/v3 files; DIAGNOSTIC-PATCH-METADATA.v3.json records the 8 patched_blob ids.",
+ "v3_patch_sha256": "1055ae9f6ccec938bfc19808e8cd6d9600eeedac996f9559d8f891ef97c7d6a6",
+ "v3_patch_bytes": 50053,
+ "round_trip": "REPRODUCES V3 TREE (scripts/regen_v3_patch.py output)"
+}
