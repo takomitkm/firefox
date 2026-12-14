@@ -1,0 +1,13 @@
+gecko-sources/dom_ipc_PContent.ipdl                                           87055
+gecko-sources/gfx_thebes_gfxDWriteFontList.cpp                                96457
+gecko-sources/gfx_thebes_gfxDWriteFontList.h                                  17226
+gecko-sources/gfx_thebes_gfxFont.cpp                                         201159
+gecko-sources/gfx_thebes_gfxFont.h                                           104953
+gecko-sources/gfx_thebes_gfxFontEntry.cpp                                     79297
+gecko-sources/gfx_thebes_gfxPlatformFontList.h                                45622
+gecko-sources/gfx_thebes_gfxTextRun.cpp                                      163554
+gecko-sources/ipc_chromium_src_base_message_loop.cc                           23300
+gecko-sources/xpcom_threads_nsThreadUtils.h                                   65241
+gecko-sources/xpcom_threads_TaskController.cpp                                54935
+README.md                                                                       199
+reports/LOADCMAPS-RUNNABLE-SOURCE-ROOTCAUSE.md                                27625
