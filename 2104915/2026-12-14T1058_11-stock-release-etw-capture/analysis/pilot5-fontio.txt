@@ -1,0 +1,72 @@
+$ fontio.py (cwd=dp5-parsed)
+[exit 0]
+--- stdout ---
+font-related OpenPath events (whole capture): 709
+    36 \Device\HarddiskVolume3\WINDOWS\FONTS\SITKAVF.TTF
+    36 \Device\HarddiskVolume3\WINDOWS\FONTS\SITKAVF-ITALIC.TTF
+    30 \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    30 \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUIVAR.TTF
+    14 \Device\HarddiskVolume3\WINDOWS\FONTS\NOTOSANSSC-VF.TTF
+    14 \Device\HarddiskVolume3\WINDOWS\FONTS\NOTOSERIFSC-VF.TTF
+    13 \Device\HarddiskVolume3\WINDOWS\SYSTEM32\dwrite.dll
+    12 \Device\HarddiskVolume3\WINDOWS\FONTS\CASCADIACODE.TTF
+    12 \Device\HarddiskVolume3\PROGRAM FILES\WINDOWSAPPS\MICROSOFT.WINDOWSTERMINAL_1.25.3131.0_X64__8WEKYB3D8BBWE\CASCADIACODE.TTF
+    12 \Device\HarddiskVolume3\PROGRAM FILES\WINDOWSAPPS\MICROSOFT.WINDOWSTERMINAL_1.25.3131.0_X64__8WEKYB3D8BBWE\CASCADIACODEITALIC.TTF
+    12 \Device\HarddiskVolume3\WINDOWS\FONTS\CASCADIAMONO.TTF
+    12 \Device\HarddiskVolume3\PROGRAM FILES\WINDOWSAPPS\MICROSOFT.WINDOWSTERMINAL_1.25.3131.0_X64__8WEKYB3D8BBWE\CASCADIAMONO.TTF
+    12 \Device\HarddiskVolume3\PROGRAM FILES\WINDOWSAPPS\MICROSOFT.WINDOWSTERMINAL_1.25.3131.0_X64__8WEKYB3D8BBWE\CASCADIAMONOITALIC.TTF
+    12 \Device\HarddiskVolume3\WINDOWS\FONTS\MINGLIUB.TTC
+    12 \Device\HarddiskVolume3\WINDOWS\FONTS\NIRMALA.TTC
+     8 \Device\HarddiskVolume3\WINDOWS\FONTS\MSGOTHIC.TTC
+     7 \Device\HarddiskVolume3\WINDOWS\FONTS\YUGOTHB.TTC
+     6 \Device\HarddiskVolume3\WINDOWS\FONTS\MSYH.TTC
+     6 \Device\HarddiskVolume3\WINDOWS\FONTS\SIMSUN.TTC
+     6 \Device\HarddiskVolume3\USERS\TAKOMI\APPDATA\LOCAL\MICROSOFT\WINDOWS\FONTS\UBUNTUMONO[WGHT].TTF
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\MSJHL.TTC
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\MSJH.TTC
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\MSJHBD.TTC
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\MSYHL.TTC
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\MSYHBD.TTC
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\YUGOTHL.TTC
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\YUGOTHR.TTC
+     5 \Device\HarddiskVolume3\WINDOWS\FONTS\YUGOTHM.TTC
+     4 \Device\HarddiskVolume3\PROGRAM FILES\MOZILLA FIREFOX\FONTS\TWEMOJIMOZILLA.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIB.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUI.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUISB.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\CONSOLA.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\CAMBRIA.TTC
+     4 \Device\HarddiskVolume3\USERS\TAKOMI\APPDATA\LOCAL\MICROSOFT\WINDOWS\FONTS\CHILLROUNDM.OTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\DENGL.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\DENG.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\DENGB.TTF
+     4 \Device\HarddiskVolume3\WINDOWS\FONTS\SIMFANG.TTF
+by pid: [('', 709)]
+by pid/thread: [(('', '30480'), 676), (('', '28740'), 13), (('', '14000'), 11), (('', '36616'), 4), (('', '32416'), 2), (('', '25216'), 2), (('', '37176'), 1)]
+
+kernel rows with OpenPath populated: 5196 of 41598
+rows with 'fonts' in OpenPath: 651
+   2026-12-14T09:24:47.942097600+07:59  30480 Create \Device\HarddiskVolume3\Program Files\Mozilla Firefox\fonts
+   2026-12-14T09:24:47.942207400+07:59  30480 Create \Device\HarddiskVolume3\Program Files\Mozilla Firefox\fonts\
+   2026-12-14T09:24:47.942318200+07:59  30480 Create \Device\HarddiskVolume3\Program Files\Mozilla Firefox\fonts\TwemojiMozilla.ttf
+   2026-12-14T09:24:47.942445300+07:59  30480 Create \Device\HarddiskVolume3\PROGRAM FILES\MOZILLA FIREFOX\FONTS\TWEMOJIMOZILLA.TTF
+   2026-12-14T09:24:47.944224200+07:59  30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIALBI.TTF
+   2026-12-14T09:24:51.429727600+07:59  30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMESI.TTF
+   2026-12-14T09:24:51.430449800+07:59  30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMESBI.TTF
+   2026-12-14T09:24:51.431879300+07:59  30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+   2026-12-14T09:24:51.462145400+07:59  33924 Create \Device\HarddiskVolume3\WINDOWS\Fonts
+   2026-12-14T09:24:51.597566300+07:59  36616 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+   2026-12-14T09:24:51.766348600+07:59  36616 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+   2026-12-14T09:24:52.127236800+07:59  28740 Create \Device\HarddiskVolume3\Program Files\Mozilla Firefox\fonts
+   2026-12-14T09:24:52.127345800+07:59  28740 Create \Device\HarddiskVolume3\Program Files\Mozilla Firefox\fonts\
+   2026-12-14T09:24:52.127611600+07:59  28740 Create \Device\HarddiskVolume3\Program Files\Mozilla Firefox\fonts\TwemojiMozilla.ttf
+   2026-12-14T09:24:52.127755500+07:59  28740 Create \Device\HarddiskVolume3\PROGRAM FILES\MOZILLA FIREFOX\FONTS\TWEMOJIMOZILLA.TTF
+   2026-12-14T09:24:54.940434500+07:59  28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+   2026-12-14T09:24:54.940579000+07:59  14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+   2026-12-14T09:24:55.069099300+07:59  28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIB.TTF
+   2026-12-14T09:24:55.069246200+07:59  14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIB.TTF
+   2026-12-14T09:24:55.070259800+07:59  28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUI.TTF
+
+--- stderr ---
+

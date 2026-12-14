@@ -1,0 +1,38 @@
+$ pairing_audit.py (cwd=scripts)
+[exit 0]
+--- stdout ---
+
+=== gfx/thebes/gfxPlatformFontList.cpp ===
+begin events: ['aggregate-begin', 'eager-face-begin', 'enumerate-begin', 'init-begin', 'sync-send-begin']
+end/terminal events: ['aggregate-end', 'eager-face-end', 'enumerate-end', 'init-end']
+  sync-send: begin=1 end=0 MISMATCH?
+  aggregate: begin=1 end=1 OK
+  enumerate: begin=1 end=1 OK
+  init: begin=1 end=1 OK
+  eager-face: begin=1 end=1 OK
+
+=== gfx/thebes/gfxDWriteFontList.cpp ===
+begin events: ['cmap-table-begin', 'copy-fonttable-begin', 'create-face-begin', 'dwrite-enum-begin', 'readcmap-begin']
+end/terminal events: ['cmap-table-end', 'copy-fonttable-end', 'create-face-end', 'dwrite-enum-end', 'readcmap-end']
+  create-face: begin=1 end=1 OK
+  cmap-table: begin=1 end=2 MISMATCH?
+  dwrite-enum: begin=1 end=1 OK
+  readcmap: begin=1 end=2 MISMATCH?
+  copy-fonttable: begin=1 end=3 MISMATCH?
+
+=== gfx/thebes/SharedFontList.cpp ===
+begin events: ['aggregate-begin', 'publish-begin']
+end/terminal events: ['publish-end']
+  publish: begin=1 end=1 OK
+  aggregate: begin=1 end=0 MISMATCH?
+
+=== dom/ipc/ContentParent.cpp ===
+begin events: []
+end/terminal events: []
+
+=== ipc/glue/MessageChannel.cpp ===
+begin events: []
+end/terminal events: []
+
+--- stderr ---
+

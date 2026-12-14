@@ -14,4 +14,5 @@ Raw evidence profiles (large .json) intentionally excluded.
 - `2026-12-14T0415_07-path-b-cold-font-rootcause/` — fontipc-path-b-investigation: GHA cold-font 294ms root cause (33 files, 1976 KB)
 - `2026-12-14T0521_08-path-b-dispatch-review/` — fontipc-path-b-dispatch-investigation: parent JS identity + IPC dispatch correction (34 files, 348 KB)
 - `2026-12-14T0612_09-loadcmaps-head-of-line/` — fontipc-loadcmaps-investigation: LoadCmapsRunnable head-of-line blocking (40 files, 22247 KB)
-- `2026-12-14T0735_10-loadcmaps-diagnostic-patch/` — fontipc-loadcmaps-diagnostic: diagnostic instrumentation patch (this session) (22 files, 856 KB)
+- `2026-12-14T0735_10-loadcmaps-diagnostic-patch/` — fontipc-loadcmaps-diagnostic: diagnostic instrumentation patch (22 files, 856 KB)
+- `2026-12-14T1058_11-stock-release-etw-capture/` — fontipc-2104915-etw: stock FF162 ETW capture + patch audit v2 (83 files, 6611 KB)

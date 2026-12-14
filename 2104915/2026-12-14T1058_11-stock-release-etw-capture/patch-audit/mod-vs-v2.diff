@@ -1,0 +1,710 @@
+--- mod/dom/ipc/ContentParent.cpp
++++ v2/dom/ipc/ContentParent.cpp
+@@ -5735,80 +5735,69 @@
+     const uint32_t& aGeneration, const uint32_t& aFamilyIndex,
+     const bool& aLoadCmaps) {
+-  // Diagnostic-only (Bug 2104915): parentRequestId is allocated in the parent;
+-  // it is NOT the child's send id. The IPC seqno comes from the RAII dispatch
+-  // context so the handler can be joined to transport/dispatch/reply markers.
+-  // childSendId is a separate, child-process-local id (see
+-  // gfxPlatformFontList.cpp); the two are correlated through the existing IPC
+-  // marker (messageSeqno + otherPid), not by reusing one another's number.
+-  const uint64_t parentRequestId = fontinitdiag::NextDiagRequestId();
++  // Diagnostic-only (Bug 2104915): allocate a parent-side requestId and capture
++  // the compound IPC identity (seqno + channelHash) of this synchronous request,
++  // so the handler record joins to the transport/dispatch/reply records even when
++  // several content processes reuse the same numeric seqno. Expensive identity
++  // resolution (String materialisation over shmem) happens only while the profiler
++  // is collecting markers.
++  auto* fontList = gfxPlatformFontList::PlatformFontList();
++  MOZ_RELEASE_ASSERT(fontList, "gfxPlatformFontList not initialized?");
++  const bool diag = profiler_is_collecting_markers();
++  const uint64_t requestId =
++      diag ? fontinitdiag::NextRequestId() : uint64_t(0);
+   const int64_t diagSeqno = mozilla::ipc::CurrentDispatchSeqno();
+-  if (diagSeqno < 0) {
+-    // Diagnostic guard: handler reached outside a DispatchMessage frame.
+-    // Should not happen; flag rather than silently emit seqno=-1.
+-    fontinitdiag::MarkerOpEvent("diag-no-dispatch-context", 0, parentRequestId,
+-                                0, aGeneration, aFamilyIndex, 0xffffffffu,
+-                                nullptr, 0, 0);
+-  }
+-  // Channel identity: ChildID is globally unique per content process, and each
+-  // ContentParent corresponds to exactly one PContent MessageChannel to its
+-  // child, so (ChildID, messageSeqno) is a channel-scoped key that joins the
+-  // handler to the child's send/transport markers without needing a separate
+-  // channel id. The OS child PID is intentionally not re-derived here because
+-  // base::ProcessId's numeric accessor is not verified against this REV; the
+-  // existing production IPCMarker already carries otherPid for that join.
+-  const uint64_t childId = static_cast<uint64_t>(ChildID());
++  const uint64_t diagChannelHash = mozilla::ipc::CurrentDispatchChannelHash();
+   fontinitdiag::Context ctx;
+-  ctx.requestId = parentRequestId;
++  ctx.requestId = requestId;
+   ctx.generation = aGeneration;
+   ctx.familyIndex = aFamilyIndex;
+   ctx.loadCmaps = aLoadCmaps;
+   ctx.syncRequest = true;
++  if (diag) {
++    // opId shared with the pointer-overload InitializeFamily() below via the
++    // thread-local context, so its init-begin/end and DWrite/cmap stage markers
++    // carry the same familyOperationId as this handler transaction.
++    ctx.familyOperationId = fontinitdiag::NextFamilyOperationId();
++  }
+   fontinitdiag::AutoContext autoCtx(ctx);
+-  fontinitdiag::MarkerHandlerEvent("handler-enter", parentRequestId, diagSeqno,
+-                                   aGeneration, aFamilyIndex, "", aLoadCmaps,
+-                                   false, 0, childId);
+-
+-  auto* fontList = gfxPlatformFontList::PlatformFontList();
+-  MOZ_RELEASE_ASSERT(fontList, "gfxPlatformFontList not initialized?");
+-
+-  // Diagnostic-only: resolve identity/state from the parent's shared font list
+-  // after generation/index validation semantics have been applied by the
+-  // callee; we record pre-state here as a best-effort diagnostic.
++
++  // Resolve the pre-state / key once, best-effort, only when recording.
++  nsCString diagKey;
++  bool diagInitialized = false;
++  uint32_t diagFaces = 0;
+   auto* sharedList = fontList->SharedFontList();
+-  const char* diagKey = "";
+-  nsCString keyText;
+-  uint32_t diagFaces = 0;
+-  bool diagInitialized = false;
+-  if (sharedList && aFamilyIndex < sharedList->NumFamilies() &&
+-      fontList->GetGeneration() == aGeneration) {
++  const bool diagIndexValid =
++      sharedList && aFamilyIndex < sharedList->NumFamilies() &&
++      fontList->GetGeneration() == aGeneration;
++  if (diag && diagIndexValid) {
+     auto& family = sharedList->Families()[aFamilyIndex];
+     if (!family.Key().IsNull()) {
+-      keyText = family.Key().AsString(sharedList);
+-      diagKey = keyText.get();
++      diagKey = family.Key().AsString(sharedList);
+     }
+     diagInitialized = family.IsInitialized();
+     diagFaces = diagInitialized ? family.NumFaces() : 0;
+   }
+-  const uint64_t opId = fontinitdiag::NextDiagFamilyOperationId();
+-  ctx.familyOperationId = opId;
+-  fontinitdiag::MarkerHandlerEvent("handler-family", parentRequestId, diagSeqno,
+-                                   aGeneration, aFamilyIndex, diagKey,
+-                                   aLoadCmaps, diagInitialized, diagFaces,
+-                                   childId);
+-
++  fontinitdiag::MarkerHandlerEvent("handler-enter", requestId, diagSeqno,
++                                   diagChannelHash, aGeneration, aFamilyIndex,
++                                   diagKey.get(), aLoadCmaps, diagInitialized,
++                                   diagFaces);
++
++  // When the family is already initialized and aLoadCmaps is false, the callee's
++  // InitializeFamily(gen,index,loadcmaps) short-circuits and the pointer overload
++  // is never entered, so no init-begin/end markers appear for this requestId --
++  // that absence, combined with init=1 here, is itself the "no-op handler" signal.
+   fontList->InitializeFamily(aGeneration, aFamilyIndex, aLoadCmaps);
+-  // Diagnostic-only: post-state, resolved again for the handler exit record.
+-  uint32_t diagFacesAfter = 0;
+-  bool diagInitializedAfter = false;
+-  if (sharedList && aFamilyIndex < sharedList->NumFamilies() &&
+-      fontList->GetGeneration() == aGeneration) {
++
++  bool diagInitializedAfter = diagInitialized;
++  uint32_t diagFacesAfter = diagFaces;
++  if (diag && diagIndexValid) {
+     auto& family = sharedList->Families()[aFamilyIndex];
+     diagInitializedAfter = family.IsInitialized();
+     diagFacesAfter = diagInitializedAfter ? family.NumFaces() : 0;
+   }
+-  fontinitdiag::MarkerHandlerEvent("handler-exit", parentRequestId, diagSeqno,
+-                                   aGeneration, aFamilyIndex, diagKey,
+-                                   aLoadCmaps, diagInitializedAfter,
+-                                   diagFacesAfter, childId);
++  fontinitdiag::MarkerHandlerEvent("handler-exit", requestId, diagSeqno,
++                                   diagChannelHash, aGeneration, aFamilyIndex,
++                                   diagKey.get(), aLoadCmaps,
++                                   diagInitializedAfter, diagFacesAfter);
+   return IPC_OK();
+ }
+--- mod/gfx/thebes/FontInitDiagnostics.h
++++ v2/gfx/thebes/FontInitDiagnostics.h
+@@ -7,16 +7,29 @@
+ // This header is part of a diagnostic patch, NOT production code. It adds
+ // Gecko Profiler markers with stable correlation ids so a profile can join:
+-//   loadTaskRunId  -> LoadCmapsRunnable::Run() invocation
+-//   familyOperationId -> one family initialisation operation
+-//   requestId      -> one synchronous PContent::Msg_InitializeFamily request
+-//                     (the IPC message seqno, read on the parent side)
++//   loadTaskRunId     -> LoadCmapsRunnable::Run() invocation (parent process)
++//   familyOperationId -> one family initialisation operation (per process)
++//   requestId         -> one synchronous PContent::Msg_InitializeFamily request
++//                        (allocated in the parent process)
+ //
+-// Only profiler markers are emitted; there are no file writes in the hot path.
++// Cross-process / cross-channel correlation of the synchronous font-family
++// initialisation IPC uses a COMPOUND key (diagnostic IPC id), NOT the raw
++// MessageChannel sequence number alone. See gfxPlatformFontList.cpp /
++// ipc/glue/MessageChannel.cpp for the rationale: MessageChannel::mNextSeqno is
++// per-channel and per-side, so a bare seqno is unique only inside one
++// (channel, side) pair and can collide across content processes. The compound
++// key is (messageSeqno, channelHash), where channelHash is a 32-bit narrowing
++// of the per-actor channel UUID and messageSeqno is preserved unchanged across
++// the transport. See diagIpcId() below.
++//
++// Only profiler markers are emitted. Expensive value computation (String
++// materialisation, shmem reads) happens inside the helpers, which short-circuit
++// when the profiler is not collecting markers, so there is no hot-path work and
++// no file writes when profiling is off.
+ 
+ #ifndef mozilla_FontInitDiagnostics_h
+ #define mozilla_FontInitDiagnostics_h
+ 
++#include "GeckoProfiler.h"  // PROFILER_MARKER_FMT, categories, profiler_* ids
+ #include "mozilla/Attributes.h"
+-#include "mozilla/ProfilerMarkers.h"
+ #include "mozilla/ProfilerUtils.h"
+ 
+@@ -28,7 +41,7 @@
+ namespace fontinitdiag {
+ 
+-// Thread-local diagnostic context. Exactly one of loadTaskRunId / requestId is
+-// non-zero in normal operation; the other stays zero so a join never confuses
+-// the background loader with a synchronous IPC handler.
++// Thread-local diagnostic context. At most one of loadTaskRunId / requestId is
++// non-zero in normal operation, so a join never confuses the background loader
++// with a synchronous IPC handler.
+ struct Context final {
+   uint64_t loadTaskRunId = 0;
+@@ -43,4 +56,6 @@
+ };
+ 
++// `inline` (C++17) gives a single thread_local entity across all translation
++// units that include this header. Without it each TU would get its own copy.
+ inline thread_local Context* sContext = nullptr;
+ 
+@@ -59,14 +74,31 @@
+ };
+ 
++// Process-wide id allocation. Counters live in THIS namespace (external
++// linkage) so every translation unit shares one sequence per process; they are
++// deliberately NOT in an anonymous namespace, which would give each TU its own
++// counter restarting from 1.
++//
++// Scoping (documented for the analysis side):
++//   * loadTaskRunId, familyOperationId, requestId are unique per PROCESS only.
++//   * requestId and the handler markers are parent-process only.
++//   * familyOperationId is process-local: a child sync-send op and a parent
++//     handler op get independent values, so familyOperationId is used for
++//     per-process correlation only, never as a cross-process key.
++// Cross-process joining relies on (generation, familyIndex, key) plus the
++// compound IPC id (diagnostic seqno + channelHash), never on these counters.
++extern std::atomic<uint64_t> sNextLoadTaskRunId;
++extern std::atomic<uint64_t> sNextFamilyOperationId;
++extern std::atomic<uint64_t> sNextSyncRequestId;
++
+ inline uint64_t NextId(std::atomic<uint64_t>& aCounter) {
+   return aCounter.fetch_add(1, std::memory_order_relaxed) + 1;
+ }
+ 
+-// Process-wide counters for ids allocated outside gfxPlatformFontList.cpp
+-// (e.g. in ContentParent::RecvInitializeFamily). Defined once in
+-// gfxPlatformFontList.cpp.
+-uint64_t NextDiagRequestId();
+-uint64_t NextDiagFamilyOperationId();
++inline uint64_t NextRequestId() { return NextId(sNextSyncRequestId); }
++inline uint64_t NextFamilyOperationId() {
++  return NextId(sNextFamilyOperationId);
++}
+ 
++// Current diagnostic context accessors.
+ inline uint64_t LoadTaskRunId() { return sContext ? sContext->loadTaskRunId : 0; }
+ inline uint64_t RequestId() { return sContext ? sContext->requestId : 0; }
+@@ -81,5 +113,5 @@
+                   : std::numeric_limits<uint32_t>::max();
+ }
+-inline bool LoadCmaps() { return sContext && sContext->loadCmaps; }
++inline bool LoadCmapsFlag() { return sContext && sContext->loadCmaps; }
+ 
+ inline uint32_t DiagPid() {
+@@ -90,9 +122,10 @@
+ }
+ 
+-// Format strings are printf-style; see PROFILER_MARKER_FMT.
+ #define FONTINIT_DIAG_MARKER(fmt, ...) \
+   PROFILER_MARKER_FMT("FontInit", GRAPHICS, {}, fmt, ##__VA_ARGS__)
+ 
+-// LoadCmapsRunnable lifecycle events.
++// LoadCmapsRunnable lifecycle events. The string literal aEvent is captured by
++// pointer and formatted only when markers are being collected. aIndex is the
++// current family cursor (mStartIndex on enter/schedule, mIndex on exit paths).
+ inline void MarkerTaskEvent(const char* aEvent, uint64_t aRunId,
+                             uint32_t aGeneration, uint32_t aIndex,
+@@ -100,9 +133,11 @@
+   FONTINIT_DIAG_MARKER(
+       "loadtask ev=%s run=%llu gen=%u idx=%u cur=%u task=%d pid=%u tid=%u",
+-      aEvent, (unsigned long long)aRunId, aGeneration, aIndex, aCursor,
++      aEvent, (unsigned long long)aRunId, aGeneration, aStartIndex, aCursor,
+       aLoadCmapsTask ? 1 : 0, DiagPid(), DiagTid());
+ }
+ 
+ // Family identity/state events (used by both the loader and the IPC handler).
++// Strings are expected to be already-materialised (or "") here; expensive
++// resolution lives in the callers, guarded by profiler_is_collecting_markers().
+ inline void MarkerFamilyEvent(const char* aEvent, uint64_t aRunId,
+                               uint64_t aRequestId, uint64_t aOpId,
+@@ -136,18 +171,19 @@
+ 
+ // Synchronous IPC receiver events (ContentParent::RecvInitializeFamily).
+-// childId joins the handler to the originating child process/channel; it is
+-// deliberately distinct from the child-side send id and from the parent
+-// requestId.
++// aSeqno / aChannelHash carry the compound IPC id (see header comment) so a
++// handler record can be joined to the transport/dispatch/reply records even
++// when several content processes reuse the same numeric seqno.
+ inline void MarkerHandlerEvent(const char* aEvent, uint64_t aRequestId,
+-                               int64_t aSeqno, uint32_t aGeneration,
+-                               uint32_t aFamilyIndex, const char* aKey,
+-                               bool aLoadCmaps, bool aInitialized,
+-                               uint32_t aFaceCount, uint64_t aChildId) {
++                               int64_t aSeqno, uint64_t aChannelHash,
++                               uint32_t aGeneration, uint32_t aFamilyIndex,
++                               const char* aKey, bool aLoadCmaps,
++                               bool aInitialized, uint32_t aFaceCount) {
+   FONTINIT_DIAG_MARKER(
+-      "recv ev=%s req=%llu seq=%lld gen=%u idx=%u loadcmaps=%d init=%d "
+-      "faces=%u childId=%llu key=%s pid=%u tid=%u",
+-      aEvent, (unsigned long long)aRequestId, (long long)aSeqno, aGeneration,
+-      aFamilyIndex, aLoadCmaps ? 1 : 0, aInitialized ? 1 : 0, aFaceCount,
+-      (unsigned long long)aChildId, aKey ? aKey : "", DiagPid(), DiagTid());
++      "recv ev=%s req=%llu seq=%lld chan=%llu gen=%u idx=%u loadcmaps=%d "
++      "init=%d faces=%u key=%s pid=%u tid=%u",
++      aEvent, (unsigned long long)aRequestId, (long long)aSeqno,
++      (unsigned long long)aChannelHash, aGeneration, aFamilyIndex,
++      aLoadCmaps ? 1 : 0, aInitialized ? 1 : 0, aFaceCount, aKey ? aKey : "",
++      DiagPid(), DiagTid());
+ }
+ 
+--- mod/gfx/thebes/SharedFontList.cpp
++++ v2/gfx/thebes/SharedFontList.cpp
+@@ -675,8 +675,4 @@
+     if (!index) {
+       NS_WARNING("Family index not found! Ignoring SetupFamilyCharMap");
+-      fontinitdiag::MarkerOpEvent(
+-          "aggregate-child-noindex", fontinitdiag::LoadTaskRunId(),
+-          fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+-          aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0, 0);
+       return;
+     }
+@@ -684,9 +680,4 @@
+       dom::ContentChild::GetSingleton()->SendSetupFamilyCharMap(
+           aList->GetGeneration(), index->first, index->second);
+-      fontinitdiag::MarkerOpEvent(
+-          "aggregate-child-async-sent", fontinitdiag::LoadTaskRunId(),
+-          fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+-          aList->GetGeneration(), index->first, index->second ? 1 : 0, nullptr,
+-          1, 0);
+       return;
+     }
+@@ -698,9 +689,4 @@
+                                                                     alias);
+         }));
+-    fontinitdiag::MarkerOpEvent(
+-        "aggregate-child-async-dispatched", fontinitdiag::LoadTaskRunId(),
+-        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+-        aList->GetGeneration(), index->first, index->second ? 1 : 0, nullptr, 1,
+-        0);
+     return;
+   }
+@@ -711,8 +697,4 @@
+   Pointer* faces = Faces(aList);
+   if (!faces) {
+-    fontinitdiag::MarkerOpEvent(
+-        "aggregate-end-nofaces", fontinitdiag::LoadTaskRunId(),
+-        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+-        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0, 0);
+     return;
+   }
+--- mod/gfx/thebes/gfxDWriteFontList.cpp
++++ v2/gfx/thebes/gfxDWriteFontList.cpp
+@@ -1499,13 +1499,16 @@
+     bool aLoadCmaps) const {
+   // Diagnostic-only (Bug 2104915): family-level DirectWrite enumeration span.
++  // Key resolution and markers are guarded by `diag` so that, with profiling off,
++  // this hot path performs no shmem read, no nsCString allocation and no marker
++  // work; the enumeration logic itself is unchanged.
++  const bool diag = profiler_is_collecting_markers();
+   const uint32_t diagGeneration = fontinitdiag::Generation();
+   const uint32_t diagFamilyIndex = fontinitdiag::FamilyIndex();
+   nsCString diagKey;
+-  if (!aFamily->Key().IsNull()) {
++  if (diag && !aFamily->Key().IsNull()) {
+     diagKey = aFamily->Key().AsString(SharedFontList());
+   }
+   uint32_t diagFacesSeen = 0;
+   uint32_t diagCreateFaceCalls = 0;
+-  uint32_t diagCmapReads = 0;
+   fontinitdiag::MarkerOpEvent(
+       "dwrite-enum-begin", fontinitdiag::LoadTaskRunId(),
+@@ -1562,12 +1565,9 @@
+             diagGeneration, diagFamilyIndex, i, diagKey.get(), 0, 0);
+         ++diagCreateFaceCalls;
+-        bool faceCreated =
+-            SUCCEEDED(dwFont->CreateFontFace(getter_AddRefs(dwFontFace)));
+-        fontinitdiag::MarkerOpEvent(
+-            "create-face-end", fontinitdiag::LoadTaskRunId(),
+-            fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+-            diagGeneration, diagFamilyIndex, i, diagKey.get(),
+-            faceCreated ? 1 : 0, 0);
+-        if (faceCreated) {
++        if (SUCCEEDED(dwFont->CreateFontFace(getter_AddRefs(dwFontFace)))) {
++          fontinitdiag::MarkerOpEvent(
++              "create-face-end", fontinitdiag::LoadTaskRunId(),
++              fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++              diagGeneration, diagFamilyIndex, i, diagKey.get(), 1, 0);
+           if (name.IsEmpty()) {
+             GetPostScriptNameFromNameTable(dwFontFace, name);
+@@ -1584,5 +1584,4 @@
+                 fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+                 diagGeneration, diagFamilyIndex, i, diagKey.get(), 0, 0);
+-            ++diagCmapReads;
+             if (SUCCEEDED(dwFontFace->TryGetFontTable(
+                     kCMAP, (const void**)&data, &size, &context, &exists)) &&
+--- mod/gfx/thebes/gfxPlatformFontList.cpp
++++ v2/gfx/thebes/gfxPlatformFontList.cpp
+@@ -57,17 +57,14 @@
+ using mozilla::intl::OSPreferences;
+ 
+-// Diagnostic-only counters (Bug 2104915). Not used by production logic.
+-namespace {
++// Diagnostic-only counters (Bug 2104915). Not used by production logic. These
++// are DEFINED here (declared extern in FontInitDiagnostics.h) so the whole
++// process shares one sequence per counter. They are deliberately members of
++// mozilla::fontinitdiag (external linkage), NOT an anonymous namespace, which
++// would give every translation unit its own counter restarting from 1.
++namespace mozilla {
++namespace fontinitdiag {
+ std::atomic<uint64_t> sNextLoadTaskRunId{0};
+ std::atomic<uint64_t> sNextFamilyOperationId{0};
+-std::atomic<uint64_t> sNextSyncRequestId{0};    // parent handler request ids
+-std::atomic<uint64_t> sNextChildSendId{0};      // child-process send ids (distinct
+-                                                // namespace from parentRequestId)
+-}  // namespace
+-
+-namespace mozilla {
+-namespace fontinitdiag {
+-uint64_t NextDiagRequestId() { return NextId(sNextSyncRequestId); }
+-uint64_t NextDiagFamilyOperationId() { return NextId(sNextFamilyOperationId); }
++std::atomic<uint64_t> sNextSyncRequestId{0};
+ }  // namespace fontinitdiag
+ }  // namespace mozilla
+@@ -1622,5 +1619,5 @@
+   NS_IMETHOD Run() override {
+     // Diagnostic-only: one id per Run() invocation.
+-    const uint64_t runId = fontinitdiag::NextId(sNextLoadTaskRunId);
++    const uint64_t runId = fontinitdiag::NextId(fontinitdiag::sNextLoadTaskRunId);
+     fontinitdiag::MarkerTaskEvent("enter", runId, mGeneration, mStartIndex,
+                                   mIndex, true);
+@@ -1662,34 +1659,44 @@
+         continue;
+       }
+-      // Diagnostic-only: record family identity/state around one operation.
++      // Diagnostic-only (Bug 2104915): record family identity/state around one
++      // operation. InitializeFamily() must be called exactly once on the original
++      // path (behaviour unchanged), so only the expensive key/name resolution and
++      // the begin/end markers are guarded by `diag`; with profiling off neither the
++      // shmem reads, nsCString allocations, nor markers happen.
++      const bool diag = profiler_is_collecting_markers();
+       const uint32_t familyIndex = mIndex - 1;
+-      const uint64_t opId = fontinitdiag::NextId(sNextFamilyOperationId);
+-      ctx.familyOperationId = opId;
+-      ctx.familyIndex = familyIndex;
+-      ctx.faceIndex = std::numeric_limits<uint32_t>::max();
+-      ctx.loadCmaps = true;
+       nsCString familyKey;
+       nsCString familyName;
+-      if (!family.Key().IsNull()) {
+-        familyKey = family.Key().AsString(list);
+-      }
+-      if (!family.DisplayName().IsNull()) {
+-        familyName = family.DisplayName().AsString(list);
+-      }
+-      const bool wasInitialized = family.IsInitialized();
+-      const bool wasFullyInitialized = family.IsFullyInitialized();
+-      fontinitdiag::MarkerFamilyEvent(
+-          "begin", runId, 0, opId, mGeneration, familyIndex, familyKey.get(),
+-          familyName.get(),
+-          wasInitialized ? family.NumFaces() : 0, wasInitialized,
+-          wasFullyInitialized, true);
++      if (diag) {
++        const uint64_t opId =
++            fontinitdiag::NextId(fontinitdiag::sNextFamilyOperationId);
++        ctx.familyOperationId = opId;
++        ctx.familyIndex = familyIndex;
++        ctx.faceIndex = std::numeric_limits<uint32_t>::max();
++        ctx.loadCmaps = true;
++        if (!family.Key().IsNull()) {
++          familyKey = family.Key().AsString(list);
++        }
++        if (!family.DisplayName().IsNull()) {
++          familyName = family.DisplayName().AsString(list);
++        }
++        const bool wasInitialized = family.IsInitialized();
++        const bool wasFullyInitialized = family.IsFullyInitialized();
++        fontinitdiag::MarkerFamilyEvent(
++            "begin", runId, 0, opId, mGeneration, familyIndex, familyKey.get(),
++            familyName.get(),
++            wasInitialized ? family.NumFaces() : 0, wasInitialized,
++            wasFullyInitialized, true);
++      }
+       // Fully initialize this family.
+       (void)pfl->InitializeFamily(&family, true);
+-      const bool nowInitialized = family.IsInitialized();
+-      fontinitdiag::MarkerFamilyEvent(
+-          "end", runId, 0, opId, mGeneration, familyIndex, familyKey.get(),
+-          familyName.get(),
+-          nowInitialized ? family.NumFaces() : 0, nowInitialized,
+-          family.IsFullyInitialized(), true);
++      if (diag) {
++        const bool nowInitialized = family.IsInitialized();
++        fontinitdiag::MarkerFamilyEvent(
++            "end", runId, 0, ctx.familyOperationId, mGeneration, familyIndex,
++            familyKey.get(), familyName.get(),
++            nowInitialized ? family.NumFaces() : 0, nowInitialized,
++            family.IsFullyInitialized(), true);
++      }
+       // TODO(emilio): It'd make sense to use mDeadline here to determine
+       // whether we can do more work, but that is surprisingly a performance
+@@ -2056,13 +2063,16 @@
+   }
+   if (!XRE_IsParentProcess()) {
+-    // Diagnostic-only: childSendId is a CHILD-process-local id, deliberately in
+-    // its own namespace (sNextChildSendId), NOT the parent's requestId. The two
+-    // are joined via the existing IPC marker identity (otherPid + messageSeqno),
+-    // which is the reliable cross-process key; no timestamp guessing is used.
+-    const uint64_t childSendId = fontinitdiag::NextId(sNextChildSendId);
++    // Diagnostic-only (Bug 2104915): child-side send bracket. childSendId is a
++    // CHILD-LOCAL id, NOT the parent's requestId; the two are joined only via the
++    // IPC message identity (seqno + channelHash) recorded on the parent handler,
++    // never by treating these counters as one global id. The Send call is kept as
++    // a single un-duplicated statement so production IPC ordering is unchanged;
++    // PROFILER_MARKER_FMT short-circuits when the profiler is off, and the only
++    // extra cost on that path is one relaxed atomic increment.
++    const uint64_t childSendId =
++        fontinitdiag::NextId(fontinitdiag::sNextSyncRequestId);
+     fontinitdiag::MarkerOpEvent(
+-        "sync-send-begin", 0, childSendId, 0, GetGeneration(), index,
+-        0xffffffffu, nullptr, aLoadCmaps ? 1 : 0,
+-        aFamily->IsInitialized() ? 1 : 0);
++        "sync-send-begin", 0, childSendId, 0, GetGeneration(), index, 0xffffffffu,
++        nullptr, aLoadCmaps ? 1 : 0, aFamily->IsInitialized() ? 1 : 0);
+     dom::ContentChild::GetSingleton()->SendInitializeFamily(GetGeneration(),
+                                                             index, aLoadCmaps);
+@@ -2075,11 +2085,18 @@
+ 
+   const uint32_t generation = GetGeneration();
++  // Diagnostic-only (Bug 2104915): resolve the family key/name (shmem read +
++  // nsCString allocation) ONLY while the profiler is collecting markers. The
++  // markers below already short-circuit inside PROFILER_MARKER_FMT when off, so
++  // with profiling disabled this path performs no allocation and no shmem read.
++  const bool diag = profiler_is_collecting_markers();
+   nsCString diagKey;
+   nsCString diagName;
+-  if (!aFamily->Key().IsNull()) {
+-    diagKey = aFamily->Key().AsString(list);
+-  }
+-  if (!aFamily->DisplayName().IsNull()) {
+-    diagName = aFamily->DisplayName().AsString(list);
++  if (diag) {
++    if (!aFamily->Key().IsNull()) {
++      diagKey = aFamily->Key().AsString(list);
++    }
++    if (!aFamily->DisplayName().IsNull()) {
++      diagName = aFamily->DisplayName().AsString(list);
++    }
+   }
+   const bool diagWasInitialized = aFamily->IsInitialized();
+@@ -2106,5 +2123,9 @@
+         static_cast<int32_t>(faceList.Length()), 0);
+     aFamily->AddFaces(list, faceList);
+-    // (AddFaces emits the matched publish-begin/publish-end pair.)
++    fontinitdiag::MarkerOpEvent(
++        "publish-end", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        generation, index, 0xffffffffu, diagKey.get(),
++        static_cast<int32_t>(faceList.Length()), 1);
+   } else {
+     // The family's face list was already initialized, but if aLoadCmaps is
+--- mod/ipc/glue/MessageChannel.cpp
++++ v2/ipc/glue/MessageChannel.cpp
+@@ -19,5 +19,6 @@
+ #include "mozilla/Mutex.h"
+ #include "mozilla/ProfilerMarkers.h"
+-#include "mozilla/ProfilerUtils.h"
++#include "mozilla/ProfilerUtils.h"  // diagnostic-only (Bug 2104915)
++#include "mozilla/Attributes.h"     // diagnostic-only: MOZ_RAII (Bug 2104915)
+ #include "mozilla/Sprintf.h"
+ #include "mozilla/StaticMutex.h"
+@@ -123,36 +124,48 @@
+ namespace ipc {
+ 
+-// Diagnostic-only (Bug 2104915): seqno of the IPC message currently being
+-// dispatched on this thread, or -1. ContentParent::RecvInitializeFamily reads
+-// this to attach the IPC seqno to its handler markers.
++// Diagnostic-only (Bug 2104915): identity of the IPC message currently being
++// dispatched on this thread. ContentParent::RecvInitializeFamily reads these to
++// attach the IPC identity to its handler markers, so a handler record can be
++// joined to the transport/dispatch/reply records.
+ //
+-// This is a per-dispatch-frame *stack* discipline, not a single slot: a sync
+-// handler can re-enter the event loop (MessageChannel::Send ->
+-// ProcessPendingRequests -> DispatchMessage) and dispatch a nested message
+-// while the outer handler is still on the stack. A plain "set then reset to
+-// -1" would make the nested dispatch clobber the outer context and leave the
+-// outer handler reading -1 after the inner one returns. The AutoDispatchContext
+-// RAII below saves the previous value and restores it on scope exit, so nesting
+-// and any early return are both handled, and there is never stale cross-channel
+-// pollution (each DispatchMessage restores exactly its own prior value).
+-static thread_local int64_t sCurrentDispatchSeqno = -1;
+-
+-int64_t CurrentDispatchSeqno() { return sCurrentDispatchSeqno; }
+-
+-namespace {
+-class AutoDispatchContext {
++// The identity is a COMPOUND key (seqno, channelHash), NOT the bare sequence
++// number: MessageChannel::mNextSeqno is a per-channel member that a parent
++// increments and a child decrements, so a bare seqno is unique only within one
++// (channel, side) pair and can collide across content processes. channelHash is
++// the same 32-bit narrowing of the channel UUID that the production IPCMarker
++// already uses; the channel UUID is shared by both endpoints, so (seqno,
++// channelHash) is stable across the transport and distinguishes concurrent
++// channels/peers. A nested dispatch restores the previous context on scope exit
++// via AutoDispatchContext, and a handler that returns early leaves no residue.
++struct DispatchContext final {
++  int64_t seqno = -1;
++  uint64_t channelHash = 0;
++};
++
++static thread_local DispatchContext sCurrentDispatchContext;
++
++int64_t CurrentDispatchSeqno() { return sCurrentDispatchContext.seqno; }
++uint64_t CurrentDispatchChannelHash() {
++  return sCurrentDispatchContext.channelHash;
++}
++
++class MOZ_RAII AutoDispatchContext final {
+  public:
+-  explicit AutoDispatchContext(int64_t aSeqno)
+-      : mPrevious(sCurrentDispatchSeqno) {
+-    sCurrentDispatchSeqno = aSeqno;
+-  }
+-  ~AutoDispatchContext() { sCurrentDispatchSeqno = mPrevious; }
++  // aSeqno / aChannelHash are the compound identity of the message being
++  // dispatched, computed by the caller (which holds mMonitor and can read the
++  // channel UUID).
++  AutoDispatchContext(int64_t aSeqno, uint64_t aChannelHash)
++      : mPrevious(sCurrentDispatchContext) {
++    sCurrentDispatchContext.seqno = aSeqno;
++    sCurrentDispatchContext.channelHash = aChannelHash;
++  }
++  ~AutoDispatchContext() { sCurrentDispatchContext = mPrevious; }
++
+   AutoDispatchContext(const AutoDispatchContext&) = delete;
+   AutoDispatchContext& operator=(const AutoDispatchContext&) = delete;
+ 
+  private:
+-  int64_t mPrevious;
++  DispatchContext mPrevious;
+ };
+-}  // namespace
+ 
+ // static
+@@ -1034,10 +1047,16 @@
+   mListener->OnChannelReceivedMessage(*aMsg);
+ 
+-  // Diagnostic-only (Bug 2104915): transport-level receive marker.
++  // Diagnostic-only (Bug 2104915): transport-level receive marker. Includes
++  // the compound IPC identity (seqno, chan) so records from multiple channels
++  // or peers do not collapse onto one another. PROFILER_MARKER_FMT short-circuits
++  // when the profiler is not collecting markers, so LossyNarrowChannelId is
++  // evaluated only when we are actually recording.
+   PROFILER_MARKER_FMT(
+       "FontInit", OTHER, {},
+-      "ipc recv seq=%lld type=%u sync=%d side=%s pid=%u tid=%u",
+-      (long long)aMsg->seqno(), (unsigned)aMsg->type(),
+-      aMsg->is_sync() ? 1 : 0, mSide == ParentSide ? "parent" : "child",
++      "ipc recv seq=%lld chan=%llu type=%u sync=%d side=%s pid=%u tid=%u",
++      (long long)aMsg->seqno(),
++      (unsigned long long)LossyNarrowChannelId(mMessageChannelId),
++      (unsigned)aMsg->type(), aMsg->is_sync() ? 1 : 0,
++      mSide == ParentSide ? "parent" : "child",
+       (unsigned)profiler_current_process_id().ToNumber(),
+       (unsigned)profiler_current_thread_id().ToNumber());
+@@ -1762,12 +1781,17 @@
+   IPC_LOG("DispatchMessage: seqno=%" PRId64 ", xid=%" PRId64, aMsg->seqno(),
+           aMsg->transaction_id());
+-  // Diagnostic-only (Bug 2104915): RAII dispatch context. Covers the handler
+-  // and the reply send; nested dispatch and early returns restore the prior
+-  // value. The dispatch is still a *dispatch-time* proxy, NOT the receiver
+-  // entry (that is marked separately in RecvInitializeFamily).
+-  AutoDispatchContext diagCtx(aMsg->seqno());
++  // Diagnostic-only (Bug 2104915): dispatch on worker thread. This is a
++  // dispatch-time proxy, NOT the receiver entry marker. The handler runs under
++  // a MonitorAutoUnlock below, so the IPC identity (seqno, channelHash) is
++  // snapshotted here (mMonitor held) into the thread-local context via
++  // AutoDispatchContext; the guard restores the previous context on scope exit,
++  // covering nested dispatch and any early return.
++  const uint64_t diagChannelHash = LossyNarrowChannelId(mMessageChannelId);
++  AutoDispatchContext diagCtx(aMsg->seqno(), diagChannelHash);
+   PROFILER_MARKER_FMT("FontInit", OTHER, {},
+-                      "ipc dispatch seq=%lld xid=%lld sync=%d pid=%u tid=%u",
++                      "ipc dispatch seq=%lld chan=%llu xid=%lld sync=%d "
++                      "pid=%u tid=%u",
+                       (long long)aMsg->seqno(),
++                      (unsigned long long)diagChannelHash,
+                       (long long)aMsg->transaction_id(),
+                       aMsg->is_sync() ? 1 : 0,
+@@ -1817,6 +1841,7 @@
+     AddProfilerMarker(*reply, MessageDirection::eSending);
+     PROFILER_MARKER_FMT("FontInit", OTHER, {},
+-                        "ipc reply seq=%lld xid=%lld pid=%u tid=%u",
++                        "ipc reply seq=%lld chan=%llu xid=%lld pid=%u tid=%u",
+                         (long long)reply->seqno(),
++                        (unsigned long long)diagChannelHash,
+                         (long long)reply->transaction_id(),
+                         (unsigned)profiler_current_process_id().ToNumber(),
+@@ -1825,6 +1850,7 @@
+     SendMessageToLink(std::move(reply));
+   }
+-  // Diagnostic-only: AutoDispatchContext restores the prior seqno here on
+-  // scope exit (covers nested dispatch and any early return).
++  // Diagnostic-only: the AutoDispatchContext guard above restores the previous
++  // thread-local IPC identity on scope exit, including on the early-return and
++  // nested-dispatch paths. No manual clear is needed.
+ }
+ 
+--- mod/ipc/glue/MessageChannel.h
++++ v2/ipc/glue/MessageChannel.h
+@@ -755,9 +755,18 @@
+ void CancelCPOWs();
+ 
+-// Diagnostic-only (Bug 2104915): seqno of the IPC message currently being
+-// dispatched on the calling thread, or -1 when no synchronous dispatch is in
+-// progress. Used by ContentParent::RecvInitializeFamily to attach the IPC
+-// seqno to its handler-entry/exit markers. Not used by production logic.
++// Diagnostic-only (Bug 2104915): the compound IPC identity of the message
++// currently being dispatched on the calling thread. ContentParent::
++// RecvInitializeFamily attaches these to its handler-entry/exit markers so a
++// handler can be joined to the transport/dispatch/reply records.
++//
++// CurrentDispatchSeqno() alone is NOT a process-global id: MessageChannel's
++// sequence number is a per-channel, per-side member, so it is unique only
++// within one (channel, side) pair and can collide across content processes.
++// Pair it with CurrentDispatchChannelHash() (a narrowing of the shared channel
++// UUID) to form a key that is stable across the transport. Both return the
++// sentinel (seqno == -1) when no dispatch is in progress on this thread. Not
++// used by production logic.
+ int64_t CurrentDispatchSeqno();
++uint64_t CurrentDispatchChannelHash();
+ 
+ }  // namespace ipc

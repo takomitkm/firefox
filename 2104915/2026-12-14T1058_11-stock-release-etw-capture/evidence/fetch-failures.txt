@@ -1,0 +1,14 @@
+# Files that do NOT exist at pinned revision 37cde210054934bf909a7b6bb83a4c3e51441d0f
+# (negative evidence: these header paths were searched for and are absent in Firefox 162)
+
+p.tmp        error: tools/profiler/public/ProfilerMarkerSchema.h@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+probe.tmp    error: tools/profiler/public/ProfilerMarkerSchema.h@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+plat.cpp     error: mozglue/baseprofiler/core/Platform.cpp@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+rf.h         error: tools/profiler/core/RacyFeatures.h@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+pf.inc       error: tools/profiler/public/ProfilerFeatures.inc@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+pfeat.h      error: mozglue/baseprofiler/public/ProfilerFeatures.h@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+pfl.h        error: mozglue/baseprofiler/public/ProfilerFeaturesList.h@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+p1.h         error: mozglue/baseprofiler/public/BaseProfilerMarkerSchema.h@37cde210054934bf909a7b6bb83a4c3e51441d0f: not found in manifest
+
+# Superseded duplicate fetch caches (not uploaded)
+gh.tmp: byte-identical to bps.h = True (kept only bps.h)

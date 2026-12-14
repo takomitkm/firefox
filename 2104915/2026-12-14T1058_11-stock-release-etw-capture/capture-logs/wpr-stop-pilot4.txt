@@ -1,0 +1,22 @@
+rc=2
+OUT:
+Press Ctrl+C to cancel the stop operation.
+The trace was successfully saved.
+STOP_RC=0
+SHA256 hash of C:\Windows\Temp\ffipc\ffipc-pilot4.etl:
+3693420f59790aff0621c887ec085adb70d54051858a9ccbdf3ba20b87d217bc
+CertUtil: -hashfile command completed successfully.
+processed file: C:\Windows\Temp\ffipc\ffipc-pilot4.etl
+Successfully processed 1 files; Failed processing 0 files
+
+Input
+----------------
+File(s):
+     C:\Windows\Temp\ffipc\ffipc-pilot4.etl
+
+
+
+Error:
+The filename, directory name, or volume label syntax is incorrect.
+Successfully processed 0 files; Failed processing 0 files
+

@@ -1,0 +1,15 @@
+rc=2147942487
+CertUtil: -hashfile command FAILED: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)
+CertUtil: The system cannot find the file specified.
+\C:\PerfLogs\ffipc-pilot2.etl\* 
+        0 file(s) copied.
+Argument 'ts' is unknown.
+Argument 'c' is unknown.
+Argument '"Microsoft-Firefox,Mozilla.FirefoxTraceLogger"' is unknown.
+Argument 'ow' is unknown.
+
+
+Error:
+The parameter is incorrect.
+
+The filename, directory name, or volume label syntax is incorrect.

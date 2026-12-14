@@ -1,0 +1,117 @@
+$ window_analysis.py (cwd=dp5-parsed)
+[exit 0]
+--- stdout ---
+thread->pid map size 91; content threads: [4640, 7140, 8504, 9384, 17104, 24920, 25108, 28740, 29808, 35092]
+parent threads: [704, 2200, 3040, 4196, 6344, 7012, 7344, 7560, 8128, 9080, 11232, 11984, 11996, 12160, 12980]
+
+=== per-transaction windows (content GeckoMain thread 28740) ===
+
+tx1 0.714 ms  [09:24:55.068253 .. 09:24:55.068967]
+  kernel rows in window=0  fontOpens=0  reads=0  closes=0
+  fontOpen by pid={}
+  reads by pid={}
+  parent-thread CSwitch/ReadyThread in window: 0
+
+tx2 2.919 ms  [09:24:55.075412 .. 09:24:55.078331]
+  kernel rows in window=9  fontOpens=2  reads=2  closes=2
+  fontOpen by pid={25436: 2}
+  reads by pid={25436: 2}
+    09:24:55.075 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CONSOLAI.TTF
+    09:24:55.077 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CONSOLAZ.TTF
+  parent-thread CSwitch/ReadyThread in window: 0
+
+tx3 8.218 ms  [09:24:55.085306 .. 09:24:55.093524]
+  kernel rows in window=26  fontOpens=9  reads=2  closes=9
+  fontOpen by pid={25436: 9}
+  reads by pid={25436: 2}
+    09:24:55.085 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUILI.TTF
+    09:24:55.087 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUISL.TTF
+    09:24:55.089 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUISLI.TTF
+    09:24:55.090 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUII.TTF
+    09:24:55.090 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUISBI.TTF
+    09:24:55.091 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIZ.TTF
+    09:24:55.092 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUIBL.TTF
+    09:24:55.092 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUIBLI.TTF
+  parent-thread CSwitch/ReadyThread in window: 0
+
+tx4 1.780 ms  [09:24:55.094888 .. 09:24:55.096668]
+  kernel rows in window=8  fontOpens=3  reads=0  closes=3
+  fontOpen by pid={25436: 3}
+  reads by pid={}
+    09:24:55.095 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIALBI.TTF
+    09:24:55.095 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIBLK.TTF
+    09:24:55.096 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  parent-thread CSwitch/ReadyThread in window: 0
+
+tx5 12.275 ms  [09:24:55.096681 .. 09:24:55.108956]
+  kernel rows in window=92  fontOpens=29  reads=0  closes=30
+  fontOpen by pid={25436: 29}
+  reads by pid={}
+    09:24:55.097 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    09:24:55.097 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    09:24:55.098 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    09:24:55.098 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    09:24:55.098 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    09:24:55.099 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    09:24:55.099 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+    09:24:55.099 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  parent-thread CSwitch/ReadyThread in window: 0
+
+tx6 19.202 ms  [09:24:55.108960 .. 09:24:55.128162]
+  kernel rows in window=49  fontOpens=13  reads=5  closes=13
+  fontOpen by pid={25436: 13}
+  reads by pid={25436: 5}
+    09:24:55.109 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRIL.TTF
+    09:24:55.109 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRIL.TTF
+    09:24:55.111 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRILI.TTF
+    09:24:55.112 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRILI.TTF
+    09:24:55.113 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRI.TTF
+    09:24:55.114 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRI.TTF
+    09:24:55.116 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRII.TTF
+    09:24:55.117 pid=25436 tid=30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CALIBRII.TTF
+  parent-thread CSwitch/ReadyThread in window: 0
+
+=== font opens within +/-300 ms of transaction block: 343 ===
+  09:24:54.940 pid= 11248 tid= 28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+  09:24:54.940 pid=     ? tid= 14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\TIMES.TTF
+  09:24:55.069 pid= 11248 tid= 28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIB.TTF
+  09:24:55.069 pid=     ? tid= 14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIB.TTF
+  09:24:55.070 pid= 11248 tid= 28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUI.TTF
+  09:24:55.070 pid=     ? tid= 14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUI.TTF
+  09:24:55.071 pid= 11248 tid= 28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUISB.TTF
+  09:24:55.071 pid=     ? tid= 14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUISB.TTF
+  09:24:55.075 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CONSOLAI.TTF
+  09:24:55.077 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CONSOLAZ.TTF
+  09:24:55.078 pid= 11248 tid= 28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CONSOLA.TTF
+  09:24:55.078 pid=     ? tid= 14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\CONSOLA.TTF
+  09:24:55.084 pid= 11248 tid= 28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIAL.TTF
+  09:24:55.084 pid=     ? tid= 14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIAL.TTF
+  09:24:55.085 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIL.TTF
+  09:24:55.085 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUILI.TTF
+  09:24:55.087 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUISL.TTF
+  09:24:55.089 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUISLI.TTF
+  09:24:55.090 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUII.TTF
+  09:24:55.090 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUISBI.TTF
+  09:24:55.091 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGOEUIZ.TTF
+  09:24:55.092 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUIBL.TTF
+  09:24:55.092 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\SEGUIBLI.TTF
+  09:24:55.093 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIALI.TTF
+  09:24:55.093 pid= 11248 tid= 28740 Create \Device\HarddiskVolume3\WINDOWS\FONTS\MSYH.TTC
+  09:24:55.093 pid=     ? tid= 14000 Create \Device\HarddiskVolume3\WINDOWS\FONTS\MSYH.TTC
+  09:24:55.094 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIALBD.TTF
+  09:24:55.095 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIALBI.TTF
+  09:24:55.095 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\ARIBLK.TTF
+  09:24:55.096 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.097 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.097 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.098 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.098 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.098 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.099 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.099 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.099 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.100 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+  09:24:55.100 pid= 25436 tid= 30480 Create \Device\HarddiskVolume3\WINDOWS\FONTS\BAHNSCHRIFT.TTF
+
+--- stderr ---
+

@@ -1,0 +1,22 @@
+rc=2
+OUT:
+Press Ctrl+C to cancel the stop operation.
+The trace was successfully saved.
+STOP_RC=0
+SHA256 hash of C:\Windows\Temp\ffipc\ffipc-negctl.etl:
+7d50488ae88189beb716ba661428eb52b253b57b236bb1e8991938a045a5f0a9
+CertUtil: -hashfile command completed successfully.
+processed file: C:\Windows\Temp\ffipc\ffipc-negctl.etl
+Successfully processed 1 files; Failed processing 0 files
+
+Input
+----------------
+File(s):
+     C:\Windows\Temp\ffipc\ffipc-negctl.etl
+
+
+
+Error:
+The filename, directory name, or volume label syntax is incorrect.
+Successfully processed 0 files; Failed processing 0 files
+

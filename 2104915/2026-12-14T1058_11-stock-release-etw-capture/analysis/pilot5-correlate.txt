@@ -1,0 +1,31 @@
+$ correlate.py (cwd=dp5-parsed)
+[exit 0]
+--- stdout ---
+transaction window content-clock: 2026-12-14 09:24:55.068253+07:59 .. 2026-12-14 09:24:55.128162+07:59 (59.91 ms)
+  tx1: 2026-12-14 09:24:55.068253+07:59 .. 2026-12-14 09:24:55.068967+07:59 = 0.714 ms (child 11248 thread 28740)
+  tx2: 2026-12-14 09:24:55.075412+07:59 .. 2026-12-14 09:24:55.078331+07:59 = 2.919 ms (child 11248 thread 28740)
+  tx3: 2026-12-14 09:24:55.085306+07:59 .. 2026-12-14 09:24:55.093524+07:59 = 8.218 ms (child 11248 thread 28740)
+  tx4: 2026-12-14 09:24:55.094888+07:59 .. 2026-12-14 09:24:55.096668+07:59 = 1.780 ms (child 11248 thread 28740)
+  tx5: 2026-12-14 09:24:55.096681+07:59 .. 2026-12-14 09:24:55.108956+07:59 = 12.275 ms (child 11248 thread 28740)
+  tx6: 2026-12-14 09:24:55.108960+07:59 .. 2026-12-14 09:24:55.128162+07:59 = 19.202 ms (child 11248 thread 28740)
+
+kernel rows: 41598  by name: [('VirtualAlloc', 16710), ('Write', 13957), ('Create', 5196), ('Close', 4295), ('Read', 1440)]
+kernel by pid: [('', 24888), ('11248', 11679), ('25436', 4967), ('0', 9), ('25336', 9), ('37728', 7), ('23596', 7), ('35360', 7), ('28604', 7), ('20260', 7), ('22464', 7), ('37404', 4)]
+
+font-related file events (whole capture): 0
+
+parent thread activity inside transaction windows:
+  tx1 (0.714 ms): parentCSwitch=0 faults(P+C)=0
+  tx2 (2.919 ms): parentCSwitch=0 faults(P+C)=0
+  tx3 (8.218 ms): parentCSwitch=0 faults(P+C)=0
+  tx4 (1.780 ms): parentCSwitch=0 faults(P+C)=0
+  tx5 (12.275 ms): parentCSwitch=0 faults(P+C)=0
+  tx6 (19.202 ms): parentCSwitch=0 faults(P+C)=0
+
+parent(25436) Firefox marker tasks during transaction window (top):
+     176 0
+      15 WaitForVBlank
+      10 TimerThread::Wait
+
+--- stderr ---
+

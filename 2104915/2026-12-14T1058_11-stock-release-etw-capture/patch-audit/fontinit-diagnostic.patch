@@ -1,0 +1,998 @@
+--- a/gfx/thebes/FontInitDiagnostics.h
++++ b/gfx/thebes/FontInitDiagnostics.h
+@@ -0,0 +1,157 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++// Diagnostic-only font initialisation tracing helpers (Bug 2104915).
++//
++// This header is part of a diagnostic patch, NOT production code. It adds
++// Gecko Profiler markers with stable correlation ids so a profile can join:
++//   loadTaskRunId  -> LoadCmapsRunnable::Run() invocation
++//   familyOperationId -> one family initialisation operation
++//   requestId      -> one synchronous PContent::Msg_InitializeFamily request
++//                     (the IPC message seqno, read on the parent side)
++//
++// Only profiler markers are emitted; there are no file writes in the hot path.
++
++#ifndef mozilla_FontInitDiagnostics_h
++#define mozilla_FontInitDiagnostics_h
++
++#include "mozilla/Attributes.h"
++#include "mozilla/ProfilerMarkers.h"
++#include "mozilla/ProfilerUtils.h"
++
++#include <atomic>
++#include <cstdint>
++#include <limits>
++
++namespace mozilla {
++namespace fontinitdiag {
++
++// Thread-local diagnostic context. Exactly one of loadTaskRunId / requestId is
++// non-zero in normal operation; the other stays zero so a join never confuses
++// the background loader with a synchronous IPC handler.
++struct Context final {
++  uint64_t loadTaskRunId = 0;
++  uint64_t requestId = 0;
++  uint64_t familyOperationId = 0;
++  uint32_t generation = 0;
++  uint32_t familyIndex = std::numeric_limits<uint32_t>::max();
++  uint32_t faceIndex = std::numeric_limits<uint32_t>::max();
++  bool loadCmaps = false;
++  bool loadCmapsTask = false;
++  bool syncRequest = false;
++};
++
++inline thread_local Context* sContext = nullptr;
++
++class MOZ_RAII AutoContext final {
++ public:
++  explicit AutoContext(Context& aContext) : mPrevious(sContext) {
++    sContext = &aContext;
++  }
++  ~AutoContext() { sContext = mPrevious; }
++
++  AutoContext(const AutoContext&) = delete;
++  AutoContext& operator=(const AutoContext&) = delete;
++
++ private:
++  Context* mPrevious;
++};
++
++inline uint64_t NextId(std::atomic<uint64_t>& aCounter) {
++  return aCounter.fetch_add(1, std::memory_order_relaxed) + 1;
++}
++
++// Process-wide counters for ids allocated outside gfxPlatformFontList.cpp
++// (e.g. in ContentParent::RecvInitializeFamily). Defined once in
++// gfxPlatformFontList.cpp.
++uint64_t NextDiagRequestId();
++uint64_t NextDiagFamilyOperationId();
++
++inline uint64_t LoadTaskRunId() { return sContext ? sContext->loadTaskRunId : 0; }
++inline uint64_t RequestId() { return sContext ? sContext->requestId : 0; }
++inline uint64_t FamilyOperationId() {
++  return sContext ? sContext->familyOperationId : 0;
++}
++inline bool InLoadCmapsTask() { return sContext && sContext->loadCmapsTask; }
++inline bool InSyncRequest() { return sContext && sContext->syncRequest; }
++inline uint32_t Generation() { return sContext ? sContext->generation : 0; }
++inline uint32_t FamilyIndex() {
++  return sContext ? sContext->familyIndex
++                  : std::numeric_limits<uint32_t>::max();
++}
++inline bool LoadCmaps() { return sContext && sContext->loadCmaps; }
++
++inline uint32_t DiagPid() {
++  return static_cast<uint32_t>(profiler_current_process_id().ToNumber());
++}
++inline uint32_t DiagTid() {
++  return static_cast<uint32_t>(profiler_current_thread_id().ToNumber());
++}
++
++// Format strings are printf-style; see PROFILER_MARKER_FMT.
++#define FONTINIT_DIAG_MARKER(fmt, ...) \
++  PROFILER_MARKER_FMT("FontInit", GRAPHICS, {}, fmt, ##__VA_ARGS__)
++
++// LoadCmapsRunnable lifecycle events.
++inline void MarkerTaskEvent(const char* aEvent, uint64_t aRunId,
++                            uint32_t aGeneration, uint32_t aIndex,
++                            uint32_t aCursor, bool aLoadCmapsTask) {
++  FONTINIT_DIAG_MARKER(
++      "loadtask ev=%s run=%llu gen=%u idx=%u cur=%u task=%d pid=%u tid=%u",
++      aEvent, (unsigned long long)aRunId, aGeneration, aIndex, aCursor,
++      aLoadCmapsTask ? 1 : 0, DiagPid(), DiagTid());
++}
++
++// Family identity/state events (used by both the loader and the IPC handler).
++inline void MarkerFamilyEvent(const char* aEvent, uint64_t aRunId,
++                              uint64_t aRequestId, uint64_t aOpId,
++                              uint32_t aGeneration, uint32_t aFamilyIndex,
++                              const char* aKey, const char* aName,
++                              uint32_t aFaceCount, bool aInitialized,
++                              bool aFullyInitialized, bool aLoadCmaps) {
++  FONTINIT_DIAG_MARKER(
++      "family ev=%s run=%llu req=%llu op=%llu gen=%u idx=%u faces=%u init=%d "
++      "full=%d loadcmaps=%d key=%s name=%s pid=%u tid=%u",
++      aEvent, (unsigned long long)aRunId, (unsigned long long)aRequestId,
++      (unsigned long long)aOpId, aGeneration, aFamilyIndex, aFaceCount,
++      aInitialized ? 1 : 0, aFullyInitialized ? 1 : 0, aLoadCmaps ? 1 : 0,
++      aKey ? aKey : "", aName ? aName : "", DiagPid(), DiagTid());
++}
++
++// Per-operation events inside gfxPlatformFontList::InitializeFamily, the
++// DirectWrite backend and SharedFontList publication/aggregation.
++inline void MarkerOpEvent(const char* aEvent, uint64_t aRunId,
++                          uint64_t aRequestId, uint64_t aOpId,
++                          uint32_t aGeneration, uint32_t aFamilyIndex,
++                          uint32_t aFaceIndex, const char* aKey, int32_t aValue1,
++                          int32_t aValue2) {
++  FONTINIT_DIAG_MARKER(
++      "op ev=%s run=%llu req=%llu op=%llu gen=%u idx=%u face=%u "
++      "v1=%d v2=%d key=%s pid=%u tid=%u",
++      aEvent, (unsigned long long)aRunId, (unsigned long long)aRequestId,
++      (unsigned long long)aOpId, aGeneration, aFamilyIndex, aFaceIndex,
++      aValue1, aValue2, aKey ? aKey : "", DiagPid(), DiagTid());
++}
++
++// Synchronous IPC receiver events (ContentParent::RecvInitializeFamily).
++// childId joins the handler to the originating child process/channel; it is
++// deliberately distinct from the child-side send id and from the parent
++// requestId.
++inline void MarkerHandlerEvent(const char* aEvent, uint64_t aRequestId,
++                               int64_t aSeqno, uint32_t aGeneration,
++                               uint32_t aFamilyIndex, const char* aKey,
++                               bool aLoadCmaps, bool aInitialized,
++                               uint32_t aFaceCount, uint64_t aChildId) {
++  FONTINIT_DIAG_MARKER(
++      "recv ev=%s req=%llu seq=%lld gen=%u idx=%u loadcmaps=%d init=%d "
++      "faces=%u childId=%llu key=%s pid=%u tid=%u",
++      aEvent, (unsigned long long)aRequestId, (long long)aSeqno, aGeneration,
++      aFamilyIndex, aLoadCmaps ? 1 : 0, aInitialized ? 1 : 0, aFaceCount,
++      (unsigned long long)aChildId, aKey ? aKey : "", DiagPid(), DiagTid());
++}
++
++}  // namespace fontinitdiag
++}  // namespace mozilla
++
++#endif  // mozilla_FontInitDiagnostics_h
+\ No newline at end of file
+--- a/dom/ipc/ContentParent.cpp
++++ b/dom/ipc/ContentParent.cpp
+@@ -30,6 +30,7 @@
+ #include "chrome/common/process_watcher.h"
+ #include "gfxPlatform.h"
+ #include "gfxPlatformFontList.h"
++#include "FontInitDiagnostics.h"  // diagnostic-only (Bug 2104915)
+ #include "mozilla/AntiTrackingUtils.h"
+ #include "mozilla/AppShutdown.h"
+ #include "mozilla/AutoRestore.h"
+@@ -171,6 +172,7 @@
+ #include "mozilla/ipc/Endpoint.h"
+ #include "mozilla/ipc/FileDescriptorUtils.h"
+ #include "mozilla/ipc/IPCStreamUtils.h"
++#include "mozilla/ipc/MessageChannel.h"  // diagnostic-only (Bug 2104915)
+ #include "mozilla/ipc/ProcessUtils.h"
+ #include "mozilla/ipc/SharedMemoryHandle.h"
+ #include "mozilla/ipc/TestShellParent.h"
+@@ -5732,9 +5734,82 @@
+ mozilla::ipc::IPCResult ContentParent::RecvInitializeFamily(
+     const uint32_t& aGeneration, const uint32_t& aFamilyIndex,
+     const bool& aLoadCmaps) {
++  // Diagnostic-only (Bug 2104915): parentRequestId is allocated in the parent;
++  // it is NOT the child's send id. The IPC seqno comes from the RAII dispatch
++  // context so the handler can be joined to transport/dispatch/reply markers.
++  // childSendId is a separate, child-process-local id (see
++  // gfxPlatformFontList.cpp); the two are correlated through the existing IPC
++  // marker (messageSeqno + otherPid), not by reusing one another's number.
++  const uint64_t parentRequestId = fontinitdiag::NextDiagRequestId();
++  const int64_t diagSeqno = mozilla::ipc::CurrentDispatchSeqno();
++  if (diagSeqno < 0) {
++    // Diagnostic guard: handler reached outside a DispatchMessage frame.
++    // Should not happen; flag rather than silently emit seqno=-1.
++    fontinitdiag::MarkerOpEvent("diag-no-dispatch-context", 0, parentRequestId,
++                                0, aGeneration, aFamilyIndex, 0xffffffffu,
++                                nullptr, 0, 0);
++  }
++  // Channel identity: ChildID is globally unique per content process, and each
++  // ContentParent corresponds to exactly one PContent MessageChannel to its
++  // child, so (ChildID, messageSeqno) is a channel-scoped key that joins the
++  // handler to the child's send/transport markers without needing a separate
++  // channel id. The OS child PID is intentionally not re-derived here because
++  // base::ProcessId's numeric accessor is not verified against this REV; the
++  // existing production IPCMarker already carries otherPid for that join.
++  const uint64_t childId = static_cast<uint64_t>(ChildID());
++  fontinitdiag::Context ctx;
++  ctx.requestId = parentRequestId;
++  ctx.generation = aGeneration;
++  ctx.familyIndex = aFamilyIndex;
++  ctx.loadCmaps = aLoadCmaps;
++  ctx.syncRequest = true;
++  fontinitdiag::AutoContext autoCtx(ctx);
++  fontinitdiag::MarkerHandlerEvent("handler-enter", parentRequestId, diagSeqno,
++                                   aGeneration, aFamilyIndex, "", aLoadCmaps,
++                                   false, 0, childId);
++
+   auto* fontList = gfxPlatformFontList::PlatformFontList();
+   MOZ_RELEASE_ASSERT(fontList, "gfxPlatformFontList not initialized?");
++
++  // Diagnostic-only: resolve identity/state from the parent's shared font list
++  // after generation/index validation semantics have been applied by the
++  // callee; we record pre-state here as a best-effort diagnostic.
++  auto* sharedList = fontList->SharedFontList();
++  const char* diagKey = "";
++  nsCString keyText;
++  uint32_t diagFaces = 0;
++  bool diagInitialized = false;
++  if (sharedList && aFamilyIndex < sharedList->NumFamilies() &&
++      fontList->GetGeneration() == aGeneration) {
++    auto& family = sharedList->Families()[aFamilyIndex];
++    if (!family.Key().IsNull()) {
++      keyText = family.Key().AsString(sharedList);
++      diagKey = keyText.get();
++    }
++    diagInitialized = family.IsInitialized();
++    diagFaces = diagInitialized ? family.NumFaces() : 0;
++  }
++  const uint64_t opId = fontinitdiag::NextDiagFamilyOperationId();
++  ctx.familyOperationId = opId;
++  fontinitdiag::MarkerHandlerEvent("handler-family", parentRequestId, diagSeqno,
++                                   aGeneration, aFamilyIndex, diagKey,
++                                   aLoadCmaps, diagInitialized, diagFaces,
++                                   childId);
++
+   fontList->InitializeFamily(aGeneration, aFamilyIndex, aLoadCmaps);
++  // Diagnostic-only: post-state, resolved again for the handler exit record.
++  uint32_t diagFacesAfter = 0;
++  bool diagInitializedAfter = false;
++  if (sharedList && aFamilyIndex < sharedList->NumFamilies() &&
++      fontList->GetGeneration() == aGeneration) {
++    auto& family = sharedList->Families()[aFamilyIndex];
++    diagInitializedAfter = family.IsInitialized();
++    diagFacesAfter = diagInitializedAfter ? family.NumFaces() : 0;
++  }
++  fontinitdiag::MarkerHandlerEvent("handler-exit", parentRequestId, diagSeqno,
++                                   aGeneration, aFamilyIndex, diagKey,
++                                   aLoadCmaps, diagInitializedAfter,
++                                   diagFacesAfter, childId);
+   return IPC_OK();
+ }
+ 
+--- a/gfx/thebes/SharedFontList.cpp
++++ b/gfx/thebes/SharedFontList.cpp
+@@ -3,6 +3,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+ 
+ #include "SharedFontList-impl.h"
++#include "FontInitDiagnostics.h"  // diagnostic-only (Bug 2104915)
+ #include "gfxFont.h"
+ #include "gfxFontUtils.h"
+ #include "gfxPlatformFontList.h"
+@@ -207,8 +208,19 @@
+ 
+ void Family::AddFaces(FontList* aList, const nsTArray<Face::InitData>& aFaces) {
+   MOZ_ASSERT(XRE_IsParentProcess());
++  fontinitdiag::MarkerOpEvent(
++      "publish-begin", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr,
++      static_cast<int32_t>(aFaces.Length()),
++      static_cast<int32_t>(mFaceCount.load()));
+   if (mFaceCount > 0) {
+     // Already initialized!
++    fontinitdiag::MarkerOpEvent(
++        "publish-skip-already", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0,
++        static_cast<int32_t>(mFaceCount.load()));
+     return;
+   }
+ 
+@@ -277,6 +289,12 @@
+   mFaces = p;
+   mFaceCount.store(count);
+ 
++  fontinitdiag::MarkerOpEvent(
++      "publish-end", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr,
++      static_cast<int32_t>(count), 1);
++
+   if (LOG_FONTLIST_ENABLED()) {
+     const nsCString& fam = DisplayName().AsString(aList);
+     for (unsigned j = 0; j < aFaces.Length(); j++) {
+@@ -638,7 +656,16 @@
+ void Family::SetupFamilyCharMap(FontList* aList) {
+   // Set the character map of the family to the union of all the face cmaps,
+   // to allow font fallback searches to more rapidly reject the family.
++  fontinitdiag::MarkerOpEvent(
++      "aggregate-begin", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr,
++      mCharacterMap.IsNull() ? 0 : 1, 0);
+   if (!mCharacterMap.IsNull()) {
++    fontinitdiag::MarkerOpEvent(
++        "aggregate-skip-present", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 1, 0);
+     return;
+   }
+   if (!XRE_IsParentProcess()) {
+@@ -647,11 +674,20 @@
+     Maybe<std::pair<uint32_t, bool>> index = FindIndex(aList);
+     if (!index) {
+       NS_WARNING("Family index not found! Ignoring SetupFamilyCharMap");
++      fontinitdiag::MarkerOpEvent(
++          "aggregate-child-noindex", fontinitdiag::LoadTaskRunId(),
++          fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++          aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0, 0);
+       return;
+     }
+     if (NS_IsMainThread()) {
+       dom::ContentChild::GetSingleton()->SendSetupFamilyCharMap(
+           aList->GetGeneration(), index->first, index->second);
++      fontinitdiag::MarkerOpEvent(
++          "aggregate-child-async-sent", fontinitdiag::LoadTaskRunId(),
++          fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++          aList->GetGeneration(), index->first, index->second ? 1 : 0, nullptr,
++          1, 0);
+       return;
+     }
+     NS_DispatchToMainThread(NS_NewRunnableFunction(
+@@ -661,6 +697,11 @@
+           dom::ContentChild::GetSingleton()->SendSetupFamilyCharMap(gen, idx,
+                                                                     alias);
+         }));
++    fontinitdiag::MarkerOpEvent(
++        "aggregate-child-async-dispatched", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        aList->GetGeneration(), index->first, index->second ? 1 : 0, nullptr, 1,
++        0);
+     return;
+   }
+   gfxSparseBitSet familyMap;
+@@ -669,6 +710,10 @@
+   bool merged = false;
+   Pointer* faces = Faces(aList);
+   if (!faces) {
++    fontinitdiag::MarkerOpEvent(
++        "aggregate-end-nofaces", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0, 0);
+     return;
+   }
+   for (size_t i = 0; i < NumFaces(); i++) {
+@@ -698,9 +743,18 @@
+   if (merged || firstMapShmPointer.IsNull()) {
+     mCharacterMap =
+         gfxPlatformFontList::PlatformFontList()->GetShmemCharMap(&familyMap);
++    fontinitdiag::MarkerOpEvent(
++        "aggregate-published-merged", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, merged ? 1 : 0,
++        0);
+   } else {
+     // If all [usable] faces had the same cmap, we can just share it.
+     mCharacterMap = firstMapShmPointer;
++    fontinitdiag::MarkerOpEvent(
++        "aggregate-published-shared", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0, 1);
+   }
+ }
+ 
+--- a/gfx/thebes/gfxDWriteFontList.cpp
++++ b/gfx/thebes/gfxDWriteFontList.cpp
+@@ -4,6 +4,8 @@
+ 
+ #include "gfxDWriteFontList.h"
+ 
++#include "FontInitDiagnostics.h"  // diagnostic-only (Bug 2104915)
++
+ #include "../2d/AutoHelpersWin.h"
+ #include "SharedFontList-impl.h"
+ #include "gfxDWriteCommon.h"
+@@ -398,9 +400,19 @@
+ 
+ nsresult gfxDWriteFontEntry::CopyFontTable(uint32_t aTableTag,
+                                            nsTArray<uint8_t>& aBuffer) {
++  fontinitdiag::MarkerOpEvent(
++      "copy-fonttable-begin", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
++      mName.get(), static_cast<int32_t>(aTableTag), 0);
+   RefPtr<IDWriteFontFace> fontFace;
+   nsresult rv = CreateFontFace(getter_AddRefs(fontFace));
+   if (NS_FAILED(rv)) {
++    fontinitdiag::MarkerOpEvent(
++        "copy-fonttable-end", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
++        mName.get(), static_cast<int32_t>(aTableTag), 0);
+     return rv;
+   }
+ 
+@@ -412,6 +424,11 @@
+   HRESULT hr = fontFace->TryGetFontTable(tagBE, (const void**)&tableData, &len,
+                                          &tableContext, &exists);
+   if (FAILED(hr) || !exists) {
++    fontinitdiag::MarkerOpEvent(
++        "copy-fonttable-end", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
++        mName.get(), static_cast<int32_t>(aTableTag), 1);
+     return NS_ERROR_FAILURE;
+   }
+ 
+@@ -426,6 +443,11 @@
+     fontFace->ReleaseFontTable(&tableContext);
+   }
+ 
++  fontinitdiag::MarkerOpEvent(
++      "copy-fonttable-end", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
++      mName.get(), static_cast<int32_t>(aTableTag), 2);
+   return rv;
+ }
+ 
+@@ -505,8 +527,19 @@
+ nsresult gfxDWriteFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
+   AUTO_PROFILER_LABEL("gfxDWriteFontEntry::ReadCMAP", GRAPHICS);
+ 
++  fontinitdiag::MarkerOpEvent(
++      "readcmap-begin", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
++      mName.get(), HasCharacterMap() ? 1 : 0, 0);
++
+   // attempt this once, if errors occur leave a blank cmap
+   if (HasCharacterMap()) {
++    fontinitdiag::MarkerOpEvent(
++        "readcmap-skip", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
++        mName.get(), 1, 0);
+     return NS_OK;
+   }
+ 
+@@ -575,6 +608,14 @@
+     charmap->Dump(prefix, eGfxLog_cmapdata);
+   }
+ 
++  fontinitdiag::MarkerOpEvent(
++      "readcmap-end", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
++      mName.get(), NS_SUCCEEDED(rv) ? 1 : 0,
++      static_cast<int32_t>(
++          charmap ? charmap->SizeOfIncludingThis(moz_malloc_size_of) : 0));
++
+   return rv;
+ }
+ 
+@@ -1456,6 +1497,22 @@
+ void gfxDWriteFontList::GetFacesInitDataForFamily(
+     const fontlist::Family* aFamily, nsTArray<fontlist::Face::InitData>& aFaces,
+     bool aLoadCmaps) const {
++  // Diagnostic-only (Bug 2104915): family-level DirectWrite enumeration span.
++  const uint32_t diagGeneration = fontinitdiag::Generation();
++  const uint32_t diagFamilyIndex = fontinitdiag::FamilyIndex();
++  nsCString diagKey;
++  if (!aFamily->Key().IsNull()) {
++    diagKey = aFamily->Key().AsString(SharedFontList());
++  }
++  uint32_t diagFacesSeen = 0;
++  uint32_t diagCreateFaceCalls = 0;
++  uint32_t diagCmapReads = 0;
++  fontinitdiag::MarkerOpEvent(
++      "dwrite-enum-begin", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      diagGeneration, diagFamilyIndex, 0xffffffffu, diagKey.get(),
++      aLoadCmaps ? 1 : 0, static_cast<int32_t>(aFamily->Index()));
++
+   IDWriteFontCollection* collection =
+ #ifdef MOZ_BUNDLED_FONTS
+       aFamily->IsBundled() ? mBundledFonts : mSystemFonts;
+@@ -1463,11 +1520,16 @@
+       mSystemFonts;
+ #endif
+   if (!collection) {
++    fontinitdiag::MarkerOpEvent(
++        "dwrite-enum-end-no-collection", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        diagGeneration, diagFamilyIndex, 0xffffffffu, diagKey.get(), 0, 0);
+     return;
+   }
+   RefPtr<IDWriteFontFamily> family;
+   collection->GetFontFamily(aFamily->Index(), getter_AddRefs(family));
+   for (unsigned i = 0; i < family->GetFontCount(); ++i) {
++    ++diagFacesSeen;
+     RefPtr<IDWriteFont> dwFont;
+     family->GetFont(i, getter_AddRefs(dwFont));
+     if (!dwFont || dwFont->GetSimulations() != DWRITE_FONT_SIMULATIONS_NONE) {
+@@ -1494,7 +1556,19 @@
+       if (FAILED(GetDirectWriteFaceName(dwFont, PSNAME_ID, name)) ||
+           aLoadCmaps) {
+         RefPtr<IDWriteFontFace> dwFontFace;
+-        if (SUCCEEDED(dwFont->CreateFontFace(getter_AddRefs(dwFontFace)))) {
++        fontinitdiag::MarkerOpEvent(
++            "create-face-begin", fontinitdiag::LoadTaskRunId(),
++            fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++            diagGeneration, diagFamilyIndex, i, diagKey.get(), 0, 0);
++        ++diagCreateFaceCalls;
++        bool faceCreated =
++            SUCCEEDED(dwFont->CreateFontFace(getter_AddRefs(dwFontFace)));
++        fontinitdiag::MarkerOpEvent(
++            "create-face-end", fontinitdiag::LoadTaskRunId(),
++            fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++            diagGeneration, diagFamilyIndex, i, diagKey.get(),
++            faceCreated ? 1 : 0, 0);
++        if (faceCreated) {
+           if (name.IsEmpty()) {
+             GetPostScriptNameFromNameTable(dwFontFace, name);
+           }
+@@ -1505,6 +1579,11 @@
+           void* context;
+           BOOL exists;
+           if (aLoadCmaps) {
++            fontinitdiag::MarkerOpEvent(
++                "cmap-table-begin", fontinitdiag::LoadTaskRunId(),
++                fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++                diagGeneration, diagFamilyIndex, i, diagKey.get(), 0, 0);
++            ++diagCmapReads;
+             if (SUCCEEDED(dwFontFace->TryGetFontTable(
+                     kCMAP, (const void**)&data, &size, &context, &exists)) &&
+                 exists) {
+@@ -1513,6 +1592,18 @@
+               gfxFontUtils::ReadCMAP((const uint8_t*)data, size, *charmap,
+                                      offset);
+               dwFontFace->ReleaseFontTable(context);
++              fontinitdiag::MarkerOpEvent(
++                  "cmap-table-end", fontinitdiag::LoadTaskRunId(),
++                  fontinitdiag::RequestId(),
++                  fontinitdiag::FamilyOperationId(), diagGeneration,
++                  diagFamilyIndex, i, diagKey.get(), 1,
++                  static_cast<int32_t>(size));
++            } else {
++              fontinitdiag::MarkerOpEvent(
++                  "cmap-table-end", fontinitdiag::LoadTaskRunId(),
++                  fontinitdiag::RequestId(),
++                  fontinitdiag::FamilyOperationId(), diagGeneration,
++                  diagFamilyIndex, i, diagKey.get(), 0, 0);
+             }
+           }
+         }
+@@ -1536,6 +1627,12 @@
+                       << aFamily->Key().AsString(SharedFontList()).get();
+     }
+   }
++  fontinitdiag::MarkerOpEvent(
++      "dwrite-enum-end", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      diagGeneration, diagFamilyIndex, 0xffffffffu, diagKey.get(),
++      static_cast<int32_t>(diagFacesSeen),
++      static_cast<int32_t>(diagCreateFaceCalls));
+ }
+ 
+ bool gfxDWriteFontList::ReadFaceNames(const fontlist::Family* aFamily,
+--- a/gfx/thebes/gfxPlatformFontList.cpp
++++ b/gfx/thebes/gfxPlatformFontList.cpp
+@@ -4,6 +4,7 @@
+ 
+ #include "gfxPlatformFontList.h"
+ 
++#include "FontInitDiagnostics.h"
+ #include "FontVisibilityProvider.h"
+ #include "GeckoProfiler.h"
+ #include "SharedFontList-impl.h"
+@@ -55,6 +56,22 @@
+ using mozilla::intl::LocaleService;
+ using mozilla::intl::OSPreferences;
+ 
++// Diagnostic-only counters (Bug 2104915). Not used by production logic.
++namespace {
++std::atomic<uint64_t> sNextLoadTaskRunId{0};
++std::atomic<uint64_t> sNextFamilyOperationId{0};
++std::atomic<uint64_t> sNextSyncRequestId{0};    // parent handler request ids
++std::atomic<uint64_t> sNextChildSendId{0};      // child-process send ids (distinct
++                                                // namespace from parentRequestId)
++}  // namespace
++
++namespace mozilla {
++namespace fontinitdiag {
++uint64_t NextDiagRequestId() { return NextId(sNextSyncRequestId); }
++uint64_t NextDiagFamilyOperationId() { return NextId(sNextFamilyOperationId); }
++}  // namespace fontinitdiag
++}  // namespace mozilla
++
+ #define LOG_FONTLIST(args) \
+   MOZ_LOG(gfxPlatform::GetLog(eGfxLog_fontlist), LogLevel::Debug, args)
+ 
+@@ -1603,20 +1620,38 @@
+   }
+ 
+   NS_IMETHOD Run() override {
++    // Diagnostic-only: one id per Run() invocation.
++    const uint64_t runId = fontinitdiag::NextId(sNextLoadTaskRunId);
++    fontinitdiag::MarkerTaskEvent("enter", runId, mGeneration, mStartIndex,
++                                  mIndex, true);
++    fontinitdiag::Context ctx;
++    ctx.loadTaskRunId = runId;
++    ctx.generation = mGeneration;
++    ctx.loadCmapsTask = true;
++    fontinitdiag::AutoContext autoCtx(ctx);
++
+     if (AppShutdown::IsInOrBeyond(ShutdownPhase::AppShutdownConfirmed)) {
++      fontinitdiag::MarkerTaskEvent("exit-shutdown", runId, mGeneration, mIndex,
++                                    mIndex, true);
+       return NS_OK;
+     }
+     auto* pfl = gfxPlatformFontList::PlatformFontList();
+     auto* list = pfl->SharedFontList();
+     MOZ_ASSERT(list);
+     if (!list) {
++      fontinitdiag::MarkerTaskEvent("exit-no-list", runId, mGeneration, mIndex,
++                                    mIndex, true);
+       return NS_OK;
+     }
+     if (mGeneration != pfl->GetGeneration()) {
++      fontinitdiag::MarkerTaskEvent("exit-stale-generation", runId, mGeneration,
++                                    mIndex, mIndex, true);
+       return NS_OK;
+     }
+     uint32_t numFamilies = list->NumFamilies();
+     if (mIndex >= numFamilies) {
++      fontinitdiag::MarkerTaskEvent("exit-range-done", runId, mGeneration,
++                                    mIndex, mIndex, true);
+       return NS_OK;
+     }
+     auto* families = list->Families();
+@@ -1626,8 +1661,36 @@
+         // Skip any families that are already initialized.
+         continue;
+       }
++      // Diagnostic-only: record family identity/state around one operation.
++      const uint32_t familyIndex = mIndex - 1;
++      const uint64_t opId = fontinitdiag::NextId(sNextFamilyOperationId);
++      ctx.familyOperationId = opId;
++      ctx.familyIndex = familyIndex;
++      ctx.faceIndex = std::numeric_limits<uint32_t>::max();
++      ctx.loadCmaps = true;
++      nsCString familyKey;
++      nsCString familyName;
++      if (!family.Key().IsNull()) {
++        familyKey = family.Key().AsString(list);
++      }
++      if (!family.DisplayName().IsNull()) {
++        familyName = family.DisplayName().AsString(list);
++      }
++      const bool wasInitialized = family.IsInitialized();
++      const bool wasFullyInitialized = family.IsFullyInitialized();
++      fontinitdiag::MarkerFamilyEvent(
++          "begin", runId, 0, opId, mGeneration, familyIndex, familyKey.get(),
++          familyName.get(),
++          wasInitialized ? family.NumFaces() : 0, wasInitialized,
++          wasFullyInitialized, true);
+       // Fully initialize this family.
+       (void)pfl->InitializeFamily(&family, true);
++      const bool nowInitialized = family.IsInitialized();
++      fontinitdiag::MarkerFamilyEvent(
++          "end", runId, 0, opId, mGeneration, familyIndex, familyKey.get(),
++          familyName.get(),
++          nowInitialized ? family.NumFaces() : 0, nowInitialized,
++          family.IsFullyInitialized(), true);
+       // TODO(emilio): It'd make sense to use mDeadline here to determine
+       // whether we can do more work, but that is surprisingly a performance
+       // regression in practice, see bug 1936489. Investigate if we can be
+@@ -1638,15 +1701,21 @@
+     // idle queue handle the next ones; otherwise we're finished and we need
+     // to notify content processes to update their rendering.
+     if (mIndex < numFamilies) {
++      fontinitdiag::MarkerTaskEvent("repost", runId, mGeneration, mIndex,
++                                    mStartIndex, true);
+       mDeadline = TimeStamp();
+       NS_DispatchToMainThreadQueue(do_AddRef(this), EventQueuePriority::Idle);
+     } else {
++      fontinitdiag::MarkerTaskEvent("complete", runId, mGeneration, mIndex,
++                                    mStartIndex, true);
+       pfl->Lock();
+       pfl->CancelLoadCmapsTask();
+       pfl->InitializeCodepointsWithNoFonts();
+       dom::ContentParent::NotifyUpdatedFonts(false);
+       pfl->Unlock();
+     }
++    fontinitdiag::MarkerTaskEvent("exit", runId, mGeneration, mIndex,
++                                  mStartIndex, true);
+     return NS_OK;
+   }
+ 
+@@ -1660,6 +1729,8 @@
+ };
+ 
+ void gfxPlatformFontList::CancelLoadCmapsTask() {
++  fontinitdiag::MarkerTaskEvent("cancel", 0, GetGeneration(), 0xffffffffu,
++                                0xffffffffu, true);
+   mLoadCmapsRunnable = nullptr;
+ }
+ 
+@@ -1667,18 +1738,26 @@
+                                            uint32_t aStartIndex) {
+   MOZ_RELEASE_ASSERT(XRE_IsParentProcess());
+   if (aGeneration != GetGeneration()) {
++    fontinitdiag::MarkerTaskEvent("schedule-rejected-stale", 0, aGeneration,
++                                  aStartIndex, aStartIndex, true);
+     return;
+   }
+   if (AppShutdown::IsInOrBeyond(ShutdownPhase::AppShutdownConfirmed)) {
++    fontinitdiag::MarkerTaskEvent("schedule-rejected-shutdown", 0, aGeneration,
++                                  aStartIndex, aStartIndex, true);
+     return;
+   }
+   if (mLoadCmapsRunnable) {
+     // We already have a runnable; just make sure it covers the full range of
+     // families needed.
++    fontinitdiag::MarkerTaskEvent("schedule-reset-index", 0, aGeneration,
++                                  aStartIndex, aStartIndex, true);
+     mLoadCmapsRunnable->MaybeResetIndex(aStartIndex);
+     return;
+   }
+   mLoadCmapsRunnable = new LoadCmapsRunnable(aGeneration, aStartIndex);
++  fontinitdiag::MarkerTaskEvent("schedule-create", 0, aGeneration, aStartIndex,
++                                aStartIndex, true);
+   NS_DispatchToMainThreadQueue(do_AddRef(mLoadCmapsRunnable),
+                                EventQueuePriority::Idle);
+ }
+@@ -1976,16 +2055,57 @@
+     return aFamily->IsInitialized();
+   }
+   if (!XRE_IsParentProcess()) {
++    // Diagnostic-only: childSendId is a CHILD-process-local id, deliberately in
++    // its own namespace (sNextChildSendId), NOT the parent's requestId. The two
++    // are joined via the existing IPC marker identity (otherPid + messageSeqno),
++    // which is the reliable cross-process key; no timestamp guessing is used.
++    const uint64_t childSendId = fontinitdiag::NextId(sNextChildSendId);
++    fontinitdiag::MarkerOpEvent(
++        "sync-send-begin", 0, childSendId, 0, GetGeneration(), index,
++        0xffffffffu, nullptr, aLoadCmaps ? 1 : 0,
++        aFamily->IsInitialized() ? 1 : 0);
+     dom::ContentChild::GetSingleton()->SendInitializeFamily(GetGeneration(),
+                                                             index, aLoadCmaps);
++    fontinitdiag::MarkerOpEvent("sync-send-return", 0, childSendId, 0,
++                                GetGeneration(), index, 0xffffffffu, nullptr,
++                                aLoadCmaps ? 1 : 0,
++                                aFamily->IsInitialized() ? 1 : 0);
+     return aFamily->IsInitialized();
+   }
+ 
++  const uint32_t generation = GetGeneration();
++  nsCString diagKey;
++  nsCString diagName;
++  if (!aFamily->Key().IsNull()) {
++    diagKey = aFamily->Key().AsString(list);
++  }
++  if (!aFamily->DisplayName().IsNull()) {
++    diagName = aFamily->DisplayName().AsString(list);
++  }
++  const bool diagWasInitialized = aFamily->IsInitialized();
++  const bool diagWasFullyInitialized = aFamily->IsFullyInitialized();
++  fontinitdiag::MarkerFamilyEvent(
++      "init-begin", fontinitdiag::LoadTaskRunId(),
++      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++      generation, index, diagKey.get(), diagName.get(),
++      diagWasInitialized ? aFamily->NumFaces() : 0, diagWasInitialized,
++      diagWasFullyInitialized, aLoadCmaps);
++
+   if (!aFamily->IsInitialized()) {
+     // The usual case: we're being asked to populate the face list.
++    fontinitdiag::MarkerOpEvent(
++        "enumerate-begin", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        generation, index, 0xffffffffu, diagKey.get(), aLoadCmaps ? 1 : 0, 0);
+     AutoTArray<fontlist::Face::InitData, 16> faceList;
+     GetFacesInitDataForFamily(aFamily, faceList, aLoadCmaps);
++    fontinitdiag::MarkerOpEvent(
++        "enumerate-end", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        generation, index, 0xffffffffu, diagKey.get(),
++        static_cast<int32_t>(faceList.Length()), 0);
+     aFamily->AddFaces(list, faceList);
++    // (AddFaces emits the matched publish-begin/publish-end pair.)
+   } else {
+     // The family's face list was already initialized, but if aLoadCmaps is
+     // true we also want to eagerly load character maps. This is used when a
+@@ -2000,10 +2120,20 @@
+             // We don't want to cache this font entry, as the parent will most
+             // likely never use it again; it's just to populate the charmap for
+             // the benefit of the child process.
++            fontinitdiag::MarkerOpEvent(
++                "eager-face-begin", fontinitdiag::LoadTaskRunId(),
++                fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++                generation, index, static_cast<uint32_t>(i), diagKey.get(), 0,
++                0);
+             RefPtr<gfxFontEntry> fe = CreateFontEntry(face, aFamily);
+             if (fe) {
+               fe->ReadCMAP();
+             }
++            fontinitdiag::MarkerOpEvent(
++                "eager-face-end", fontinitdiag::LoadTaskRunId(),
++                fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++                generation, index, static_cast<uint32_t>(i), diagKey.get(),
++                fe ? 1 : 0, 0);
+           }
+         }
+       }
+@@ -2011,9 +2141,24 @@
+   }
+ 
+   if (aLoadCmaps && aFamily->IsInitialized()) {
++    fontinitdiag::MarkerOpEvent(
++        "aggregate-begin", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        generation, index, 0xffffffffu, diagKey.get(), 0, 0);
+     aFamily->SetupFamilyCharMap(list);
++    fontinitdiag::MarkerOpEvent(
++        "aggregate-end", fontinitdiag::LoadTaskRunId(),
++        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
++        generation, index, 0xffffffffu, diagKey.get(), 1, 0);
+   }
+ 
++  const bool diagNowInitialized = aFamily->IsInitialized();
++  fontinitdiag::MarkerFamilyEvent(
++      "init-end", fontinitdiag::LoadTaskRunId(), fontinitdiag::RequestId(),
++      fontinitdiag::FamilyOperationId(), generation, index, diagKey.get(),
++      diagName.get(), diagNowInitialized ? aFamily->NumFaces() : 0,
++      diagNowInitialized, aFamily->IsFullyInitialized(), aLoadCmaps);
++
+   return aFamily->IsInitialized();
+ }
+ 
+--- a/ipc/glue/MessageChannel.cpp
++++ b/ipc/glue/MessageChannel.cpp
+@@ -18,6 +18,7 @@
+ #include "mozilla/Monitor.h"
+ #include "mozilla/Mutex.h"
+ #include "mozilla/ProfilerMarkers.h"
++#include "mozilla/ProfilerUtils.h"
+ #include "mozilla/Sprintf.h"
+ #include "mozilla/StaticMutex.h"
+ #include "mozilla/glean/IpcMetrics.h"
+@@ -121,6 +122,39 @@
+ namespace mozilla {
+ namespace ipc {
+ 
++// Diagnostic-only (Bug 2104915): seqno of the IPC message currently being
++// dispatched on this thread, or -1. ContentParent::RecvInitializeFamily reads
++// this to attach the IPC seqno to its handler markers.
++//
++// This is a per-dispatch-frame *stack* discipline, not a single slot: a sync
++// handler can re-enter the event loop (MessageChannel::Send ->
++// ProcessPendingRequests -> DispatchMessage) and dispatch a nested message
++// while the outer handler is still on the stack. A plain "set then reset to
++// -1" would make the nested dispatch clobber the outer context and leave the
++// outer handler reading -1 after the inner one returns. The AutoDispatchContext
++// RAII below saves the previous value and restores it on scope exit, so nesting
++// and any early return are both handled, and there is never stale cross-channel
++// pollution (each DispatchMessage restores exactly its own prior value).
++static thread_local int64_t sCurrentDispatchSeqno = -1;
++
++int64_t CurrentDispatchSeqno() { return sCurrentDispatchSeqno; }
++
++namespace {
++class AutoDispatchContext {
++ public:
++  explicit AutoDispatchContext(int64_t aSeqno)
++      : mPrevious(sCurrentDispatchSeqno) {
++    sCurrentDispatchSeqno = aSeqno;
++  }
++  ~AutoDispatchContext() { sCurrentDispatchSeqno = mPrevious; }
++  AutoDispatchContext(const AutoDispatchContext&) = delete;
++  AutoDispatchContext& operator=(const AutoDispatchContext&) = delete;
++
++ private:
++  int64_t mPrevious;
++};
++}  // namespace
++
+ // static
+ bool MessageChannel::sIsPumpingMessages = false;
+ 
+@@ -999,6 +1033,15 @@
+ 
+   mListener->OnChannelReceivedMessage(*aMsg);
+ 
++  // Diagnostic-only (Bug 2104915): transport-level receive marker.
++  PROFILER_MARKER_FMT(
++      "FontInit", OTHER, {},
++      "ipc recv seq=%lld type=%u sync=%d side=%s pid=%u tid=%u",
++      (long long)aMsg->seqno(), (unsigned)aMsg->type(),
++      aMsg->is_sync() ? 1 : 0, mSide == ParentSide ? "parent" : "child",
++      (unsigned)profiler_current_process_id().ToNumber(),
++      (unsigned)profiler_current_thread_id().ToNumber());
++
+   // If we're awaiting a sync reply, we know that it needs to be immediately
+   // handled to unblock us.
+   if (aMsg->is_sync() && aMsg->is_reply()) {
+@@ -1611,6 +1654,14 @@
+ #endif
+ 
+   proxy = Channel()->Listener()->GetLifecycleProxy();
++  // Diagnostic-only (Bug 2104915): task execution on the worker thread.
++  if (mMessage) {
++    PROFILER_MARKER_FMT("FontInit", OTHER, {},
++                        "ipc task-run seq=%lld pid=%u tid=%u",
++                        (long long)mMessage->seqno(),
++                        (unsigned)profiler_current_process_id().ToNumber(),
++                        (unsigned)profiler_current_thread_id().ToNumber());
++  }
+   Channel()->RunMessage(proxy, *this);
+ 
+ #ifdef FUZZING_SNAPSHOT
+@@ -1658,6 +1709,13 @@
+ 
+   mScheduled = true;
+ 
++  // Diagnostic-only (Bug 2104915): pending task posting.
++  PROFILER_MARKER_FMT("FontInit", OTHER, {},
++                      "ipc task-post seq=%lld prio=%u pid=%u tid=%u",
++                      (long long)mMessage->seqno(), (unsigned)mPriority,
++                      (unsigned)profiler_current_process_id().ToNumber(),
++                      (unsigned)profiler_current_thread_id().ToNumber());
++
+   Channel()->mWorkerThread->Dispatch(do_AddRef(this));
+ }
+ 
+@@ -1703,6 +1761,18 @@
+ 
+   IPC_LOG("DispatchMessage: seqno=%" PRId64 ", xid=%" PRId64, aMsg->seqno(),
+           aMsg->transaction_id());
++  // Diagnostic-only (Bug 2104915): RAII dispatch context. Covers the handler
++  // and the reply send; nested dispatch and early returns restore the prior
++  // value. The dispatch is still a *dispatch-time* proxy, NOT the receiver
++  // entry (that is marked separately in RecvInitializeFamily).
++  AutoDispatchContext diagCtx(aMsg->seqno());
++  PROFILER_MARKER_FMT("FontInit", OTHER, {},
++                      "ipc dispatch seq=%lld xid=%lld sync=%d pid=%u tid=%u",
++                      (long long)aMsg->seqno(),
++                      (long long)aMsg->transaction_id(),
++                      aMsg->is_sync() ? 1 : 0,
++                      (unsigned)profiler_current_process_id().ToNumber(),
++                      (unsigned)profiler_current_thread_id().ToNumber());
+   AddProfilerMarker(*aMsg, MessageDirection::eReceiving);
+ 
+   {
+@@ -1745,9 +1815,17 @@
+     IPC_LOG("Sending reply seqno=%" PRId64 ", xid=%" PRId64, aMsg->seqno(),
+             aMsg->transaction_id());
+     AddProfilerMarker(*reply, MessageDirection::eSending);
++    PROFILER_MARKER_FMT("FontInit", OTHER, {},
++                        "ipc reply seq=%lld xid=%lld pid=%u tid=%u",
++                        (long long)reply->seqno(),
++                        (long long)reply->transaction_id(),
++                        (unsigned)profiler_current_process_id().ToNumber(),
++                        (unsigned)profiler_current_thread_id().ToNumber());
+ 
+     SendMessageToLink(std::move(reply));
+   }
++  // Diagnostic-only: AutoDispatchContext restores the prior seqno here on
++  // scope exit (covers nested dispatch and any early return).
+ }
+ 
+ void MessageChannel::DispatchSyncMessage(ActorLifecycleProxy* aProxy,
+--- a/ipc/glue/MessageChannel.h
++++ b/ipc/glue/MessageChannel.h
+@@ -754,6 +754,12 @@
+ 
+ void CancelCPOWs();
+ 
++// Diagnostic-only (Bug 2104915): seqno of the IPC message currently being
++// dispatched on the calling thread, or -1 when no synchronous dispatch is in
++// progress. Used by ContentParent::RecvInitializeFamily to attach the IPC
++// seqno to its handler-entry/exit markers. Not used by production logic.
++int64_t CurrentDispatchSeqno();
++
+ }  // namespace ipc
+ }  // namespace mozilla
+ 

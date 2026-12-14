@@ -1,0 +1,7 @@
+etl_bytes=261219962
+etl_sha256=38b9b8abcd13a7bfd90bfc6e03ddc382f286d5f94d771f62bd5ea416583b7ccf
+firefox_rc=0
+duration=15.86
+feats=ipcmessages,stackwalk,processcpu,seqstyle
+recording_flag=True
+new_pids=[25436, 36360]

@@ -1,0 +1,11 @@
+
+	Failed to enable the policy to profile system performance.
+
+	Profile Id: CPU.Verbose.Memory
+wpr-exit 127
+
+Error:
+Access is denied.
+Try running this command as an administrator.
+false
+gsudo-status-exit 0

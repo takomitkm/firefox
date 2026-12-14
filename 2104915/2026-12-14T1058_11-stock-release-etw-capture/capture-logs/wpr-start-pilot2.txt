@@ -1,0 +1,7 @@
+rc=2147942523
+
+
+	The filename, directory name, or volume label syntax is incorrect.
+
+
+	Error code: 0x8007007b

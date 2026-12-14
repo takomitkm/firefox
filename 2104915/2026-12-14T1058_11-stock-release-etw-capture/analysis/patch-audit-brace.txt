@@ -1,0 +1,7 @@
+$ brace_check.py (cwd=scripts)
+[exit 2]
+--- stdout ---
+
+--- stderr ---
+C:\Users\takomi\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe: can't open file 'S:\\apps\\llm\\agentwork\\.tmp\\fontipc-2104915-etw\\scripts\\brace_check.py': [Errno 2] No such file or directory
+

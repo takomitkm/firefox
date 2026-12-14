@@ -1,0 +1,49 @@
+$ verify_patch.py (cwd=fontipc-loadcmaps-diagnostic)
+[exit 0]
+--- stdout ---
+=== dry-run stdout ===
+(Stripping trailing CRs from patch; use --binary to disable.)
+checking file gfx/thebes/FontInitDiagnostics.h
+(Stripping trailing CRs from patch; use --binary to disable.)
+checking file dom/ipc/ContentParent.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+checking file gfx/thebes/SharedFontList.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+checking file gfx/thebes/gfxDWriteFontList.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+checking file gfx/thebes/gfxPlatformFontList.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+checking file ipc/glue/MessageChannel.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+checking file ipc/glue/MessageChannel.h
+
+=== dry-run stderr ===
+
+exit: 0
+=== apply exit === 0
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file gfx/thebes/FontInitDiagnostics.h
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file dom/ipc/ContentParent.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file gfx/thebes/SharedFontList.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file gfx/thebes/gfxDWriteFontList.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file gfx/thebes/gfxPlatformFontList.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ipc/glue/MessageChannel.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ipc/glue/MessageChannel.h
+
+MATCH dom/ipc/ContentParent.cpp
+MATCH gfx/thebes/SharedFontList.cpp
+MATCH gfx/thebes/gfxDWriteFontList.cpp
+MATCH gfx/thebes/gfxPlatformFontList.cpp
+MATCH ipc/glue/MessageChannel.cpp
+MATCH ipc/glue/MessageChannel.h
+MATCH gfx/thebes/FontInitDiagnostics.h
+PATCH REPRODUCES MOD TREE
+
+--- stderr ---
+

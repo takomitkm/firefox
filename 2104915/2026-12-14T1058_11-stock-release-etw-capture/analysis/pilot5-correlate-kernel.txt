@@ -1,0 +1,32 @@
+$ correlate2.py (cwd=dp5-parsed)
+[exit 0]
+--- stdout ---
+transaction windows (content clock) + parent/content-thread kernel activity:
+
+  tx1 (0.714ms): HardFault parent=0 content=0 | ReadyThread parent=2 content=3
+
+  tx2 (2.919ms): HardFault parent=2 content=0 | ReadyThread parent=10 content=3
+    PF parent: 09:24:55.076 {'ByteCount': '65536', 'FileObject': '0xFFFFBB0C8DB4E180', 'InitialTime': '134416850950761200', 'ReadOffset': '0x57000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC38A2670A'}
+    PF parent: 09:24:55.077 {'ByteCount': '65536', 'FileObject': '0xFFFFBB0C8DB4E710', 'InitialTime': '134416850950775099', 'ReadOffset': '0x4F000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC38A17BD2'}
+
+  tx3 (8.218ms): HardFault parent=3 content=0 | ReadyThread parent=16 content=4
+    PF parent: 09:24:55.085 {'ByteCount': '65536', 'FileObject': '0xFFFFBB0C8DB9B710', 'InitialTime': '134416850950851501', 'ReadOffset': '0x6000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC389C6000'}
+    PF parent: 09:24:55.086 {'ByteCount': '16384', 'FileObject': '0xFFFFBB0C8527B180', 'InitialTime': '134416850950863628', 'ReadOffset': '0x22B000', 'TThreadId': '0x7710', 'VirtualAddress': '0x7FFCCB1EBC40'}
+    PF parent: 09:24:55.089 {'ByteCount': '65536', 'FileObject': '0xFFFFBB0C8DB99180', 'InitialTime': '134416850950887344', 'ReadOffset': '0x6000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC389C6000'}
+
+  tx4 (1.780ms): HardFault parent=0 content=0 | ReadyThread parent=3 content=3
+
+  tx5 (12.275ms): HardFault parent=0 content=0 | ReadyThread parent=21 content=3
+
+  tx6 (19.202ms): HardFault parent=5 content=0 | ReadyThread parent=40 content=3
+    PF parent: 09:24:55.111 {'ByteCount': '61440', 'FileObject': '0xFFFFBB0C8DB2E1C0', 'InitialTime': '134416850951114954', 'ReadOffset': '0xC5000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC38A85CAB'}
+    PF parent: 09:24:55.113 {'ByteCount': '28672', 'FileObject': '0xFFFFBB0C8DAA3710', 'InitialTime': '134416850951135256', 'ReadOffset': '0x122000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC39C22E54'}
+    PF parent: 09:24:55.117 {'ByteCount': '28672', 'FileObject': '0xFFFFBB0C8DAA2180', 'InitialTime': '134416850951169428', 'ReadOffset': '0xF2000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC38AB2C87'}
+    PF parent: 09:24:55.124 {'ByteCount': '28672', 'FileObject': '0xFFFFBB0C8DAA2710', 'InitialTime': '134416850951240132', 'ReadOffset': '0xE8000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC38AA8991'}
+    PF parent: 09:24:55.127 {'ByteCount': '65536', 'FileObject': '0xFFFFBB0C8DB98180', 'InitialTime': '134416850951274321', 'ReadOffset': '0x32000', 'TThreadId': '0x7710', 'VirtualAddress': '0x1EC39B34000'}
+
+parent GeckoMain hard faults whole capture: 197
+parent GeckoMain hard faults within +/-100ms of tx block: 19
+
+--- stderr ---
+

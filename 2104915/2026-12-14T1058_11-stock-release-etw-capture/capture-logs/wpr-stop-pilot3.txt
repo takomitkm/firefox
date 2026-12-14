@@ -1,0 +1,23 @@
+rc=2
+OUT:
+Press Ctrl+C to cancel the stop operation.
+STOP_RC=-984076288
+CertUtil: -hashfile command FAILED: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)
+CertUtil: The system cannot find the file specified.
+Successfully processed 0 files; Failed processing 1 files
+
+Input
+----------------
+File(s):
+
+
+Error:
+The system cannot find the file specified.
+Successfully processed 0 files; Failed processing 0 files
+
+
+	There are no trace profiles running.
+
+
+	Error code: 0xc5583000
+C:\Windows\Temp\ffipc\ffipc-pilot3.etl: The system cannot find the file specified.

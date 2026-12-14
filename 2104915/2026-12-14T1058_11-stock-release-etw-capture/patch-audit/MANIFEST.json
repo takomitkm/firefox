@@ -1,0 +1,82 @@
+{
+  "fontinit-diagnostic.patch": {
+    "bytes": 44286,
+    "sha256": "397c937620e44f1c8478fa0de0c645c43aa179e309946d9b36ec0ab49345e1c3"
+  },
+  "fontinit-diagnostic.v2.patch": {
+    "bytes": 49498,
+    "sha256": "fa8640ee8062e537e1917b9f56c631fc199ceecdac5dd2c6423c76293bea5517"
+  },
+  "FontInitDiagnostics.v2.h": {
+    "bytes": 9007,
+    "sha256": "c9a30b46b753622957170a371522182dc11d1d2b554623f1376e7ac65f2222af"
+  },
+  "MANIFEST.json": {
+    "bytes": 2859,
+    "sha256": "62ff3d761a4c3371fe3eda5eaee04f015bc1e729f0c5d3453688c46156bde724"
+  },
+  "mod-tree/dom/ipc/ContentParent.cpp": {
+    "bytes": 296214,
+    "sha256": "72840e8ee2b111d94f6a5885986734c3ad88366d6e66803d0a5d6d4ffaec82cf"
+  },
+  "mod-tree/dom/ipc/ContentParent.h": {
+    "bytes": 71372,
+    "sha256": "baf462687e12cf5e160c0aa8dcd3ac3895407f997dfb6432b9ec43d523a92f23"
+  },
+  "mod-tree/gfx/thebes/FontInitDiagnostics.h": {
+    "bytes": 6728,
+    "sha256": "59480b48f0b1f554304a71c9fc4319f057c209dd446556403f61f02b1758bef9"
+  },
+  "mod-tree/gfx/thebes/gfxDWriteFontList.cpp": {
+    "bytes": 101449,
+    "sha256": "463220319a07c014764aab89d3ea9e5d84022531430081b000208133fd331d00"
+  },
+  "mod-tree/gfx/thebes/gfxFontUtils.cpp": {
+    "bytes": 78958,
+    "sha256": "ad2c4e5acb9f3b0fe6ae1b83e9f5fae2f1f93bee1e8855e22d342884e1911eb5"
+  },
+  "mod-tree/gfx/thebes/gfxPlatformFontList.cpp": {
+    "bytes": 128757,
+    "sha256": "1d9113e3402b83753bd483c8a23d505872a5f772dfaa6d974511d60bc1c4ce03"
+  },
+  "mod-tree/gfx/thebes/SharedFontList.cpp": {
+    "bytes": 54026,
+    "sha256": "4d7e0a372f773629c9decbabf149650e57f91f60b6d5604515e7fcaed04709f3"
+  },
+  "mod-tree/ipc/glue/MessageChannel.cpp": {
+    "bytes": 89025,
+    "sha256": "2359ab1497d31dcb973774899a2aa2eae53a14a1a510be1e61714c9b90348306"
+  },
+  "mod-tree/ipc/glue/MessageChannel.h": {
+    "bytes": 31873,
+    "sha256": "99fab078c8f9f7c8c307a55b1b34960b065b4312ba37d49ca6453d7fb936f08e"
+  },
+  "mod-vs-v2.diff": {
+    "bytes": 36697,
+    "sha256": "5bf7479af4f3c0c03cc00ec8872a82a93816602fc06f9ae1130bfd32a45e8992"
+  },
+  "scripts/brace_check.py": {
+    "bytes": 2702,
+    "sha256": "bd3a621b6e624d3051c22827e5b12bde416289c80ce25adc3194953191f528fb"
+  },
+  "scripts/inline_newfile.py": {
+    "bytes": 755,
+    "sha256": "37cf73da92a4adba6c9356d7b6450602c454983d7a81a437edbece3ffdc8fdec"
+  },
+  "scripts/marker_lint.py": {
+    "bytes": 1961,
+    "sha256": "5cf6d8f64e87fb6276eb904dd6dc3db9e606f0c6e1981959e40c4dfd6cf18cd3"
+  },
+  "scripts/regen_v2_patch.py": {
+    "bytes": 3001,
+    "sha256": "603e5de79fe45b15930d7e0ca160054c11eb1a1bc2dde04e0d4793cc76b6dc91"
+  },
+  "scripts/regenerate_patch.py": {
+    "bytes": 2334,
+    "sha256": "fb77a2b810a89f83413b692d2e917e0cf99d0c0caaa56cd259ca2cd12a69fd9c"
+  },
+  "scripts/verify_patch.py": {
+    "bytes": 2261,
+    "sha256": "9febc07aa9529839d4ec3ac7ee758cdd16b9dadeb3a44d5f1f91caf4116ece09"
+  }
+}

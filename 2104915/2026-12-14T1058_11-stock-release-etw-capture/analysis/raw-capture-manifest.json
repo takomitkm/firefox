@@ -1,0 +1,111 @@
+{
+  "generated": "2026-12-14T10:58:00+08:00",
+  "reason": "Binary/raw evidence is intentionally NOT pushed to the artifacts branch (text outputs only, per project convention; several files exceed GitHub limits).",
+  "files": [
+    {
+      "path": "etl/ffipc-pilot5.etl",
+      "bytes": 261219962,
+      "mtime": "2026-12-14T09:25:14",
+      "sha256": null,
+      "hash_note": "not hashed (multi-GB derived file; reproducible from the ETL with scripts/parse_trace.py + parse_kernel.py)"
+    },
+    {
+      "path": "etl/ffipc-negctl.etl",
+      "bytes": 136371946,
+      "mtime": "2026-12-14T10:41:14",
+      "sha256": "7d50488ae88189beb716ba661428eb52b253b57b236bb1e8991938a045a5f0a9",
+      "hash_note": null
+    },
+    {
+      "path": "etl/ffipc-pilot4.etl",
+      "bytes": 133917778,
+      "mtime": "2026-12-14T09:11:47",
+      "sha256": "3693420f59790aff0621c887ec085adb70d54051858a9ccbdf3ba20b87d217bc",
+      "hash_note": null
+    },
+    {
+      "path": "etl/profile-pilot5.json",
+      "bytes": 23423376,
+      "mtime": "2026-12-14T09:25:01",
+      "sha256": "b99f08118a673c3412b5d494e193537d7c649ce06e1ab173b48a3536268b2fe6",
+      "hash_note": null
+    },
+    {
+      "path": "etl/profile-negctl.json",
+      "bytes": 19168669,
+      "mtime": "2026-12-14T10:41:03",
+      "sha256": "1cd1a65b92b0b67213f05ee3a5310f9a3a3b8d736cae34db14696e5700fffaab",
+      "hash_note": null
+    },
+    {
+      "path": "etl/profile-pilot4.json",
+      "bytes": 245760,
+      "mtime": "2026-12-14T09:11:37",
+      "sha256": "07ffdec478bb6fb441eedb6460251e8a597aa1ba2ab51465b7ba5c151bda4094",
+      "hash_note": null
+    },
+    {
+      "path": "etl/shot-pilot5.png",
+      "bytes": 82648,
+      "mtime": "2026-12-14T09:24:55",
+      "sha256": "4fcca7854242c963fffca5c5ef16bc3f98f3f59d16eb7c4b1404e50fb63d4afc",
+      "hash_note": null
+    },
+    {
+      "path": "etl/shot-negctl.png",
+      "bytes": 81009,
+      "mtime": "2026-12-14T10:40:59",
+      "sha256": "bfd51561aad8818bc6933fcf5f03de77c8ffbc00a86744605a86ffe710dfda99",
+      "hash_note": null
+    },
+    {
+      "path": "etl/shot-pilot4.png",
+      "bytes": 82648,
+      "mtime": "2026-12-14T09:11:32",
+      "sha256": "4fcca7854242c963fffca5c5ef16bc3f98f3f59d16eb7c4b1404e50fb63d4afc",
+      "hash_note": null
+    },
+    {
+      "path": "etl/shot-pilot3.png",
+      "bytes": 82648,
+      "mtime": "2026-12-14T09:05:00",
+      "sha256": "4fcca7854242c963fffca5c5ef16bc3f98f3f59d16eb7c4b1404e50fb63d4afc",
+      "hash_note": null
+    },
+    {
+      "path": "etl/shot-pilot2.png",
+      "bytes": 79541,
+      "mtime": "2026-12-14T08:56:39",
+      "sha256": "2cadf3a1bd6f538f6fc312d3afeb071d6ccb10e847552141e121ac476f92426e",
+      "hash_note": null
+    },
+    {
+      "path": "etl/dp5/trace.csv",
+      "bytes": 10257988468,
+      "mtime": "2026-12-14T09:32:30",
+      "sha256": null,
+      "hash_note": "not hashed (multi-GB derived file; reproducible from the ETL with scripts/parse_trace.py + parse_kernel.py)"
+    },
+    {
+      "path": "etl/dp4/trace.csv",
+      "bytes": 5563432052,
+      "mtime": "2026-12-14T09:17:41",
+      "sha256": null,
+      "hash_note": "not hashed (multi-GB derived file; reproducible from the ETL with scripts/parse_trace.py + parse_kernel.py)"
+    },
+    {
+      "path": "etl/dpneg/trace.csv",
+      "bytes": 5978970289,
+      "mtime": "2026-12-14T10:47:56",
+      "sha256": null,
+      "hash_note": "not hashed (multi-GB derived file; reproducible from the ETL with scripts/parse_trace.py + parse_kernel.py)"
+    },
+    {
+      "path": "etl/dp5-parsed/kernel_events2.csv",
+      "bytes": 86300765,
+      "mtime": "2026-12-14T10:39:56",
+      "sha256": "8228a9dc1f892cb1f4dd4f94c4e575ebbe472c73d347e88d124f73d8319d8c33",
+      "hash_note": null
+    }
+  ]
+}

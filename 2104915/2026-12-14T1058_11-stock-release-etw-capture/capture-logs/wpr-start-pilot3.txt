@@ -1,0 +1,14 @@
+rc=2
+OUT:
+START_RC=-983562735
+
+Microsoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)
+Copyright (c) 2024 Microsoft Corporation. All rights reserved.
+
+WPR is not recording
+
+
+	The <Profile> element could not be found in the profile file.
+
+
+	Error code: 0xc5600611
