@@ -1,0 +1,237 @@
+{
+ "capture": "pilot5",
+ "parent_pid": 25436,
+ "geckomain_tid": 30480,
+ "event_class_guid": "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}",
+ "note": "NOT GHA cold (parent 8580); do not attribute to GHA TX3/TX4/TX6",
+ "schema": "Microsoft CSwitch + PerfView CSwitchTraceData; byte13 out-of-range",
+ "per_tx": [
+  {
+   "tx": 1,
+   "capture": "pilot5",
+   "window": [
+    "2026-12-14T09:24:55.068253+07:59",
+    "2026-12-14T09:24:55.068967+07:59"
+   ],
+   "parent_out": 2,
+   "parent_in": 2,
+   "out_wait_reasons": {
+    "Suspended": 1,
+    "UserRequest": 1
+   },
+   "out_wait_reason_raws": {
+    "5": 1,
+    "6": 1
+   },
+   "out_states": {
+    "Waiting": 2
+   },
+   "out_state_raws": {
+    "5": 2
+   },
+   "wait_mode_valid_count": 0
+  },
+  {
+   "tx": 2,
+   "capture": "pilot5",
+   "window": [
+    "2026-12-14T09:24:55.075412+07:59",
+    "2026-12-14T09:24:55.078331+07:59"
+   ],
+   "parent_out": 12,
+   "parent_in": 13,
+   "out_wait_reasons": {
+    "WrResource": 3,
+    "Suspended": 2,
+    "Executive": 3,
+    "WrPreempted": 2,
+    "WrDispatchInt": 1,
+    "WrPushLock": 1
+   },
+   "out_wait_reason_raws": {
+    "27": 3,
+    "5": 2,
+    "0": 3,
+    "32": 2,
+    "31": 1,
+    "28": 1
+   },
+   "out_states": {
+    "Waiting": 8,
+    "Standby": 3,
+    "DeferredReady": 1
+   },
+   "out_state_raws": {
+    "5": 8,
+    "3": 3,
+    "7": 1
+   },
+   "wait_mode_valid_count": 0
+  },
+  {
+   "tx": 3,
+   "capture": "pilot5",
+   "window": [
+    "2026-12-14T09:24:55.085306+07:59",
+    "2026-12-14T09:24:55.093524+07:59"
+   ],
+   "parent_out": 24,
+   "parent_in": 26,
+   "out_wait_reasons": {
+    "Suspended": 9,
+    "Executive": 2,
+    "WrPreempted": 5,
+    "WrResource": 4,
+    "WrDispatchInt": 4
+   },
+   "out_wait_reason_raws": {
+    "5": 9,
+    "0": 2,
+    "32": 5,
+    "27": 4,
+    "31": 4
+   },
+   "out_states": {
+    "DeferredReady": 4,
+    "Waiting": 11,
+    "Standby": 5,
+    "Ready": 4
+   },
+   "out_state_raws": {
+    "7": 4,
+    "5": 11,
+    "3": 5,
+    "1": 4
+   },
+   "wait_mode_valid_count": 0
+  },
+  {
+   "tx": 4,
+   "capture": "pilot5",
+   "window": [
+    "2026-12-14T09:24:55.094888+07:59",
+    "2026-12-14T09:24:55.096668+07:59"
+   ],
+   "parent_out": 5,
+   "parent_in": 6,
+   "out_wait_reasons": {
+    "WrPreempted": 2,
+    "Suspended": 1,
+    "WrResource": 2
+   },
+   "out_wait_reason_raws": {
+    "32": 2,
+    "5": 1,
+    "27": 2
+   },
+   "out_states": {
+    "Standby": 2,
+    "Waiting": 2,
+    "DeferredReady": 1
+   },
+   "out_state_raws": {
+    "3": 2,
+    "5": 2,
+    "7": 1
+   },
+   "wait_mode_valid_count": 0
+  },
+  {
+   "tx": 5,
+   "capture": "pilot5",
+   "window": [
+    "2026-12-14T09:24:55.096681+07:59",
+    "2026-12-14T09:24:55.108956+07:59"
+   ],
+   "parent_out": 47,
+   "parent_in": 53,
+   "out_wait_reasons": {
+    "Suspended": 19,
+    "WrPreempted": 24,
+    "WrResource": 2,
+    "WrDispatchInt": 2
+   },
+   "out_wait_reason_raws": {
+    "5": 19,
+    "32": 24,
+    "27": 2,
+    "31": 2
+   },
+   "out_states": {
+    "DeferredReady": 6,
+    "Waiting": 15,
+    "Standby": 25,
+    "Ready": 1
+   },
+   "out_state_raws": {
+    "7": 6,
+    "5": 15,
+    "3": 25,
+    "1": 1
+   },
+   "wait_mode_valid_count": 0
+  },
+  {
+   "tx": 6,
+   "capture": "pilot5",
+   "window": [
+    "2026-12-14T09:24:55.108960+07:59",
+    "2026-12-14T09:24:55.128162+07:59"
+   ],
+   "parent_out": 52,
+   "parent_in": 54,
+   "out_wait_reasons": {
+    "WrPreempted": 10,
+    "Suspended": 29,
+    "Executive": 6,
+    "WrResource": 5,
+    "WrDispatchInt": 2
+   },
+   "out_wait_reason_raws": {
+    "32": 10,
+    "5": 29,
+    "0": 6,
+    "27": 5,
+    "31": 2
+   },
+   "out_states": {
+    "Standby": 11,
+    "DeferredReady": 14,
+    "Waiting": 26,
+    "Ready": 1
+   },
+   "out_state_raws": {
+    "3": 11,
+    "7": 14,
+    "5": 26,
+    "1": 1
+   },
+   "wait_mode_valid_count": 0
+  }
+ ],
+ "parent_out_total": 8810,
+ "parent_in_total": 8885,
+ "parent_out_reasons": {
+  "MaximumWaitReason": 509,
+  "Suspended": 2778,
+  "WrQuantumEnd": 88,
+  "WrLpcReply": 186,
+  "WrPushLock": 9,
+  "Executive": 553,
+  "WrResource": 1803,
+  "WrPageIn": 579,
+  "WrPreempted": 1042,
+  "WrFastMutex": 15,
+  "UserRequest": 334,
+  "WrDispatchInt": 913,
+  "WrTerminated": 1
+ },
+ "parent_out_states": {
+  "Running": 42,
+  "Waiting": 5895,
+  "Standby": 1096,
+  "DeferredReady": 863,
+  "Ready": 913,
+  "Terminated": 1
+ }
+}
