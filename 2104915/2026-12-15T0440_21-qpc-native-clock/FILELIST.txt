@@ -1,0 +1,12 @@
+reports/qpc-regression.json                                            684
+scripts/etw_header_dump.py                                            1493
+scripts/append_canonical_qpc_update.py                                1604
+scripts/qpc_pairs_extract.py                                          2050
+README.md                                                             2181
+scripts/qpc_regression.py                                             2964
+reports/qpc-pairs-r1-slim.json                                        3544
+scripts/qpc_native_join.py                                            5481
+reports/LOADCMAPS-QPC-NATIVE-CLOCK-RECONCILIATION.md                 10343
+scripts/write_qpc_native_report.py                                   11769
+reports/b1-qpc-native.json                                           16524
+reports/LOADCMAPS-GHA-COLD-MATCHED-ETW-REPORT-canonical-updated.md   18253

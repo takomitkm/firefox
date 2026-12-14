@@ -1,0 +1,183 @@
+{
+ "note": "Slim summary of qpc-pairs-r1.json (111612 FF-provider events, ~10MB raw). Raw pairs retained locally only.",
+ "pair_count": 111612,
+ "first_pairs": [
+  {
+   "ft": 134417356719354350,
+   "start": 0,
+   "end": 0,
+   "pid": 39620,
+   "marker": ""
+  },
+  {
+   "ft": 134417356719362150,
+   "start": 0,
+   "end": 2363412707496,
+   "pid": 39620,
+   "marker": "Profilers handover"
+  },
+  {
+   "ft": 134417356719362450,
+   "start": 0,
+   "end": 0,
+   "pid": 39620,
+   "marker": ""
+  },
+  {
+   "ft": 134417356719370370,
+   "start": 2363412715052,
+   "end": 2363412715788,
+   "pid": 39620,
+   "marker": "NewThread"
+  },
+  {
+   "ft": 134417356719370820,
+   "start": 2363412716577,
+   "end": 0,
+   "pid": 39620,
+   "marker": ""
+  },
+  {
+   "ft": 134417356719371590,
+   "start": 2363412717329,
+   "end": 0,
+   "pid": 39620,
+   "marker": "main"
+  },
+  {
+   "ft": 134417356719447588,
+   "start": 2363412793040,
+   "end": 0,
+   "pid": 39620,
+   "marker": "selectProfile"
+  },
+  {
+   "ft": 134417356719477748,
+   "start": 2363412823196,
+   "end": 0,
+   "pid": 39620,
+   "marker": "afterProfileLocked"
+  },
+  {
+   "ft": 134417356719817070,
+   "start": 2363413162441,
+   "end": 2363413162493,
+   "pid": 39620,
+   "marker": "nsDirectoryService::Get"
+  },
+  {
+   "ft": 134417356719817300,
+   "start": 2363413163055,
+   "end": 2363413163061,
+   "pid": 39620,
+   "marker": "nsDirectoryService::Get"
+  },
+  {
+   "ft": 134417356719835410,
+   "start": 2363413180885,
+   "end": 2363413181150,
+   "pid": 39620,
+   "marker": "nsDirectoryService::Get"
+  },
+  {
+   "ft": 134417356719857640,
+   "start": 2363413203016,
+   "end": 2363413203029,
+   "pid": 39620,
+   "marker": "nsDirectoryService::Get"
+  },
+  {
+   "ft": 134417356719858100,
+   "start": 2363413203851,
+   "end": 2363413203858,
+   "pid": 39620,
+   "marker": "nsDirectoryService::Get"
+  },
+  {
+   "ft": 134417356719860410,
+   "start": 0,
+   "end": 0,
+   "pid": 39620,
+   "marker": ""
+  },
+  {
+   "ft": 134417356719864090,
+   "start": 0,
+   "end": 0,
+   "pid": 39620,
+   "marker": ""
+  },
+  {
+   "ft": 134417356719864718,
+   "start": 2363413210478,
+   "end": 0,
+   "pid": 39620,
+   "marker": ""
+  },
+  {
+   "ft": 134417356719864790,
+   "start": 2363413210338,
+   "end": 2363413210539,
+   "pid": 39620,
+   "marker": "GetService"
+  },
+  {
+   "ft": 134417356719891788,
+   "start": 2363413237517,
+   "end": 2363413237531,
+   "pid": 39620,
+   "marker": "GetService"
+  },
+  {
+   "ft": 134417356719892020,
+   "start": 2363413237720,
+   "end": 2363413237781,
+   "pid": 39620,
+   "marker": "nsDirectoryService::Get"
+  },
+  {
+   "ft": 134417356719918480,
+   "start": 2363413262191,
+   "end": 2363413264220,
+   "pid": 39620,
+   "marker": "nsDirectoryService::Get"
+  }
+ ],
+ "last_pairs": [
+  {
+   "ft": 134417356820239320,
+   "start": 0,
+   "end": 2363513585080,
+   "pid": 39620,
+   "marker": "ShutdownDrainAfterKillClearOnShutdown"
+  },
+  {
+   "ft": 134417356820239330,
+   "start": 0,
+   "end": 2363513585088,
+   "pid": 39620,
+   "marker": "AdvanceShutdownPhase"
+  },
+  {
+   "ft": 134417356820380780,
+   "start": 2363513726500,
+   "end": 0,
+   "pid": 39620,
+   "marker": ""
+  },
+  {
+   "ft": 134417356820387540,
+   "start": 2363513733247,
+   "end": 0,
+   "pid": 39620,
+   "marker": "DiscardJit"
+  },
+  {
+   "ft": 134417356820400830,
+   "start": 2363513746565,
+   "end": 0,
+   "pid": 39620,
+   "marker": "AdvanceShutdownPhase"
+  }
+ ]
+}
