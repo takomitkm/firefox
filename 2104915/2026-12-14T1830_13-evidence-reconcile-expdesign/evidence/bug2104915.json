@@ -1,0 +1,14 @@
+{
+ "bugs": [
+  {
+   "component": "Layout: Text and Fonts",
+   "id": 2104915,
+   "product": "Core",
+   "resolution": "",
+   "status": "UNCONFIRMED",
+   "summary": "Cold font initialization IPC can block initial reflow on live pages",
+   "version": "Firefox 162"
+  }
+ ],
+ "faults": []
+}
