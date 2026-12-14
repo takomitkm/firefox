@@ -1,0 +1,17 @@
+{
+  "action": "create-branch (pre-state)",
+  "repo": "takomitkm/firefox",
+  "ref": "refs/heads/diagnostic/fontinit-loadcmaps",
+  "ref_existed_before": false,
+  "ref_lookup_response": "404 Not Found (gh api repos/takomitkm/firefox/git/ref/heads/diagnostic/fontinit-loadcmaps)",
+  "base_commit": "935724ec422abe78319df96b43da22a28b2f6b7d",
+  "base_tree": "aae21c37ed80f48932a024a24365a027682ad806",
+  "auth": "gh keyring token, account takomitkm, Active account: true",
+  "other_branch_untouched": [
+    "refs/heads/main",
+    "refs/heads/bug-2104915-artifacts"
+  ],
+  "undo_command": "gh api --method DELETE repos/takomitkm/firefox/git/refs/heads/diagnostic/fontinit-loadcmaps",
+  "timestamp_note": "captured immediately before --apply on 2026-12-14",
+  "risk": "branch only; no workflow dispatch, no build, no main/other-branch writes"
+}

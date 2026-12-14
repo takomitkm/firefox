@@ -1,0 +1,218 @@
+name: fontinit-diagnostic-build
+
+# Diagnostic-only Windows x64 build for Bug 2104915 LoadCmapsRunnable
+# instrumentation. Manual trigger only: NEVER runs on push / PR / schedule.
+#
+# Runner policy (read carefully):
+#   This workflow runs ONLY on a self-hosted Windows x64 runner carrying the
+#   label `gecko-win-build` (configurable via input). It never falls back to a
+#   GitHub-hosted standard runner. Standard runners (windows-latest) have
+#   ~14 GB SSD; a full Firefox build needs >= 60 GB free (official docs: 40 GB
+#   minimum), and the preflight below fails fast when requirements are not met.
+#   If the "Preflight" job hangs in "Waiting" and eventually times out, that
+#   means NO runner with the requested label is online — that is the intended
+#   loud failure; do not replace the label with windows-latest.
+#
+# Runner prerequisites (checked by Preflight; NOT installed by this workflow):
+#   - Windows x64, >= 16 GB RAM recommended (>= 8 GB hard floor)
+#   - >= 60 GB free disk on the build volume
+#   - MozillaBuild (checked at C:\mozilla-build or $env:MOZILLABUILD)
+#   - Visual Studio 2022 with the "Desktop development with C++" workload
+#     (found via vswhere), Windows 10/11 SDK
+#   - git, python on PATH (MozillaBuild ships both)
+#   - Microsoft Defender / AV exclusions for the MozillaBuild, source and
+#     .mozbuild directories (see official windows_build.md "Ensure antivirus
+#     exclusions"; without them builds fail with spurious "missing file").
+#
+# What it builds: this branch (diagnostic/*) at its exact tip, which is
+#   base commit 935724ec422abe78319df96b43da22a28b2f6b7d (content-identical to
+#   hg mozilla-central 37cde210054934bf909a7b6bb83a4c3e51441d0f for every patched
+#   file) + the fontinit diagnostic patch + workflow/scripts. It performs a
+#   real native C++ compile (NO artifact-build substitution): the diagnostic
+#   markers are C++ code and must land in xul.dll.
+#
+# Outputs (Actions artifacts only; nothing is published as a GitHub Release):
+#   xul-dll, firefox-diagnostic-package, debug-symbols, build-log, mozconfig,
+#   build-manifest (revision + patch SHA-256 + blob ids), marker-presence
+#   report, runner-environment report.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner-label:
+        description: "Self-hosted runner label (must have full Firefox build env)"
+        required: false
+        type: choice
+        options:
+          - gecko-win-build
+          - gecko-win-build-102
+        default: gecko-win-build
+      smoke-test:
+        description: "Run minimal headless Firefox smoke test after build"
+        required: false
+        type: boolean
+        default: true
+      build-timeout-hours:
+        description: "Max wall time for the build job"
+        required: false
+        type: choice
+        options:
+          - "8"
+          - "12"
+        default: "12"
+
+# Least privilege: the job only reads repository contents.
+permissions:
+  contents: read
+
+concurrency:
+  group: fontinit-diagnostic-build
+  cancel-in-progress: false
+
+env:
+  # Exact base revision of this branch (see commit messages / build-manifest).
+  DIAG_BASE_COMMIT: 935724ec422abe78319df96b43da22a28b2f6b7d
+  DIAG_HG_CHANGESET: 37cde210054934bf909a7b6bb83a4c3e51441d0f
+  MIN_FREE_DISK_GB: "60"
+
+jobs:
+  preflight:
+    name: Preflight (runner / disk / toolchain)
+    runs-on: ${{ inputs.runner-label }}
+    # A queued-but-never-started job == no runner with this label is online.
+    timeout-minutes: 20
+    outputs:
+      mozilla-build: ${{ steps.tools.outputs.mozilla_build }}
+    steps:
+      - name: Checkout diagnostic branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0   # full history so verify_revision can resolve base_rev
+
+      - name: OS / architecture / RAM
+        shell: bash
+        run: bash tools/fontinit-diag/preflight.sh sysinfo
+
+      - name: Free disk check (>= $MIN_FREE_DISK_GB GB on workspace volume)
+        shell: bash
+        run: bash tools/fontinit-diag/preflight.sh disk "$MIN_FREE_DISK_GB"
+
+      - name: Windows build / runner image info
+        shell: bash
+        run: bash tools/fontinit-diag/preflight.sh image
+
+      - name: Toolchain presence (MozillaBuild / VS2022 / git / python)
+        id: tools
+        shell: bash
+        run: bash tools/fontinit-diag/preflight.sh toolchain
+
+      - name: Verify branch provenance BEFORE build
+        shell: bash
+        run: python tools/fontinit-diag/verify_revision.py | tee preflight-report.txt
+
+      - name: Upload preflight report
+        uses: actions/upload-artifact@v4
+        with:
+          name: runner-environment
+          path: preflight-report.txt
+          if-no-files-found: warn
+
+  build:
+    name: Build instrumented xul.dll (native MSVC, full tree, no artifact build)
+    needs: preflight
+    runs-on: ${{ inputs.runner-label }}
+    timeout-minutes: ${{ fromJSON(inputs.build-timeout-hours) * 60 }}
+    env:
+      MOZILLABUILD: ${{ needs.preflight.outputs.mozilla-build }}
+    steps:
+      - name: Checkout diagnostic branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Re-verify provenance in build context
+        shell: bash
+        run: python tools/fontinit-diag/verify_revision.py
+
+      - name: Write .mozconfig (native win64, profiling, NOT artifact)
+        shell: bash
+        run: bash tools/fontinit-diag/prepare_build.sh write-mozconfig "$PWD"
+
+      - name: mach bootstrap (non-interactive; skips already-present toolchain)
+        shell: bash
+        run: bash tools/fontinit-diag/prepare_build.sh bootstrap "$PWD"
+
+      - name: mach build (full C++ compile of gfx/ipc changes)
+        shell: bash
+        run: |
+          ./mach build 2>&1 | tee "$RUNNER_TEMP/mach-build.log"
+          # fail loudly if the pipe masked a non-zero mach exit
+          test "${PIPESTATUS[0]:-0}" -eq 0
+
+      - name: Verify xul.dll provenance + marker presence
+        shell: bash
+        run: python tools/fontinit-diag/verify_artifacts.py
+
+      - name: Smoke test (headless launch + profiler startup, no BiDi)
+        if: ${{ inputs.smoke-test }}
+        shell: bash
+        run: |
+          python tools/fontinit-diag/smoke_test.py 2>&1 | tee "$RUNNER_TEMP/smoke-test.log"
+          grep -q "^SMOKE RESULT: PASS" "$RUNNER_TEMP/smoke-test.log"
+
+      - name: Collect artifacts
+        shell: bash
+        run: bash tools/fontinit-diag/collect.sh
+
+      - name: Upload xul.dll
+        uses: actions/upload-artifact@v4
+        with:
+          name: xul-dll
+          path: collected/xul.dll
+
+      - name: Upload full diagnostic package
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-diagnostic-package
+          path: collected/firefox-diagnostic-package.zip
+          retention-days: 30
+
+      - name: Upload debug symbols (if produced)
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-symbols
+          path: collected/symbols/
+          if-no-files-found: warn
+
+      - name: Upload build log
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: collected/mach-build.log
+
+      - name: Upload mozconfig
+        uses: actions/upload-artifact@v4
+        with:
+          name: mozconfig
+          path: collected/mozconfig
+
+      - name: Upload manifest (revision + patch sha256 + blob ids)
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-manifest
+          path: |
+            collected/build-manifest.json
+            collected/marker-presence.txt
+            collected/pe-info.txt
+
+      - name: Upload environment + smoke logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-environment
+          path: |
+            collected/build-env.txt
+            collected/smoke-test.log
+            collected/smoke-profile.json
+

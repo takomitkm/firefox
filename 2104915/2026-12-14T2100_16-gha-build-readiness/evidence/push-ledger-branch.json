@@ -1,0 +1,11 @@
+{
+  "action": "create-branch",
+  "repo": "takomitkm/firefox",
+  "ref": "refs/heads/diagnostic/fontinit-loadcmaps",
+  "ref_preexisting": false,
+  "commit1": "b2c390ddd10b02af8585a65653ef96b0a7cf4fba",
+  "commit2_tip": "8d67f8fea2c948a4a126c1e9a1c43197aaa9d187",
+  "base_commit": "935724ec422abe78319df96b43da22a28b2f6b7d",
+  "undo": "gh api --method DELETE repos/takomitkm/firefox/git/refs/heads/diagnostic/fontinit-loadcmaps",
+  "timestamp": "2026-12-14T09:11:00Z"
+}

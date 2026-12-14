@@ -1,0 +1,15 @@
+evidence/push-ledger-branch.json                                               476
+evidence/push-prestate-branch.json                                             838
+patch/FontInitDiagnostics.v2.h                                                9007
+patch/fontinit-diagnostic.v2.patch                                           49498
+reports/LOADCMAPS-GITHUB-ACTIONS-BUILD-READINESS.md                          47036
+workflow/DIAGNOSTIC-PATCH-METADATA.json                                       3073
+workflow/fontinit-diagnostic-build.yml                                        7891
+workflow/tools/fontinit-diag/collect.sh                                       3295
+workflow/tools/fontinit-diag/preflight.sh                                     4135
+workflow/tools/fontinit-diag/prepare_build.sh                                 1991
+workflow/tools/fontinit-diag/smoke_test.py                                    4223
+workflow/tools/fontinit-diag/verify_artifacts.py                              5302
+workflow/tools/fontinit-diag/verify_revision.py                               3915
+README.md                                                                      521
+FILELIST.txt                                                                  1162
