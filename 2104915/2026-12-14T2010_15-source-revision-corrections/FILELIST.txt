@@ -1,0 +1,5 @@
+gecko-sources/gfx_thebes_gfxTextRun.cpp                                      163554
+gecko-sources/gfxTextRun-anchors.json                                           425
+README.md                                                                       222
+reports/LOADCMAPS-RUNNABLE-SOURCE-ROOTCAUSE-AMENDED.md                        27625
+reports/LOADCMAPS-SOURCE-REVISION-CORRECTIONS.md                              22478

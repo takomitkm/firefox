@@ -1,0 +1,10 @@
+{
+ "file": "gfx/thebes/gfxTextRun.cpp",
+ "rev": "935724ec422abe78319df96b43da22a28b2f6b7d",
+ "sha256": "69db6be76e05136d0a55afe4d7063112b3b44d5334aa8b44bffc11b519a37947",
+ "anchors": {
+  "2120": "AddFamilyToFontList -> InitializeFamily(aFamily) [aLoadCmaps=false default]",
+  "4117": "WhichPrefFontSupportsChar: if (!fam->IsInitialized())",
+  "4118": "WhichPrefFontSupportsChar -> InitializeFamily(fam) [default false]"
+ }
+}
