@@ -1,0 +1,20 @@
+{
+ "b1-warm-r1": {
+  "ptid": 10808,
+  "prof_start": 1797262011846.8406,
+  "qpc": 2363411834048,
+  "note": "tx_pairs=0 (keyed by seq+side; transferEnd has side=unknown); superseded by b1-matched-final.json / b1-matched-windowed.json. Raw arrays omitted (6.6 MB); retained in local workspace only."
+ },
+ "b1-warm-r2": {
+  "ptid": 37608,
+  "prof_start": 1797262080807.1455,
+  "qpc": 2364101469293,
+  "note": "tx_pairs=0 (keyed by seq+side; transferEnd has side=unknown); superseded by b1-matched-final.json / b1-matched-windowed.json. Raw arrays omitted (6.6 MB); retained in local workspace only."
+ },
+ "b1-warm-r3": {
+  "ptid": 13136,
+  "prof_start": 1797262114029.0864,
+  "qpc": 2364433708825,
+  "note": "tx_pairs=0 (keyed by seq+side; transferEnd has side=unknown); superseded by b1-matched-final.json / b1-matched-windowed.json. Raw arrays omitted (6.6 MB); retained in local workspace only."
+ }
+}

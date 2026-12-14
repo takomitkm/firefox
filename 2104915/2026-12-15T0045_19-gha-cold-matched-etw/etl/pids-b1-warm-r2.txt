@@ -1,0 +1,2 @@
+parent_spawn_pid=39092
+new_firefox_pids=[34284, 39092]

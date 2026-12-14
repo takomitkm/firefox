@@ -1,0 +1,13 @@
+rc=2
+OUT:
+START_RC=0
+
+Microsoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)
+Copyright (c) 2024 Microsoft Corporation. All rights reserved.
+
+WPR recording is in progress...
+
+Time since start	: 00:00:00
+Dropped event		: 0
+Logging mode		: File
+

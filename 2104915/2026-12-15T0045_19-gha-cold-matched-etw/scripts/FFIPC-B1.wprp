@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0" Author="fontipc-2104915-etw">
+  <Profiles>
+    <SystemCollector Id="FF_System_Collector" Name="FF System Collector">
+      <BufferSize Value="1024" />
+      <Buffers Value="96" />
+    </SystemCollector>
+    <EventCollector Id="FF_Event_Collector" Name="FF Event Collector">
+      <BufferSize Value="1024" />
+      <Buffers Value="96" />
+    </EventCollector>
+    <SystemProvider Id="FF_System_Provider">
+      <Keywords>
+        <Keyword Value="ProcessThread" />
+        <Keyword Value="CSwitch" />
+        <Keyword Value="ReadyThread" />
+        <Keyword Value="SampledProfile" />
+        <Keyword Value="FileIO" />
+        <Keyword Value="FileIOInit" />
+        <Keyword Value="DiskIO" />
+        <Keyword Value="HardFaults" />
+        <Keyword Value="VAMap" />
+        <Keyword Value="VirtualAllocation" />
+        <Keyword Value="Loader" />
+      </Keywords>
+      <Stacks>
+        <Stack Value="SampledProfile" />
+        <Stack Value="CSwitch" />
+        <Stack Value="ReadyThread" />
+        <Stack Value="FileCreate" />
+        <Stack Value="FileRead" />
+        <Stack Value="FileClose" />
+        <Stack Value="PagefaultHard" />
+      </Stacks>
+    </SystemProvider>
+    <EventProvider Id="FF_Mozilla_Provider" Name="c923f508-96e4-5515-e32c-7539d1b10504" Level="5" NonPagedMemory="true">
+      <Keywords>
+        <Keyword Value="0x1" />
+      </Keywords>
+    </EventProvider>
+    <EventProvider Id="FF_Win32k" Name="Microsoft-Windows-Win32k" Level="5">
+      <Keywords>
+        <Keyword Value="0x100000000" />
+      </Keywords>
+    </EventProvider>
+    <Profile Id="FFIPC.Light.File" Name="FFIPC" Description="Firefox IPCMarker + kernel font I/O, faults, scheduling" LoggingMode="File" DetailLevel="Light">
+      <Collectors>
+        <SystemCollectorId Value="FF_System_Collector">
+          <SystemProviderId Value="FF_System_Provider" />
+        </SystemCollectorId>
+        <EventCollectorId Value="FF_Event_Collector">
+          <EventProviders>
+            <EventProviderId Value="FF_Mozilla_Provider" />
+            <EventProviderId Value="FF_Win32k" />
+          </EventProviders>
+        </EventCollectorId>
+      </Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>

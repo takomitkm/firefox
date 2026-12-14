@@ -1,0 +1,9 @@
+Press Ctrl+C to cancel the stop operation.
+The trace was successfully saved.
+STOP_RC=0
+SHA256 hash of C:\Windows\Temp\ffipcb1\ffipc-b1-warm-r2.etl:
+f3c74b5ccaffba95de885f6592ea73d36fe28b50c5a76b8facf3d60d5f80d70f
+CertUtil: -hashfile command completed successfully.
+processed file: C:\Windows\Temp\ffipcb1\ffipc-b1-warm-r2.etl
+Successfully processed 1 files; Failed processing 0 files
+
