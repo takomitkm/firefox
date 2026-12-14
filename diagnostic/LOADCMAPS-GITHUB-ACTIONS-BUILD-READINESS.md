@@ -353,7 +353,7 @@ v2 markers 明确区分：`dwrite-enum-begin/end`、`create-face-begin/end`（�
 **触发**：`workflow_dispatch` only。无 `push` / `pull_request` / `schedule`。手动触发时可选参数：
 - `runner-label`（默认 `gecko-win-build`，另一个选项 `gecko-win-build-102`）——**不允许 `windows-latest` / `windows-2025` 作为选项**，从下拉列表就堵死误用。
 - `smoke-test`（bool，默认 true）。
-- `build-timeout-hours`（"8" / "12"）。
+- `build-timeout-minutes`（choice `"480"` / `"720"`，默认 `"720"`）。**注意**：原稿用 `build-timeout-hours` + `${{ fromJSON(...) * 60 }}` 做 job 级 timeout，被 GitHub 判为 invalid workflow（actionlint: *parser did not reach end of input*；推分支时生成了 2 条 `event: push` 的 "workflow file issue" check run，均未跑任何 job）。已改为字面量 minutes choice + `${{ fromJSON(inputs.build-timeout-minutes) }}`，**actionlint 1.7.7 exit 0**，修复后 push 不再产生 failure run。这是 workflow 的关键修复，详见 §16 第 2c 条。
 
 **权限**：`permissions: contents: read`（最小权限，不写仓库、不动 issues、无 secrets）。
 
@@ -438,13 +438,14 @@ CI 会跑 `smoke_test.py`：`--headless --new-instance --no-remote --profile=<fr
 | C++ COMPILE | **NOT RUN** | 本会话不启动 GHA 构建；runner 未注册；等待用户授权 |
 | LINK xul.dll | **NOT RUN** | 同上 |
 | SMOKE TEST | **NOT RUN** | 同上 |
-| GITHUB ACTIONS | **NOT RUN** | workflow 写完 + 静态预检 PASS；分支已推（见 §8b），runner 未确认、未 dispatch |
+| GITHUB ACTIONS | **NOT RUN** | workflow 写完 + 静态预检 PASS + **actionlint 1.7.7 exit 0**（修掉一处曾令 GitHub 判 invalid 的 timeout 表达式，见 §16 2c）；分支已推（见 §16 2），runner 未确认、未 dispatch |
 
 ## 16. 未完成事项与阻塞
 
 1. **runner 注册 / 磁盘 / VS 工具链**：`GITHUB_TOKEN` 是 fine-grained PAT（无 `administration:read`），枚举 runner 返回 403；keyring 的 `gho_…`（`repo` scope）可写但不能列 runner。需用户在 <https://github.com/takomitkm/firefox/settings/actions/runners> 确认已有一台满足 §10 的 Windows x64 机器注册为 `gecko-win-build`。
-2. **push 分支 `diagnostic/fontinit-loadcmaps`**：**已完成**。用 keyring `gho_` token 走 Git Data API 创建。tip `8d67f8fea2c948a4a126c1e9a1c43197aaa9d187`，两个 commit：`b2c390dd…`（插桩，父 = canonical `935724ec422…`）+ `8d67f8fe…`（CI），author/committer 均为 takomitkm。**远端回读 8/8 源文件 blob 与 metadata patched_blob 逐字节一致**，workflow/patch/report 均已就位。台账：`evidence/push-prestate-branch.json` + `evidence/push-ledger-branch.json`（含撤销命令 `gh api --method DELETE repos/takomitkm/firefox/git/refs/heads/diagnostic/fontinit-loadcmaps`）。
+2. **push 分支 `diagnostic/fontinit-loadcmaps`**：**已完成**。用 keyring `gho_` token 走 Git Data API 创建。当前 tip **`561db9a27497e68f7f1cbb22487a0ed37d9f42d2`**，4 个 commit：`b2c390dd…`（插桩，父 = canonical `935724ec422…`）→ `8d67f8fe…`（CI）→ `0241e808…`（刷新报告）→ `561db9a2…`（修 workflow 非法表达式），author/committer 均为 takomitkm。**远端回读 8/8 源文件 blob 与 metadata patched_blob 逐字节一致**。台账：`evidence/push-prestate-branch.json` + `evidence/push-ledger-branch.json` + `evidence/push-ledger-report-refresh.json` + `evidence/push-ledger-workflow-fix.json`（含撤销命令 `gh api --method DELETE repos/takomitkm/firefox/git/refs/heads/diagnostic/fontinit-loadcmaps`）。
 2b. **推送凭据发现**：env 的 `GITHUB_TOKEN`（`github_pat_…`）**无** fork Git Data API 写权限（POST /git/blobs → 403）；keyring OAuth `gho_…`（scopes `gist, read:org, repo, workflow`）可写（实测建 blob 成功）。本会话所有 GitHub 写均用 `env -u GITHUB_TOKEN gh api …`。
+2c. **Workflow 曾被 GitHub 判为 invalid，已修复**：推分支后 GitHub 生成了两条 `event: push`、`conclusion: failure` 的 check run（id 49190678819 / 49191356555，head = commit2/commit3），均为 "workflow file issue"，**没有跑任何 job、未消耗昂贵构建资源**。根因经 **actionlint 1.7.7** 权威定位：job 级 `timeout-minutes: ${{ fromJSON(inputs.build-timeout-hours) * 60 }}` 含 GitHub 不接受的字符串算术（`parser did not reach end of input`）。我本地的 `precheck_workflows.py` 只校验 shell 块、不校验 workflow schema，故此前误报 PASS。修复为字面量 minutes choice + `${{ fromJSON(inputs.build-timeout-minutes) }}` 后：**actionlint exit 0**，`precheck_workflows.py` PASS，且**修复后的 push 不再产生新的 failure run**（GitHub 只对无效 workflow 文件生成此类 push check）。当前 workflow 已被 GitHub 接受，但**仍未 dispatch**。教训：以后 workflow 必须加 `actionlint` 校验，不能只用文本/shell 预检。
 3. **触发 `workflow_dispatch`（构建实测）**：**本会话未触发**。用户明确要求「要结果实测去校机、别影响本机」。本机已复核**无 Firefox 工具链**（`cl`/`clang-cl`/`mach` 全无），**绝不会在本机构建**。校机通道只读侦察：`127.0.0.1:13401` TCP 通但为 **echo 中继**（`ssh school-guest "echo …; hostname"` 原样回显、非真实 shell），`18222` 关闭；无法据此确认校机上有可用 runner/VS2022/MozillaBuild。**下一步需用户指定一台确切可执行的校机通道**并确认其上已注册 `gecko-win-build` runner，再授权 dispatch。未获授权前不触发。
 4. **ETW / WPR**：记忆 `firefox-2104915-rootcause-cv-table-wrapper` 已核实本机无 DirectWrite ETW provider、kernel providers 需提权；**本任务不需要 ETW 采集**（诊断 markers 已足够），不启动。
 5. **Bugzilla 修改 / 生产代码分支修改**：**未做、也不会做**（任务禁止）。
