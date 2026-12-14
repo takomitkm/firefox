@@ -1,0 +1,67 @@
+{
+ "schema": "bug2104915-etw-reconciliation/v2",
+ "updated": "2026-12-14 (reconcile-latest-evidence session; supersedes /v1)",
+ "authoritative_input": "Bugzilla 2104915 Comment #5 (fetched verbatim to evidence/bug2104915-comments.json). Comments 2/4 superseded by 5 where they conflict.",
+ "base_commit_upstream": "935724ec422abe78319df96b43da22a28b2f6b7d",
+ "hg_changeset": "37cde210054934bf909a7b6bb83a4c3e51441d0f",
+ "provider": {"guid": "{c923f508-96e4-5515-e32c-7539d1b10504}", "name": "Mozilla.FirefoxTraceLogger"},
+
+ "evidence_gates_required": {
+   "ORIGINAL_R1_SYNC_IPC": "OBSERVED — r1 content marker PContent::Msg_InitializeFamily = 5914.0468..6836.9573 ms = 922.9105 ms (ONE transaction, not 923 requests). Recomputed from raw profile in fontipc-harness-control/analysis/phase0-verification.json. 923/930 profiler samples in the interval; content CPU-delta ~6.6 ms.",
+   "PARENT_FONT_INITIALIZATION_CAUSALITY": "NOT_ESTABLISHED — for the **r1 922.91 ms** specifically. r1 parent (25476) in-window: 184 Places/SQLite + 738 BiDi samples, ~0 font, CPU-delta 6.83 ms. Comment #5 (authoritative) states this does NOT establish the parent spent 922.91 ms on font init/cmap. NOTE: the separate **GHA cold capture** (parent 8580, no BiDi, path B `AddFamilyToFontList` explicit-CSS path) DOES show a font head-of-line — 196/196 parent-GeckoMain samples inside the clock-corrected T2→T4 dispatch delay are in `LoadCmapsRunnable::Run()`, 96.2% across 9 captures (session-09 `LOADCMAPS-HEAD-OF-LINE-BLOCKING-INVESTIGATION.md`); the earlier path-b report saying '0 font frames / parent JS-compile' was the superseded clock-unaligned read. So: r1 causality NOT_ESTABLISHED; GHA-cold path-B causality **OBSERVED** as `LoadCmapsRunnable` head-of-line blocking sync dispatch, but the **leaf** (disk vs page-fault vs internal DWrite wait) NOT_RESOLVED.",
+   "BIDI_HARNESS_INTERFERENCE": "STRONGLY_SUSPECTED_NOT_PROVEN — specific to r1's 922.91 ms. Two harness `script.evaluate` polls (wall 6.424, 6.860) inside 5914..6837; parent BiDi cluster 6100.06..6836.82 brackets the wait. Warm no-BiDi B1/B2/B3 max ≤11 ms. Caveat: those are warm; a matched cold no-BiDi run of the r1 fallback path was never captured. Exact causal split (which BiDi msg → which IPC phase delay) unmeasured because parent receive/reply timestamps are absent.",
+   "COLD_NO_BIDI_REPRODUCTION": "NOT_RUN — specifically for the **r1 fallback path** (`FindFontForChar→SearchAllFontsForChar→InitializeFamily(…,true)`) under cold-OS-file-cache. The GHA cold capture IS no-BiDi and IS on a fresh VM (likely cold OS cache) and DOES show a font head-of-line — but that is the **explicit-CSS-family** path (`AddFamilyToFontList`) and its cache state was not independently measured. B1/B2/B3 and pilot5 are warm and do NOT constitute the r1-fallback cold control. The decisive case-A cell in `LOADCMAPS-EVIDENCE-RECONCILIATION-AND-EXPERIMENT-DESIGN.md` §4 targets this exact gap.",
+   "FONT_FILE_PATH_MAPPING": "PROVEN — HardFault.FileObject -> FileRundown.FileName resolves 551 of 552 distinct fault FileObjects to real paths (Create set overlap = 0 because fonts were section-mapped before capture). pilot5 warm run: 9 parent .ttf font-DATA faults + 1 DWrite.dll code fault inside the 6 sync-IPC windows. Object identity established; this is layer 1-3, NOT layer 4 (causality).",
+   "FONT_IO_CAUSALITY": "NOT_ESTABLISHED — 4 distinct layers: (1) FileObject->path map OK, (2) HardFault events occurred, (3) they overlap specific IPC windows, (4) they CAUSED the parent's delayed IPC reply. Only 1-3 hold; (4) does not: no CSwitch (wait reason unknown), no ReadWrite completion times (Irp/IrpPtr disjoint), and the ETW run was already fast (<=19 ms) so faults are cheap cache hits, not stalls. Must NOT derive (4) from (1-3).",
+   "CSS_FONT_FAMILY_TO_IPC_MAPPING": "NOT_VERIFIED — v3 captures familyIndex/generation/loadCmaps/seqno/chan, but mapping familyIndex -> concrete family -> a CSS font-family declaration on the page requires a built+run patched profile AND the page's computed style resolution; not done (no build). Pilot5 faults (Consolas I/Z, Segoe UI, Calibri, SegoeUI Symbol) are consistent with the FIRST present families of docs.css:72 body stack and :76 mono stack, but that is circumstantial, not a per-transaction mapping.",
+   "STANDALONE_REPRO_LONG_IPC": "NOT_REPRODUCED — repro.html 3 cold runs = 2.0 / 4.3 / 0.3 ms, largest DoFlushPendingNotifications 118.7 ms CPU-bound; does NOT reproduce either the r1 922.91 ms or GHA 197 ms. It is a large-DOM layout fixture only, NOT a font-IPC reproducer (per Comment #4/#5).",
+   "CONTENT_VISIBILITY_FAILURE": "WITHDRAWN — Comment #2 (and prior notes) retract the original 'Gecko does not honor content-visibility:auto' diagnosis (87/88 off-screen subtrees retained placeholder dims; ~6x less Reflow with cv:auto). This conclusion must NOT be resurrected. Unrelated to the font-IPC question."
+ },
+
+ "retained_technical_gates": {
+   "PROVIDER_REGISTERED": "PASS",
+   "PROVIDER_ENABLED": "PASS (keyword 0x1 / level 5; Generic group)",
+   "IPCMessages_FEATURE_GATE": "POSITIVE pilot5 (env+meta) + NEGATIVE negctl VALID (features string overrides StartupExtraDefaultFeatures at platform.cpp:6431; ipcmessages absent parent+all children)",
+   "RICH_IPCMARKER_ETW_PAYLOAD": "NOT VERIFIED — 0 events with otherPid/messageSeqno/messageType/side/direction across full pilot5 (1,010,282) + negctl (347,842) provider events; TDH decoded 40+ other field-sets so absence is real. Same profiler JSON has 8,599 parent rich IPC markers (feature active in buffer, not surfaced in this WPR decode).",
+   "ETW_IPCMARKER_T2T4T8": "NOT RECONSTRUCTABLE from stock ETW (no seqno/otherPid fields in ETW; needs patched build or profiler JSON).",
+   "CSWITCH_WAIT_ATTRIBUTION": "CORRECTED (2026-12-14 decoder audit): CSwitch events ARE present — 1,758,449 Thread-provider opcode-36 events (EventGuid {3d6fa8d1...}); 8,810 parent-GM switch-outs / 8,885 switch-ins decoded from raw BinaryEventData. Earlier '0 CSwitch / NOT RUN' was WRONG (tracerpt emitted classic MOF events undecoded, so string/field-name greps missed them). Status: CSwitch PRESENT (YES); fine-grained wait-reason naming PARTIAL / NOT VERIFIED (payload is 28B vs 20/24B MOF; byte13 conflicts; no independent decoder installed). See LOADCMAPS-CSWITCH-DECODER-AND-DYNAMIC-BRANCH-AUDIT.md.",
+   "CSWITCH_WAIT_ATTRIBUTION_OLD_RETRACTED": "NOT RUN — 0 CSwitch events captured despite WPR CSwitch keyword (whole-file OldThreadId count=0; kernel_full2 cswitch present False). ReadyThread only (parent GM per tx 2/10/16/3/21/40). [RETRACTED: wrong event-identity method]",
+   "CLOCK_CORRELATION": "PASS — ETW header FILETIME vs payload QPC = constant epoch offset 134414993345661325 ticks, drift <=9 ticks (0.9us) over block, durations match <=0.002 ms.",
+   "REMOTE_PATCH_CONSISTENCY": "PASS for remote v2 fa8640ee (all 8 blobs match DIAGNOSTIC-PATCH-METADATA.json patched_blob). v2 has a deterministic COMPILE error (MarkerTaskEvent aStartIndex) that verify_revision.py (blob/sha only) cannot catch.",
+   "SOURCE_AUDIT": "PASS",
+   "C_PLUS_PLUS_COMPILE": "NOT RUN",
+   "GITHUB_ACTIONS": "NOT RUN"
+ },
+
+ "numeric_provenance_resolved": {
+   "note": "The 16/9/38/19 figures that looked contradictory are DIFFERENT metrics. Canonical counts below are from reports/hardfault-fileobject-mapping.csv + etl/dp5-kernel3/hardfault.csv; do not mix them.",
+   "parent_GM_hardfaults_whole_capture": 197,
+   "parent_GM_hardfaults_strict_in_6_tx_windows": 10,
+   "parent_GM_hardfaults_within_100ms_of_block": 19,
+   "parent_in_window_font_DATA_ttf": 9,
+   "parent_in_window_code_image_dwrite_dll": 1,
+   "parent_in_window_total_hardfaults": 10,
+   "all_in_window_hardfaults_parent_plus_child": 41,
+   "child_in_window_hardfaults_resolved": 31,
+   "content_GM_hardfaults_whole_capture": 0,
+   "unique_parent_ttf_basenames": 9,
+   "unique_font_data_files_any_thread": 10,
+   "distinct_hardfault_fileobjects": 552,
+   "overlap_with_FileRundown": 551,
+   "overlap_with_Create": 0,
+   "the_16_is": "ReadyThread parent count in tx3 (a scheduling-count metric, NOT a fault count).",
+   "the_9_is": "two unrelated 9s that coincided: (a) parent in-window font-DATA hardfault count [canonical], (b) tx3 font Create/Open EVENT count '9 Segoe UI variants' in the old §5 table [event count, different metric]. State which is which.",
+   "the_38_is": "superseded loose substring classifier from the FIRST-pass mapping (matched dwrite/pagefile/extra) BEFORE the isFontData vs isImageCode vs child split; the refined canonical parent count is 10 (9 ttf + 1 code).",
+   "the_19_is": "parent GM hardfaults within +/-100 ms of the block (padding), vs 10 strictly inside the 6 windows.",
+   "font_Create_Open_events_trace_wide": 1423
+ },
+
+ "root_cause_current_best": {
+   "statement": "No capture to date ISOLATES a genuine cold-start font-IPC cost on the parent. r1 922.91 ms is explained (Comment 5) by parent main thread being busy with Places/SQLite init + BiDi polling (0 font frames sampled); GHA cold 197 ms (path-b) is parent JS compile of page scripts (0 font frames inside windows); warm no-BiDi (B1-B3, pilot5) show <=19 ms. Font file paths are real and faulted in the warm pilot5 window, but causally cheap (cache-resident). The remaining hypothesis — 'cold font init really blocks initial reflow' — is NOT YET PROVEN NOR DISPROVEN because no cold-OS-cache + no-BiDi + font-attributed capture exists.",
+   "proven": ["r1 922.91 ms sync IPC is real and content-side", "FileObject->font path mapping (layer 1-3)", "warm no-BiDi IPC <=19 ms"],
+   "strongly_suspected": ["BiDi harness polling interfered with / amplified the r1 922.91 ms measurement"],
+   "not_established": ["parent-side font init caused the r1 922.91 ms", "font file I/O caused IPC delay (layer 4)", "GHA 294 ms is font work (path-b says JS compile)"],
+   "withdrawn": ["content-visibility:auto not honored"],
+   "classification_magpie": "A-leaning: Magpie uses standard font-family stacks (docs.css:72/:76, first present-on-Windows families Segoe UI/Consolas/Calibri match the faulted .ttf). No evidence of pathological CSS order (C corrupt-font or B bad-order) nor D confirmed Firefox scheduling as the SOLE cause; the honest state is A vs D vs E (harness) unresolved pending cold experiments."
+ }
+}

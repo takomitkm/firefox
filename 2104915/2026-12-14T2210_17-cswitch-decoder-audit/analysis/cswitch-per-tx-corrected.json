@@ -1,0 +1,253 @@
+{
+ "layout_source": "PerfView KernelTraceEventParser.cs CSwitchTraceData ~4310",
+ "per_tx": [
+  {
+   "tx": 1,
+   "parent_out": 2,
+   "parent_in": 2,
+   "out_reasons": {
+    "ExecutionDelay": 1,
+    "Suspended": 1
+   },
+   "out_states": {
+    "Waiting": 2
+   },
+   "out_wait_time_ms_max": 0.1615
+  },
+  {
+   "tx": 2,
+   "parent_out": 12,
+   "parent_in": 13,
+   "out_reasons": {
+    "code27": 3,
+    "ExecutionDelay": 2,
+    "Executive": 3,
+    "code32": 2,
+    "code31": 1,
+    "code28": 1
+   },
+   "out_states": {
+    "Waiting": 8,
+    "Standby": 3,
+    "Unknown": 1
+   },
+   "out_wait_time_ms_max": 31.0726
+  },
+  {
+   "tx": 3,
+   "parent_out": 24,
+   "parent_in": 26,
+   "out_reasons": {
+    "ExecutionDelay": 9,
+    "Executive": 2,
+    "code32": 5,
+    "code27": 4,
+    "code31": 4
+   },
+   "out_states": {
+    "Unknown": 4,
+    "Waiting": 11,
+    "Standby": 5,
+    "Ready": 4
+   },
+   "out_wait_time_ms_max": 31.0727
+  },
+  {
+   "tx": 4,
+   "parent_out": 5,
+   "parent_in": 6,
+   "out_reasons": {
+    "code32": 2,
+    "ExecutionDelay": 1,
+    "code27": 2
+   },
+   "out_states": {
+    "Standby": 2,
+    "Waiting": 2,
+    "Unknown": 1
+   },
+   "out_wait_time_ms_max": 0.1355
+  },
+  {
+   "tx": 5,
+   "parent_out": 47,
+   "parent_in": 53,
+   "out_reasons": {
+    "ExecutionDelay": 19,
+    "code32": 24,
+    "code27": 2,
+    "code31": 2
+   },
+   "out_states": {
+    "Unknown": 6,
+    "Waiting": 15,
+    "Standby": 25,
+    "Ready": 1
+   },
+   "out_wait_time_ms_max": 13.5462
+  },
+  {
+   "tx": 6,
+   "parent_out": 52,
+   "parent_in": 54,
+   "out_reasons": {
+    "code32": 10,
+    "ExecutionDelay": 29,
+    "Executive": 6,
+    "code27": 5,
+    "code31": 2
+   },
+   "out_states": {
+    "Standby": 11,
+    "Unknown": 14,
+    "Waiting": 26,
+    "Ready": 1
+   },
+   "out_wait_time_ms_max": 31.0729
+  }
+ ],
+ "parent_out_sample": [
+  {
+   "time": "2026-12-14T09:24:54.971964200+07:59",
+   "new_tid": 30480,
+   "old_tid": 30480,
+   "new_prio": 9,
+   "old_prio": 9,
+   "wait_reason_raw": 37,
+   "wait_reason": "code37",
+   "wait_mode": 37,
+   "old_state_raw": 2,
+   "old_state": "Running",
+   "new_wait_time": 0,
+   "raw": "10770000107700000909000025250202000000005315000000000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.959169200+07:59",
+   "new_tid": 0,
+   "old_tid": 30480,
+   "new_prio": 0,
+   "old_prio": 8,
+   "wait_reason_raw": 5,
+   "wait_reason": "ExecutionDelay",
+   "wait_mode": 100,
+   "old_state_raw": 5,
+   "old_state": "Waiting",
+   "new_wait_time": 134845,
+   "raw": "00000000107700000008000005640502bd0e02000519000008000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.963826600+07:59",
+   "new_tid": 0,
+   "old_tid": 30480,
+   "new_prio": 0,
+   "old_prio": 8,
+   "wait_reason_raw": 30,
+   "wait_reason": "code30",
+   "wait_mode": 100,
+   "old_state_raw": 3,
+   "old_state": "Standby",
+   "new_wait_time": 134846,
+   "raw": "0000000010770000000800001e640302be0e02000c00000009000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.964398100+07:59",
+   "new_tid": 2164,
+   "old_tid": 30480,
+   "new_prio": 14,
+   "old_prio": 8,
+   "wait_reason_raw": 17,
+   "wait_reason": "Wake",
+   "wait_mode": 5,
+   "old_state_raw": 5,
+   "old_state": "Waiting",
+   "new_wait_time": 6,
+   "raw": "74080000107700000e0800001105050206000000ecf7ffff00000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.966644100+07:59",
+   "new_tid": 14028,
+   "old_tid": 30480,
+   "new_prio": 14,
+   "old_prio": 8,
+   "wait_reason_raw": 17,
+   "wait_reason": "Wake",
+   "wait_mode": 5,
+   "old_state_raw": 5,
+   "old_state": "Waiting",
+   "new_wait_time": 6,
+   "raw": "cc360000107700000e0800001105050206000000a1f9ffff00000000"
+  }
+ ],
+ "parent_in_sample": [
+  {
+   "time": "2026-12-14T09:24:45.959162000+07:59",
+   "new_tid": 30480,
+   "old_tid": 0,
+   "new_prio": 8,
+   "old_prio": 0,
+   "wait_reason_raw": 25,
+   "wait_reason": "code25",
+   "wait_mode": 44,
+   "old_state_raw": 2,
+   "old_state": "Running",
+   "new_wait_time": 11891927,
+   "raw": "107700000000000008000100192c0204d774b500e934bdf20a000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.962077400+07:59",
+   "new_tid": 30480,
+   "old_tid": 0,
+   "new_prio": 8,
+   "old_prio": 0,
+   "wait_reason_raw": 25,
+   "wait_reason": "code25",
+   "wait_mode": 44,
+   "old_state_raw": 2,
+   "old_state": "Running",
+   "new_wait_time": 1,
+   "raw": "107700000000000008000100192c0204010000003b1ebdf202000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.963827300+07:59",
+   "new_tid": 30480,
+   "old_tid": 0,
+   "new_prio": 8,
+   "old_prio": 0,
+   "wait_reason_raw": 25,
+   "wait_reason": "code25",
+   "wait_mode": 44,
+   "old_state_raw": 2,
+   "old_state": "Running",
+   "new_wait_time": 0,
+   "raw": "107700000000000008000100192c020400000000381ebdf206000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.964441100+07:59",
+   "new_tid": 30480,
+   "old_tid": 0,
+   "new_prio": 8,
+   "old_prio": 0,
+   "wait_reason_raw": 0,
+   "wait_reason": "Executive",
+   "wait_mode": 44,
+   "old_state_raw": 2,
+   "old_state": "Running",
+   "new_wait_time": 0,
+   "raw": "107700000000000008000100002c020800000000b0a5e3e602000000"
+  },
+  {
+   "time": "2026-12-14T09:24:45.966792300+07:59",
+   "new_tid": 30480,
+   "old_tid": 14028,
+   "new_prio": 8,
+   "old_prio": 14,
+   "wait_reason_raw": 16,
+   "wait_reason": "Suspended",
+   "wait_mode": 33,
+   "old_state_raw": 5,
+   "old_state": "Waiting",
+   "new_wait_time": 0,
+   "raw": "10770000cc360000080e00001021050000000000e7ffffff00000000"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+analysis/cswitch-final.json                                                    6970
+analysis/cswitch-per-tx-corrected.json                                         5636
+analysis/cswitch-per-tx.json                                                   6917
+analysis/cswitch-thread-provider-slim.json                                     7236
+FILELIST.txt                                                                   1260
+README.md                                                                      2436
+reports/LOADCMAPS-CSWITCH-DECODER-AND-DYNAMIC-BRANCH-AUDIT.md                 17132
+reports-amended/LOADCMAPS-ETW-AND-PATCH-RECONCILIATION-REPORT.md              18216
+reports-amended/LOADCMAPS-RUNNABLE-SOURCE-ROOTCAUSE.md                        27786
+reports-amended/LOADCMAPS-SOURCE-REVISION-CORRECTIONS.md                      22909
+reports-amended/LOADCMAPS-STOCK-RELEASE-ETW-CAPTURE-REPORT.md                 19185
+reports-amended/reconciliation-gates.json                                     10346
+scripts/cswitch_correct_decode.py                                              5338
+scripts/cswitch_final_decode.py                                                5242
+scripts/cswitch_per_tx.py                                                      2652
+scripts/cswitch_thread_provider.py                                             5608
