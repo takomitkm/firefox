@@ -1,0 +1,8 @@
+# Extracted from takomitkm/magpie run 49125630223, job cold-font(live)
+# 0_cold-font (live).txt — GHA SimpleHTTPRequestHandler access log
+2026-12-13T15:07:35.8664921Z 127.0.0.1 - - [13/Dec/2026 15:07:35] "GET /img/magpie-small.svg HTTP/1.1" 404 -
+2026-12-13T15:07:37.0363356Z 127.0.0.1 - - [13/Dec/2026 15:07:37] "GET /r/static/array.js HTTP/1.1" 404 -
+2026-12-13T15:07:39.7849771Z 127.0.0.1 - - [13/Dec/2026 15:07:39] "GET /img/magpie-small.svg HTTP/1.1" 404 -
+2026-12-13T15:07:40.6499823Z 127.0.0.1 - - [13/Dec/2026 15:07:40] "GET /r/static/array.js HTTP/1.1" 404 -
+2026-12-13T15:07:43.0368365Z 127.0.0.1 - - [13/Dec/2026 15:07:43] "GET /img/magpie-small.svg HTTP/1.1" 404 -
+2026-12-13T15:07:43.9975036Z 127.0.0.1 - - [13/Dec/2026 15:07:43] "GET /r/static/array.js HTTP/1.1" 404 -

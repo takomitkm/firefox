@@ -1,0 +1,44 @@
+{
+  "b1-warm-r1": {
+    "meta_start_unix_ms": 1797262011846.8406,
+    "meta_qpc": 2363411834048,
+    "profiling_start_ms": 25.051099999999998,
+    "etl_boot_ticks": 134414992895000000,
+    "etl_session_start_ticks": 134417356112245029,
+    "etl_perf_freq": 10000000,
+    "etl_session_start_unix_ms": 1797262011224.502,
+    "etl_header_timecreated": "2026-12-14T23:26:51.224502900+07:59",
+    "etl_header_timecreated_unix_ms": 1797262071224.5022,
+    "profile_qpc_as_filetime_unix_ms": -11644237258816.596,
+    "profile_qpc_minus_meta_ms": -13441499270663.436,
+    "profile_qpc_minus_session_start_ms": -13441499270041.098
+  },
+  "b1-warm-r2": {
+    "meta_start_unix_ms": 1797262080807.1455,
+    "meta_qpc": 2364101469293,
+    "profiling_start_ms": 26.9112,
+    "etl_boot_ticks": 134414992895000000,
+    "etl_session_start_ticks": 134417356801369704,
+    "etl_perf_freq": 10000000,
+    "etl_session_start_unix_ms": 1797262080136.9688,
+    "etl_header_timecreated": "2026-12-14T23:28:00.136970400+07:59",
+    "etl_header_timecreated_unix_ms": 1797262140136.97,
+    "profile_qpc_as_filetime_unix_ms": -11644237189853.07,
+    "profile_qpc_minus_meta_ms": -13441499270660.215,
+    "profile_qpc_minus_session_start_ms": -13441499269990.041
+  },
+  "b1-warm-r3": {
+    "meta_start_unix_ms": 1797262114029.0864,
+    "meta_qpc": 2364433708825,
+    "profiling_start_ms": 26.5896,
+    "etl_boot_ticks": 134414992895000000,
+    "etl_session_start_ticks": 134417357134363234,
+    "etl_perf_freq": 10000000,
+    "etl_session_start_unix_ms": 1797262113436.3223,
+    "etl_header_timecreated": "2026-12-14T23:28:33.436323400+07:59",
+    "etl_header_timecreated_unix_ms": 1797262173436.323,
+    "profile_qpc_as_filetime_unix_ms": -11644237156629.117,
+    "profile_qpc_minus_meta_ms": -13441499270658.203,
+    "profile_qpc_minus_session_start_ms": -13441499270065.441
+  }
+}
