@@ -17,6 +17,9 @@ XPIDL_MODULE = "gfx"
 EXPORTS += [
     "COLRFonts.h",
     "DrawMode.h",
+    # Diagnostic-only (Bug 2104915): consumed cross-module by dom/ipc and
+    # gfx/thebes sources; exported bare-name like the other thebes headers.
+    "FontInitDiagnostics.h",
     "gfx2DGlue.h",
     "gfxBlur.h",
     "gfxColor.h",

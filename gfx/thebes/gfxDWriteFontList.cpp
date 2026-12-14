@@ -4,6 +4,8 @@
 
 #include "gfxDWriteFontList.h"
 
+#include "FontInitDiagnostics.h"  // diagnostic-only (Bug 2104915)
+
 #include "../2d/AutoHelpersWin.h"
 #include "SharedFontList-impl.h"
 #include "gfxDWriteCommon.h"
@@ -398,9 +400,19 @@ gfxDWriteFontEntry::~gfxDWriteFontEntry() {
 
 nsresult gfxDWriteFontEntry::CopyFontTable(uint32_t aTableTag,
                                            nsTArray<uint8_t>& aBuffer) {
+  fontinitdiag::MarkerOpEvent(
+      "copy-fonttable-begin", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
+      mName.get(), static_cast<int32_t>(aTableTag), 0);
   RefPtr<IDWriteFontFace> fontFace;
   nsresult rv = CreateFontFace(getter_AddRefs(fontFace));
   if (NS_FAILED(rv)) {
+    fontinitdiag::MarkerOpEvent(
+        "copy-fonttable-end", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
+        mName.get(), static_cast<int32_t>(aTableTag), 0);
     return rv;
   }
 
@@ -412,6 +424,11 @@ nsresult gfxDWriteFontEntry::CopyFontTable(uint32_t aTableTag,
   HRESULT hr = fontFace->TryGetFontTable(tagBE, (const void**)&tableData, &len,
                                          &tableContext, &exists);
   if (FAILED(hr) || !exists) {
+    fontinitdiag::MarkerOpEvent(
+        "copy-fonttable-end", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
+        mName.get(), static_cast<int32_t>(aTableTag), 1);
     return NS_ERROR_FAILURE;
   }
 
@@ -426,6 +443,11 @@ nsresult gfxDWriteFontEntry::CopyFontTable(uint32_t aTableTag,
     fontFace->ReleaseFontTable(&tableContext);
   }
 
+  fontinitdiag::MarkerOpEvent(
+      "copy-fonttable-end", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
+      mName.get(), static_cast<int32_t>(aTableTag), 2);
   return rv;
 }
 
@@ -505,8 +527,19 @@ gfxFontEntry::FontTableCache* gfxDWriteFontEntry::GetFontTableCache(
 nsresult gfxDWriteFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
   AUTO_PROFILER_LABEL("gfxDWriteFontEntry::ReadCMAP", GRAPHICS);
 
+  fontinitdiag::MarkerOpEvent(
+      "readcmap-begin", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
+      mName.get(), HasCharacterMap() ? 1 : 0, 0);
+
   // attempt this once, if errors occur leave a blank cmap
   if (HasCharacterMap()) {
+    fontinitdiag::MarkerOpEvent(
+        "readcmap-skip", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
+        mName.get(), 1, 0);
     return NS_OK;
   }
 
@@ -574,6 +607,14 @@ nsresult gfxDWriteFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
     SprintfLiteral(prefix, "(cmapdata) name: %.220s", mName.get());
     charmap->Dump(prefix, eGfxLog_cmapdata);
   }
+
+  fontinitdiag::MarkerOpEvent(
+      "readcmap-end", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      fontinitdiag::Generation(), fontinitdiag::FamilyIndex(), 0xffffffffu,
+      mName.get(), NS_SUCCEEDED(rv) ? 1 : 0,
+      static_cast<int32_t>(
+          charmap ? charmap->SizeOfIncludingThis(moz_malloc_size_of) : 0));
 
   return rv;
 }
@@ -1456,6 +1497,25 @@ void gfxDWriteFontList::AppendFamiliesFromCollection(
 void gfxDWriteFontList::GetFacesInitDataForFamily(
     const fontlist::Family* aFamily, nsTArray<fontlist::Face::InitData>& aFaces,
     bool aLoadCmaps) const {
+  // Diagnostic-only (Bug 2104915): family-level DirectWrite enumeration span.
+  // Key resolution and markers are guarded by `diag` so that, with profiling off,
+  // this hot path performs no shmem read, no nsCString allocation and no marker
+  // work; the enumeration logic itself is unchanged.
+  const bool diag = profiler_is_collecting_markers();
+  const uint32_t diagGeneration = fontinitdiag::Generation();
+  const uint32_t diagFamilyIndex = fontinitdiag::FamilyIndex();
+  nsCString diagKey;
+  if (diag && !aFamily->Key().IsNull()) {
+    diagKey = aFamily->Key().AsString(SharedFontList());
+  }
+  uint32_t diagFacesSeen = 0;
+  uint32_t diagCreateFaceCalls = 0;
+  fontinitdiag::MarkerOpEvent(
+      "dwrite-enum-begin", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      diagGeneration, diagFamilyIndex, 0xffffffffu, diagKey.get(),
+      aLoadCmaps ? 1 : 0, static_cast<int32_t>(aFamily->Index()));
+
   IDWriteFontCollection* collection =
 #ifdef MOZ_BUNDLED_FONTS
       aFamily->IsBundled() ? mBundledFonts : mSystemFonts;
@@ -1463,11 +1523,16 @@ void gfxDWriteFontList::GetFacesInitDataForFamily(
       mSystemFonts;
 #endif
   if (!collection) {
+    fontinitdiag::MarkerOpEvent(
+        "dwrite-enum-end-no-collection", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        diagGeneration, diagFamilyIndex, 0xffffffffu, diagKey.get(), 0, 0);
     return;
   }
   RefPtr<IDWriteFontFamily> family;
   collection->GetFontFamily(aFamily->Index(), getter_AddRefs(family));
   for (unsigned i = 0; i < family->GetFontCount(); ++i) {
+    ++diagFacesSeen;
     RefPtr<IDWriteFont> dwFont;
     family->GetFont(i, getter_AddRefs(dwFont));
     if (!dwFont || dwFont->GetSimulations() != DWRITE_FONT_SIMULATIONS_NONE) {
@@ -1494,7 +1559,16 @@ void gfxDWriteFontList::GetFacesInitDataForFamily(
       if (FAILED(GetDirectWriteFaceName(dwFont, PSNAME_ID, name)) ||
           aLoadCmaps) {
         RefPtr<IDWriteFontFace> dwFontFace;
+        fontinitdiag::MarkerOpEvent(
+            "create-face-begin", fontinitdiag::LoadTaskRunId(),
+            fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+            diagGeneration, diagFamilyIndex, i, diagKey.get(), 0, 0);
+        ++diagCreateFaceCalls;
         if (SUCCEEDED(dwFont->CreateFontFace(getter_AddRefs(dwFontFace)))) {
+          fontinitdiag::MarkerOpEvent(
+              "create-face-end", fontinitdiag::LoadTaskRunId(),
+              fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+              diagGeneration, diagFamilyIndex, i, diagKey.get(), 1, 0);
           if (name.IsEmpty()) {
             GetPostScriptNameFromNameTable(dwFontFace, name);
           }
@@ -1505,6 +1579,10 @@ void gfxDWriteFontList::GetFacesInitDataForFamily(
           void* context;
           BOOL exists;
           if (aLoadCmaps) {
+            fontinitdiag::MarkerOpEvent(
+                "cmap-table-begin", fontinitdiag::LoadTaskRunId(),
+                fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+                diagGeneration, diagFamilyIndex, i, diagKey.get(), 0, 0);
             if (SUCCEEDED(dwFontFace->TryGetFontTable(
                     kCMAP, (const void**)&data, &size, &context, &exists)) &&
                 exists) {
@@ -1513,6 +1591,18 @@ void gfxDWriteFontList::GetFacesInitDataForFamily(
               gfxFontUtils::ReadCMAP((const uint8_t*)data, size, *charmap,
                                      offset);
               dwFontFace->ReleaseFontTable(context);
+              fontinitdiag::MarkerOpEvent(
+                  "cmap-table-end", fontinitdiag::LoadTaskRunId(),
+                  fontinitdiag::RequestId(),
+                  fontinitdiag::FamilyOperationId(), diagGeneration,
+                  diagFamilyIndex, i, diagKey.get(), 1,
+                  static_cast<int32_t>(size));
+            } else {
+              fontinitdiag::MarkerOpEvent(
+                  "cmap-table-end", fontinitdiag::LoadTaskRunId(),
+                  fontinitdiag::RequestId(),
+                  fontinitdiag::FamilyOperationId(), diagGeneration,
+                  diagFamilyIndex, i, diagKey.get(), 0, 0);
             }
           }
         }
@@ -1536,6 +1626,12 @@ void gfxDWriteFontList::GetFacesInitDataForFamily(
                       << aFamily->Key().AsString(SharedFontList()).get();
     }
   }
+  fontinitdiag::MarkerOpEvent(
+      "dwrite-enum-end", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      diagGeneration, diagFamilyIndex, 0xffffffffu, diagKey.get(),
+      static_cast<int32_t>(diagFacesSeen),
+      static_cast<int32_t>(diagCreateFaceCalls));
 }
 
 bool gfxDWriteFontList::ReadFaceNames(const fontlist::Family* aFamily,

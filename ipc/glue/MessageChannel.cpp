@@ -18,6 +18,8 @@
 #include "mozilla/Monitor.h"
 #include "mozilla/Mutex.h"
 #include "mozilla/ProfilerMarkers.h"
+#include "mozilla/ProfilerUtils.h"  // diagnostic-only (Bug 2104915)
+#include "mozilla/Attributes.h"     // diagnostic-only: MOZ_RAII (Bug 2104915)
 #include "mozilla/Sprintf.h"
 #include "mozilla/StaticMutex.h"
 #include "mozilla/glean/IpcMetrics.h"
@@ -120,6 +122,51 @@ static MessageChannel* gParentProcessBlocker = nullptr;
 
 namespace mozilla {
 namespace ipc {
+
+// Diagnostic-only (Bug 2104915): identity of the IPC message currently being
+// dispatched on this thread. ContentParent::RecvInitializeFamily reads these to
+// attach the IPC identity to its handler markers, so a handler record can be
+// joined to the transport/dispatch/reply records.
+//
+// The identity is a COMPOUND key (seqno, channelHash), NOT the bare sequence
+// number: MessageChannel::mNextSeqno is a per-channel member that a parent
+// increments and a child decrements, so a bare seqno is unique only within one
+// (channel, side) pair and can collide across content processes. channelHash is
+// the same 32-bit narrowing of the channel UUID that the production IPCMarker
+// already uses; the channel UUID is shared by both endpoints, so (seqno,
+// channelHash) is stable across the transport and distinguishes concurrent
+// channels/peers. A nested dispatch restores the previous context on scope exit
+// via AutoDispatchContext, and a handler that returns early leaves no residue.
+struct DispatchContext final {
+  int64_t seqno = -1;
+  uint64_t channelHash = 0;
+};
+
+static thread_local DispatchContext sCurrentDispatchContext;
+
+int64_t CurrentDispatchSeqno() { return sCurrentDispatchContext.seqno; }
+uint64_t CurrentDispatchChannelHash() {
+  return sCurrentDispatchContext.channelHash;
+}
+
+class MOZ_RAII AutoDispatchContext final {
+ public:
+  // aSeqno / aChannelHash are the compound identity of the message being
+  // dispatched, computed by the caller (which holds mMonitor and can read the
+  // channel UUID).
+  AutoDispatchContext(int64_t aSeqno, uint64_t aChannelHash)
+      : mPrevious(sCurrentDispatchContext) {
+    sCurrentDispatchContext.seqno = aSeqno;
+    sCurrentDispatchContext.channelHash = aChannelHash;
+  }
+  ~AutoDispatchContext() { sCurrentDispatchContext = mPrevious; }
+
+  AutoDispatchContext(const AutoDispatchContext&) = delete;
+  AutoDispatchContext& operator=(const AutoDispatchContext&) = delete;
+
+ private:
+  DispatchContext mPrevious;
+};
 
 // static
 bool MessageChannel::sIsPumpingMessages = false;
@@ -999,6 +1046,21 @@ void MessageChannel::OnMessageReceivedFromLink(UniquePtr<Message> aMsg) {
 
   mListener->OnChannelReceivedMessage(*aMsg);
 
+  // Diagnostic-only (Bug 2104915): transport-level receive marker. Includes
+  // the compound IPC identity (seqno, chan) so records from multiple channels
+  // or peers do not collapse onto one another. PROFILER_MARKER_FMT short-circuits
+  // when the profiler is not collecting markers, so LossyNarrowChannelId is
+  // evaluated only when we are actually recording.
+  PROFILER_MARKER_FMT(
+      "FontInit", OTHER, {},
+      "ipc recv seq=%lld chan=%llu type=%u sync=%d side=%s pid=%u tid=%u",
+      (long long)aMsg->seqno(),
+      (unsigned long long)LossyNarrowChannelId(mMessageChannelId),
+      (unsigned)aMsg->type(), aMsg->is_sync() ? 1 : 0,
+      mSide == ParentSide ? "parent" : "child",
+      (unsigned)profiler_current_process_id().ToNumber(),
+      (unsigned)profiler_current_thread_id().ToNumber());
+
   // If we're awaiting a sync reply, we know that it needs to be immediately
   // handled to unblock us.
   if (aMsg->is_sync() && aMsg->is_reply()) {
@@ -1611,6 +1673,14 @@ nsresult MessageChannel::MessageTask::Run() {
 #endif
 
   proxy = Channel()->Listener()->GetLifecycleProxy();
+  // Diagnostic-only (Bug 2104915): task execution on the worker thread.
+  if (mMessage) {
+    PROFILER_MARKER_FMT("FontInit", OTHER, {},
+                        "ipc task-run seq=%lld pid=%u tid=%u",
+                        (long long)mMessage->seqno(),
+                        (unsigned)profiler_current_process_id().ToNumber(),
+                        (unsigned)profiler_current_thread_id().ToNumber());
+  }
   Channel()->RunMessage(proxy, *this);
 
 #ifdef FUZZING_SNAPSHOT
@@ -1658,6 +1728,13 @@ void MessageChannel::MessageTask::Post() {
 
   mScheduled = true;
 
+  // Diagnostic-only (Bug 2104915): pending task posting.
+  PROFILER_MARKER_FMT("FontInit", OTHER, {},
+                      "ipc task-post seq=%lld prio=%u pid=%u tid=%u",
+                      (long long)mMessage->seqno(), (unsigned)mPriority,
+                      (unsigned)profiler_current_process_id().ToNumber(),
+                      (unsigned)profiler_current_thread_id().ToNumber());
+
   Channel()->mWorkerThread->Dispatch(do_AddRef(this));
 }
 
@@ -1703,6 +1780,23 @@ void MessageChannel::DispatchMessage(ActorLifecycleProxy* aProxy,
 
   IPC_LOG("DispatchMessage: seqno=%" PRId64 ", xid=%" PRId64, aMsg->seqno(),
           aMsg->transaction_id());
+  // Diagnostic-only (Bug 2104915): dispatch on worker thread. This is a
+  // dispatch-time proxy, NOT the receiver entry marker. The handler runs under
+  // a MonitorAutoUnlock below, so the IPC identity (seqno, channelHash) is
+  // snapshotted here (mMonitor held) into the thread-local context via
+  // AutoDispatchContext; the guard restores the previous context on scope exit,
+  // covering nested dispatch and any early return.
+  const uint64_t diagChannelHash = LossyNarrowChannelId(mMessageChannelId);
+  AutoDispatchContext diagCtx(aMsg->seqno(), diagChannelHash);
+  PROFILER_MARKER_FMT("FontInit", OTHER, {},
+                      "ipc dispatch seq=%lld chan=%llu xid=%lld sync=%d "
+                      "pid=%u tid=%u",
+                      (long long)aMsg->seqno(),
+                      (unsigned long long)diagChannelHash,
+                      (long long)aMsg->transaction_id(),
+                      aMsg->is_sync() ? 1 : 0,
+                      (unsigned)profiler_current_process_id().ToNumber(),
+                      (unsigned)profiler_current_thread_id().ToNumber());
   AddProfilerMarker(*aMsg, MessageDirection::eReceiving);
 
   {
@@ -1745,9 +1839,19 @@ void MessageChannel::DispatchMessage(ActorLifecycleProxy* aProxy,
     IPC_LOG("Sending reply seqno=%" PRId64 ", xid=%" PRId64, aMsg->seqno(),
             aMsg->transaction_id());
     AddProfilerMarker(*reply, MessageDirection::eSending);
+    PROFILER_MARKER_FMT("FontInit", OTHER, {},
+                        "ipc reply seq=%lld chan=%llu xid=%lld pid=%u tid=%u",
+                        (long long)reply->seqno(),
+                        (unsigned long long)diagChannelHash,
+                        (long long)reply->transaction_id(),
+                        (unsigned)profiler_current_process_id().ToNumber(),
+                        (unsigned)profiler_current_thread_id().ToNumber());
 
     SendMessageToLink(std::move(reply));
   }
+  // Diagnostic-only: the AutoDispatchContext guard above restores the previous
+  // thread-local IPC identity on scope exit, including on the early-return and
+  // nested-dispatch paths. No manual clear is needed.
 }
 
 void MessageChannel::DispatchSyncMessage(ActorLifecycleProxy* aProxy,

@@ -754,6 +754,21 @@ class MessageChannel : HasResultCodes {
 
 void CancelCPOWs();
 
+// Diagnostic-only (Bug 2104915): the compound IPC identity of the message
+// currently being dispatched on the calling thread. ContentParent::
+// RecvInitializeFamily attaches these to its handler-entry/exit markers so a
+// handler can be joined to the transport/dispatch/reply records.
+//
+// CurrentDispatchSeqno() alone is NOT a process-global id: MessageChannel's
+// sequence number is a per-channel, per-side member, so it is unique only
+// within one (channel, side) pair and can collide across content processes.
+// Pair it with CurrentDispatchChannelHash() (a narrowing of the shared channel
+// UUID) to form a key that is stable across the transport. Both return the
+// sentinel (seqno == -1) when no dispatch is in progress on this thread. Not
+// used by production logic.
+int64_t CurrentDispatchSeqno();
+uint64_t CurrentDispatchChannelHash();
+
 }  // namespace ipc
 }  // namespace mozilla
 

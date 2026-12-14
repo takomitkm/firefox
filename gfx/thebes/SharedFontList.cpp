@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 #include "SharedFontList-impl.h"
+#include "FontInitDiagnostics.h"  // diagnostic-only (Bug 2104915)
 #include "gfxFont.h"
 #include "gfxFontUtils.h"
 #include "gfxPlatformFontList.h"
@@ -207,8 +208,19 @@ void Face::SetCharacterMap(FontList* aList, gfxCharacterMap* aCharMap,
 
 void Family::AddFaces(FontList* aList, const nsTArray<Face::InitData>& aFaces) {
   MOZ_ASSERT(XRE_IsParentProcess());
+  fontinitdiag::MarkerOpEvent(
+      "publish-begin", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr,
+      static_cast<int32_t>(aFaces.Length()),
+      static_cast<int32_t>(mFaceCount.load()));
   if (mFaceCount > 0) {
     // Already initialized!
+    fontinitdiag::MarkerOpEvent(
+        "publish-skip-already", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0,
+        static_cast<int32_t>(mFaceCount.load()));
     return;
   }
 
@@ -276,6 +288,12 @@ void Family::AddFaces(FontList* aList, const nsTArray<Face::InitData>& aFaces) {
   mIsSimple = isSimple;
   mFaces = p;
   mFaceCount.store(count);
+
+  fontinitdiag::MarkerOpEvent(
+      "publish-end", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr,
+      static_cast<int32_t>(count), 1);
 
   if (LOG_FONTLIST_ENABLED()) {
     const nsCString& fam = DisplayName().AsString(aList);
@@ -638,7 +656,16 @@ void Family::SetFacePtrs(FontList* aList, nsTArray<Pointer>& aFaces) {
 void Family::SetupFamilyCharMap(FontList* aList) {
   // Set the character map of the family to the union of all the face cmaps,
   // to allow font fallback searches to more rapidly reject the family.
+  fontinitdiag::MarkerOpEvent(
+      "aggregate-begin", fontinitdiag::LoadTaskRunId(),
+      fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+      aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr,
+      mCharacterMap.IsNull() ? 0 : 1, 0);
   if (!mCharacterMap.IsNull()) {
+    fontinitdiag::MarkerOpEvent(
+        "aggregate-skip-present", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 1, 0);
     return;
   }
   if (!XRE_IsParentProcess()) {
@@ -698,9 +725,18 @@ void Family::SetupFamilyCharMap(FontList* aList) {
   if (merged || firstMapShmPointer.IsNull()) {
     mCharacterMap =
         gfxPlatformFontList::PlatformFontList()->GetShmemCharMap(&familyMap);
+    fontinitdiag::MarkerOpEvent(
+        "aggregate-published-merged", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, merged ? 1 : 0,
+        0);
   } else {
     // If all [usable] faces had the same cmap, we can just share it.
     mCharacterMap = firstMapShmPointer;
+    fontinitdiag::MarkerOpEvent(
+        "aggregate-published-shared", fontinitdiag::LoadTaskRunId(),
+        fontinitdiag::RequestId(), fontinitdiag::FamilyOperationId(),
+        aList->GetGeneration(), 0xffffffffu, 0xffffffffu, nullptr, 0, 1);
   }
 }
 

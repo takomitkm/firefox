@@ -30,6 +30,7 @@
 #include "chrome/common/process_watcher.h"
 #include "gfxPlatform.h"
 #include "gfxPlatformFontList.h"
+#include "FontInitDiagnostics.h"  // diagnostic-only (Bug 2104915)
 #include "mozilla/AntiTrackingUtils.h"
 #include "mozilla/AppShutdown.h"
 #include "mozilla/AutoRestore.h"
@@ -171,6 +172,7 @@
 #include "mozilla/ipc/Endpoint.h"
 #include "mozilla/ipc/FileDescriptorUtils.h"
 #include "mozilla/ipc/IPCStreamUtils.h"
+#include "mozilla/ipc/MessageChannel.h"  // diagnostic-only (Bug 2104915)
 #include "mozilla/ipc/ProcessUtils.h"
 #include "mozilla/ipc/SharedMemoryHandle.h"
 #include "mozilla/ipc/TestShellParent.h"
@@ -5732,9 +5734,71 @@ mozilla::ipc::IPCResult ContentParent::RecvGetFontListShmBlock(
 mozilla::ipc::IPCResult ContentParent::RecvInitializeFamily(
     const uint32_t& aGeneration, const uint32_t& aFamilyIndex,
     const bool& aLoadCmaps) {
+  // Diagnostic-only (Bug 2104915): allocate a parent-side requestId and capture
+  // the compound IPC identity (seqno + channelHash) of this synchronous request,
+  // so the handler record joins to the transport/dispatch/reply records even when
+  // several content processes reuse the same numeric seqno. Expensive identity
+  // resolution (String materialisation over shmem) happens only while the profiler
+  // is collecting markers.
   auto* fontList = gfxPlatformFontList::PlatformFontList();
   MOZ_RELEASE_ASSERT(fontList, "gfxPlatformFontList not initialized?");
+  const bool diag = profiler_is_collecting_markers();
+  const uint64_t requestId =
+      diag ? fontinitdiag::NextRequestId() : uint64_t(0);
+  const int64_t diagSeqno = mozilla::ipc::CurrentDispatchSeqno();
+  const uint64_t diagChannelHash = mozilla::ipc::CurrentDispatchChannelHash();
+  fontinitdiag::Context ctx;
+  ctx.requestId = requestId;
+  ctx.generation = aGeneration;
+  ctx.familyIndex = aFamilyIndex;
+  ctx.loadCmaps = aLoadCmaps;
+  ctx.syncRequest = true;
+  if (diag) {
+    // opId shared with the pointer-overload InitializeFamily() below via the
+    // thread-local context, so its init-begin/end and DWrite/cmap stage markers
+    // carry the same familyOperationId as this handler transaction.
+    ctx.familyOperationId = fontinitdiag::NextFamilyOperationId();
+  }
+  fontinitdiag::AutoContext autoCtx(ctx);
+
+  // Resolve the pre-state / key once, best-effort, only when recording.
+  nsCString diagKey;
+  bool diagInitialized = false;
+  uint32_t diagFaces = 0;
+  auto* sharedList = fontList->SharedFontList();
+  const bool diagIndexValid =
+      sharedList && aFamilyIndex < sharedList->NumFamilies() &&
+      fontList->GetGeneration() == aGeneration;
+  if (diag && diagIndexValid) {
+    auto& family = sharedList->Families()[aFamilyIndex];
+    if (!family.Key().IsNull()) {
+      diagKey = family.Key().AsString(sharedList);
+    }
+    diagInitialized = family.IsInitialized();
+    diagFaces = diagInitialized ? family.NumFaces() : 0;
+  }
+  fontinitdiag::MarkerHandlerEvent("handler-enter", requestId, diagSeqno,
+                                   diagChannelHash, aGeneration, aFamilyIndex,
+                                   diagKey.get(), aLoadCmaps, diagInitialized,
+                                   diagFaces);
+
+  // When the family is already initialized and aLoadCmaps is false, the callee's
+  // InitializeFamily(gen,index,loadcmaps) short-circuits and the pointer overload
+  // is never entered, so no init-begin/end markers appear for this requestId --
+  // that absence, combined with init=1 here, is itself the "no-op handler" signal.
   fontList->InitializeFamily(aGeneration, aFamilyIndex, aLoadCmaps);
+
+  bool diagInitializedAfter = diagInitialized;
+  uint32_t diagFacesAfter = diagFaces;
+  if (diag && diagIndexValid) {
+    auto& family = sharedList->Families()[aFamilyIndex];
+    diagInitializedAfter = family.IsInitialized();
+    diagFacesAfter = diagInitializedAfter ? family.NumFaces() : 0;
+  }
+  fontinitdiag::MarkerHandlerEvent("handler-exit", requestId, diagSeqno,
+                                   diagChannelHash, aGeneration, aFamilyIndex,
+                                   diagKey.get(), aLoadCmaps,
+                                   diagInitializedAfter, diagFacesAfter);
   return IPC_OK();
 }
 
