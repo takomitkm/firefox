@@ -52,14 +52,14 @@ on:
         required: false
         type: boolean
         default: true
-      build-timeout-hours:
-        description: "Max wall time for the build job"
+      build-timeout-minutes:
+        description: "Max wall time for the build job (minutes)"
         required: false
         type: choice
         options:
-          - "8"
-          - "12"
-        default: "12"
+          - "480"
+          - "720"
+        default: "720"
 
 # Least privilege: the job only reads repository contents.
 permissions:
@@ -122,7 +122,7 @@ jobs:
     name: Build instrumented xul.dll (native MSVC, full tree, no artifact build)
     needs: preflight
     runs-on: ${{ inputs.runner-label }}
-    timeout-minutes: ${{ fromJSON(inputs.build-timeout-hours) * 60 }}
+    timeout-minutes: ${{ fromJSON(inputs.build-timeout-minutes) }}
     env:
       MOZILLABUILD: ${{ needs.preflight.outputs.mozilla-build }}
     steps:
