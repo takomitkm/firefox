@@ -3,6 +3,11 @@ name: Magpie Contributors Firefox vs Blink diagnostic
 # Manual-only. Runs the frozen-fixture matrix on GitHub-hosted Windows VMs.
 # Each job is one (browser, page, profile) cell; scenarios inside run sequentially.
 on:
+  # push on the artifacts branch registers the workflow for workflow_dispatch
+  # (GitHub only discovers workflows from the default branch; a non-default
+  # branch workflow must be triggered once before dispatch is possible).
+  push:
+    branches: [bug-2104915-artifacts]
   workflow_dispatch:
     inputs:
       browsers:
