@@ -10,7 +10,15 @@ name: Magpie Contributors isolation experiment (historical fixture)
 # re-triggered or overwritten.
 #
 # The matrix is HARDCODED because fork dispatch drops workflow_dispatch inputs.
+# Fork caveat: GitHub only registers a workflow_dispatch-only workflow from the
+# DEFAULT branch. On this feature branch the workflow is registered and runs via
+# a `push` trigger filtered to THIS file (paths), so a single commit to
+# magpie-isolation.yml runs the isolation matrix exactly once. Editing the
+# workflow is how you re-run it here.
 on:
+  push:
+    branches: [bug-2104915-artifacts]
+    paths: ['.github/workflows/magpie-isolation.yml']
   workflow_dispatch:
 
 permissions:
