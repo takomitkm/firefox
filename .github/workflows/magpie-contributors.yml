@@ -1,0 +1,156 @@
+name: Magpie Contributors Firefox vs Blink diagnostic
+
+# Manual-only. Runs the frozen-fixture matrix on GitHub-hosted Windows VMs.
+# Each job is one (browser, page, profile) cell; scenarios inside run sequentially.
+on:
+  workflow_dispatch:
+    inputs:
+      browsers:
+        description: 'Comma list: firefox,chrome'
+        required: false
+        default: 'firefox,chrome'
+      page:
+        description: 'default|all1|static'
+        required: false
+        default: 'static'
+      profile:
+        description: 'fresh|warm'
+        required: false
+        default: 'fresh'
+      reps:
+        description: 'Repeats per scenario'
+        required: false
+        default: '5'
+      variants:
+        description: 'Comma list of cw-wrap variants A,B,C,D1,D2,D3,E1,E2 (variants job)'
+        required: false
+        default: 'A,B,C,D1,D2,D3,E1,E2'
+
+permissions:
+  contents: read
+
+jobs:
+  matrix:
+    name: 'matrix ${{ matrix.browser }}/${{ matrix.page }}/${{ matrix.profile }}'
+    if: ${{ github.event.inputs.browsers != '' }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(format('[{0}]', github.event.inputs.browsers)) }}
+        page: ${{ fromJSON(format('[{0}]', github.event.inputs.page)) }}
+        profile: ${{ fromJSON(format('[{0}]', github.event.inputs.profile)) }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Firefox 162 (MSI)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $url='https://ftp.mozilla.org/pub/firefox/releases/162.0/win64/en-US/Firefox Setup 162.0.msi'
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\Firefox162.msi" -UseBasicParsing
+          Write-Host ("MSI size: " + (Get-Item "$env:RUNNER_TEMP\Firefox162.msi").Length)
+      - name: Install Firefox 162
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $dst="$env:RUNNER_TEMP\Firefox162"
+          New-Item -ItemType Directory -Force -Path $dst | Out-Null
+          $p=Start-Process -FilePath msiexec.exe -ArgumentList @('/i', "$env:RUNNER_TEMP\Firefox162.msi", '/qn', "TARGETDIR=$dst") -Wait -PassThru
+          Write-Host "msiexec exit=$($p.ExitCode)"
+          $ff=(Get-ChildItem $dst -Filter firefox.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          if (-not $ff) { $ff='C:\Program Files\Mozilla Firefox\firefox.exe' }
+          if (-not $ff -or -not (Test-Path $ff)) { throw "Firefox install failed: no firefox.exe found" }
+          "FF=$ff" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install selenium + psutil
+        shell: pwsh
+        run: |
+          python -m pip install --quiet selenium psutil websocket-client
+      - name: Run matrix
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $out="$env:GITHUB_WORKSPACE\out"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $page='${{ matrix.page }}'
+          $reps='${{ github.event.inputs.reps }}'
+          $prof='${{ matrix.profile }}'
+          $b='${{ matrix.browser }}'
+          python "$env:GITHUB_WORKSPACE\diag_harness.py" matrix --browser $b --page $page --profile $prof --reps $reps --static --outdir $out --port 8801
+          if ($LASTEXITCODE -ne 0) { throw "matrix failed for $b/$page/$prof" }
+          python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $out --outcsv "$env:GITHUB_WORKSPACE\summary.csv"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: magpie-matrix-${{ matrix.browser }}-${{ matrix.page }}-${{ matrix.profile }}
+          path: |
+            summary.csv
+            out/run-*.json
+            out/sampler.json
+          if-no-files-found: error
+          retention-days: 14
+
+  variants:
+    name: 'variants ${{ matrix.browser }}/${{ matrix.page }}/${{ matrix.profile }}'
+    runs-on: windows-latest
+    needs: matrix
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(format('[{0}]', github.event.inputs.browsers)) }}
+        page: ${{ fromJSON(format('[{0}]', github.event.inputs.page)) }}
+        profile: ${{ fromJSON(format('[{0}]', github.event.inputs.profile)) }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Firefox 162 (MSI)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $url='https://ftp.mozilla.org/pub/firefox/releases/162.0/win64/en-US/Firefox Setup 162.0.msi'
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\Firefox162.msi" -UseBasicParsing
+      - name: Install Firefox 162
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $dst="$env:RUNNER_TEMP\Firefox162"
+          New-Item -ItemType Directory -Force -Path $dst | Out-Null
+          $p=Start-Process -FilePath msiexec.exe -ArgumentList @('/i', "$env:RUNNER_TEMP\Firefox162.msi", '/qn', "TARGETDIR=$dst") -Wait -PassThru
+          $ff=(Get-ChildItem $dst -Filter firefox.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          if (-not $ff) { $ff='C:\Program Files\Mozilla Firefox\firefox.exe' }
+          if (-not $ff -or -not (Test-Path $ff)) { throw "Firefox install failed" }
+          "FF=$ff" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install selenium + psutil
+        shell: pwsh
+        run: |
+          python -m pip install --quiet selenium psutil websocket-client
+      - name: Run variants
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $out="$env:GITHUB_WORKSPACE\outv"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $page='${{ matrix.page }}'
+          $prof='${{ matrix.profile }}'
+          $b='${{ matrix.browser }}'
+          $reps='${{ github.event.inputs.reps }}'
+          python "$env:GITHUB_WORKSPACE\diag_harness.py" variants --browser $b --page $page --profile $prof --reps $reps --static --outdir $outv --port 8802
+          if ($LASTEXITCODE -ne 0) { throw "variants failed for $b/$page/$prof" }
+          python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $outv --outcsv "$env:GITHUB_WORKSPACE\variants.csv"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: magpie-variants-${{ matrix.browser }}-${{ matrix.page }}-${{ matrix.profile }}
+          path: |
+            variants.csv
+            outv/run-*.json
+          if-no-files-found: error
+          retention-days: 14

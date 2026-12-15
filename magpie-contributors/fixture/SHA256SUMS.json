@@ -1,0 +1,83 @@
+{
+ "fetched_at_utc": "2026-12-15T01:22:48Z",
+ "base": "https://usemagpie.ai",
+ "items": {
+  "default.html": {
+   "url": "https://usemagpie.ai/docs/contributors",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 51506,
+   "sha256": "e2f671fbb745764ff92ca2c17d84a365e6640ef3c2c4ce86a8256de6081fd9e6"
+  },
+  "all1.html": {
+   "url": "https://usemagpie.ai/docs/contributors?all=1",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 3666032,
+   "sha256": "e5d3f485b5e59644592a180c046eaed891cc84241a96601c638611a261f00e6c"
+  },
+  "docs.css": {
+   "url": "https://usemagpie.ai/docs.css",
+   "status": 200,
+   "content_type": "text/css",
+   "bytes": 29979,
+   "sha256": "524aeeabf4d431a29479ce99de77d3b6b552097c8ccbcdbcce1ffbc80b65d97b"
+  },
+  "wall.js": {
+   "url": "https://usemagpie.ai/wall.js",
+   "status": 200,
+   "content_type": "text/javascript",
+   "bytes": 26953,
+   "sha256": "c8c994e0af8f9255c144c93b467f3c38e29e9e6c509a506105b8f28b49cde854"
+  },
+  "contributors-replay.js": {
+   "url": "https://usemagpie.ai/contributors-replay.js",
+   "status": 200,
+   "content_type": "text/javascript",
+   "bytes": 46629,
+   "sha256": "1e70ae2a63ddbbc8e1d8437490893d63c765c31d2da18792a499b1998e1ed792"
+  },
+  "docs.js": {
+   "url": "https://usemagpie.ai/docs.js",
+   "status": 200,
+   "content_type": "text/javascript",
+   "bytes": 14720,
+   "sha256": "8d73d938a50bf9d50eedaae613b581e761c7d1349888a2a85d089fa6527ba026"
+  },
+  "omarchy.js": {
+   "url": "https://usemagpie.ai/omarchy.js",
+   "status": 200,
+   "content_type": "text/javascript",
+   "bytes": 20391,
+   "sha256": "080f4455df21160a5b559d0367d66e360d971f1c6e125812e46b8e4b3de8b5aa"
+  },
+  "wall.json": {
+   "url": "https://usemagpie.ai/contributors/wall.json",
+   "status": 200,
+   "bytes": 836516,
+   "sha256": "fe524a9812705238c5906df9e54328e69e271c0924b2a0813f6b58507bbf7a1b",
+   "note": "fetched by curl retry after urllib IncompleteRead"
+  },
+  "replay.json": {
+   "url": "https://usemagpie.ai/contributors/replay.json",
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 421173,
+   "sha256": "0709dc009fcb1ad158314de705f9df2399c77c4da02cbfee42d12f4c13407696"
+  },
+  "array.js": {
+   "url": "https://usemagpie.ai/r/static/array.js",
+   "status": 200,
+   "content_type": "application/javascript",
+   "bytes": 387007,
+   "sha256": "3164a9b4df043349da75c35a05f18e06dad5522846d5915ebec3b2ced8123538"
+  },
+  "magpie-small.svg": {
+   "url": "https://usemagpie.ai/img/magpie-small.svg",
+   "status": 200,
+   "bytes": 4956,
+   "sha256": "988d2e57b6b87043776521220c82e6f4cdbff0a7d2785ee9416321a918ec0138",
+   "note": "fetched by curl retry after urllib IncompleteRead"
+  }
+ }
+}
