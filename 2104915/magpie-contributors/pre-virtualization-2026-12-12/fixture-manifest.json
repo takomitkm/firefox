@@ -1,0 +1,98 @@
+{
+ "source_repo": "yetone/magpie",
+ "source_commit": "4aa95364d7de49ac22d77f0ee40be149c19db13a",
+ "source_commit_label": "refactor parent (page-identical to Dec-12 main HEAD 6f4848f0c5)",
+ "generated_at_utc": "2026-12-15T05:28:08Z",
+ "method": "checkout 4aa95364d7 + node site/credits-cli.mjs wall (no GH token, no plugins clone: deterministic git-derived)",
+ "api_derived_fields": "excluded (issue authors / X accounts / Discord joins / commit-address logins not reproducible as of Dec 12; no GH token -> authors()/profiles()/commitLogins() return empty)",
+ "items": {
+  "default.html": {
+   "source": "docs/contributors.html shell + credits-cli wall fragment (en.html)",
+   "bytes": 3145288,
+   "sha256": "6014f396829e4df53414d0f1c5a71de0ea578c4321afb7b7f3043a8a1c20b7b7",
+   "cw_who_rows": 3150,
+   "cw_part_tables": 79,
+   "has_data_wall_virtualization": false
+  },
+  "contributors/en.html": {
+   "source": "generated (credits-cli wall) commit 4aa95364d7de49ac22d77f0ee40be149c19db13a",
+   "bytes": 3131658,
+   "sha256": "863046fcdda8e98f7d6482b6737dfcd3c510eb86076b795f429103493f791095"
+  },
+  "contributors/zh.html": {
+   "source": "generated (credits-cli wall) commit 4aa95364d7de49ac22d77f0ee40be149c19db13a",
+   "bytes": 3144304,
+   "sha256": "a5c6b89b01ae568bc16ce7a576e7bb55b7eebae58494dbc80186dec2fd60921b"
+  },
+  "contributors/ja.html": {
+   "source": "generated (credits-cli wall) commit 4aa95364d7de49ac22d77f0ee40be149c19db13a",
+   "bytes": 3178903,
+   "sha256": "109a27c2266be5d762fd59d9b002f15436a6cf340ec7afed8ed2bccde965e2c8"
+  },
+  "contributors/replay.json": {
+   "source": "generated (credits-cli wall) commit 4aa95364d7de49ac22d77f0ee40be149c19db13a",
+   "bytes": 384640,
+   "sha256": "dfcd914446dc4d8cb7ca3807865cf7b153b22f37e21c403866d226ad5a2b8aaa"
+  },
+  "contributors.json": {
+   "source": "generated (credits-cli wall) commit 4aa95364d7de49ac22d77f0ee40be149c19db13a",
+   "bytes": 1378899,
+   "sha256": "9b2ac61e053f7be0b2ad97e01ad6c0a398164593235739ea14ee0879a94370cb"
+  },
+  "wall.js": {
+   "source": "site/public/wall.js",
+   "bytes": 8126,
+   "sha256": "6f6f2ecce564932c040f37f0a6db33ec802ddb8295f56d5ac08ca029a6468349"
+  },
+  "contributors-replay.js": {
+   "source": "site/public/contributors-replay.js",
+   "bytes": 44711,
+   "sha256": "f13118f6e3a8413d52f4dde8f6e2bf1a0e798be46ded9daacb9d7b0e8963059f"
+  },
+  "docs.css": {
+   "source": "site/public/docs.css",
+   "bytes": 29287,
+   "sha256": "889ffac620c73b30c48c8e05c5c92419fecd0117af567ac79ca098258a1a6cea"
+  },
+  "docs.js": {
+   "source": "site/public/docs.js",
+   "bytes": 14281,
+   "sha256": "e056763e3b31631d21ea89514a895b0f29e3b21c4abb2deebb4fd156e152167b"
+  },
+  "contributors-music.js": {
+   "source": "site/public/contributors-music.js",
+   "bytes": 11328,
+   "sha256": "a0c624a12d84b594c8ec1bbccc8c5c805f117030ebde44b36a786ad976601463"
+  },
+  "omarchy.js": {
+   "source": "site/public/omarchy.js",
+   "bytes": 20391,
+   "sha256": "080f4455df21160a5b559d0367d66e360d971f1c6e125812e46b8e4b3de8b5aa"
+  },
+  "bird.js": {
+   "source": "site/public/bird.js",
+   "bytes": 4591,
+   "sha256": "d112500ddc8c0e852bb9f70633a1635ca680057251a7cf467d57a3b436b1d8c1"
+  },
+  "magpie-small.svg": {
+   "source": "site/public/img/magpie-small.svg",
+   "bytes": 4956,
+   "sha256": "988d2e57b6b87043776521220c82e6f4cdbff0a7d2785ee9416321a918ec0138"
+  },
+  "favicon.png": {
+   "source": "site/public/favicon.png",
+   "bytes": 1972,
+   "sha256": "f208e4085003a57cd765210a5fcb256a7e2d256ee8a7ba6e6dc131c6d2c1e8bb"
+  },
+  "img/icon-256.png": {
+   "source": "site/public/img/icon-256.png",
+   "bytes": 6619,
+   "sha256": "57437c6596e05a8fcfc42d4288c030aa00ed86b69fe35d464d69d7026150c704"
+  },
+  "img/og.png": {
+   "source": "site/public/img/og.png",
+   "bytes": 299663,
+   "sha256": "3d8af1d156544f0ef2e3a72c00e64fdba01e221df000fa0b3cd6cae7f38b08f8"
+  }
+ }
+}

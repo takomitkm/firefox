@@ -9,6 +9,11 @@
 #   aggregate    -> merge run-*.json into a summary CSV/JSON
 #   smoke        -> the 8-run acceptance smoke (FF162+Edge, default/all1, open, x2, alternating)
 #
+# --fixture-dir overrides the fixture directory (default = <repo>/magpie-contributors/fixture).
+#   Historical pre-virtualization fixture: default.html IS the full static table
+#   (no all1.html, no wall.json), so page=default and page=all1 both measure the
+#   full table. --fixture-dir is recorded as fixture_kind (current|historical).
+#
 # Every run writes out/<scenario>/run-<key>.json with a validation block; a run
 # FAILS (non-zero exit) if the page didn't load / instrumentation missing / DOM
 # shape wrong. The server is started by matrix/variants/smoke (not only serve).
@@ -161,6 +166,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
     # E2 cell (E2 = external-resource isolation). Set by run_one before each cell.
     variant = "A"
     requests = []
+    # Fixture directory override (--fixture-dir). None = repo default (FIX).
+    fixture_dir = None
+
+    @classmethod
+    def fixture_root(cls):
+        return cls.fixture_dir or FIX
+
+    @classmethod
+    def kind(cls):
+        """'current' (post-refactor: has all1.html + wall.json virtualizer) or
+        'historical' (pre-refactor: default.html IS the full static table, no
+        all1.html, no wall.json). Discriminator = all1.html presence."""
+        if os.path.isfile(os.path.join(cls.fixture_root(), "all1.html")):
+            return "current"
+        return "historical"
 
     def log_message(self, fmt, *args):
         pass
@@ -194,10 +214,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(404, b"nf")
             return
         if path in ("/docs/contributors", "/contributors"):
-            name = "all1.html" if qs.get("all") == ["1"] else "default.html"
+            # Historical fixture: default.html IS the full table (no all1.html);
+            # ?all=1 serves the same default.html. Current fixture: all1.html.
+            name = ("all1.html" if qs.get("all") == ["1"] and Handler.kind() == "current"
+                    else "default.html")
         else:
-            name = ALIASES.get(path, path.lstrip("/"))
-        full = os.path.join(FIX, name)
+            # Historical fixture keeps replay.json under contributors/ (root has
+            # none); current fixture keeps it at root. Try the aliased name, then
+            # the kind-specific location.
+            alias = ALIASES.get(path)
+            if alias:
+                name = alias
+                if Handler.kind() == "historical" and alias == "replay.json":
+                    full_hist = os.path.join(Handler.fixture_root(), "contributors", "replay.json")
+                    if os.path.isfile(full_hist):
+                        name = os.path.join("contributors", "replay.json")
+            else:
+                name = path.lstrip("/")
+        full = os.path.join(Handler.fixture_root(), name)
         if not os.path.isfile(full):
             self._send(404, b"nf")
             return
@@ -290,19 +324,41 @@ def find_browser_root(name_hint):
     if psutil is None:
         return None
     best = None
+    best_headless = None
     for p in psutil.process_iter(["pid", "name", "cmdline", "create_time"]):
         try:
             nm = (p.info["name"] or "").lower()
             if name_hint not in nm:
                 continue
             cmd = " ".join(p.info["cmdline"] or [])
-            if "-contentproc" in cmd or "--type=" in cmd or "--marionette" in cmd:
+            # Only exclude genuine subprocess helpers. Do NOT exclude --marionette:
+            # a geckodriver-launched Firefox root carries --marionette (the harness
+            # launches via WebDriver), and excluding it would leave only the tiny
+            # launcher (no children) or fall back to a user's interactive Firefox.
+            if "-contentproc" in cmd or "--type=" in cmd:
                 continue
-            if best is None or p.info["create_time"] > best[0]:
-                best = (p.info["create_time"], p.info["pid"], nm)
+            # Prefer a headless browser (our harness always launches headless).
+            # A user's interactive Firefox (no -headless) must not be sampled as
+            # the test process — it would inflate RSS to the user's whole session.
+            headless = "-headless" in cmd or "--headless" in cmd
+            # A launcher process has no children; the real main process is the
+            # headless root with the most descendants. Prefer that.
+            try:
+                depth = len(psutil.Process(p.info["pid"]).children(recursive=True))
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                depth = 0
+            cand = (depth, p.info["create_time"], p.info["pid"], nm)
+            if headless:
+                if best_headless is None or cand[0] > best_headless[0]:
+                    best_headless = cand
+            else:
+                if best is None or cand[0] > best[0]:
+                    best = cand
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
-    return best[1] if best else None
+    # If ANY headless browser exists, use it (never sample the user's session).
+    pick = best_headless or best
+    return pick[2] if pick else None
 
 
 class Sampler:
@@ -676,18 +732,22 @@ def validate_run(metrics, page, static, variant="A"):
         if rows <= 0:
             reasons.append(f"rows={rows} (variant {variant} rendered no rows)")
     else:
-        band = EXPECT_ROWS[page]["static" if static else "live"]
+        # Historical fixture has no virtualizer: default.html IS the full table.
+        # Treat page='default' as the full-table shape (same band as all1).
+        eff_page = "all1" if Handler.kind() == "historical" else page
+        band = EXPECT_ROWS[eff_page]["static" if static else "live"]
         lo, hi = band
         if not (lo <= rows <= hi):
-            reasons.append(f"rows={rows} not in [{lo},{hi}] for page={page} mode={'static' if static else 'live'}")
+            reasons.append(f"rows={rows} not in [{lo},{hi}] for page={eff_page} mode={'static' if static else 'live'}")
     # The page must have real content (not an error/blank page). bodyH + desc
     # discriminate a loaded page from about:neterror (tiny DOM). Variants B/C
     # intentionally hide/empty the wall (that IS the signal), so exempt them.
     if variant not in ("B", "C", "E1", "E2"):
-        if body_h < MIN_BODYH[page]:
-            reasons.append(f"bodyH={body_h} < {MIN_BODYH[page]} (blank/error page)")
-        if desc < MIN_DESC[page]:
-            reasons.append(f"#wall descendants={desc} < {MIN_DESC[page]} (blank/error page)")
+        eff_page = "all1" if Handler.kind() == "historical" else page
+        if body_h < MIN_BODYH[eff_page]:
+            reasons.append(f"bodyH={body_h} < {MIN_BODYH[eff_page]} (blank/error page)")
+        if desc < MIN_DESC[eff_page]:
+            reasons.append(f"#wall descendants={desc} < {MIN_DESC[eff_page]} (blank/error page)")
     return (len(reasons) == 0), reasons
 
 
@@ -705,6 +765,7 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
     d = None
     rec = {"browser": browser, "page": page, "profile_state": profile_state, "scenario": scenario,
            "variant": variant, "rep": rep, "static": static, "capture": capture,
+           "fixture_kind": Handler.kind(),
            "fixture": {"page_url": page_url, "mode": Handler.mode,
                        "block_external": Handler.block_external}}
     try:
@@ -794,7 +855,8 @@ def aggregate(indir, outcsv):
     rows = []
     for r in runs:
         rows.append({
-            "browser": r.get("browser"), "page": r.get("page"), "profile": r.get("profile_state"),
+            "browser": r.get("browser"), "page": r.get("page"), "fixture_kind": r.get("fixture_kind", ""),
+            "profile": r.get("profile_state"),
             "scenario": r.get("scenario"), "variant": r.get("variant"), "rep": r.get("rep"),
             "ok": (r.get("validation") or {}).get("ok"), "error": r.get("error"),
             "wall_s": r.get("wall_s"),
@@ -841,6 +903,9 @@ def main():
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p.add_argument("--static", action="store_true")
     p.add_argument("--block-external", action="store_true")
+    p.add_argument("--fixture-dir", default=None,
+                   help="override fixture directory (historical pre-virtualization fixture). "
+                        "None = repo default.")
 
     p = sub.add_parser("run")
     p.add_argument("--browser", choices=["firefox", "chrome"], required=True)
@@ -856,6 +921,7 @@ def main():
     p.add_argument("--static", action="store_true")
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--firefox", default=None, help="path to firefox.exe")
+    p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("matrix")
     p.add_argument("--browser", required=True)
@@ -867,6 +933,7 @@ def main():
     p.add_argument("--static", action="store_true")
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--firefox", default=None)
+    p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("variants")
     p.add_argument("--browser", required=True)
@@ -879,6 +946,7 @@ def main():
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--firefox", default=None)
     p.add_argument("--variants", default="A,B,C,D3,E1")
+    p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("smoke")
     p.add_argument("--outdir", required=True)
@@ -886,6 +954,7 @@ def main():
     p.add_argument("--firefox", default=None)
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--static", action="store_true")
+    p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("aggregate")
     p.add_argument("--indir", required=True)
@@ -896,8 +965,10 @@ def main():
     if a.cmd == "serve":
         Handler.mode = "static" if a.static else "live"
         Handler.block_external = a.block_external
+        Handler.fixture_dir = a.fixture_dir
         srv = start_server(a.port)
-        print(f"serving {FIX} on 127.0.0.1:{a.port} mode={Handler.mode} block_external={Handler.block_external}")
+        print(f"serving {Handler.fixture_root()} on 127.0.0.1:{a.port} mode={Handler.mode} "
+              f"block_external={Handler.block_external} kind={Handler.kind()}")
         try:
             while True:
                 time.sleep(3600)
@@ -909,6 +980,7 @@ def main():
         os.makedirs(a.outdir, exist_ok=True)
         Handler.mode = "static" if a.static else "live"
         Handler.block_external = a.block_external
+        Handler.fixture_dir = a.fixture_dir
         # run starts its OWN server so --static/--block-external actually take
         # effect (an externally-started `serve` holds whatever mode it was given).
         srv = start_server(a.port)
@@ -932,6 +1004,7 @@ def main():
         os.makedirs(a.outdir, exist_ok=True)
         Handler.mode = "static" if a.static else "live"
         Handler.block_external = a.block_external
+        Handler.fixture_dir = a.fixture_dir
         srv = start_server(a.port)
         try:
             if not check_health(a.port):

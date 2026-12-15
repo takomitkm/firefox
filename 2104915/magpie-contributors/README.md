@@ -68,3 +68,19 @@ frames on first paint in **both** browsers on the full table (all1), and the
 `cw-wrap` variants isolate whether the wall is the contributor; the default
 virtualized page (2-5 mounted rows) is far lighter and does not reproduce the
 original freeze shape.
+
+## Pre-virtualization reconstruction (2026-12-12)
+
+The reported freeze was observed on the **pre-refactor** page (no virtualization:
+the default WAS the full 3150-row wall). To attribute it correctly, the exact
+Dec-12 page was reconstructed and measured under the same harness — see
+`pre-virtualization-2026-12-12/`:
+
+- `comparison-report.md` — historical vs current freeze comparison + conclusion.
+  **The freeze is not Firefox-specific**: the historical wall freezes both Firefox
+  162 (worst frame 126–888 ms) and Edge 159 (374–1432 ms). The refactor fixed the
+  *default* view (2–3 rows, ~120 ms worst) but the full `?all=1` page still
+  freezes both browsers.
+- `fixture/` — the reconstructed page (3150-row wall, no virtualizer) + manifest.
+- `fidelity-audit.md` — DOM shape, virtualizer absence, browser-load verification.
+- `harness-changes-audit.md` — the `--fixture-dir` harness changes + 3 defects fixed.
