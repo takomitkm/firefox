@@ -1,0 +1,9 @@
+browser,page,profile,scenario,variant,rep,ok,error,wall_s,dcl_ms,load_ms,fcp_ms,rows,desc,frames_n,frame_p95_ms,frame_max_ms,frame_over100,lt_status,lt_max_ms,lt_total_ms,lt_supported_by_browser,cpu_p95,rss_peak_mb,peak_procs,js_heap_mb,wall_h,profile_sha,trace_events,net_total,net_external,net_blocked_hosts,avatar_ext,avatar_blocked,validation_reasons
+chrome,all1,fresh,open,A,1,True,,5.03,1136.9000000357628,1143.6000000238419,832,3545,83327,473,6,523.8,4,supported,521,780,True,24.3,701.4,7,7,405436,,,,,,,,
+chrome,all1,fresh,open,A,2,True,,5.09,1213.800000011921,1218.9000000357628,880,3545,83327,473,6.1,507,4,supported,504,821,True,28.8,738.8,7,7,405436,,,,,,,,
+chrome,default,fresh,open,A,1,True,,3.79,441.30000001192093,443,448,2,70,386,6.1,223.8,2,supported,59,59,True,14.4,536.0,7,10,405488,,,,,,,,
+chrome,default,fresh,open,A,2,True,,4.21,852.8000000119209,854.5,456,2,70,470,6.1,204.7,2,supported-zero,0,0,True,24.0,603.0,7,11,405488,,,,,,,,
+firefox,all1,fresh,open,A,1,True,,8.83,1230,1234,326,3545,83327,216,17,167,1,supported-zero,0,0,False,,,,,405015,b8fa11988cf9954331045e17dbce5b3edd4c70ad2dafe4ab042251fff6cec1d9,,,,,,,
+firefox,all1,fresh,open,A,2,True,,8.75,964,969,295,3545,83327,185,25,179,1,supported-zero,0,0,False,,,,,405015,,,,,,,,
+firefox,default,fresh,open,A,1,True,,9.2,989,1289,507,5,145,233,17,213,1,supported-zero,0,0,False,,,,,405367,,,,,,,,
+firefox,default,fresh,open,A,2,True,,8.68,703,705,203,3,95,500,6,1445,1,supported-zero,0,0,False,,,,,405438,,,,,,,,
