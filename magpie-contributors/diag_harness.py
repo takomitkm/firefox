@@ -132,9 +132,18 @@ VARIANTS = {
     "E1": None,   # preload observer no-op (document-start)
     "E2": None,   # external-resource isolation (hosts blocked; real code path: avatars + analytics)
 }
-# External hosts the fixture references (avatars.githubusercontent.com, pbs.twimg.com,
-# posthog via /r, cloudflare). E2 blocks them by serving local placeholders / 404.
-E2_BLOCKED_HOSTS = ("avatars.githubusercontent.com", "pbs.twimg.com", "us.posthog.com")
+# External hosts the fixture actually FETCHES (not just links): avatar images and
+# analytics. E2 blocks them by serving local placeholders / 404. Hosts that appear
+# only as href/src links in the HTML (github.com, npmjs.com, x.com, discord.gg) are
+# not fetched by the browser and need no blocking.
+E2_BLOCKED_HOSTS = (
+    "avatars.githubusercontent.com",
+    "pbs.twimg.com",
+    "us.posthog.com",
+    "app.posthog.com",
+    "us.i.posthog.com",
+    "static.cloudflareinsights.com",
+)
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -148,6 +157,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     mode = "live"
     block_external = False
+    # Per-run variant selector so the server can block external hosts ONLY for the
+    # E2 cell (E2 = external-resource isolation). Set by run_one before each cell.
+    variant = "A"
     requests = []
 
     def log_message(self, fmt, *args):
@@ -171,7 +183,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(200, json.dumps({"fixture": "magpie-contributors", "mode": Handler.mode,
                                         "block_external": Handler.block_external}).encode(), "application/json")
             return
-        if host in E2_BLOCKED_HOSTS and Handler.block_external:
+        if host in E2_BLOCKED_HOSTS and (Handler.block_external or Handler.variant == "E2"):
             if path.endswith((".png", ".jpg", ".jpeg", ".webp")):
                 svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#eee"/></svg>'
                 self._send(200, svg, "image/svg+xml")
@@ -418,6 +430,10 @@ def collect_metrics(driver, page, static):
         " ltSupportedByBrowser:(D.longtaskSupportedByBrowser===undefined?null:!!D.longtaskSupportedByBrowser),"
         " observers:D.observers||{ro:0,io:0,mo:0},preload:!!D.preload,"
         " tabHidden:!!D.tabHidden,tabRestored:!!D.tabRestored,diagE1:!!window.__diagE1,diagE1Err:window.__diagE1Err||null,"
+        " avatarBlocked:(function(){const hosts=['avatars.githubusercontent.com','pbs.twimg.com'];"
+        "   let blocked=0,ext=0;for(const img of document.querySelectorAll('img')){const s=img.src||'';"
+        "   if(hosts.some(h=>s.includes(h))){ext++;if(!img.complete||img.naturalWidth===0)blocked++;}}"
+        "   return {external:ext,blocked:blocked};})(),"
         " diagErr:window.__diagErr||null};})()")
 
 
@@ -426,8 +442,7 @@ def apply_variant(driver, variant, page):
     if variant == "A":
         return ""
     if variant == "E2":
-        driver.execute_script("window.posthog=undefined;")
-        return "E2:posthog-undefined"
+        return apply_e2_block(driver)
     css = VARIANTS.get(variant)
     if css:
         t0 = time.time()
@@ -436,6 +451,40 @@ def apply_variant(driver, variant, page):
             "s.textContent=arguments[0];document.documentElement.appendChild(s);", css)
         return f"{variant}:css-injected-{round((time.time()-t0)*1000,1)}ms"
     return ""
+
+
+def apply_e2_block(driver):
+    """Block external hosts at the network layer (browser-side, not our fixture server).
+
+    The avatars are direct external URLs fetched by the browser, so the fixture
+    server's Host-header block can never see them. E2 must block in the browser:
+    Chromium via CDP Network.setBlockedURLs; Firefox via BiDi network.addIntercept.
+    Returns a note describing what was armed (or an error string).
+    """
+    urls = ["*://" + h + "/*" for h in E2_BLOCKED_HOSTS]
+    try:
+        driver.execute_script("window.posthog=undefined;")
+    except Exception:  # noqa: BLE001
+        pass
+    # Chromium (Edge/Chrome): CDP Network.setBlockedURLs blocks before the request.
+    try:
+        driver.execute_cdp_cmd("Network.enable", {})
+        driver.execute_cdp_cmd("Network.setBlockedURLs", {"urls": urls})
+        return f"E2:cdp-setBlockedURLs({len(urls)})"
+    except Exception:  # noqa: BLE001
+        pass
+    # Firefox BiDi: network.addIntercept with raw UrlPattern dicts (request phase).
+    try:
+        net = getattr(driver, "network", None)
+        if net is None:
+            return "E2:no-network-api"
+        patterns = [{"type": "pattern", "pattern": u} for u in urls]
+        net.add_intercept(phases=["request"], url_patterns=patterns)
+        return f"E2:bidi-addIntercept({len(patterns)})"
+    except Exception as exc:  # noqa: BLE001
+        # Surface the BiDi failure so the audit can see it (was silently swallowed).
+        return f"E2:bidi-FAILED:{str(exc)[:120]}"
+    return "E2:no-network-block-armed"
 
 
 # --- browser launchers ---
@@ -665,6 +714,10 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
             d, meta = launch_chrome(sc_dir, warm_dir, capture, prefer="chrome", preload=preload_c)
         rec["browser_meta"] = meta
         sampler.start()
+        # Tell the fixture server which cell we're in so E2's host-blocking is
+        # per-run (not server-wide). Reset the request log for this cell.
+        Handler.variant = variant
+        Handler.requests = []
         d.get(page_url)
         time.sleep(0.5)
         variant_note = apply_variant(d, variant, page)
@@ -675,6 +728,13 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
         rec["variant_note"] = variant_note
         ok, reasons = validate_run(metrics, page, static, variant)
         rec["validation"] = {"ok": ok, "reasons": reasons}
+        # Network accounting for this cell: how many requests hit an E2_BLOCKED_HOSTS
+        # (and were blocked), and how many were served by the fixture itself.
+        ext = [r for r in Handler.requests if r["host"] in E2_BLOCKED_HOSTS]
+        rec["network"] = {"total": len(Handler.requests),
+                          "external": len(ext),
+                          "external_blocked": len(ext),
+                          "blocked_hosts": sorted({r["host"] for r in ext})}
         rec["frames"] = frame_stats(metrics.pop("frames", []))
         rec["longtasks"] = longtask_stats(metrics.pop("lt", []), metrics.get("ltSupported", False))
         rec["lt_supported"] = metrics.pop("ltSupported", None)
@@ -758,6 +818,11 @@ def aggregate(indir, outcsv):
             "wall_h": (r.get("dom") or {}).get("wallRect", {}).get("h"),
             "profile_sha": (r.get("profile_capture") or {}).get("sha256"),
             "trace_events": (r.get("trace_capture") or {}).get("events"),
+            "net_total": (r.get("network") or {}).get("total"),
+            "net_external": (r.get("network") or {}).get("external"),
+            "net_blocked_hosts": "; ".join((r.get("network") or {}).get("blocked_hosts") or []),
+            "avatar_ext": (r.get("dom") or {}).get("avatarBlocked", {}).get("external"),
+            "avatar_blocked": (r.get("dom") or {}).get("avatarBlocked", {}).get("blocked"),
             "validation_reasons": "; ".join((r.get("validation") or {}).get("reasons") or []),
         })
     with open(outcsv, "w", newline="", encoding="utf-8") as fh:

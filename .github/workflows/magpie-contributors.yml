@@ -41,9 +41,16 @@ jobs:
           New-Item -ItemType Directory -Force -Path $dst | Out-Null
           $p=Start-Process -FilePath msiexec.exe -ArgumentList @('/i', "$env:RUNNER_TEMP\Firefox162.msi", '/qn', "TARGETDIR=$dst") -Wait -PassThru
           Write-Host "msiexec exit=$($p.ExitCode)"
-          $ff=(Get-ChildItem $dst -Filter firefox.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
-          if (-not $ff) { $ff='C:\Program Files\Mozilla Firefox\firefox.exe' }
-          if (-not $ff -or -not (Test-Path $ff)) { throw "Firefox install failed: no firefox.exe found" }
+          # Firefox's MSI may ignore TARGETDIR and install to Program Files; find it
+          # wherever it landed (both the target dir and the default location).
+          $cands = @()
+          $inDst = Get-ChildItem $dst -Filter firefox.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($inDst) { $cands += $inDst.FullName }
+          $cands += 'C:\Program Files\Mozilla Firefox\firefox.exe'
+          $cands += 'C:\Program Files (x86)\Mozilla Firefox\firefox.exe'
+          $ff = $cands | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (-not $ff) { throw "Firefox install failed: no firefox.exe found (msiexec=$($p.ExitCode))" }
+          Write-Host "FF resolved to: $ff"
           "FF=$ff" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
           $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
           if (-not (Test-Path $edge)) { $edge='C:\Program Files\Microsoft\Edge\Application\msedge.exe' }
@@ -63,14 +70,24 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
+          # Null-safe: FF/EDGE version queries can return nothing on some runners;
+          # an audit-trail step must never fail the build.
+          function SafeStr($v) { if ($null -eq $v) { return '' } return [string]$v }
+          $ffv = ''; $edgev = ''; $pyv = ''; $selv = ''
+          try { $ffv = SafeStr ((& "$env:FF" --version 2>&1) -join ' ') } catch { $ffv = "ERR:$($_.Exception.Message)" }
+          try { $edgev = SafeStr ((& "$env:EDGE" --version 2>&1) -join ' ') } catch { $edgev = "ERR:$($_.Exception.Message)" }
+          try { $pyv = SafeStr ((python --version 2>&1) -join ' ') } catch { $pyv = "ERR:$($_.Exception.Message)" }
+          try { $selv = SafeStr ((python -c "import selenium;print(selenium.__version__)") -join ' ') } catch { $selv = "ERR:$($_.Exception.Message)" }
           $envinfo = [ordered]@{
-            runner_os      = $env:RUNNER_OS
-            runner_arch    = $env:RUNNER_ARCH
-            runner_name    = $env:RUNNER_NAME
-            python         = (python --version 2>&1).ToString()
-            selenium       = (python -c "import selenium;print(selenium.__version__)").ToString()
-            firefox        = (& "$env:FF" --version 2>&1).ToString()
-            edge           = (& "$env:EDGE" --version 2>&1).ToString()
+            runner_os      = SafeStr $env:RUNNER_OS
+            runner_arch    = SafeStr $env:RUNNER_ARCH
+            runner_name    = SafeStr $env:RUNNER_NAME
+            ff_path        = SafeStr $env:FF
+            edge_path      = SafeStr $env:EDGE
+            python         = $pyv
+            selenium       = $selv
+            firefox        = $ffv
+            edge           = $edgev
           }
           $envinfo | ConvertTo-Json | Out-File -FilePath "$env:GITHUB_WORKSPACE\env.json" -Encoding utf8
           Write-Host ($envinfo | ConvertTo-Json)
