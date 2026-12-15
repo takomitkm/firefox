@@ -20,6 +20,7 @@ this directory holds text/CSV/JSON results and the audits.
 | `smoke-report.md` | Smoke analysis + acceptance-criteria verification |
 | `ci-results.csv` | CI matrix results (default+all1 × live/static × 9 scenarios × 5 reps, FF+Edge) |
 | `ci-analysis.md` | Cross-browser comparison + conclusion classification |
+| `compare_ci.py` | Analysis script for `ci-results.csv` (cross-browser + variant isolation tables) |
 | `SHA256SUMS.txt` | Checksums of all files in this directory |
 
 ## Reproduce
