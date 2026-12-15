@@ -1,7 +1,8 @@
 name: Magpie Contributors Firefox vs Blink diagnostic
 
 # Manual-only. Runs the frozen-fixture matrix on GitHub-hosted Windows VMs.
-# Each job is one (browser, page, profile) cell; scenarios inside run sequentially.
+# The matrix is HARDCODED (fork dispatch drops workflow_dispatch inputs, so
+# parametrizing via inputs is unreliable). To vary a cell, edit this file.
 on:
   # push on the artifacts branch registers the workflow for workflow_dispatch
   # (GitHub only discovers workflows from the default branch; a non-default
@@ -9,27 +10,6 @@ on:
   push:
     branches: [bug-2104915-artifacts]
   workflow_dispatch:
-    inputs:
-      browsers:
-        description: 'Comma list: firefox,chrome'
-        required: false
-        default: 'firefox,chrome'
-      page:
-        description: 'default|all1|static'
-        required: false
-        default: 'static'
-      profile:
-        description: 'fresh|warm'
-        required: false
-        default: 'fresh'
-      reps:
-        description: 'Repeats per scenario'
-        required: false
-        default: '5'
-      variants:
-        description: 'Comma list of cw-wrap variants A,B,C,D1,D2,D3,E1,E2 (variants job)'
-        required: false
-        default: 'A,B,C,D1,D2,D3,E1,E2'
 
 permissions:
   contents: read
@@ -37,15 +17,14 @@ permissions:
 jobs:
   matrix:
     name: 'matrix ${{ matrix.browser }}/${{ matrix.page }}/${{ matrix.profile }}'
-    if: ${{ inputs.browsers != '' && inputs.page != '' && inputs.profile != '' }}
     runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ fromJSON(format('[{0}]', inputs.browsers)) }}
-        page: ${{ fromJSON(format('[{0}]', inputs.page)) }}
-        profile: ${{ fromJSON(format('[{0}]', inputs.profile)) }}
-    timeout-minutes: 120
+        browser: [firefox]
+        page: [static]
+        profile: [fresh]
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - name: Download Firefox 162 (MSI)
@@ -81,10 +60,9 @@ jobs:
           $out="$env:GITHUB_WORKSPACE\out"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $page='${{ matrix.page }}'
-          $reps='${{ inputs.reps }}'
           $prof='${{ matrix.profile }}'
           $b='${{ matrix.browser }}'
-          python "$env:GITHUB_WORKSPACE\diag_harness.py" matrix --browser $b --page $page --profile $prof --reps $reps --static --outdir $out --port 8801
+          python "$env:GITHUB_WORKSPACE\diag_harness.py" matrix --browser $b --page $page --profile $prof --reps 5 --static --outdir $out --port 8801
           if ($LASTEXITCODE -ne 0) { throw "matrix failed for $b/$page/$prof" }
           python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $out --outcsv "$env:GITHUB_WORKSPACE\summary.csv"
       - name: Upload results
@@ -100,16 +78,15 @@ jobs:
           retention-days: 14
 
   variants:
-    name: 'variants ${{ matrix.browser }}/${{ matrix.page }}/${{ matrix.profile }}'
+    name: 'variants ${{ matrix.browser }}/${{ matrix.page }}'
     runs-on: windows-latest
     needs: matrix
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ fromJSON(format('[{0}]', inputs.browsers)) }}
-        page: ${{ fromJSON(format('[{0}]', inputs.page)) }}
-        profile: ${{ fromJSON(format('[{0}]', inputs.profile)) }}
-    timeout-minutes: 180
+        browser: [firefox]
+        page: [static]
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Download Firefox 162 (MSI)
@@ -143,17 +120,15 @@ jobs:
           $out="$env:GITHUB_WORKSPACE\outv"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $page='${{ matrix.page }}'
-          $prof='${{ matrix.profile }}'
           $b='${{ matrix.browser }}'
-          $reps='${{ inputs.reps }}'
-          python "$env:GITHUB_WORKSPACE\diag_harness.py" variants --browser $b --page $page --profile $prof --reps $reps --static --outdir $outv --port 8802
-          if ($LASTEXITCODE -ne 0) { throw "variants failed for $b/$page/$prof" }
-          python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $outv --outcsv "$env:GITHUB_WORKSPACE\variants.csv"
+          python "$env:GITHUB_WORKSPACE\diag_harness.py" variants --browser $b --page $page --profile fresh --reps 5 --static --outdir $out --port 8802
+          if ($LASTEXITCODE -ne 0) { throw "variants failed for $b/$page" }
+          python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $out --outcsv "$env:GITHUB_WORKSPACE\variants.csv"
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: magpie-variants-${{ matrix.browser }}-${{ matrix.page }}-${{ matrix.profile }}
+          name: magpie-variants-${{ matrix.browser }}-${{ matrix.page }}
           path: |
             variants.csv
             outv/run-*.json
