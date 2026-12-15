@@ -1,0 +1,166 @@
+{
+  "note": "Cross-process timeline: profiler IPC markers + QPC join (phase 21), no Unix conversion",
+  "runs": {
+    "b1-warm-r1": {
+      "profile_start_qpc": 2363411834048,
+      "ptid": 10808,
+      "transactions": [
+        {
+          "seq": -55,
+          "t2_qpc": 2363472054856,
+          "t4_qpc": 2363472236707,
+          "t8_qpc": 2363472272894,
+          "dispatch_ms": 18.1851,
+          "handler_ms": 3.6187
+        },
+        {
+          "seq": -57,
+          "t2_qpc": 2363472294984,
+          "t4_qpc": 2363472325982,
+          "t8_qpc": 2363472417748,
+          "dispatch_ms": 3.0998,
+          "handler_ms": 9.1766
+        },
+        {
+          "seq": -59,
+          "t2_qpc": 2363472442936,
+          "t4_qpc": 2363472457750,
+          "t8_qpc": 2363472465206,
+          "dispatch_ms": 1.4814,
+          "handler_ms": 0.7456
+        },
+        {
+          "seq": -58,
+          "t2_qpc": 2363472420307,
+          "t4_qpc": 2363472433915,
+          "t8_qpc": 2363472440454,
+          "dispatch_ms": 1.3608,
+          "handler_ms": 0.6539
+        },
+        {
+          "seq": -50,
+          "t2_qpc": 2363471936633,
+          "t4_qpc": 2363471937610,
+          "t8_qpc": 2363471966876,
+          "dispatch_ms": 0.0977,
+          "handler_ms": 2.9266
+        },
+        {
+          "seq": -46,
+          "t2_qpc": 2363471740163,
+          "t4_qpc": 2363471741018,
+          "t8_qpc": 2363471847946,
+          "dispatch_ms": 0.0855,
+          "handler_ms": 10.6928
+        }
+      ]
+    },
+    "b1-warm-r2": {
+      "profile_start_qpc": 2364101469293,
+      "ptid": 37608,
+      "transactions": [
+        {
+          "seq": -55,
+          "t2_qpc": 2364163754581,
+          "t4_qpc": 2364163942022,
+          "t8_qpc": 2364163942452,
+          "dispatch_ms": 18.7441,
+          "handler_ms": 0.043
+        },
+        {
+          "seq": -58,
+          "t2_qpc": 2364164110214,
+          "t4_qpc": 2364164286947,
+          "t8_qpc": 2364164287211,
+          "dispatch_ms": 17.6733,
+          "handler_ms": 0.0264
+        },
+        {
+          "seq": -57,
+          "t2_qpc": 2364163955202,
+          "t4_qpc": 2364164104257,
+          "t8_qpc": 2364164104300,
+          "dispatch_ms": 14.9055,
+          "handler_ms": 0.0043
+        },
+        {
+          "seq": -46,
+          "t2_qpc": 2364163468616,
+          "t4_qpc": 2364163507685,
+          "t8_qpc": 2364163508643,
+          "dispatch_ms": 3.9069,
+          "handler_ms": 0.0958
+        },
+        {
+          "seq": -50,
+          "t2_qpc": 2364163600646,
+          "t4_qpc": 2364163630165,
+          "t8_qpc": 2364163652663,
+          "dispatch_ms": 2.9519,
+          "handler_ms": 2.2498
+        },
+        {
+          "seq": -59,
+          "t2_qpc": 2364164289624,
+          "t4_qpc": 2364164295106,
+          "t8_qpc": 2364164304219,
+          "dispatch_ms": 0.5482,
+          "handler_ms": 0.9113
+        }
+      ]
+    },
+    "b1-warm-r3": {
+      "profile_start_qpc": 2364433708825,
+      "ptid": 13136,
+      "transactions": [
+        {
+          "seq": -57,
+          "t2_qpc": 2364490154661,
+          "t4_qpc": 2364490170673,
+          "t8_qpc": 2364490170827,
+          "dispatch_ms": 1.6012,
+          "handler_ms": 0.0154
+        },
+        {
+          "seq": -55,
+          "t2_qpc": 2364490129960,
+          "t4_qpc": 2364490142726,
+          "t8_qpc": 2364490142982,
+          "dispatch_ms": 1.2766,
+          "handler_ms": 0.0256
+        },
+        {
+          "seq": -58,
+          "t2_qpc": 2364490172968,
+          "t4_qpc": 2364490184084,
+          "t8_qpc": 2364490186609,
+          "dispatch_ms": 1.1116,
+          "handler_ms": 0.2525
+        },
+        {
+          "seq": -46,
+          "t2_qpc": 2364489959195,
+          "t4_qpc": 2364489966478,
+          "t8_qpc": 2364489967434,
+          "dispatch_ms": 0.7283,
+          "handler_ms": 0.0956
+        },
+        {
+          "seq": -50,
+          "t2_qpc": 2364490040634,
+          "t4_qpc": 2364490041684,
+          "t8_qpc": 2364490042140,
+          "dispatch_ms": 0.105,
+          "handler_ms": 0.0456
+        }
+      ]
+    }
+  },
+  "unavailable": [
+    "LoadCmapsRunnable exact boundaries",
+    "family identity",
+    "per-stage CreateFontFace/TryGetFontTable/ReadCMAP duration",
+    "FontCache service TID",
+    "DirectWrite provider events"
+  ]
+}

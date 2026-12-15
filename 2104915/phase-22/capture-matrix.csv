@@ -1,0 +1,12 @@
+condition_id,call_path,os_cache,profile,bidi,target_valid_runs,status,blocker
+A1,"glyph fallback (SearchAllFontsForChar->InitializeFamily(...,true))",cold candidate,fresh,off,3,PENDING AUTHORIZATION,needs isolated Windows runner/VM snapshot; GHA font-cold.yml exists but dispatch+matrix extension not authorized this round
+A2,same as A1,cold candidate,fresh,connected idle,3,PENDING AUTHORIZATION,same as A1 + Remote Agent idle harness must be added to capture script
+A3,same as A1,cold candidate,fresh,~400ms polling (original),3,PENDING AUTHORIZATION,same as A1; original expression/script must be recovered or marked reconstructed
+A4,same as A1,warm,fresh,off,3,PENDING AUTHORIZATION,local warm host available but no new Firefox run authorized without full matrix; GHA run needed for matched harness
+A5,same as A1,warm,fresh,~400ms polling,3,PENDING AUTHORIZATION,same as A4
+B1,explicit CSS family (AddFamilyToFontList->InitializeFamily),cold candidate,fresh,off,3,PENDING AUTHORIZATION,needs distinct fixture whose profiler stack proves AddFamilyToFontList; GHA dispatch not authorized
+B1,explicit CSS family,warm,fresh,off,3,PENDING AUTHORIZATION,fixture + local warm run not authorized
+B2,preference font (WhichPrefFontSupportsChar->InitializeFamily),cold candidate,fresh,off,3,NOT VERIFIED FIXTURE,no validated fixture found that deterministically enters WhichPrefFontSupportsChar; must be built/verified before runs
+B2,preference font,warm,fresh,off,3,NOT VERIFIED FIXTURE,same as above
+B3,glyph fallback (same as A1),cold candidate,fresh,off,3,PENDING AUTHORIZATION,shares A1 fixture/harness; GHA dispatch not authorized
+B3,glyph fallback,warm,fresh,off,3,PENDING AUTHORIZATION,shares A4

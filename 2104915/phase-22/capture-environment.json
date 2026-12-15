@@ -1,0 +1,29 @@
+{
+  "frozen_fixture": {
+    "path": "S:/apps/llm/agentwork/.tmp/fontipc-path-b-investigation/instrumentation/gha-repro-extract/fixtures/live-contributors-2026-12-13.html",
+    "sha256": "c34aadb56d7c56e5bf1b59f63ec1112830b49dbfa167e5defa1e63083d7be20d",
+    "bytes": 3652513,
+    "note": "2026-12-13 frozen snapshot; do NOT substitute live contributors page"
+  },
+  "gha_workflow_available": {
+    "repo": "takomitkm/magpie",
+    "path": ".github/workflows/font-cold.yml",
+    "state": "active",
+    "historical_run": 49125630223,
+    "note": "dispatch and matrix extension require explicit user authorization"
+  },
+  "local_environment": {
+    "firefox": "C:/Program Files/Mozilla Firefox/firefox.exe (162.0)",
+    "wpr": "C:/Windows/System32/wpr.exe",
+    "os_build": "10.0.26300.10251",
+    "vm_snapshot": "NOT AVAILABLE",
+    "os_font_cache_cold": "NOT VERIFIED (host warm; no cache manipulation allowed)",
+    "diagnostic_build": "BLOCKED (no MSVC/mach/source tree on this host)",
+    "disk_free_gb": 23
+  },
+  "cold_definitions": {
+    "firefox_process_cold": "new process after no residual firefox.exe",
+    "firefox_profile_cold": "new --profile directory per run",
+    "os_level_font_cache": "unverified unless isolated VM snapshot/revert or fresh hosted runner with FontCache state recorded"
+  }
+}

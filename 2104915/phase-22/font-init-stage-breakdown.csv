@@ -1,0 +1,86 @@
+capture,seq,stage,duration_ms,evidence
+b1-warm-r1,-55,dispatch_T2_to_T4,18.1851,PROFILER_IPC_MARKERS
+b1-warm-r1,-55,handler_T4_to_T8,3.6187,PROFILER_IPC_MARKERS
+b1-warm-r1,-55,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-55,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-55,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-57,dispatch_T2_to_T4,3.0998,PROFILER_IPC_MARKERS
+b1-warm-r1,-57,handler_T4_to_T8,9.1766,PROFILER_IPC_MARKERS
+b1-warm-r1,-57,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-57,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-57,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-59,dispatch_T2_to_T4,1.4814,PROFILER_IPC_MARKERS
+b1-warm-r1,-59,handler_T4_to_T8,0.7456,PROFILER_IPC_MARKERS
+b1-warm-r1,-59,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-59,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-59,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-58,dispatch_T2_to_T4,1.3608,PROFILER_IPC_MARKERS
+b1-warm-r1,-58,handler_T4_to_T8,0.6539,PROFILER_IPC_MARKERS
+b1-warm-r1,-58,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-58,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-58,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-50,dispatch_T2_to_T4,0.0977,PROFILER_IPC_MARKERS
+b1-warm-r1,-50,handler_T4_to_T8,2.9266,PROFILER_IPC_MARKERS
+b1-warm-r1,-50,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-50,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-50,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-46,dispatch_T2_to_T4,0.0855,PROFILER_IPC_MARKERS
+b1-warm-r1,-46,handler_T4_to_T8,10.6928,PROFILER_IPC_MARKERS
+b1-warm-r1,-46,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-46,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r1,-46,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-55,dispatch_T2_to_T4,18.7441,PROFILER_IPC_MARKERS
+b1-warm-r2,-55,handler_T4_to_T8,0.043,PROFILER_IPC_MARKERS
+b1-warm-r2,-55,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-55,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-55,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-58,dispatch_T2_to_T4,17.6733,PROFILER_IPC_MARKERS
+b1-warm-r2,-58,handler_T4_to_T8,0.0264,PROFILER_IPC_MARKERS
+b1-warm-r2,-58,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-58,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-58,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-57,dispatch_T2_to_T4,14.9055,PROFILER_IPC_MARKERS
+b1-warm-r2,-57,handler_T4_to_T8,0.0043,PROFILER_IPC_MARKERS
+b1-warm-r2,-57,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-57,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-57,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-46,dispatch_T2_to_T4,3.9069,PROFILER_IPC_MARKERS
+b1-warm-r2,-46,handler_T4_to_T8,0.0958,PROFILER_IPC_MARKERS
+b1-warm-r2,-46,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-46,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-46,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-50,dispatch_T2_to_T4,2.9519,PROFILER_IPC_MARKERS
+b1-warm-r2,-50,handler_T4_to_T8,2.2498,PROFILER_IPC_MARKERS
+b1-warm-r2,-50,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-50,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-50,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-59,dispatch_T2_to_T4,0.5482,PROFILER_IPC_MARKERS
+b1-warm-r2,-59,handler_T4_to_T8,0.9113,PROFILER_IPC_MARKERS
+b1-warm-r2,-59,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-59,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r2,-59,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-57,dispatch_T2_to_T4,1.6012,PROFILER_IPC_MARKERS
+b1-warm-r3,-57,handler_T4_to_T8,0.0154,PROFILER_IPC_MARKERS
+b1-warm-r3,-57,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-57,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-57,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-55,dispatch_T2_to_T4,1.2766,PROFILER_IPC_MARKERS
+b1-warm-r3,-55,handler_T4_to_T8,0.0256,PROFILER_IPC_MARKERS
+b1-warm-r3,-55,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-55,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-55,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-58,dispatch_T2_to_T4,1.1116,PROFILER_IPC_MARKERS
+b1-warm-r3,-58,handler_T4_to_T8,0.2525,PROFILER_IPC_MARKERS
+b1-warm-r3,-58,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-58,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-58,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-46,dispatch_T2_to_T4,0.7283,PROFILER_IPC_MARKERS
+b1-warm-r3,-46,handler_T4_to_T8,0.0956,PROFILER_IPC_MARKERS
+b1-warm-r3,-46,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-46,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-46,ReadCMAP,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-50,dispatch_T2_to_T4,0.105,PROFILER_IPC_MARKERS
+b1-warm-r3,-50,handler_T4_to_T8,0.0456,PROFILER_IPC_MARKERS
+b1-warm-r3,-50,CreateFontFace,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-50,TryGetFontTable,,NOT VERIFIED (no native stack per stage)
+b1-warm-r3,-50,ReadCMAP,,NOT VERIFIED (no native stack per stage)

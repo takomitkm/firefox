@@ -1,0 +1,172 @@
+{
+  "findall": "PASS: findall 1/2/3 groups, empty, duplicate, incomplete, finditer",
+  "errors": "PASS: invalid ETL path explicit failure",
+  "layout": {
+    "python": "3.12.14",
+    "pointer_bits": 64,
+    "structures": {
+      "SYSTEMTIME": {
+        "sizeof": 16,
+        "expected_sizeof": 16,
+        "alignof": 2,
+        "expected_alignof": 2,
+        "match": true,
+        "offsets": {
+          "wYear": 0,
+          "wMonth": 2,
+          "wDayOfWeek": 4,
+          "wDay": 6,
+          "wHour": 8,
+          "wMinute": 10,
+          "wSecond": 12,
+          "wMilliseconds": 14
+        }
+      },
+      "TIME_ZONE_INFORMATION": {
+        "sizeof": 172,
+        "expected_sizeof": 172,
+        "alignof": 4,
+        "expected_alignof": 4,
+        "match": true,
+        "offsets": {
+          "Bias": 0,
+          "StandardName": 4,
+          "StandardDate": 68,
+          "StandardBias": 84,
+          "DaylightName": 88,
+          "DaylightDate": 152,
+          "DaylightBias": 168
+        }
+      },
+      "ETW_BUFFER_CONTEXT": {
+        "sizeof": 4,
+        "expected_sizeof": 4,
+        "alignof": 2,
+        "expected_alignof": 2,
+        "match": true,
+        "offsets": {
+          "u": 0,
+          "LoggerId": 2
+        }
+      },
+      "EVENT_TRACE_HEADER": {
+        "sizeof": 48,
+        "expected_sizeof": 48,
+        "alignof": 8,
+        "expected_alignof": 8,
+        "match": true,
+        "offsets": {
+          "Size": 0,
+          "u1": 2,
+          "u2": 4,
+          "ThreadId": 8,
+          "ProcessId": 12,
+          "TimeStamp": 16,
+          "u3": 24,
+          "u4": 40
+        }
+      },
+      "EVENT_TRACE": {
+        "sizeof": 88,
+        "expected_sizeof": 88,
+        "alignof": 8,
+        "expected_alignof": 8,
+        "match": true,
+        "offsets": {
+          "Header": 0,
+          "InstanceId": 48,
+          "ParentInstanceId": 52,
+          "ParentGuid": 56,
+          "MofData": 72,
+          "MofLength": 80,
+          "u": 84
+        }
+      },
+      "TRACE_LOGFILE_HEADER": {
+        "sizeof": 280,
+        "expected_sizeof": 280,
+        "alignof": 8,
+        "expected_alignof": 8,
+        "match": true,
+        "offsets": {
+          "BufferSize": 0,
+          "Version": 4,
+          "ProviderVersion": 8,
+          "NumberOfProcessors": 12,
+          "EndTime": 16,
+          "TimerResolution": 24,
+          "MaximumFileSize": 28,
+          "LogFileMode": 32,
+          "BuffersWritten": 36,
+          "Union": 40,
+          "LoggerName": 56,
+          "LogFileName": 64,
+          "TimeZone": 72,
+          "BootTime": 248,
+          "PerfFreq": 256,
+          "StartTime": 264,
+          "ReservedFlags": 272,
+          "BuffersLost": 276
+        }
+      },
+      "EVENT_TRACE_LOGFILEW": {
+        "sizeof": 448,
+        "expected_sizeof": 448,
+        "alignof": 8,
+        "expected_alignof": 8,
+        "match": true,
+        "offsets": {
+          "LogFileName": 0,
+          "LoggerName": 8,
+          "CurrentTime": 16,
+          "BuffersRead": 24,
+          "Mode": 28,
+          "CurrentEvent": 32,
+          "LogfileHeader": 120,
+          "BufferCallback": 400,
+          "BufferSize": 408,
+          "Filled": 412,
+          "EventsLost": 416,
+          "Callbacks": 424,
+          "IsKernelTrace": 432,
+          "Context": 440
+        }
+      }
+    },
+    "expected_offsets": {
+      "EVENT_TRACE_HEADER": {
+        "TimeStamp": 16,
+        "u3": 24,
+        "u4": 40
+      },
+      "EVENT_TRACE": {
+        "InstanceId": 48,
+        "ParentInstanceId": 52,
+        "ParentGuid": 56,
+        "MofData": 72,
+        "MofLength": 80,
+        "u": 84
+      },
+      "TRACE_LOGFILE_HEADER": {
+        "EndTime": 16,
+        "Union": 40,
+        "LoggerName": 56,
+        "LogFileName": 64,
+        "TimeZone": 72,
+        "BootTime": 248,
+        "PerfFreq": 256,
+        "StartTime": 264,
+        "ReservedFlags": 272,
+        "BuffersLost": 276
+      },
+      "EVENT_TRACE_LOGFILEW": {
+        "CurrentEvent": 32,
+        "LogfileHeader": 120,
+        "BufferCallback": 400,
+        "IsKernelTrace": 432
+      }
+    },
+    "offsets_match": true,
+    "all_match": true
+  }
+}

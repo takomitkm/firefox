@@ -1,0 +1,527 @@
+[
+  {
+    "etl": "ffipc-b1-preflight2.etl",
+    "sha256_prefix": "",
+    "total_events": 5349167,
+    "timestamp_first_qpc": 134417336280949832,
+    "timestamp_last_qpc": 134417336533507675,
+    "timestamp_backsteps": 0,
+    "csw_decode_failures": 0,
+    "provider_counts": {
+      "{68fdd900-4a3e-11d1-84f4-0000f80464e3}": 15,
+      "{9b79ee91-b5fd-41c0-a243-4248e266e9d0}": 66,
+      "{ce1dbfb4-137e-4da6-87b0-3f59aa102cbc}": 125283,
+      "{def2fe46-7bd6-4b80-bd94-f57fe20d0ce3}": 2073805,
+      "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}": 1609200,
+      "{3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c}": 2015,
+      "{3d6fa8d3-fe05-11d0-9dda-00c04fd7ba7c}": 191081,
+      "{90cbdc39-4a3e-11d1-84f4-0000f80464e3}": 743920,
+      "{b3e675d7-2554-4f18-830b-2762732560de}": 211336,
+      "{2cb15d1d-5fc1-11d2-abe1-00a0c911f518}": 54172,
+      "{3d6fa8d4-fe05-11d0-9dda-00c04fd7ba7c}": 10046,
+      "{c923f508-96e4-5515-e32c-7539d1b10504}": 327635,
+      "{01853a65-418f-4f36-aefc-dc0f1d2fd235}": 590,
+      "{ed54dff8-c409-4cf6-bf83-05e1e61a09c4}": 3
+    },
+    "wait_reason_hist": {
+      "0": 6668,
+      "4": 1,
+      "5": 2211,
+      "6": 333,
+      "9": 43,
+      "13": 2,
+      "15": 41,
+      "16": 15,
+      "17": 60,
+      "22": 6,
+      "23": 1,
+      "27": 728,
+      "28": 13,
+      "30": 70,
+      "31": 236,
+      "32": 891,
+      "33": 2,
+      "34": 21,
+      "37": 690
+    },
+    "thread_state_hist": {
+      "1": 237,
+      "2": 4812,
+      "3": 1619,
+      "4": 6,
+      "5": 4814,
+      "7": 543,
+      "9": 1
+    },
+    "per_tid": {
+      "27752": {
+        "csw_total": 11858,
+        "out": 5929,
+        "in": 5929,
+        "paired": 5928,
+        "offcpu_ms_median": 0.447,
+        "offcpu_ms_max": 21600.011,
+        "cpu_migrations": 4150,
+        "ready_events": null
+      },
+      "29892": {
+        "csw_total": 174,
+        "out": 87,
+        "in": 87,
+        "paired": 86,
+        "offcpu_ms_median": 0.511,
+        "offcpu_ms_max": 119421.238,
+        "cpu_migrations": 69,
+        "ready_events": null
+      }
+    },
+    "notes": [
+      "ReadyThread TThreadId read as first ULONG of classic payload; verify against XML for critical rows",
+      "timestamp_backsteps counts per-delivery regressions across CPU buffers; not proof of corruption",
+      "ReadyThread raw payload TThreadId offset NOT VERIFIED via raw consumer; ready_events set null (B1 XML values available separately)"
+    ]
+  },
+  {
+    "etl": "ffipc-b1-warm-r1.etl",
+    "sha256_prefix": "",
+    "total_events": 5095832,
+    "timestamp_first_qpc": 134417356112245029,
+    "timestamp_last_qpc": 134417356272860855,
+    "timestamp_backsteps": 0,
+    "csw_decode_failures": 0,
+    "provider_counts": {
+      "{68fdd900-4a3e-11d1-84f4-0000f80464e3}": 15,
+      "{9b79ee91-b5fd-41c0-a243-4248e266e9d0}": 66,
+      "{90cbdc39-4a3e-11d1-84f4-0000f80464e3}": 973262,
+      "{def2fe46-7bd6-4b80-bd94-f57fe20d0ce3}": 1986614,
+      "{3d6fa8d4-fe05-11d0-9dda-00c04fd7ba7c}": 77641,
+      "{ce1dbfb4-137e-4da6-87b0-3f59aa102cbc}": 92267,
+      "{3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c}": 1613,
+      "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}": 1483154,
+      "{3d6fa8d3-fe05-11d0-9dda-00c04fd7ba7c}": 130213,
+      "{b3e675d7-2554-4f18-830b-2762732560de}": 190475,
+      "{2cb15d1d-5fc1-11d2-abe1-00a0c911f518}": 48307,
+      "{c923f508-96e4-5515-e32c-7539d1b10504}": 111612,
+      "{01853a65-418f-4f36-aefc-dc0f1d2fd235}": 590,
+      "{ed54dff8-c409-4cf6-bf83-05e1e61a09c4}": 3
+    },
+    "wait_reason_hist": {
+      "0": 6285,
+      "4": 1,
+      "5": 2423,
+      "6": 456,
+      "9": 19,
+      "13": 6,
+      "15": 82,
+      "16": 10,
+      "17": 61,
+      "22": 5,
+      "23": 3,
+      "27": 552,
+      "28": 13,
+      "30": 64,
+      "31": 262,
+      "32": 547,
+      "33": 1,
+      "34": 45,
+      "37": 697
+    },
+    "thread_state_hist": {
+      "1": 248,
+      "2": 4751,
+      "3": 1096,
+      "4": 5,
+      "5": 4814,
+      "7": 615,
+      "9": 3
+    },
+    "per_tid": {
+      "10808": {
+        "csw_total": 11406,
+        "out": 5704,
+        "in": 5704,
+        "paired": 5703,
+        "offcpu_ms_median": 0.492,
+        "offcpu_ms_max": 19529.698,
+        "cpu_migrations": 4316,
+        "ready_events": null
+      },
+      "12108": {
+        "csw_total": 126,
+        "out": 63,
+        "in": 63,
+        "paired": 62,
+        "offcpu_ms_median": 0.555,
+        "offcpu_ms_max": 63176.145,
+        "cpu_migrations": 54,
+        "ready_events": null
+      }
+    },
+    "notes": [
+      "ReadyThread TThreadId read as first ULONG of classic payload; verify against XML for critical rows",
+      "timestamp_backsteps counts per-delivery regressions across CPU buffers; not proof of corruption",
+      "ReadyThread raw payload TThreadId offset NOT VERIFIED via raw consumer; ready_events set null (B1 XML values available separately)"
+    ]
+  },
+  {
+    "etl": "ffipc-b1-warm-r2.etl",
+    "sha256_prefix": "",
+    "total_events": 6413542,
+    "timestamp_first_qpc": 134417356801369704,
+    "timestamp_last_qpc": 134417356974389520,
+    "timestamp_backsteps": 0,
+    "csw_decode_failures": 0,
+    "provider_counts": {
+      "{68fdd900-4a3e-11d1-84f4-0000f80464e3}": 15,
+      "{9b79ee91-b5fd-41c0-a243-4248e266e9d0}": 66,
+      "{90cbdc39-4a3e-11d1-84f4-0000f80464e3}": 587672,
+      "{ce1dbfb4-137e-4da6-87b0-3f59aa102cbc}": 123835,
+      "{def2fe46-7bd6-4b80-bd94-f57fe20d0ce3}": 2986813,
+      "{3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c}": 1670,
+      "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}": 2215510,
+      "{3d6fa8d3-fe05-11d0-9dda-00c04fd7ba7c}": 133760,
+      "{b3e675d7-2554-4f18-830b-2762732560de}": 192166,
+      "{2cb15d1d-5fc1-11d2-abe1-00a0c911f518}": 48748,
+      "{3d6fa8d4-fe05-11d0-9dda-00c04fd7ba7c}": 7581,
+      "{c923f508-96e4-5515-e32c-7539d1b10504}": 115113,
+      "{01853a65-418f-4f36-aefc-dc0f1d2fd235}": 590,
+      "{ed54dff8-c409-4cf6-bf83-05e1e61a09c4}": 3
+    },
+    "wait_reason_hist": {
+      "0": 6802,
+      "4": 4,
+      "5": 2363,
+      "6": 419,
+      "13": 12,
+      "15": 179,
+      "16": 15,
+      "17": 60,
+      "22": 8,
+      "23": 9,
+      "27": 2185,
+      "28": 10,
+      "30": 74,
+      "31": 1470,
+      "32": 477,
+      "33": 418,
+      "34": 35,
+      "37": 783,
+      "38": 3
+    },
+    "thread_state_hist": {
+      "1": 1813,
+      "2": 5462,
+      "3": 930,
+      "4": 8,
+      "5": 6474,
+      "7": 634,
+      "9": 5
+    },
+    "per_tid": {
+      "37608": {
+        "csw_total": 15132,
+        "out": 7566,
+        "in": 7566,
+        "paired": 7565,
+        "offcpu_ms_median": 0.473,
+        "offcpu_ms_max": 23082.692,
+        "cpu_migrations": 5517,
+        "ready_events": null
+      },
+      "9660": {
+        "csw_total": 194,
+        "out": 97,
+        "in": 97,
+        "paired": 96,
+        "offcpu_ms_median": 0.423,
+        "offcpu_ms_max": 55275.699,
+        "cpu_migrations": 83,
+        "ready_events": null
+      }
+    },
+    "notes": [
+      "ReadyThread TThreadId read as first ULONG of classic payload; verify against XML for critical rows",
+      "timestamp_backsteps counts per-delivery regressions across CPU buffers; not proof of corruption",
+      "ReadyThread raw payload TThreadId offset NOT VERIFIED via raw consumer; ready_events set null (B1 XML values available separately)"
+    ]
+  },
+  {
+    "etl": "ffipc-b1-warm-r3.etl",
+    "sha256_prefix": "",
+    "total_events": 5780511,
+    "timestamp_first_qpc": 134417357134363234,
+    "timestamp_last_qpc": 134417357303873538,
+    "timestamp_backsteps": 0,
+    "csw_decode_failures": 0,
+    "provider_counts": {
+      "{68fdd900-4a3e-11d1-84f4-0000f80464e3}": 15,
+      "{9b79ee91-b5fd-41c0-a243-4248e266e9d0}": 66,
+      "{90cbdc39-4a3e-11d1-84f4-0000f80464e3}": 589059,
+      "{ce1dbfb4-137e-4da6-87b0-3f59aa102cbc}": 118341,
+      "{def2fe46-7bd6-4b80-bd94-f57fe20d0ce3}": 2620310,
+      "{3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c}": 1648,
+      "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}": 1957397,
+      "{3d6fa8d3-fe05-11d0-9dda-00c04fd7ba7c}": 136263,
+      "{b3e675d7-2554-4f18-830b-2762732560de}": 192335,
+      "{2cb15d1d-5fc1-11d2-abe1-00a0c911f518}": 48770,
+      "{3d6fa8d4-fe05-11d0-9dda-00c04fd7ba7c}": 8353,
+      "{c923f508-96e4-5515-e32c-7539d1b10504}": 107361,
+      "{01853a65-418f-4f36-aefc-dc0f1d2fd235}": 590,
+      "{ed54dff8-c409-4cf6-bf83-05e1e61a09c4}": 3
+    },
+    "wait_reason_hist": {
+      "0": 6224,
+      "4": 2,
+      "5": 2459,
+      "6": 449,
+      "13": 7,
+      "15": 142,
+      "16": 16,
+      "17": 63,
+      "22": 5,
+      "23": 9,
+      "27": 1597,
+      "28": 8,
+      "30": 84,
+      "31": 992,
+      "32": 311,
+      "33": 226,
+      "34": 20,
+      "37": 778
+    },
+    "thread_state_hist": {
+      "1": 1126,
+      "2": 4909,
+      "3": 895,
+      "4": 5,
+      "5": 5769,
+      "7": 679,
+      "9": 9
+    },
+    "per_tid": {
+      "13136": {
+        "csw_total": 13216,
+        "out": 6608,
+        "in": 6608,
+        "paired": 6607,
+        "offcpu_ms_median": 0.483,
+        "offcpu_ms_max": 22722.521,
+        "cpu_migrations": 4615,
+        "ready_events": null
+      },
+      "27420": {
+        "csw_total": 176,
+        "out": 88,
+        "in": 88,
+        "paired": 87,
+        "offcpu_ms_median": 0.483,
+        "offcpu_ms_max": 62470.144,
+        "cpu_migrations": 77,
+        "ready_events": null
+      }
+    },
+    "notes": [
+      "ReadyThread TThreadId read as first ULONG of classic payload; verify against XML for critical rows",
+      "timestamp_backsteps counts per-delivery regressions across CPU buffers; not proof of corruption",
+      "ReadyThread raw payload TThreadId offset NOT VERIFIED via raw consumer; ready_events set null (B1 XML values available separately)"
+    ]
+  },
+  {
+    "etl": "ffipc-negctl.etl",
+    "sha256_prefix": "",
+    "total_events": 5118551,
+    "timestamp_first_qpc": 134416896486169354,
+    "timestamp_last_qpc": 134416896689109733,
+    "timestamp_backsteps": 0,
+    "csw_decode_failures": 0,
+    "provider_counts": {
+      "{68fdd900-4a3e-11d1-84f4-0000f80464e3}": 15,
+      "{9b79ee91-b5fd-41c0-a243-4248e266e9d0}": 66,
+      "{90cbdc39-4a3e-11d1-84f4-0000f80464e3}": 728700,
+      "{def2fe46-7bd6-4b80-bd94-f57fe20d0ce3}": 1944567,
+      "{3d6fa8d3-fe05-11d0-9dda-00c04fd7ba7c}": 213085,
+      "{3d6fa8d4-fe05-11d0-9dda-00c04fd7ba7c}": 13468,
+      "{ce1dbfb4-137e-4da6-87b0-3f59aa102cbc}": 92707,
+      "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}": 1513760,
+      "{3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c}": 1904,
+      "{b3e675d7-2554-4f18-830b-2762732560de}": 208402,
+      "{2cb15d1d-5fc1-11d2-abe1-00a0c911f518}": 53443,
+      "{c923f508-96e4-5515-e32c-7539d1b10504}": 347842,
+      "{01853a65-418f-4f36-aefc-dc0f1d2fd235}": 589,
+      "{ed54dff8-c409-4cf6-bf83-05e1e61a09c4}": 3
+    },
+    "wait_reason_hist": {
+      "0": 8615,
+      "4": 4,
+      "5": 2393,
+      "6": 489,
+      "9": 564,
+      "13": 7,
+      "15": 83,
+      "16": 8,
+      "17": 66,
+      "22": 7,
+      "23": 7,
+      "27": 861,
+      "28": 9,
+      "30": 185,
+      "31": 182,
+      "32": 1123,
+      "33": 2,
+      "34": 21,
+      "37": 750
+    },
+    "thread_state_hist": {
+      "1": 165,
+      "2": 6031,
+      "3": 2257,
+      "4": 7,
+      "5": 6345,
+      "7": 566,
+      "9": 5
+    },
+    "per_tid": {
+      "38100": {
+        "csw_total": 15220,
+        "out": 7610,
+        "in": 7610,
+        "paired": 7609,
+        "offcpu_ms_median": 0.41,
+        "offcpu_ms_max": 21217.256,
+        "cpu_migrations": 5437,
+        "ready_events": null
+      },
+      "10580": {
+        "csw_total": 156,
+        "out": 78,
+        "in": 78,
+        "paired": 77,
+        "offcpu_ms_median": 0.572,
+        "offcpu_ms_max": 45719.77,
+        "cpu_migrations": 62,
+        "ready_events": null
+      }
+    },
+    "notes": [
+      "ReadyThread TThreadId read as first ULONG of classic payload; verify against XML for critical rows",
+      "timestamp_backsteps counts per-delivery regressions across CPU buffers; not proof of corruption",
+      "ReadyThread raw payload TThreadId offset NOT VERIFIED via raw consumer; ready_events set null (B1 XML values available separately)"
+    ]
+  },
+  {
+    "etl": "ffipc-pilot4.etl",
+    "sha256_prefix": "",
+    "total_events": 4809901,
+    "timestamp_first_qpc": 134416842854701889,
+    "timestamp_last_qpc": 134416843011091265,
+    "timestamp_backsteps": 0,
+    "csw_decode_failures": 0,
+    "provider_counts": {
+      "{68fdd900-4a3e-11d1-84f4-0000f80464e3}": 15,
+      "{9b79ee91-b5fd-41c0-a243-4248e266e9d0}": 66,
+      "{ce1dbfb4-137e-4da6-87b0-3f59aa102cbc}": 89819,
+      "{def2fe46-7bd6-4b80-bd94-f57fe20d0ce3}": 1767350,
+      "{3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c}": 1813,
+      "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}": 1378079,
+      "{3d6fa8d3-fe05-11d0-9dda-00c04fd7ba7c}": 188895,
+      "{90cbdc39-4a3e-11d1-84f4-0000f80464e3}": 706951,
+      "{b3e675d7-2554-4f18-830b-2762732560de}": 202022,
+      "{2cb15d1d-5fc1-11d2-abe1-00a0c911f518}": 51684,
+      "{3d6fa8d4-fe05-11d0-9dda-00c04fd7ba7c}": 8491,
+      "{c923f508-96e4-5515-e32c-7539d1b10504}": 414124,
+      "{01853a65-418f-4f36-aefc-dc0f1d2fd235}": 589,
+      "{ed54dff8-c409-4cf6-bf83-05e1e61a09c4}": 3
+    },
+    "wait_reason_hist": {},
+    "thread_state_hist": {},
+    "per_tid": {},
+    "notes": [
+      "ReadyThread TThreadId read as first ULONG of classic payload; verify against XML for critical rows",
+      "timestamp_backsteps counts per-delivery regressions across CPU buffers; not proof of corruption",
+      "ReadyThread raw payload TThreadId offset NOT VERIFIED via raw consumer; ready_events set null (B1 XML values available separately)"
+    ]
+  },
+  {
+    "etl": "ffipc-pilot5.etl",
+    "sha256_prefix": "",
+    "total_events": 8808123,
+    "timestamp_first_qpc": 134416850852423004,
+    "timestamp_last_qpc": 134416851055697722,
+    "timestamp_backsteps": 0,
+    "csw_decode_failures": 0,
+    "provider_counts": {
+      "{68fdd900-4a3e-11d1-84f4-0000f80464e3}": 15,
+      "{9b79ee91-b5fd-41c0-a243-4248e266e9d0}": 66,
+      "{ce1dbfb4-137e-4da6-87b0-3f59aa102cbc}": 151746,
+      "{def2fe46-7bd6-4b80-bd94-f57fe20d0ce3}": 3592968,
+      "{3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c}": 2695349,
+      "{3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c}": 1761,
+      "{3d6fa8d3-fe05-11d0-9dda-00c04fd7ba7c}": 239532,
+      "{90cbdc39-4a3e-11d1-84f4-0000f80464e3}": 850464,
+      "{b3e675d7-2554-4f18-830b-2762732560de}": 200972,
+      "{2cb15d1d-5fc1-11d2-abe1-00a0c911f518}": 51382,
+      "{3d6fa8d4-fe05-11d0-9dda-00c04fd7ba7c}": 12994,
+      "{c923f508-96e4-5515-e32c-7539d1b10504}": 1010282,
+      "{01853a65-418f-4f36-aefc-dc0f1d2fd235}": 589,
+      "{ed54dff8-c409-4cf6-bf83-05e1e61a09c4}": 3
+    },
+    "wait_reason_hist": {
+      "0": 6540,
+      "4": 7,
+      "5": 2837,
+      "6": 612,
+      "9": 584,
+      "13": 16,
+      "15": 305,
+      "16": 22,
+      "17": 186,
+      "22": 8,
+      "23": 14,
+      "25": 1395,
+      "27": 1962,
+      "28": 16,
+      "30": 100,
+      "31": 1389,
+      "32": 1210,
+      "33": 114,
+      "34": 16,
+      "37": 771
+    },
+    "thread_state_hist": {
+      "1": 1481,
+      "2": 6693,
+      "3": 1760,
+      "4": 8,
+      "5": 7239,
+      "7": 910,
+      "9": 13
+    },
+    "per_tid": {
+      "30480": {
+        "csw_total": 17900,
+        "out": 8951,
+        "in": 8951,
+        "paired": 8950,
+        "offcpu_ms_median": 0.371,
+        "offcpu_ms_max": 22173.413,
+        "cpu_migrations": 6791,
+        "ready_events": null
+      },
+      "9080": {
+        "csw_total": 204,
+        "out": 102,
+        "in": 102,
+        "paired": 101,
+        "offcpu_ms_median": 0.498,
+        "offcpu_ms_max": 48103.106,
+        "cpu_migrations": 85,
+        "ready_events": null
+      }
+    },
+    "notes": [
+      "ReadyThread TThreadId read as first ULONG of classic payload; verify against XML for critical rows",
+      "timestamp_backsteps counts per-delivery regressions across CPU buffers; not proof of corruption",
+      "ReadyThread raw payload TThreadId offset NOT VERIFIED via raw consumer; ready_events set null (B1 XML values available separately)"
+    ]
+  }
+]

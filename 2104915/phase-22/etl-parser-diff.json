@@ -1,0 +1,27 @@
+{
+  "v1_files": 3,
+  "v2_files": 7,
+  "comparisons": [
+    {
+      "file": "ffipc-b1-warm-r1.etl",
+      "status": "MATCH",
+      "differing_fields": {},
+      "v1_had_offset_hack": false,
+      "v2_uses_declared_struct_only": true
+    },
+    {
+      "file": "ffipc-b1-warm-r2.etl",
+      "status": "MATCH",
+      "differing_fields": {},
+      "v1_had_offset_hack": false,
+      "v2_uses_declared_struct_only": true
+    },
+    {
+      "file": "ffipc-b1-warm-r3.etl",
+      "status": "MATCH",
+      "differing_fields": {},
+      "v1_had_offset_hack": false,
+      "v2_uses_declared_struct_only": true
+    }
+  ]
+}
