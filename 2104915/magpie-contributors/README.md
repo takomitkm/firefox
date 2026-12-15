@@ -71,10 +71,13 @@ the two automatically (presence of `all1.html`).
 ## Conclusion
 
 See `ci-analysis.md`. In short: the freeze signal is measured as multi-hundred-ms
-frames on first paint in **both** browsers on the full table (all1), and the
-`cw-wrap` variants isolate whether the wall is the contributor; the default
-virtualized page (2-5 mounted rows) is far lighter and does not reproduce the
-original freeze shape.
+frames on the full table (all1) in **both** browsers, and the `cw-wrap` variants
+isolate whether the wall is the contributor; the default virtualized page (2-5
+mounted rows) is far lighter and does not reproduce the original freeze shape.
+The phase-attributed view (see the pre-virtualization comparison) refines this:
+Firefox pays the full-table cost **at first paint** (`fp_max` >100 ms), Edge pays
+it during **interaction/scroll phases** (`fp_max` 56–60 ms but whole-scenario
+`f_max` 446–1452 ms).
 
 ## Pre-virtualization reconstruction (2026-12-12)
 
@@ -85,8 +88,10 @@ was reconstructed and measured under the same harness — see
 
 - `comparison-report.md` — historical vs current freeze comparison + conclusion.
   **The freeze is not Firefox-specific**: the historical wall freezes both Firefox
-  162 and Edge at first paint. The refactor fixed the *default* view (2–3 rows)
-  but the full `?all=1` page still freezes both browsers.
+  162 and Edge — Firefox at first paint (`fp_max` 95–171 ms), Edge during
+  interaction/scroll phases (`fp_max` 56–60 ms, `f_max` 446–1452 ms). The refactor
+  fixed the *default* view (2–3 rows, `fp_max` <100 ms both engines) but the full
+  `?all=1` page still freezes both browsers.
 - `fixture-dec12/` (in `magpie-contributors/`) — the **corrected** Dec-12 page:
   built from `yetone/magpie@6f4848f0c5` (the actual Dec-12 main HEAD), a
   2688-row wall, no virtualizer. `fixture-manifest.json` + `SHA256SUMS.json`

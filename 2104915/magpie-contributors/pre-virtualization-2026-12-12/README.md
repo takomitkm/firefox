@@ -35,7 +35,7 @@ in `fixture-manifest.json` and `SHA256SUMS.json`.
 | `phase1-version-identification.md` | Phase 1: identified Dec-12 version as `6f4848f0c5` (corrected source; documents why `4aa95364` is wrong) |
 | `assemble_fixture.py` | Parameterized reconstruction script (CLI `--src/--scratch/--out/--source-commit`), stdlib-only, no hardcoded paths |
 | `probe_load.py` | Local smoke probe (serve a fixture dir + headless load, `--fixture-dir`/`--browser`/`--binary-path`) |
-| `comparison-report.md` | Phase 6: historical vs current freeze comparison + conclusion (controlled-CI, numbers pending the run) |
+| `comparison-report.md` | Phase 6: historical vs current freeze comparison + conclusion (controlled-CI run 49529047648, tables filled) |
 | `harness-changes-audit.md` | Audit of the `--fixture-dir` harness changes + 3 defects + 2026-12-15 correctness upgrade |
 | `compare_historical_vs_current.py` | Comparison analysis script (firefox+edge, per-phase max) |
 | `historical-edge-summary.csv` / `historical-firefox-summary.csv` | **Superseded** local historical aggregates (wrong source; replaced by the controlled-CI run) |
@@ -44,13 +44,15 @@ in `fixture-manifest.json` and `SHA256SUMS.json`.
 ## Headline conclusion
 
 The freeze is **not Firefox-specific**: the historical 2688-row wall is a
-large-DOM first-paint cost that both Firefox 162 and Edge pay at first paint.
-The virtualization refactor fixed the **default** view (2–3 mounted rows), but
-the full-table `?all=1` page still freezes both browsers — confounded by wall
-growth (2688→3545 rows, +31.9%).
+large-DOM cost that both Firefox 162 and Edge pay — Firefox at first paint
+(`fp_max` 95–171 ms, 8/9 scenarios >100 ms), Edge during interaction/scroll phases
+(`fp_max` 56–60 ms but whole-scenario `f_max` 446–1452 ms). The virtualization
+refactor fixed the **default** view (2–3 mounted rows, `fp_max` <100 ms both
+engines), but the full-table `?all=1` page still freezes both browsers — confounded
+by wall growth (2688→3545 rows, +31.9%).
 
-See `comparison-report.md` for the full tables and caveats (numbers pending the
-controlled-CI run).
+See `comparison-report.md` for the full tables and caveats (controlled-CI run
+49529047648).
 
 ## Reproduce
 
