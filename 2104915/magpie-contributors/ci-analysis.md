@@ -135,8 +135,7 @@ Readings:
 - **The full table remains unfixed.** `?all=1` (or any full-table render) still
   freezes both browsers. This is consistent with the pre-virtualization
   reconstruction (`../pre-virtualization-2026-12-12/comparison-report.md`), where
-  the Dec-12 default — which *was* the full 3150-row table — froze both engines
-  (FF 126–888 ms, Edge 374–1432 ms worst frame).
+  the Dec-12 default — which *was* the full 2688-row table — froze both engines.
 - **Variant isolation on the virtualized default** points FF's residual cost at
   wall rendering + filters + observers (B/C/D3/E1 all cut it), while Edge's
   residual ~120 ms is unchanged by those variants.

@@ -5,10 +5,21 @@ fixture reconstruction.
 
 ## Method
 
-Upstream is `yetone/magpie` (cloned to `.tmp/magpie-upstream`, partial clone with
-`--filter=blob:none`). The virtualization refactor is commit
-`8d91dd01b98ac7121c3e60827da2546dac7557d8` (2026-12-14 13:19:55Z), parent
-`4aa95364d7de49ac22d77f0ee40be149c19db13a`.
+Upstream is `yetone/magpie` (cloned to `.tmp/magpie-dec12`, partial clone with
+`--filter=blob:none`, checked out at the actual Dec-12 main HEAD). The
+virtualization refactor is commit `8d91dd01b98ac7121c3e60827da2546dac7557d8`
+(2026-12-14 13:19:55Z), parent `4aa95364d7de49ac22d77f0ee40be149c19db13a`.
+
+**Correction (2026-12-15): the Dec-12 reconstruction uses `6f4848f0c5` (the
+actual Dec-12 main HEAD) directly, NOT the refactor parent `4aa95364d7`.**
+`4aa95364d7` is **213 commits after** `6f4848f0c5` (2026-12-14 20:20:06 +0800) —
+it is a *post*-refactor-parent commit, two days later than Dec-12. Although the
+page *files* are byte-identical between the two commits, the **generated wall
+content differs**: the wall grows with git history + plugin releases, so the
+`4aa95364` reconstruction yields 3150 rows while the true Dec-12 wall has 2688
+rows. The earlier reconstruction (kept as a separate reference under
+`pre-virtualization-2026-12-12/`) used the wrong commit and is superseded for
+the comparison.
 
 ## Evidence table
 
@@ -16,28 +27,31 @@ Upstream is `yetone/magpie` (cloned to `.tmp/magpie-upstream`, partial clone wit
 |---|---|---|---|
 | Last pre-refactor change to the contributors page files | `e752778cf` (2026-12-04/05, `docs.css` + `docs/contributors.html` "count of changes"); `b9f895138` (2026-12-08, `credits.mjs`) | Source implementation was finalized before Dec 12 | High |
 | Commits touching the page files between Nov 28 and Dec 14 | only the above (via `git log 8d91dd01b98a -- site/public/wall.js site/public/contributors-replay.js site/public/docs.css site/public/docs.js site/public/docs/contributors.html site/credits.mjs site/worker.js`) | Nothing after Dec 8 touched the page until the refactor | Certain |
-| Main HEAD at end of Dec 12 | `6f4848f0c5` (2026-12-12 13:40:42Z, "gateway: a tunnel's own mark makes a loopback request proxied") | Production code state if the site auto-deployed from main | Medium (deployment not verified) |
+| Main HEAD at end of Dec 12 | `6f4848f0c5` (2026-12-12 21:40:42 +0800, "gateway: a tunnel's own mark makes a loopback request proxied") | Production code state if the site auto-deployed from main | Medium (deployment not verified) |
 | Contributors page files: Dec-12 HEAD vs refactor parent | `git diff 6f4848f0c5 4aa95364d7 -- site/public/wall.js ... site/worker.js` = **empty** | Page is byte-identical between Dec 12 and the refactor | Certain |
+| Dec-12 wall content (generated) | `6f4848f0c5` HEAD + plugins pinned to Dec-12 cutoff `14333e70` + npm/dist filtered | **2688 rows / 68 parts** — differs from the `4aa95364` reconstruction (3150 rows) | Certain (from the corrected run) |
 | Virtualization refactor | `8d91dd01b98a` (2026-12-14 13:19:55Z) | Structural change boundary (the "before" is what Dec 12 had) | Certain |
 | Deployment metadata | no site-deploy workflow in `.github/workflows` (`channels.yml`, `docker-*.yml`, `release.yml`, `test.yml`, `ui-preview.yml`, ...); site is served from committed `site/public` (static HTML + `credits.mjs` generation) | No verifiable record of the exact deployed commit on Dec 12 | n/a |
 | Archived production snapshot (Wayback) | unreachable from this host (CDX + web/ both timeout, HTTP 000) | Cannot recover the exact deployed HTML | n/a (documented limitation) |
-| Historical fixture source | `4aa95364d7` (refactor parent; page-identical to Dec-12 HEAD `6f4848f0c5`) | Exact source used for reconstruction | High (page-identical) |
+| Historical fixture source | `6f4848f0c5` (actual Dec-12 main HEAD) | Exact source used for the corrected reconstruction | High |
 
 ## Conclusion
 
 The contributors page implementation deployed on 2026-12-12 is, with high
-confidence, the page at main HEAD `6f4848f0c5` (2026-12-12 13:40:42Z) — which is
-**byte-identical** to the page at the refactor's parent `4aa95364d7` for every
-contributors-page file (`wall.js`, `contributors-replay.js`, `docs.css`,
-`docs.js`, `docs/contributors.html`, `credits.mjs`, `worker.js`,
-`credits-cli.mjs`). No commit between Dec 8 and Dec 14 touched the page.
+confidence, the page at main HEAD `6f4848f0c5` (2026-12-12 21:40:42 +0800) —
+which is **byte-identical** to the page at the refactor's parent `4aa95364d7`
+for every contributors-page *file* (`wall.js`, `contributors-replay.js`,
+`docs.css`, `docs.js`, `docs/contributors.html`, `credits.mjs`, `worker.js`,
+`credits-cli.mjs`). No commit between Dec 8 and Dec 14 touched the page files.
+The reconstruction therefore checks out `6f4848f0c5` and regenerates the wall
+from that commit's git history + the Dec-12-pinned plugins/npm/dist data.
 
 **This is a reconstruction, not a confirmed production deployment.** There is no
 deployment workflow in the repo and no verifiable record of the exact commit the
 live `usemagpie.ai` container ran on Dec 12. The page is served from committed
 `site/public` (the wall HTML is generated at serve time by `credits.mjs` from
 `contributors.json`, which itself is generated by `credits-cli.mjs` from git
-history + the GitHub API). The reconstruction uses `4aa95364d7` as the source
+history + the GitHub API). The reconstruction uses `6f4848f0c5` as the source
 commit.
 
 ## Data-fidelity limitation
@@ -45,21 +59,25 @@ commit.
 The wall is generated from `contributors.json`, which `credits-cli.mjs wall`
 builds from:
 1. **git history** of `yetone/magpie` — reproducible by checking out the Dec-12
-   commit (the clone's `git log` only sees commits up to that point).
+   commit (`6f4848f0c5`) and constraining the clone's tags to that checkout
+   (`constrain_tags.py`: keeps only tags whose peeled commit is an ancestor of
+   HEAD and drops annotated tags tagged after the Dec-12 cutoff).
 2. **GitHub GraphQL API** (issue/PR authors, X-account mapping, Discord joins,
    commit-address→login) — **NOT reproducible as of Dec 12**; the API returns the
-   *current* state. If the API is consulted, the issue-author / X-account fields
-   reflect today, not Dec 12.
-3. `magpie-community/plugins` clone + `.txt` mapping files — reproducible from
-   the historical tree.
+   *current* state. The reconstruction **refuses** `api.github.com` (via the
+   `cutoff-preload.mjs` fetch patch) so these fields stay empty — they are
+   **excluded**, never substituted with current values. The generated
+   `contributors.json` shows `issueAuthors=0`, `commitAuthors=0`, `xAccounts=0`.
+3. `magpie-community/plugins` clone — pinned to the Dec-12 cutoff commit
+   `14333e70beaad0eacdb4362d01c4363cdc41ff2e` (the plugins main HEAD at the
+   Dec-12 24:00 +08:00 boundary); the npm registry and dist index are filtered
+   by the same cutoff in the preload.
 
 To keep the fixture deterministic and as close to Dec 12 as possible, the
-reconstruction should:
-- use the **git-history-derived** contributors (the dominant, deterministic part)
+reconstruction:
+- uses the **git-history-derived** contributors (the dominant, deterministic part)
   from the Dec-12 commit;
-- document that the **GitHub-API-derived** fields (issue authors, X accounts,
-  Discord joins, commit-address logins) are either (a) excluded (with the row
-  still present, minus those enrichments) or (b) populated from the current API
-  with an explicit "not-as-of-Dec-12" flag. Excluding them keeps the fixture
-  deterministic; the wall rows and counts are what matter for the performance
-  measurement.
+- **excludes** the **GitHub-API-derived** fields (issue authors, X accounts,
+  Discord joins, commit-address logins) rather than populating them from the
+  current API — the wall rows and counts are what matter for the performance
+  measurement, and the enrichments are not reproducible as-of Dec-12.

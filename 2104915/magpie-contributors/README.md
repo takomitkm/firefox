@@ -3,7 +3,7 @@
 Bug 2104915 phase — Magpie Contributors page (Gecko vs Blink) diagnostic.
 
 This phase builds and runs a **frozen-fixture diagnostic harness** that measures
-the contributors-wall freeze in Firefox 162 (Gecko) against Edge/Chrome (Blink)
+the contributors-wall freeze in Firefox 162 (Gecko) against Edge (Blink)
 on GitHub-hosted Windows, following a fixed 5-phase experimental protocol
 (baseline, 9-scenario matrix × reps, cw-wrap variants A–E isolation, cross-browser
 profile comparison, conclusion classification). Raw profiles stay on the runner;
@@ -22,6 +22,7 @@ this directory holds text/CSV/JSON results and the audits.
 | `ci-analysis.md` | Cross-browser comparison + conclusion classification |
 | `compare_ci.py` | Analysis script for `ci-results.csv` (cross-browser + variant isolation tables) |
 | `SHA256SUMS.txt` | Checksums of all files in this directory |
+| `magpie-contributors/fixture-dec12/` | Corrected Dec-12 historical fixture (`6f4848f0c5`, 2688-row wall) + `fixture-manifest.json`/`SHA256SUMS.json` |
 
 ## Reproduce
 
@@ -54,13 +55,18 @@ hardcoded because fork dispatch drops `workflow_dispatch` inputs.
 
 ## Frozen fixture
 
-`magpie-contributors/fixture/` holds the live-page snapshot (`default.html`,
-`all1.html`, CSS/JS, `wall.json`, `replay.json`) with `SHA256SUMS.json`. The live
-page changed: the default page now server-renders 30 rows and `wall.js`
-virtualizes via `/contributors/wall.json`; the full 3545-row table survives only
-in `?all=1` or when `wall.json` is blocked / JS disabled. The harness measures
-both shapes (live default = virtualized ~2-5 mounted rows; static default = full
-30-row table; all1 = 3545 rows).
+`magpie-contributors/fixture/` holds the **current** (post-refactor) live-page
+snapshot (`default.html`, `all1.html`, CSS/JS, `wall.json`, `replay.json`) with
+`SHA256SUMS.json`. The live page changed: the default page now server-renders 30
+rows and `wall.js` virtualizes via `/contributors/wall.json`; the full 3545-row
+table survives only in `?all=1` or when `wall.json` is blocked / JS disabled. The
+harness measures both shapes (live default = virtualized ~2-5 mounted rows; static
+default = full 30-row table; all1 = 3545 rows).
+
+`magpie-contributors/fixture-dec12/` holds the **historical** Dec-12 page (built
+from `6f4848f0c5`, 2688-row wall, no virtualizer, `default.html` IS the full
+table). The harness switches via `--fixture-dir`; `Handler.kind()` discriminates
+the two automatically (presence of `all1.html`).
 
 ## Conclusion
 
@@ -73,15 +79,26 @@ original freeze shape.
 ## Pre-virtualization reconstruction (2026-12-12)
 
 The reported freeze was observed on the **pre-refactor** page (no virtualization:
-the default WAS the full 3150-row wall). To attribute it correctly, the exact
-Dec-12 page was reconstructed and measured under the same harness — see
+the default WAS the full wall). To attribute it correctly, the exact Dec-12 page
+was reconstructed and measured under the same harness — see
 `pre-virtualization-2026-12-12/`:
 
 - `comparison-report.md` — historical vs current freeze comparison + conclusion.
   **The freeze is not Firefox-specific**: the historical wall freezes both Firefox
-  162 (worst frame 126–888 ms) and Edge 159 (374–1432 ms). The refactor fixed the
-  *default* view (2–3 rows, ~120 ms worst) but the full `?all=1` page still
-  freezes both browsers.
-- `fixture/` — the reconstructed page (3150-row wall, no virtualizer) + manifest.
+  162 and Edge at first paint. The refactor fixed the *default* view (2–3 rows)
+  but the full `?all=1` page still freezes both browsers.
+- `fixture-dec12/` (in `magpie-contributors/`) — the **corrected** Dec-12 page:
+  built from `yetone/magpie@6f4848f0c5` (the actual Dec-12 main HEAD), a
+  2688-row wall, no virtualizer. `fixture-manifest.json` + `SHA256SUMS.json`
+  record the source SHA and per-file hashes.
+- `phase1-version-identification.md` — the Dec-12 version identification
+  (corrected: source is `6f4848f0c5`, not the refactor parent `4aa95364d7`).
 - `fidelity-audit.md` — DOM shape, virtualizer absence, browser-load verification.
-- `harness-changes-audit.md` — the `--fixture-dir` harness changes + 3 defects fixed.
+- `harness-changes-audit.md` — the `--fixture-dir` harness changes + 3 defects
+  fixed + the 2026-12-15 correctness upgrade (browser identity, CPU tree
+  sampling, frame phase attribution).
+
+> The earlier reconstruction (from `4aa95364d7`) is kept under
+> `pre-virtualization-2026-12-12/fixture/` as a **separate documented reference**
+> (page-files byte-identical, but generated-wall content from Dec-14 — 3150 rows,
+> superseded by the corrected 2688-row Dec-12 wall).

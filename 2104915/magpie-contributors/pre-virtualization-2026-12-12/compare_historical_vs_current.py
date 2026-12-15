@@ -1,17 +1,20 @@
 """Compare Magpie contributors freeze: historical (pre-virtualization) vs current (post-virtualization).
 
 Reads three result sets and produces a comparison report:
-  historical  = local FF162+Edge matrix on the Dec-12 pre-virtualization fixture (3150 rows)
-  cur_all1    = CI FF162+Edge matrix on the post-virtualization full table (?all=1, 3545 rows)
-  cur_default = CI FF162+Edge matrix on the post-virtualization virtualized default page (2-3 rows)
+  historical  = controlled-CI FF162+Edge matrix on the Dec-12 pre-virtualization fixture (2688 rows @ 6f4848f0c5)
+  cur_all1    = controlled-CI FF162+Edge matrix on the post-virtualization full table (?all=1, 3545 rows)
+  cur_default = controlled-CI FF162+Edge matrix on the post-virtualization virtualized default page (2-3 rows)
 
-Metrics compared per (browser, scenario): frame p50/p95/max, over100, dcl, load, fcp, rows.
-Longtask and rss are reported as informational with caveats (FF longtask API unsupported in
-headless; rss missing on CI runner / contaminated locally without the headless-preference fix).
+All three run in ONE controlled CI environment (same Firefox 162 + Edge binary, same
+runner), so the era comparison is a controlled A/B. Metrics compared per
+(browser, scenario): whole-scenario frame p50/p95/max, over100, and the per-phase
+max (fp_max / nav_max / idle_max / interaction max). Longtask and rss are reported
+as informational with caveats (FF longtask API unsupported in headless; rss is
+sampled on the runner with psutil).
 
 Pure stdlib. Usage:
   python compare_historical_vs_current.py \
-    --hist out/hist-matrix --cur-all1 out/ci-postvirt/out-all1 --cur-default out/ci-postvirt/out-default
+    --hist out-hist --cur-all1 out-cur-all1 --cur-default out-cur-default
 """
 import argparse
 import glob
@@ -48,6 +51,7 @@ def row_summary(cells):
     frames = [r.get("frames", {}) for r in cells]
     nav = [r.get("dom", {}).get("nav", {}) for r in cells]
     dom = [r.get("dom", {}) for r in cells]
+    phases = [r.get("frame_phases", {}) or {} for r in cells]
     return {
         "n": len(cells),
         "rows": med([d.get("rows") for d in dom]),
@@ -59,12 +63,16 @@ def row_summary(cells):
         "frame_max": med([f.get("max_ms") for f in frames]),
         "over100": med([f.get("over100") for f in frames]),
         "over50": med([f.get("over50") for f in frames]),
+        "fp_max": med([p.get("first-paint", {}).get("max_ms") for p in phases]),
+        "nav_max": med([p.get("nav", {}).get("max_ms") for p in phases]),
+        "idle_max": med([p.get("idle", {}).get("max_ms") for p in phases]),
+        "fp_over100": med([p.get("first-paint", {}).get("over100") for p in phases]),
     }
 
 
 def print_table(label, groups, scenarios, browsers):
     print(f"\n=== {label} ===")
-    hdr = f"{'scenario':12} {'browser':7} {'rows':>6} {'dcl':>7} {'load':>7} {'fcp':>6} {'f_p50':>7} {'f_p95':>7} {'f_max':>7} {'o100':>5}"
+    hdr = f"{'scenario':12} {'browser':7} {'rows':>6} {'dcl':>7} {'load':>7} {'fcp':>6} {'f_p50':>7} {'f_p95':>7} {'f_max':>7} {'o100':>5} {'fp_max':>7}"
     print(hdr)
     for s in scenarios:
         for b in browsers:
@@ -79,7 +87,8 @@ def print_table(label, groups, scenarios, browsers):
                   f"{r['frame_p50'] if r['frame_p50'] is not None else '-':>7} "
                   f"{r['frame_p95'] if r['frame_p95'] is not None else '-':>7} "
                   f"{r['frame_max'] if r['frame_max'] is not None else '-':>7} "
-                  f"{r['over100'] if r['over100'] is not None else '-':>5}")
+                  f"{r['over100'] if r['over100'] is not None else '-':>5} "
+                  f"{r['fp_max'] if r['fp_max'] is not None else '-':>7}")
 
 
 def main():
@@ -96,15 +105,16 @@ def main():
 
     scenarios = ["open", "refresh", "idle10s", "scroll_down", "scroll_up", "scroll_10x",
                  "resize", "tab_switch", "back_forward"]
-    browsers = ["firefox", "chrome"]
+    # The matrix runs Firefox + Edge (never Chrome); 'edge' is the Blink control.
+    browsers = ["firefox", "edge"]
 
     gh = by_scenario_browser(hist)
     g_all1 = by_scenario_browser(cur_all1)
     g_def = by_scenario_browser(cur_default)
 
-    print_table("HISTORICAL (pre-virtualization, 3150 rows, local FF162+Edge)", gh, scenarios, browsers)
-    print_table("CURRENT all1 (post-virtualization full table, 3545 rows, CI FF162+Edge)", g_all1, scenarios, browsers)
-    print_table("CURRENT default (post-virtualization virtualized, 2-3 rows, CI FF162+Edge)", g_def, scenarios, browsers)
+    print_table("HISTORICAL (pre-virtualization, 2688 rows @ 6f4848f0c5, controlled CI FF162+Edge)", gh, scenarios, browsers)
+    print_table("CURRENT all1 (post-virtualization full table, 3545 rows, controlled CI FF162+Edge)", g_all1, scenarios, browsers)
+    print_table("CURRENT default (post-virtualization virtualized, 2-3 rows, controlled CI FF162+Edge)", g_def, scenarios, browsers)
 
     # Cross-era same-shape comparison: historical full table vs current all1 full table.
     print("\n=== ERA COMPARISON: historical full table vs current all1 full table (frame_max, over100) ===")

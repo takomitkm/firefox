@@ -1,14 +1,16 @@
-"""Assemble the historical (pre-virtualization) Magpie Contributors fixture.
-
-Source: yetone/magpie @ 4aa95364d7de49ac22d77f0ee40be149c19db13a (refactor
-parent; page-identical to the Dec-12 main HEAD 6f4848f0c5).
+"""Assemble a historical Magpie Contributors fixture from a source checkout.
 
 The complete page = the committed docs/contributors.html shell with the
 rendered wall fragment (site/credits-cli.mjs `wall` -> contributors/en.html)
-injected into the shell's #wall element (the worker does exactly this via
+injected into the shell's #wall element (the site worker does exactly this via
 HTMLRewriter().on("#wall")).
 
-This writes:
+This is PARAMETERIZED so any historical checkout (e.g. the actual Dec-12 HEAD
+6f4848f0c5) can be reconstructed reproducibly — no hardcoded developer paths.
+The reconstruction inputs are explicit CLI args / env, and the manifest records
+them so the provenance is self-describing.
+
+Writes (relative to --out):
   fixture/default.html            full page (shell + wall)
   fixture/wall.js                 historical finder (pre-virtualization)
   fixture/contributors-replay.js  historical replay (per-person canvases)
@@ -24,37 +26,19 @@ This writes:
   fixture-manifest.json           provenance + SHA-256
 
 Runs stdlib-only. Never modifies the source worktree.
+
+Usage:
+  python assemble_fixture.py \
+    --src <magpie-checkout> --scratch <dir-with-generated-wall> \
+    --out <fixture-output-dir> --source-commit <sha> \
+    [--source-label <label>] [--method <method>] [--api-note <note>]
 """
+import argparse
 import hashlib
 import json
 import os
 import re
 import shutil
-
-HIST = r"S:\apps\llm\agentwork\.tmp\magpie-historical"       # worktree @ 4aa95364d7
-SCRATCH = r"C:\Users\takomi\AppData\Local\Temp\hist-scratch"  # generated wall/data
-OUT = r"S:\apps\llm\agentwork\.tmp\fontipc-2104915-repo\2104915\magpie-contributors\pre-virtualization-2026-12-12"
-FIX = os.path.join(OUT, "fixture")
-SRC_COMMIT = "4aa95364d7de49ac22d77f0ee40be149c19db13a"
-
-SHELL = os.path.join(HIST, "site", "public", "docs", "contributors.html")
-WALL_FRAGMENT = os.path.join(SCRATCH, "contributors", "en.html")
-GENERATED = os.path.join(SCRATCH, "contributors.json")
-
-# Assets copied verbatim from the historical source tree (source -> dest).
-ASSETS = [
-    ("site/public/wall.js", "wall.js"),
-    ("site/public/contributors-replay.js", "contributors-replay.js"),
-    ("site/public/docs.css", "docs.css"),
-    ("site/public/docs.js", "docs.js"),
-    ("site/public/contributors-music.js", "contributors-music.js"),
-    ("site/public/omarchy.js", "omarchy.js"),
-    ("site/public/bird.js", "bird.js"),
-    ("site/public/img/magpie-small.svg", "magpie-small.svg"),
-    ("site/public/favicon.png", "favicon.png"),
-    ("site/public/img/icon-256.png", "img/icon-256.png"),
-    ("site/public/img/og.png", "img/og.png"),
-]
 
 
 def sha256(path):
@@ -66,36 +50,48 @@ def sha256(path):
 
 
 def main():
-    os.makedirs(FIX, exist_ok=True)
-    os.makedirs(os.path.join(FIX, "contributors"), exist_ok=True)
-    os.makedirs(os.path.join(FIX, "img"), exist_ok=True)
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--src", required=True, help="path to the magpie checkout (historical commit)")
+    ap.add_argument("--scratch", required=True,
+                    help="dir containing the generated wall: contributors/{en,zh,ja}.html, "
+                         "contributors/replay.json, contributors.json")
+    ap.add_argument("--out", required=True, help="output directory (fixture/ + fixture-manifest.json written here)")
+    ap.add_argument("--source-commit", required=True, help="the git commit the fixture is built from")
+    ap.add_argument("--source-label", default="", help="human-readable label for the source commit")
+    ap.add_argument("--method", default="", help="reconstruction method description")
+    ap.add_argument("--api-note", default="", help="API-derived-fields note")
+    ap.add_argument("--repo", default="yetone/magpie", help="source repo (default yetone/magpie)")
+    a = ap.parse_args()
+
+    fix = os.path.join(a.out, "fixture")
+    os.makedirs(fix, exist_ok=True)
+    os.makedirs(os.path.join(fix, "contributors"), exist_ok=True)
+    os.makedirs(os.path.join(fix, "img"), exist_ok=True)
+
+    shell = os.path.join(a.src, "site", "public", "docs", "contributors.html")
+    wall_fragment = os.path.join(a.scratch, "contributors", "en.html")
+
     manifest = {
-        "source_repo": "yetone/magpie",
-        "source_commit": SRC_COMMIT,
-        "source_commit_label": "refactor parent (page-identical to Dec-12 main HEAD 6f4848f0c5)",
-        "generated_at_utc": "2026-12-15T05:28:08Z",  # from contributors.json generated
-        "method": "checkout 4aa95364d7 + node site/credits-cli.mjs wall (no GH token, no plugins clone: deterministic git-derived)",
-        "api_derived_fields": "excluded (issue authors / X accounts / Discord joins / commit-address logins not reproducible as of Dec 12; no GH token -> authors()/profiles()/commitLogins() return empty)",
+        "source_repo": a.repo,
+        "source_commit": a.source_commit,
+        "source_commit_label": a.source_label or "",
+        "method": a.method or f"checkout {a.source_commit} + node site/credits-cli.mjs wall",
+        "api_derived_fields": a.api_note or "",
         "items": {},
     }
 
     # 1. Assemble default.html = shell with wall fragment injected into #wall.
-    with open(SHELL, encoding="utf-8") as fh:
-        shell = fh.read()
-    with open(WALL_FRAGMENT, encoding="utf-8") as fh:
+    with open(shell, encoding="utf-8") as fh:
+        sh = fh.read()
+    with open(wall_fragment, encoding="utf-8") as fh:
         wall = fh.read().rstrip("\n")
-    if 'id="wall"' not in shell:
-        raise SystemExit("shell has no #wall element")
-    # Replace the #wall element's inner content with the wall fragment.
-    def repl(m):
-        inner = wall
-        return m.group(0)[: m.start(1)] + inner + m.group(0)[m.end(1):]
-    # find the #wall div and replace everything between its > and </div>
-    m = re.search(r'(<div id="wall"[^>]*>)(.*?)(</div>)', shell, re.S)
+    if 'id="wall"' not in sh:
+        raise SystemExit(f"shell {shell} has no #wall element")
+    m = re.search(r'(<div id="wall"[^>]*>)(.*?)(</div>)', sh, re.S)
     if not m:
-        raise SystemExit("could not locate #wall div")
-    page = shell[:m.start(2)] + wall + shell[m.end(2):]
-    dst = os.path.join(FIX, "default.html")
+        raise SystemExit(f"could not locate #wall div in {shell}")
+    page = sh[:m.start(2)] + wall + sh[m.end(2):]
+    dst = os.path.join(fix, "default.html")
     with open(dst, "w", encoding="utf-8", newline="") as fh:
         fh.write(page)
     manifest["items"]["default.html"] = {
@@ -110,38 +106,51 @@ def main():
 
     # 2. Copy the generated wall fragments (en/zh/ja) + data for reference.
     for lang in ("en", "zh", "ja"):
-        src = os.path.join(SCRATCH, "contributors", f"{lang}.html")
+        src = os.path.join(a.scratch, "contributors", f"{lang}.html")
         if os.path.isfile(src):
-            d = os.path.join(FIX, "contributors", f"{lang}.html")
+            d = os.path.join(fix, "contributors", f"{lang}.html")
             shutil.copyfile(src, d)
             manifest["items"][f"contributors/{lang}.html"] = {
-                "source": f"generated (credits-cli wall) commit {SRC_COMMIT}", "bytes": os.path.getsize(d),
-                "sha256": sha256(d)}
+                "source": f"generated (credits-cli wall) commit {a.source_commit}",
+                "bytes": os.path.getsize(d), "sha256": sha256(d)}
     for name, srcsub in (("replay.json", "contributors/replay.json"), ("contributors.json", "contributors.json")):
-        src = os.path.join(SCRATCH, srcsub)
+        src = os.path.join(a.scratch, srcsub)
         if os.path.isfile(src):
-            d = os.path.join(FIX, name) if name == "contributors.json" else os.path.join(FIX, "contributors", name)
+            d = os.path.join(fix, name) if name == "contributors.json" else os.path.join(fix, "contributors", name)
             os.makedirs(os.path.dirname(d), exist_ok=True)
             shutil.copyfile(src, d)
             manifest["items"][("contributors/" if name != "contributors.json" else "") + name] = {
-                "source": f"generated (credits-cli wall) commit {SRC_COMMIT}", "bytes": os.path.getsize(d),
-                "sha256": sha256(d)}
+                "source": f"generated (credits-cli wall) commit {a.source_commit}",
+                "bytes": os.path.getsize(d), "sha256": sha256(d)}
 
-    # 3. Copy the historical assets verbatim.
-    for rel, dest in ASSETS:
-        src = os.path.join(HIST, rel.replace("/", os.sep))
+    # 3. Copy the historical assets verbatim (relative source -> fixture dest).
+    assets = [
+        ("site/public/wall.js", "wall.js"),
+        ("site/public/contributors-replay.js", "contributors-replay.js"),
+        ("site/public/docs.css", "docs.css"),
+        ("site/public/docs.js", "docs.js"),
+        ("site/public/contributors-music.js", "contributors-music.js"),
+        ("site/public/omarchy.js", "omarchy.js"),
+        ("site/public/bird.js", "bird.js"),
+        ("site/public/img/magpie-small.svg", "magpie-small.svg"),
+        ("site/public/favicon.png", "favicon.png"),
+        ("site/public/img/icon-256.png", "img/icon-256.png"),
+        ("site/public/img/og.png", "img/og.png"),
+    ]
+    for rel, dest in assets:
+        src = os.path.join(a.src, rel.replace("/", os.sep))
         if not os.path.isfile(src):
             print(f"  (missing asset) {rel}")
             continue
-        d = os.path.join(FIX, dest)
+        d = os.path.join(fix, dest)
         os.makedirs(os.path.dirname(d), exist_ok=True)
         shutil.copyfile(src, d)
         manifest["items"][dest] = {"source": rel, "bytes": os.path.getsize(d), "sha256": sha256(d)}
         print(f"  {dest}: {os.path.getsize(d)} bytes")
 
-    with open(os.path.join(OUT, "fixture-manifest.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(a.out, "fixture-manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=1)
-    print("wrote fixture-manifest.json")
+    print(f"wrote {os.path.join(a.out, 'fixture-manifest.json')}")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,8 @@
 
 The `--fixture-dir` integration touched `magpie-contributors/diag_harness.py`.
 This audit documents the changes and the **3 real defects found and fixed** while
-validating the historical path locally.
+validating the historical path locally, plus the **2026-12-15 correctness
+upgrade** (browser identity, CPU tree sampling, frame phase attribution).
 
 ## What was added
 
@@ -13,13 +14,18 @@ validating the historical path locally.
    (no `all1.html`; `default.html` IS the full static table). Discriminator =
    `all1.html` presence.
 3. **`validate_run` is kind-aware** — for the historical fixture, `page=default`
-   and `page=all1` are both treated as the full-table shape (EXPECT_ROWS all1 band,
-   MIN_BODYH/MIN_DESC all1 floors). The virtualizer's live/static 30-row band only
-   applies to `kind=current`.
+   and `page=all1` are both treated as the full-table shape. The virtualizer's
+   live/static 30-row band only applies to `kind=current`. The bands are now
+   **per-kind** (`EXPECT_ROWS`/`MIN_BODYH`/`MIN_DESC` keyed by kind) because the
+   historical Dec-12 wall has 2688 rows (not 3545), bodyH ~305k, #wall
+   descendants ~60.8k.
 4. **`fixture_kind` recorded** in each run JSON and aggregate CSV column.
 5. **`replay.json` location resolution** — historical fixture keeps it at
    `contributors/replay.json` (root has none); current keeps it at root.
 6. **`find_browser_root` prefers headless** — see defect 2.
+7. **`fixture.id` + `fixture.source_sha`** recorded in each run JSON (the fixture
+   dir basename and the SHA-256 of `SHA256SUMS.json`, or the HTML fallback), so
+   every run is traceable to the exact page-implementation source.
 
 ## Defects found and fixed
 
@@ -82,9 +88,40 @@ request/server args).
 **Fix**: converted both to `@classmethod` and called `Handler.kind()` /
 `Handler.fixture_root()` everywhere.
 
+## 2026-12-15 correctness upgrade
+
+The historical source was corrected from `4aa95364d7` to the actual Dec-12 HEAD
+`6f4848f0c5` (see `phase1-version-identification.md`), and three measurement
+correctness issues were fixed:
+
+1. **Browser identity is explicit, never silently substituted.** `--browser` must
+   be `firefox`/`chrome`/`edge`; `--binary-path` points at the exact executable;
+   `launch_chrome` raises (never substitutes Edge for Chrome) when the requested
+   binary is missing. Every run records `browser_meta` (kind, exe_path,
+   browser_version, driver name, capabilities, launched_pid) and the aggregate
+   CSV gains `browser_exe`/`browser_version`/`driver`/`launched_pid` columns. The
+   `smoke` cells use `edge` (not `chrome`) to match what the matrix actually runs.
+2. **CPU sampling measures the process tree correctly.** `Sampler` now follows the
+   exact launched PID (`pin_pid`), computes per-interval **cumulative `cpu_times()`
+   deltas** over root+descendants (children that die mid-run are still counted via
+   their last sampled cumulative value), primes the first sample (no bogus 0), and
+   records `cpu_p95` (tree) and `cpu_root_p95` (root only) separately. Sampling
+   failures are recorded (`sample_errors`, `status`) and **never reported as 0**.
+   The aggregate CSV gains `sampler_status`, `sampler_errors`, `cpu_root_p95`.
+3. **Frames are attributed to phases.** Each rAF frame is tagged in-page with a
+   phase (`nav` before FCP, `first-paint` = FCP+500ms, `idle`), and the scenario
+   runner switches phase explicitly for `scroll`/`resize`/`tab_switch`/
+   `back_forward`. The whole-scenario max is still reported (`frame_max_ms`) but is
+   **never called "first-paint"**; per-phase stats (`frame_phases`, and CSV
+   `fp_max_ms`/`nav_max_ms`/`idle_max_ms`/`scroll_max_ms`/`resize_max_ms`/
+   `tab_switch_max_ms`/`back_forward_max_ms`) let a first-paint freeze claim be
+   made only when timestamp-correlated to the nav/first-paint phase.
+
 ## Backward compatibility
 
 Verified: current fixture with **no** `--fixture-dir` yields `kind=current`,
 `rows=30` (virtualized default), `bodyH=7605`, validation OK — identical to the
 pre-change harness behavior. Both fixture kinds pass the same `smoke`/`matrix`
-paths; the aggregate CSV gained a `fixture_kind` column (new runs only).
+paths; the aggregate CSV gained `fixture_kind`, `browser_*`, `sampler_*`,
+`cpu_root_p95`, and `*_max_ms` columns (new runs only).
+

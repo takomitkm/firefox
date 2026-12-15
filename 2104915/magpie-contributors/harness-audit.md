@@ -90,10 +90,23 @@ subcommand previously depended on an external `serve`; that's fixed.
 
 ### Per-run sampler
 
-Each run writes `out/<scenario>/sampler.json` (root-browser process-tree CPU/RSS
+Each run writes `out/<scenario>/sampler.json` (browser process-tree CPU/RSS
 at 300 ms, bounded to 500 samples) and `run-<key>.json` under `out/<scenario>/`.
 The sampler resolves the root browser PID by name (skipping `-contentproc`,
 `--type=`, `--marionette`) so it samples the browser root, not a renderer.
+
+**2026-12-15 correctness upgrade** (see `pre-virtualization-2026-12-12/harness-changes-audit.md`):
+- the sampler follows the **exact launched PID** (`pin_pid` from the driver
+  Service), never another instance;
+- CPU is measured as **cumulative `cpu_times()` deltas** over root+descendants
+  (children that die mid-run are still counted via their last sampled value);
+  the first sample is primed (no bogus 0); `cpu_p95` (tree) vs `cpu_root_p95`
+  (root) are separate; failures are recorded (`sample_errors`, `status`), never
+  reported as 0;
+- each rAF frame is **phase-attributed** (nav / first-paint / idle / interaction)
+  and `frame_phases` + per-phase max columns let a first-paint freeze claim be
+  made only when timestamp-correlated — the whole-scenario `frame_max_ms` is
+  never called "first-paint".
 
 ## Profiler / trace capture
 

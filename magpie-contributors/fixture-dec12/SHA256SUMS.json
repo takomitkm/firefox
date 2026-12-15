@@ -1,0 +1,73 @@
+{
+ "source": "Dec-12 historical reconstruction (yetone/magpie @ 6f4848f0c5)",
+ "items": {
+  "bird.js": {
+   "bytes": 4591,
+   "sha256": "d112500ddc8c0e852bb9f70633a1635ca680057251a7cf467d57a3b436b1d8c1"
+  },
+  "contributors-music.js": {
+   "bytes": 11328,
+   "sha256": "a0c624a12d84b594c8ec1bbccc8c5c805f117030ebde44b36a786ad976601463"
+  },
+  "contributors-replay.js": {
+   "bytes": 44711,
+   "sha256": "f13118f6e3a8413d52f4dde8f6e2bf1a0e798be46ded9daacb9d7b0e8963059f"
+  },
+  "contributors.json": {
+   "bytes": 1022328,
+   "sha256": "60b62b71651b93bbd3715e5bfbf1152cf7eb5e3065b4d5fe79762bf30508a0b6"
+  },
+  "default.html": {
+   "bytes": 2540333,
+   "sha256": "3daedec13921c3344a5174450e975e68f8f6c7e86436104a49e3ab1d7bbfd47b"
+  },
+  "docs.css": {
+   "bytes": 29287,
+   "sha256": "889ffac620c73b30c48c8e05c5c92419fecd0117af567ac79ca098258a1a6cea"
+  },
+  "docs.js": {
+   "bytes": 14281,
+   "sha256": "e056763e3b31631d21ea89514a895b0f29e3b21c4abb2deebb4fd156e152167b"
+  },
+  "favicon.png": {
+   "bytes": 1972,
+   "sha256": "f208e4085003a57cd765210a5fcb256a7e2d256ee8a7ba6e6dc131c6d2c1e8bb"
+  },
+  "magpie-small.svg": {
+   "bytes": 4956,
+   "sha256": "988d2e57b6b87043776521220c82e6f4cdbff0a7d2785ee9416321a918ec0138"
+  },
+  "omarchy.js": {
+   "bytes": 20391,
+   "sha256": "080f4455df21160a5b559d0367d66e360d971f1c6e125812e46b8e4b3de8b5aa"
+  },
+  "wall.js": {
+   "bytes": 8126,
+   "sha256": "6f6f2ecce564932c040f37f0a6db33ec802ddb8295f56d5ac08ca029a6468349"
+  },
+  "contributors/en.html": {
+   "bytes": 2526703,
+   "sha256": "5598898955ff3e4c42fd16e2498a30fb76db5bea0d4101bf1948c9912daea551"
+  },
+  "contributors/ja.html": {
+   "bytes": 2566533,
+   "sha256": "6125697c669789b72daf92bba301d9e8f31e59adc98235e75323b875318f5ede"
+  },
+  "contributors/replay.json": {
+   "bytes": 305807,
+   "sha256": "f1a2949cc8189e4915551d05cfd3f2cb1803811201c6f67c1fd0aacd46e3a5da"
+  },
+  "contributors/zh.html": {
+   "bytes": 2537595,
+   "sha256": "99a2aeccdaf49b08b9492d9e9f8af5308057b13eebdf9d85b7c2809678ff978f"
+  },
+  "img/icon-256.png": {
+   "bytes": 6619,
+   "sha256": "57437c6596e05a8fcfc42d4288c030aa00ed86b69fe35d464d69d7026150c704"
+  },
+  "img/og.png": {
+   "bytes": 299663,
+   "sha256": "3d8af1d156544f0ef2e3a72c00e64fdba01e221df000fa0b3cd6cae7f38b08f8"
+  }
+ }
+}

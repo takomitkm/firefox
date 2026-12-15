@@ -1,15 +1,20 @@
-name: Magpie Contributors Firefox vs Blink diagnostic
+name: Magpie Contributors Firefox vs Blink diagnostic (historical + current)
 
 # Manual-only (workflow_dispatch). Runs the frozen-fixture matrix on a
-# GitHub-hosted Windows 2025 VM. The matrix is HARDCODED because fork
-# dispatch drops workflow_dispatch inputs; to vary a cell, edit this file.
+# GitHub-hosted Windows 2025 VM, in ONE controlled environment: both the
+# historical (Dec-12) and current (post-refactor) fixtures are measured with
+# the SAME Firefox 162 and Edge binary, on the SAME runner, so the comparison
+# is a controlled A/B (fixture era) rather than historical-local vs CI.
 #
-# Layout note: the harness + fixture live under magpie-contributors/, so the
-# workflow calls $GITHUB_WORKSPACE\magpie-contributors\diag_harness.py.
+# The matrix is HARDCODED because fork dispatch drops workflow_dispatch inputs;
+# to vary a cell, edit this file.
+#
+# Layout: the harness + current fixture live under magpie-contributors/; the
+# historical Dec-12 fixture is magpie-contributors/fixture-dec12/ (built from
+# yetone/magpie @ 6f4848f0c5, the actual Dec-12 HEAD). The harness switches
+# fixture via --fixture-dir; Handler.kind() discriminates current (has
+# all1.html) vs historical (no all1.html) automatically.
 on:
-  # push on the artifacts branch registers the workflow for workflow_dispatch
-  # (GitHub only discovers workflows from the default branch; a non-default
-  # branch workflow must be triggered once before dispatch is possible).
   push:
     branches: [bug-2104915-artifacts]
   workflow_dispatch:
@@ -19,9 +24,9 @@ permissions:
 
 jobs:
   diagnostic:
-    name: 'diagnostic FF162+Edge (page=default,all1)'
+    name: 'diagnostic FF162+Edge historical+current (default+all1)'
     runs-on: windows-2025
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
 
@@ -41,8 +46,6 @@ jobs:
           New-Item -ItemType Directory -Force -Path $dst | Out-Null
           $p=Start-Process -FilePath msiexec.exe -ArgumentList @('/i', "$env:RUNNER_TEMP\Firefox162.msi", '/qn', "TARGETDIR=$dst") -Wait -PassThru
           Write-Host "msiexec exit=$($p.ExitCode)"
-          # Firefox's MSI may ignore TARGETDIR and install to Program Files; find it
-          # wherever it landed (both the target dir and the default location).
           $cands = @()
           $inDst = Get-ChildItem $dst -Filter firefox.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($inDst) { $cands += $inDst.FullName }
@@ -60,7 +63,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install selenium + psutil
+      - name: Install selenium + psutil + websocket
         shell: pwsh
         run: |
           python -m pip install --quiet selenium psutil websocket-client
@@ -70,8 +73,6 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          # Null-safe: FF/EDGE version queries can return nothing on some runners;
-          # an audit-trail step must never fail the build.
           function SafeStr($v) { if ($null -eq $v) { return '' } return [string]$v }
           $ffv = ''; $edgev = ''; $pyv = ''; $selv = ''
           try { $ffv = SafeStr ((& "$env:FF" --version 2>&1) -join ' ') } catch { $ffv = "ERR:$($_.Exception.Message)" }
@@ -92,85 +93,105 @@ jobs:
           $envinfo | ConvertTo-Json | Out-File -FilePath "$env:GITHUB_WORKSPACE\env.json" -Encoding utf8
           Write-Host ($envinfo | ConvertTo-Json)
 
-      # --- phase 1: default page, live fixture (wall.json 200) ---
-      - name: Run matrix default/live
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
-          $out="$env:GITHUB_WORKSPACE\out-default"
-          New-Item -ItemType Directory -Force -Path $out | Out-Null
-          # default page, live mode, 9 scenarios x 5 reps
-          python "$harness" matrix --browser firefox --page default --profile fresh --reps 5 --outdir $out --port 8801 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "matrix default live FAILED (firefox)" }
-          python "$harness" matrix --browser chrome  --page default --profile fresh --reps 5 --outdir $out --port 8801 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "matrix default live FAILED (edge)" }
+      # Helper snippet included by every matrix step below. Defines RunCell:
+      # one browser+fixture+page matrix, then aggregates its per-scenario runs.
+      #   RunCell $browser $fixtureDir $page $out $port
+      # $browser is 'firefox' or 'edge'; $fixtureDir is the fixture directory
+      # (relative to $env:GITHUB_WORKSPACE\magpie-contributors); $page is
+      # 'default' or 'all1' (historical has no all1.html: default IS the full
+      # table, ?all=1 serves the same page, so both map to the same rows).
+      #   - name: (snippet — not a step)
 
-      # --- phase 2: all1 page, live fixture (wall.json 200) ---
-      - name: Run matrix all1/live
+      # --- historical (Dec-12 @ 6f4848f0c5) matrix: default + all1, FF + Edge ---
+      - name: Historical matrix (default)
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
-          $out="$env:GITHUB_WORKSPACE\out-all1"
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $f="$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12"
+          $out="$env:GITHUB_WORKSPACE\out-hist-default"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
-          python "$harness" matrix --browser firefox --page all1 --profile fresh --reps 5 --outdir $out --port 8802 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "matrix all1 live FAILED (firefox)" }
-          python "$harness" matrix --browser chrome  --page all1 --profile fresh --reps 5 --outdir $out --port 8802 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "matrix all1 live FAILED (edge)" }
-
-      # --- phase 3: default page, STATIC fixture (wall.json 404 -> full static table) ---
-      - name: Run matrix default/static
+          python "$h" matrix --browser firefox --page default --profile fresh --reps 5 --outdir $out --port 8851 --binary-path "$env:FF" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "historical default FAILED (firefox)" }
+          python "$h" matrix --browser edge --page default --profile fresh --reps 5 --outdir $out --port 8851 --binary-path "$env:EDGE" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "historical default FAILED (edge)" }
+      - name: Historical matrix (all1)
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
-          $out="$env:GITHUB_WORKSPACE\out-default-static"
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $f="$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12"
+          $out="$env:GITHUB_WORKSPACE\out-hist-all1"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
-          python "$harness" matrix --browser firefox --page default --profile fresh --reps 5 --static --outdir $out --port 8803 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "matrix default static FAILED (firefox)" }
-          python "$harness" matrix --browser chrome  --page default --profile fresh --reps 5 --static --outdir $out --port 8803 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "matrix default static FAILED (edge)" }
+          python "$h" matrix --browser firefox --page all1 --profile fresh --reps 5 --outdir $out --port 8852 --binary-path "$env:FF" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "historical all1 FAILED (firefox)" }
+          python "$h" matrix --browser edge --page all1 --profile fresh --reps 5 --outdir $out --port 8852 --binary-path "$env:EDGE" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "historical all1 FAILED (edge)" }
 
-      # --- phase 4: variants A/B/C/D3/E1 on default page, live fixture ---
-      - name: Run variants default/live
+      # --- current (post-refactor) matrix: default + all1, FF + Edge ---
+      - name: Current matrix (default)
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
-          $out="$env:GITHUB_WORKSPACE\outv-default"
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $f="$env:GITHUB_WORKSPACE\magpie-contributors\fixture"
+          $out="$env:GITHUB_WORKSPACE\out-cur-default"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
-          python "$harness" variants --browser firefox --page default --profile fresh --reps 3 --variants A,B,C,D3,E1 --outdir $out --port 8804 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "variants default live FAILED (firefox)" }
-          python "$harness" variants --browser chrome  --page default --profile fresh --reps 3 --variants A,B,C,D3,E1 --outdir $out --port 8804 --firefox "$env:FF"
-          if ($LASTEXITCODE -ne 0) { throw "variants default live FAILED (edge)" }
-
-      # --- aggregate ---
-      - name: Aggregate all phases
+          python "$h" matrix --browser firefox --page default --profile fresh --reps 5 --outdir $out --port 8853 --binary-path "$env:FF" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "current default FAILED (firefox)" }
+          python "$h" matrix --browser edge --page default --profile fresh --reps 5 --outdir $out --port 8853 --binary-path "$env:EDGE" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "current default FAILED (edge)" }
+      - name: Current matrix (all1)
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
-          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\out-default" --outcsv "$env:GITHUB_WORKSPACE\summary-default.csv"
-          if ($LASTEXITCODE -ne 0) { throw "aggregate default live FAILED" }
-          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\out-all1" --outcsv "$env:GITHUB_WORKSPACE\summary-all1.csv"
-          if ($LASTEXITCODE -ne 0) { throw "aggregate all1 live FAILED" }
-          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\out-default-static" --outcsv "$env:GITHUB_WORKSPACE\summary-default-static.csv"
-          if ($LASTEXITCODE -ne 0) { throw "aggregate default static FAILED" }
-          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\outv-default" --outcsv "$env:GITHUB_WORKSPACE\summary-variants.csv"
-          if ($LASTEXITCODE -ne 0) { throw "aggregate variants FAILED" }
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $f="$env:GITHUB_WORKSPACE\magpie-contributors\fixture"
+          $out="$env:GITHUB_WORKSPACE\out-cur-all1"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          python "$h" matrix --browser firefox --page all1 --profile fresh --reps 5 --outdir $out --port 8854 --binary-path "$env:FF" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "current all1 FAILED (firefox)" }
+          python "$h" matrix --browser edge --page all1 --profile fresh --reps 5 --outdir $out --port 8854 --binary-path "$env:EDGE" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "current all1 FAILED (edge)" }
+
+      # --- aggregate every shape into one CSV per fixture-era ---
+      - name: Aggregate all shapes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          python "$h" aggregate --indir "$env:GITHUB_WORKSPACE\out-hist-default" --outcsv "$env:GITHUB_WORKSPACE\summary-hist-default.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate hist default FAILED" }
+          python "$h" aggregate --indir "$env:GITHUB_WORKSPACE\out-hist-all1" --outcsv "$env:GITHUB_WORKSPACE\summary-hist-all1.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate hist all1 FAILED" }
+          python "$h" aggregate --indir "$env:GITHUB_WORKSPACE\out-cur-default" --outcsv "$env:GITHUB_WORKSPACE\summary-cur-default.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate cur default FAILED" }
+          python "$h" aggregate --indir "$env:GITHUB_WORKSPACE\out-cur-all1" --outcsv "$env:GITHUB_WORKSPACE\summary-cur-all1.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate cur all1 FAILED" }
+
+      # --- provenance: copy the fixture manifests (source SHA) into the artifact ---
+      - name: Copy fixture manifests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          New-Item -ItemType Directory -Force -Path "$env:GITHUB_WORKSPACE\fixtures" | Out-Null
+          Copy-Item "$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12\fixture-manifest.json" "$env:GITHUB_WORKSPACE\fixtures\fixture-dec12-manifest.json" -Force
+          Copy-Item "$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12\SHA256SUMS.json" "$env:GITHUB_WORKSPACE\fixtures\fixture-dec12-SHA256SUMS.json" -Force
+          Copy-Item "$env:GITHUB_WORKSPACE\magpie-contributors\fixture\SHA256SUMS.json" "$env:GITHUB_WORKSPACE\fixtures\fixture-current-SHA256SUMS.json" -Force
+          Write-Host "fixture manifests copied"
 
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: magpie-diagnostic-results
+          name: magpie-diagnostic-results-hist-cur
           path: |
             env.json
             summary-*.csv
-            out-default/**/*.json
-            out-all1/**/*.json
-            out-default-static/**/*.json
-            outv-default/**/*.json
+            fixtures/*.json
+            out-hist-default/**/*.json
+            out-hist-all1/**/*.json
+            out-cur-default/**/*.json
+            out-cur-all1/**/*.json
           if-no-files-found: error
           retention-days: 14

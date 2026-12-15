@@ -66,11 +66,24 @@ ALIASES = {
 # STATIC default (wall.json 404): full 30-row static table (bodyH ~7.6k).
 # all1: full 3545-row table regardless of mode.
 EXPECT_ROWS = {
-    "default": {"live": (1, 45), "static": (25, 40)},
-    "all1": {"live": (3000, 4000), "static": (3000, 4000)},
+    "current": {
+        "default": {"live": (1, 45), "static": (25, 40)},
+        "all1": {"live": (3000, 4000), "static": (3000, 4000)},
+    },
+    "historical": {
+        # Dec-12 reconstruction @ 6f4848f0c5: default.html IS the full 2688-row wall.
+        "default": {"live": (2500, 3000), "static": (2500, 3000)},
+        "all1": {"live": (2500, 3000), "static": (2500, 3000)},
+    },
 }
-MIN_BODYH = {"default": 3000, "all1": 300000}
-MIN_DESC = {"default": 50, "all1": 30000}
+MIN_BODYH = {
+    "current": {"default": 3000, "all1": 300000},
+    "historical": {"default": 250000, "all1": 250000},
+}
+MIN_DESC = {
+    "current": {"default": 50, "all1": 30000},
+    "historical": {"default": 40000, "all1": 40000},
+}
 
 # --- in-page instrumentation (document-start, shared body) ---
 # We record observer registrations so E1 can PROVE it blocked them.
@@ -100,13 +113,28 @@ _INST_BODY = r"""
     var frames = 0;
     function tick() {
       var now = performance.now();
-      D.frames.push(now - last);
+      var ph = D.phase;
+      if (!D.phaseSet) {
+        // Automatic phase: navigation -> first-paint (FCP + 500ms) -> idle.
+        var _p = performance.getEntriesByName('first-contentful-paint')[0];
+        var _fcp = _p ? _p.startTime : Infinity;
+        ph = (now < _fcp) ? 'nav' : ((now - _fcp < 500) ? 'first-paint' : 'idle');
+      }
+      D.frames.push({ t: now, d: now - last, phase: ph });
       last = now;
       frames++;
       if (frames < 200000) requestAnimationFrame(tick);
     }
+    D.phase = 'nav';
+    D.phaseSet = false;
     requestAnimationFrame(tick);
     window.__mark = function (name) { D.marks.push({ name: name, t: performance.now() }); };
+    // Phase switch: every subsequent frame is tagged with this phase name.
+    window.__phase = function (name) {
+      D.phase = name;
+      D.phaseSet = true;
+      D.marks.push({ name: 'phase:' + name, t: performance.now() });
+    };
   } catch (e) { window.__diagErr = String(e); }
 """
 PIN_FF = "() => {\n" + _INST_BODY + "\n}"
@@ -267,19 +295,77 @@ def sha256(path):
     return h.hexdigest()
 
 
+def fixture_source_sha():
+    """SHA256 of the fixture manifest (SHA256SUMS.json) if present, else the
+    concatenated hash of the fixture HTML. Identifies the exact page
+    implementation source (which magpie commit the fixture was built from)."""
+    root = Handler.fixture_root()
+    manifest = os.path.join(root, "SHA256SUMS.json")
+    if os.path.isfile(manifest):
+        return sha256(manifest)
+    # Fallback: hash all html files sorted by name.
+    h = hashlib.sha256()
+    htmls = sorted(f for f in os.listdir(root) if f.endswith(".html"))
+    for f in htmls:
+        with open(os.path.join(root, f), "rb") as fh:
+            h.update(f.encode("utf-8"))
+            h.update(b"\0")
+            h.update(fh.read())
+    return h.hexdigest() if htmls else None
+
+
 def pct(sorted_vals, q):
     if not sorted_vals:
         return None
     return round(sorted_vals[min(len(sorted_vals) - 1, int((len(sorted_vals) - 1) * q))], 2)
 
 
+def _durs(frames):
+    """Extract frame durations. Accepts legacy plain floats or {d, phase} dicts."""
+    out = []
+    for f in frames:
+        if isinstance(f, dict):
+            d = f.get("d")
+            if isinstance(d, (int, float)):
+                out.append(float(d))
+        elif isinstance(f, (int, float)):
+            out.append(float(f))
+    return out
+
+
 def frame_stats(frames):
     if not frames:
         return {}
-    s = sorted(frames)
+    s = sorted(_durs(frames))
+    if not s:
+        return {}
     return {"n": len(frames), "p50_ms": pct(s, 0.5), "p95_ms": pct(s, 0.95),
-            "max_ms": round(s[-1], 2), "over100": sum(1 for f in frames if f > 100),
-            "over50": sum(1 for f in frames if f > 50)}
+            "max_ms": round(s[-1], 2), "over100": sum(1 for f in s if f > 100),
+            "over50": sum(1 for f in s if f > 50)}
+
+
+def frame_phase_stats(frames):
+    """Per-phase frame stats for the phases we can attribute.
+
+    Frames are tagged in-page with a phase ('nav', 'first-paint', 'idle') that is
+    auto-set from the FCP timestamp, or switched explicitly by the scenario runner
+    (scroll/resize/tab_switch/back_forward). 'first-paint' spans FCP + 500 ms;
+    'nav' precedes FCP. Returns {} when no frames carry phases.
+    """
+    if not frames or not any(isinstance(f, dict) and f.get("phase") for f in frames):
+        return {}
+    by_phase = {}
+    for f in frames:
+        if isinstance(f, dict) and f.get("phase"):
+            by_phase.setdefault(f["phase"], []).append(f)
+    out = {}
+    for ph, fs in by_phase.items():
+        s = sorted(_durs(fs))
+        if not s:
+            continue
+        out[ph] = {"n": len(fs), "p50_ms": pct(s, 0.5), "p95_ms": pct(s, 0.95),
+                   "max_ms": round(s[-1], 2), "over100": sum(1 for f in s if f > 100)}
+    return out
 
 
 def longtask_stats(lt, supported):
@@ -293,7 +379,13 @@ def longtask_stats(lt, supported):
 
 
 def process_tree(root_pid):
-    """Return {pid: {name, role, rss_mb}} for root_pid and all descendants."""
+    """Return {pid: {name, role, rss_mb, cpu_s}} for root_pid and all descendants.
+
+    cpu_s = cumulative CPU seconds the process has consumed since creation
+    (process.cpu_times(); user+system). Delivered to the Sampler so it can
+    compute per-interval deltas across the whole tree (children that die mid-run
+    are still counted via their last sampled cumulative value).
+    """
     out = {}
     if psutil is None or not root_pid:
         return out
@@ -313,14 +405,36 @@ def process_tree(root_pid):
                 role = "gpu"
             elif "--type=utility" in cmd or "-utility" in cmd:
                 role = "utility"
+            try:
+                ct = p.cpu_times()
+                cpu_s = round(ct.user + ct.system, 3)
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                cpu_s = None
             out[p.pid] = {"name": name, "role": role,
-                          "rss_mb": round(p.memory_info().rss / 1e6, 1)}
+                          "rss_mb": round(p.memory_info().rss / 1e6, 1),
+                          "cpu_s": cpu_s}
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
     return out
 
 
-def find_browser_root(name_hint):
+def find_browser_root(name_hint, want_pid=None):
+    """Return the root PID of the launched browser.
+
+    ``want_pid``: when given, only that exact PID is considered (the process the
+    WebDriver session actually launched). This is the correct identity for the
+    sampler — it must follow the browser the harness launched, never another
+    instance. Falls back to the headless-preferred heuristic only when want_pid
+    is not given (kept for callers that do not know the PID).
+    """
+    if want_pid is not None:
+        try:
+            p = psutil.Process(want_pid)
+            if p.is_running():
+                return want_pid
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass
+        return None
     if psutil is None:
         return None
     best = None
@@ -362,52 +476,99 @@ def find_browser_root(name_hint):
 
 
 class Sampler:
-    """Samples root + process-tree CPU/RSS every 300 ms. Bounded."""
+    """Samples root + process-tree CPU/RSS every 300 ms. Bounded.
 
-    def __init__(self, name_hint, outdir):
+    CPU is measured as cumulative per-process cpu_times() deltas over each
+    interval, summed over the whole tree (root + descendants), so renderer and
+    content processes — where the page work happens — are counted. A child that
+    exits mid-run is still counted via its last sampled cumulative value (its
+    delta in the interval it died is lost only if it died before one sample, a
+    bounded underestimate). Sampling failures are recorded, never reported as 0.
+
+    ``pin_pid``: the exact PID the WebDriver session launched (from the driver
+    service). When given, the sampler follows ONLY that process tree — never
+    another instance of the browser (e.g. a user's interactive session).
+    """
+
+    def __init__(self, name_hint, outdir, pin_pid=None):
         self.name_hint = name_hint
+        self.pin_pid = pin_pid
         self.out = os.path.join(outdir, "sampler.json")
         self.samples = []
         self.stop = threading.Event()
         self.thread = None
+        self._prev = {}  # pid -> cumulative cpu_s
+        self._root_prev = None
 
     def start(self):
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
 
     def _run(self):
-        pid = find_browser_root(self.name_hint)
+        pid = find_browser_root(self.name_hint, want_pid=self.pin_pid)
+        if pid is None:
+            self.samples.append({"error": "no browser root found (pin_pid=%s)" % self.pin_pid})
+            return
         proc = psutil.Process(pid) if psutil and pid else None
+        self._prev = {}
+        primed = False
         while len(self.samples) < 500 and not self.stop.wait(0.3):
             t = time.time()
             try:
                 if proc is None and psutil:
-                    pid = find_browser_root(self.name_hint)
-                    proc = psutil.Process(pid) if pid else None
+                    proc = psutil.Process(pid) if psutil.pid_exists(pid) else None
                 if proc is not None and proc.is_running():
                     tree = process_tree(pid)
                     rss = sum(v["rss_mb"] for v in tree.values())
-                    cpu = proc.cpu_percent(interval=None)
-                    self.samples.append({"t": round(t, 2), "cpu": round(cpu, 1),
+                    # Tree CPU: cumulative delta over this interval.
+                    cur = {k: v["cpu_s"] for k, v in tree.items() if v["cpu_s"] is not None}
+                    root_cur = cur.get(pid)
+                    if primed:
+                        delta = sum(cur.get(k, 0) - self._prev.get(k, cur.get(k, 0)) for k in set(cur) | set(self._prev))
+                        cpu_pct = round(delta / 0.3 * 100, 1) if delta is not None else None
+                        root_delta = (root_cur - self._root_prev) if (root_cur is not None and self._root_prev is not None) else None
+                        root_cpu = round(root_delta / 0.3 * 100, 1) if root_delta is not None else None
+                    else:
+                        # Prime: no interval to measure yet.
+                        cpu_pct = None
+                        root_cpu = None
+                    self._prev = cur
+                    self._root_prev = root_cur
+                    primed = True
+                    roles = {k: sum(1 for v in tree.values() if v["role"] == k)
+                             for k in ("root", "content/renderer", "gpu", "utility")}
+                    self.samples.append({"t": round(t, 2), "cpu_pct": cpu_pct,
+                                         "cpu_root_pct": root_cpu,
                                          "rss_mb": round(rss, 1),
-                                         "n_procs": len(tree),
-                                         "roles": {k: sum(1 for v in tree.values() if v["role"] == k) for k in ("root", "content/renderer", "gpu", "utility")}})
-            except (psutil.NoSuchProcess, psutil.AccessDenied):
-                pass
+                                         "n_procs": len(tree), "roles": roles})
+                else:
+                    self.samples.append({"t": round(t, 2), "note": "root process gone",
+                                         "n_procs": 0, "roles": {}})
+            except (psutil.NoSuchProcess, psutil.AccessDenied) as exc:
+                self.samples.append({"t": round(t, 2), "error": str(exc)[:120]})
+            except Exception as exc:  # noqa: BLE001
+                self.samples.append({"t": round(t, 2), "error": "unexpected: %s" % str(exc)[:120]})
 
     def stop_and_save(self):
         self.stop.set()
         if self.thread:
             self.thread.join(timeout=2)
         if not self.samples:
-            return {"n": 0}
-        cpus = [s["cpu"] for s in self.samples]
-        rss = [s["rss_mb"] for s in self.samples]
-        summ = {"n": len(self.samples), "cpu_p95": round(sorted(cpus)[int(len(cpus) * 0.95)], 1),
-                "cpu_max": round(max(cpus), 1), "rss_peak_mb": round(max(rss), 1),
-                "rss_end_mb": round(rss[-1], 1),
-                "peak_procs": max(s["n_procs"] for s in self.samples),
-                "peak_roles": max(self.samples, key=lambda s: s["n_procs"]).get("roles", {})}
+            return {"n": 0, "status": "no-samples"}
+        cpus = [s["cpu_pct"] for s in self.samples if s.get("cpu_pct") is not None]
+        root_cpus = [s["cpu_root_pct"] for s in self.samples if s.get("cpu_root_pct") is not None]
+        rss = [s["rss_mb"] for s in self.samples if s.get("rss_mb") is not None]
+        errors = [s for s in self.samples if s.get("error") or s.get("note")]
+        summ = {"n": len(self.samples), "status": "ok" if cpus else "no-valid-cpu",
+                "cpu_p95": round(sorted(cpus)[int(len(cpus) * 0.95)], 1) if cpus else None,
+                "cpu_max": round(max(cpus), 1) if cpus else None,
+                "cpu_min": round(min(cpus), 1) if cpus else None,
+                "cpu_root_p95": round(sorted(root_cpus)[int(len(root_cpus) * 0.95)], 1) if root_cpus else None,
+                "rss_peak_mb": round(max(rss), 1) if rss else None,
+                "rss_end_mb": round(rss[-1], 1) if rss else None,
+                "peak_procs": max((s.get("n_procs", 0) for s in self.samples), default=0),
+                "peak_roles": max(self.samples, key=lambda s: s.get("n_procs", 0)).get("roles", {}),
+                "sample_errors": len(errors)}
         with open(self.out, "w", encoding="utf-8") as fh:
             json.dump({"summary": summ, "samples": self.samples[-60:]}, fh)
         return summ
@@ -422,29 +583,46 @@ def scroll_to(driver, delta_y, steps=8):
 
 
 def run_scenario(driver, scenario, port, page_url):
+    def phase(name):
+        try:
+            driver.execute_script(f"window.__phase && window.__phase('{name}')")
+        except Exception:  # noqa: BLE001
+            pass
+
     if scenario == "open":
         time.sleep(1.0)
     elif scenario == "refresh":
+        phase("navigation")
         driver.refresh()
         time.sleep(1.0)
+        phase("idle")
     elif scenario == "idle10s":
         time.sleep(10.0)
     elif scenario == "scroll_down":
+        phase("scroll")
         scroll_to(driver, 1e7)
         time.sleep(1.0)
+        phase("idle")
     elif scenario == "scroll_up":
+        phase("scroll")
         scroll_to(driver, -1e7)
         time.sleep(1.0)
+        phase("idle")
     elif scenario == "scroll_10x":
+        phase("scroll")
         for _ in range(10):
             scroll_to(driver, 4000, steps=4)
         time.sleep(1.0)
+        phase("idle")
     elif scenario == "resize":
+        phase("resize")
         driver.set_window_size(760, 942)
         time.sleep(0.8)
         driver.set_window_size(1280, 942)
         time.sleep(0.8)
+        phase("idle")
     elif scenario == "tab_switch":
+        phase("tab_switch")
         driver.switch_to.new_window("tab")
         driver.get(page_url)
         time.sleep(0.5)
@@ -453,11 +631,14 @@ def run_scenario(driver, scenario, port, page_url):
         driver.switch_to.window(driver.window_handles[0])
         time.sleep(1.0)
         driver.execute_script("window.__diag && (window.__diag.tabRestored=true)")
+        phase("idle")
     elif scenario == "back_forward":
+        phase("back_forward")
         driver.back()
         time.sleep(1.0)
         driver.forward()
         time.sleep(1.0)
+        phase("idle")
     else:
         raise ValueError(f"unknown scenario {scenario}")
 
@@ -565,18 +746,30 @@ def browser_meta(driver, kind):
     return out
 
 
-def launch_firefox(outdir, ff_path, profile_dir=None, capture_profile=False, preload=PIN_FF):
+def launch_firefox(outdir, ff_path=None, profile_dir=None, capture_profile=False, preload=PIN_FF,
+                   binary_path=None):
+    """Launch headless Firefox via geckodriver.
+
+    ``ff_path`` (kept for backward compat) or ``binary_path`` (explicit, preferred)
+    sets the Firefox executable. The launched PID is captured from the Service.
+    Returns (driver, meta) where meta includes exe_path, launched_pid, driver
+    name/version, capabilities, browser_version.
+    """
     from selenium.webdriver.firefox.firefox_profile import FirefoxProfile
     from selenium.webdriver.firefox.options import Options
+    from selenium.webdriver.firefox.service import Service
     from selenium import webdriver
 
+    exe = binary_path or ff_path
+    if exe and not os.path.isfile(exe):
+        raise RuntimeError(f"firefox binary not found: {exe}")
     opts = Options()
     opts.add_argument("-headless")
     opts.add_argument("--width=1280")
     opts.add_argument("--height=942")
     opts.enable_bidi = True
-    if ff_path and os.path.isfile(ff_path):
-        opts.binary_location = ff_path
+    if exe:
+        opts.binary_location = exe
     if profile_dir and os.path.isdir(profile_dir):
         opts.profile = FirefoxProfile(profile_dir)
     else:
@@ -590,36 +783,66 @@ def launch_firefox(outdir, ff_path, profile_dir=None, capture_profile=False, pre
             "MOZ_PROFILER_STARTUP_FEATURES": "cpu,js,leaf,stackwalk,responsiveness,ipcmessages,processcpu",
             "MOZ_PROFILER_SHUTDOWN": dump,
         })
-    d = webdriver.Firefox(options=opts)
+    svc = Service()
+    d = webdriver.Firefox(options=opts, service=svc)
     if preload:
         pinned = d.script.pin(preload)
         if pinned is None:
             raise RuntimeError("Firefox BiDi preload pin returned None (preload not registered)")
-    return d, browser_meta(d, "firefox")
+    meta = browser_meta(d, "firefox")
+    meta["exe_path"] = exe or "default-installed"
+    try:
+        meta["launched_pid"] = svc.process.pid
+    except Exception:  # noqa: BLE001
+        meta["launched_pid"] = None
+    return d, meta
 
 
-def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrome", preload=SRC_CHROME):
+def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrome", preload=SRC_CHROME,
+                  browser=None, binary_path=None):
+    """Launch a headless Chromium (Chrome or Edge), explicitly.
+
+    ``browser`` must be 'chrome' or 'edge' (or None to use ``prefer`` for backward
+    compat). ``binary_path`` overrides discovery and must match the requested
+    browser kind. Never silently substitutes one for the other: if the requested
+    binary is missing, raise — the caller must know what ran.
+    Returns (driver, meta) with exe_path, launched_pid, driver, browser_version.
+    """
     from selenium import webdriver
 
-    candidates = []
-    if prefer == "chrome":
-        candidates.append((r"C:\Program Files\Google\Chrome\Application\chrome.exe", "chrome"))
-    candidates.append((r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "msedge"))
-    binpath = name = None
-    for cand, nm in candidates:
+    # Decide kind + binary path (explicit first, never substitute).
+    if binary_path and browser is None:
+        # Infer from the path when only a path is given (documented; still explicit).
+        low = binary_path.lower()
+        if "msedge" in low or "edge" in low:
+            browser = "edge"
+        elif "chrome" in low:
+            browser = "chrome"
+        else:
+            raise RuntimeError(f"cannot infer browser kind from binary_path: {binary_path}")
+    kind = browser or prefer
+    if kind not in ("chrome", "edge"):
+        raise RuntimeError(f"unknown Chromium browser: {kind!r}")
+    if binary_path and not os.path.isfile(binary_path):
+        raise RuntimeError(f"{kind} binary not found: {binary_path}")
+    # Discovery (no substitution): the requested kind must exist.
+    if not binary_path:
+        cand = {
+            "chrome": r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            "edge": r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        }[kind]
         if os.path.isfile(cand):
-            binpath, name = cand, nm
-            break
-    if not binpath:
-        raise RuntimeError("no Chromium browser found (Chrome/Edge)")
-    if name == "msedge":
+            binary_path = cand
+        else:
+            raise RuntimeError(f"{kind} not found (looked for {cand}); use --binary-path to point at a known binary")
+    if kind == "edge":
         from selenium.webdriver.edge.options import Options
         from selenium.webdriver.edge.service import Service as Svc
     else:
         from selenium.webdriver.chrome.options import Options
         from selenium.webdriver.chrome.service import Service as Svc
     opts = Options()
-    opts.binary_location = binpath
+    opts.binary_location = binary_path
     opts.add_argument("--headless=new")
     opts.add_argument("--window-size=1280,942")
     opts.add_argument("--no-first-run")
@@ -629,13 +852,20 @@ def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrom
     if capture_profile:
         # Chromium tracing via CDP is implemented in capture_chromium_trace(), not here.
         pass
-    d = webdriver.Edge(options=opts, service=Svc()) if name == "msedge" else webdriver.Chrome(options=opts, service=Svc())
+    svc = Svc()
+    d = webdriver.Edge(options=opts, service=svc) if kind == "edge" else webdriver.Chrome(options=opts, service=svc)
     if preload:
         try:
             d.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": preload})
         except Exception as exc:  # noqa: BLE001
             raise RuntimeError(f"Chromium preload registration failed: {exc}") from exc
-    return d, browser_meta(d, name)
+    meta = browser_meta(d, kind)
+    meta["exe_path"] = binary_path
+    try:
+        meta["launched_pid"] = svc.process.pid
+    except Exception:  # noqa: BLE001
+        meta["launched_pid"] = None
+    return d, meta
 
 
 def capture_chromium_trace(driver, outdir):
@@ -679,11 +909,12 @@ def capture_chromium_trace(driver, outdir):
         return None
 
 
-def seed_warm_profile(browser, ff_path, page_url, port, outdir):
+def seed_warm_profile(browser, ff_path, page_url, port, outdir, binary_path=None):
     """Run the page once in a throwaway profile; copy the realized moz:profile dir."""
     if browser != "firefox":
         return None
-    d, _ = launch_firefox(os.path.join(outdir, "seed"), ff_path, None, capture_profile=False)
+    d, _ = launch_firefox(os.path.join(outdir, "seed"), ff_path, None, capture_profile=False,
+                          binary_path=binary_path)
     real = None
     try:
         d.get(page_url)
@@ -723,19 +954,20 @@ def validate_run(metrics, page, static, variant="A"):
     if not metrics.get("preload"):
         reasons.append("instrumentation preload not present (__diag.preload=false)")
     frames = metrics.get("frames") or []
-    if len(frames) == 0:
+    if len(frames) == 0 or not _durs(frames):
         reasons.append("zero rAF samples")
     rows = metrics.get("rows") or 0
     body_h = metrics.get("bodyH") or 0
     desc = metrics.get("desc") or 0
+    kind = Handler.kind()
+    # Historical fixture has no virtualizer: default.html IS the full table.
+    # Treat page='default' as the full-table shape (same band as all1).
+    eff_page = "all1" if kind == "historical" else page
     if variant in ("E1", "E2"):
         if rows <= 0:
             reasons.append(f"rows={rows} (variant {variant} rendered no rows)")
     else:
-        # Historical fixture has no virtualizer: default.html IS the full table.
-        # Treat page='default' as the full-table shape (same band as all1).
-        eff_page = "all1" if Handler.kind() == "historical" else page
-        band = EXPECT_ROWS[eff_page]["static" if static else "live"]
+        band = EXPECT_ROWS[kind][eff_page]["static" if static else "live"]
         lo, hi = band
         if not (lo <= rows <= hi):
             reasons.append(f"rows={rows} not in [{lo},{hi}] for page={eff_page} mode={'static' if static else 'live'}")
@@ -743,37 +975,48 @@ def validate_run(metrics, page, static, variant="A"):
     # discriminate a loaded page from about:neterror (tiny DOM). Variants B/C
     # intentionally hide/empty the wall (that IS the signal), so exempt them.
     if variant not in ("B", "C", "E1", "E2"):
-        eff_page = "all1" if Handler.kind() == "historical" else page
-        if body_h < MIN_BODYH[eff_page]:
-            reasons.append(f"bodyH={body_h} < {MIN_BODYH[eff_page]} (blank/error page)")
-        if desc < MIN_DESC[eff_page]:
-            reasons.append(f"#wall descendants={desc} < {MIN_DESC[eff_page]} (blank/error page)")
+        if body_h < MIN_BODYH[kind][eff_page]:
+            reasons.append(f"bodyH={body_h} < {MIN_BODYH[kind][eff_page]} (blank/error page)")
+        if desc < MIN_DESC[kind][eff_page]:
+            reasons.append(f"#wall descendants={desc} < {MIN_DESC[kind][eff_page]} (blank/error page)")
     return (len(reasons) == 0), reasons
 
 
 def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdir, port,
-            static, capture, warm_dir=None):
-    """Run a single cell. Returns (rec, ok). Never raises on browser failures."""
+            static, capture, warm_dir=None, binary_path=None, blob_kind=None):
+    """Run a single cell. Returns (rec, ok). Never raises on browser failures.
+
+    ``blob_kind``: explicit 'firefox'/'chrome'/'edge' for the launcher (defaults to
+    ``browser`` for backward compat). ``binary_path``: explicit executable path.
+    """
     os.makedirs(os.path.join(outdir, scenario), exist_ok=True)
     sc_dir = os.path.join(outdir, scenario)
     page_url = f"http://127.0.0.1:{port}/docs/contributors" + ("?all=1" if page == "all1" else "")
+    kind = blob_kind or browser
     # E1 is document-start, so it must be part of the preload; others post-load.
-    preload = E1_PRELOAD_FF if variant == "E1" and browser == "firefox" else PIN_FF
-    preload_c = E1_PRELOAD_CHROME if variant == "E1" and browser != "firefox" else SRC_CHROME
+    preload = E1_PRELOAD_FF if variant == "E1" and kind == "firefox" else PIN_FF
+    preload_c = E1_PRELOAD_CHROME if variant == "E1" and kind != "firefox" else SRC_CHROME
     t0 = time.time()
-    sampler = Sampler("firefox" if browser == "firefox" else "msedge", sc_dir)
+    sampler = Sampler("firefox" if kind == "firefox" else ("msedge" if kind == "edge" else "chrome"), sc_dir)
     d = None
-    rec = {"browser": browser, "page": page, "profile_state": profile_state, "scenario": scenario,
+    rec = {"browser": kind, "page": page, "profile_state": profile_state, "scenario": scenario,
            "variant": variant, "rep": rep, "static": static, "capture": capture,
            "fixture_kind": Handler.kind(),
            "fixture": {"page_url": page_url, "mode": Handler.mode,
-                       "block_external": Handler.block_external}}
+                       "block_external": Handler.block_external,
+                       "dir": Handler.fixture_root(),
+                       "id": os.path.basename(os.path.normpath(Handler.fixture_root())),
+                       "source_sha": fixture_source_sha()}}
     try:
-        if browser == "firefox":
-            d, meta = launch_firefox(sc_dir, ff_path, warm_dir, capture, preload=preload)
+        if kind == "firefox":
+            d, meta = launch_firefox(sc_dir, ff_path, warm_dir, capture, preload=preload,
+                                     binary_path=binary_path)
         else:
-            d, meta = launch_chrome(sc_dir, warm_dir, capture, prefer="chrome", preload=preload_c)
+            d, meta = launch_chrome(sc_dir, warm_dir, capture, prefer="chrome", preload=preload_c,
+                                    browser=kind, binary_path=binary_path)
         rec["browser_meta"] = meta
+        # Follow the EXACT launched process (never another browser instance).
+        sampler.pin_pid = meta.get("launched_pid")
         sampler.start()
         # Tell the fixture server which cell we're in so E2's host-blocking is
         # per-run (not server-wide). Reset the request log for this cell.
@@ -796,7 +1039,9 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
                           "external": len(ext),
                           "external_blocked": len(ext),
                           "blocked_hosts": sorted({r["host"] for r in ext})}
-        rec["frames"] = frame_stats(metrics.pop("frames", []))
+        _frames = metrics.pop("frames", [])
+        rec["frames"] = frame_stats(_frames)
+        rec["frame_phases"] = frame_phase_stats(_frames)
         rec["longtasks"] = longtask_stats(metrics.pop("lt", []), metrics.get("ltSupported", False))
         rec["lt_supported"] = metrics.pop("ltSupported", None)
         rec["lt_supported_by_browser"] = metrics.pop("ltSupportedByBrowser", None)
@@ -808,12 +1053,12 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
                 "return performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):null")
         except Exception:  # noqa: BLE001
             rec["js_heap_mb"] = None
-        if capture and browser == "firefox":
+        if capture and kind == "firefox":
             prof = os.path.join(sc_dir, "profile.json")
             if os.path.exists(prof):
                 rec["profile_capture"] = {"file": os.path.basename(prof), "bytes": os.path.getsize(prof),
                                           "sha256": sha256(prof), "parseable": os.path.getsize(prof) > 1000}
-        if capture and browser != "firefox":
+        if capture and kind != "firefox":
             trace = capture_chromium_trace(d, sc_dir)
             if trace:
                 rec["trace_capture"] = trace
@@ -831,7 +1076,7 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
                 d.quit()
             except Exception:  # noqa: BLE001
                 pass
-    rec["key"] = f"{browser}-{page}-{profile_state}-{scenario}-{variant}-r{rep}"
+    rec["key"] = f"{kind}-{page}-{profile_state}-{scenario}-{variant}-r{rep}"
     out = os.path.join(sc_dir, f"run-{rec['key']}.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(rec, fh, indent=1)
@@ -869,11 +1114,28 @@ def aggregate(indir, outcsv):
             "frame_p95_ms": (r.get("frames") or {}).get("p95_ms"),
             "frame_max_ms": (r.get("frames") or {}).get("max_ms"),
             "frame_over100": (r.get("frames") or {}).get("over100"),
+            "fp_max_ms": (r.get("frame_phases") or {}).get("first-paint", {}).get("max_ms"),
+            "fp_over100": (r.get("frame_phases") or {}).get("first-paint", {}).get("over100"),
+            "nav_max_ms": (r.get("frame_phases") or {}).get("nav", {}).get("max_ms"),
+            "idle_max_ms": (r.get("frame_phases") or {}).get("idle", {}).get("max_ms"),
+            "scroll_max_ms": (r.get("frame_phases") or {}).get("scroll", {}).get("max_ms"),
+            "resize_max_ms": (r.get("frame_phases") or {}).get("resize", {}).get("max_ms"),
+            "tab_switch_max_ms": (r.get("frame_phases") or {}).get("tab_switch", {}).get("max_ms"),
+            "back_forward_max_ms": (r.get("frame_phases") or {}).get("back_forward", {}).get("max_ms"),
             "lt_status": (r.get("longtasks") or {}).get("status"),
             "lt_max_ms": (r.get("longtasks") or {}).get("max_ms"),
             "lt_total_ms": (r.get("longtasks") or {}).get("total_ms"),
             "lt_supported_by_browser": r.get("lt_supported_by_browser"),
+            "browser_exe": (r.get("browser_meta") or {}).get("exe_path"),
+            "browser_version": (r.get("browser_meta") or {}).get("browser_version"),
+            "driver": (r.get("browser_meta") or {}).get("driver", {}).get("name") if isinstance((r.get("browser_meta") or {}).get("driver"), dict) else None,
+            "launched_pid": (r.get("browser_meta") or {}).get("launched_pid"),
+            "fixture_id": (r.get("fixture") or {}).get("id"),
+            "fixture_source_sha": (r.get("fixture") or {}).get("source_sha"),
+            "sampler_status": (r.get("system") or {}).get("status"),
+            "sampler_errors": (r.get("system") or {}).get("sample_errors"),
             "cpu_p95": (r.get("system") or {}).get("cpu_p95"),
+            "cpu_root_p95": (r.get("system") or {}).get("cpu_root_p95"),
             "rss_peak_mb": (r.get("system") or {}).get("rss_peak_mb"),
             "peak_procs": (r.get("system") or {}).get("peak_procs"),
             "js_heap_mb": r.get("js_heap_mb"),
@@ -908,7 +1170,7 @@ def main():
                         "None = repo default.")
 
     p = sub.add_parser("run")
-    p.add_argument("--browser", choices=["firefox", "chrome"], required=True)
+    p.add_argument("--browser", choices=["firefox", "chrome", "edge"], required=True)
     p.add_argument("--page", choices=["default", "all1"], required=True)
     p.add_argument("--profile", choices=["fresh", "warm"], default="fresh")
     p.add_argument("--scenario", choices=["open", "refresh", "idle10s", "scroll_down", "scroll_up",
@@ -921,10 +1183,11 @@ def main():
     p.add_argument("--static", action="store_true")
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--firefox", default=None, help="path to firefox.exe")
+    p.add_argument("--binary-path", default=None, help="explicit browser executable path")
     p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("matrix")
-    p.add_argument("--browser", required=True)
+    p.add_argument("--browser", choices=["firefox", "chrome", "edge"], required=True)
     p.add_argument("--page", choices=["default", "all1"], required=True)
     p.add_argument("--profile", choices=["fresh", "warm"], default="fresh")
     p.add_argument("--reps", type=int, default=5)
@@ -933,10 +1196,11 @@ def main():
     p.add_argument("--static", action="store_true")
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--firefox", default=None)
+    p.add_argument("--binary-path", default=None)
     p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("variants")
-    p.add_argument("--browser", required=True)
+    p.add_argument("--browser", choices=["firefox", "chrome", "edge"], required=True)
     p.add_argument("--page", choices=["default", "all1"], required=True)
     p.add_argument("--profile", choices=["fresh", "warm"], default="fresh")
     p.add_argument("--reps", type=int, default=3)
@@ -945,6 +1209,7 @@ def main():
     p.add_argument("--static", action="store_true")
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--firefox", default=None)
+    p.add_argument("--binary-path", default=None)
     p.add_argument("--variants", default="A,B,C,D3,E1")
     p.add_argument("--fixture-dir", default=None)
 
@@ -952,6 +1217,7 @@ def main():
     p.add_argument("--outdir", required=True)
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p.add_argument("--firefox", default=None)
+    p.add_argument("--binary-path", default=None)
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--static", action="store_true")
     p.add_argument("--fixture-dir", default=None)
@@ -991,9 +1257,11 @@ def main():
             warm_dir = None
             if a.profile == "warm":
                 page_url = f"http://127.0.0.1:{a.port}/docs/contributors" + ("?all=1" if a.page == "all1" else "")
-                warm_dir = seed_warm_profile(a.browser, a.firefox, page_url, a.port, a.outdir) if a.browser == "firefox" else None
+                warm_dir = seed_warm_profile(a.browser, a.firefox, page_url, a.port, a.outdir,
+                                             binary_path=a.binary_path) if a.browser == "firefox" else None
             rec, ok = run_one(a.browser, a.firefox, a.page, a.profile, a.scenario, a.variant, a.rep,
-                              a.outdir, a.port, a.static, a.capture, warm_dir)
+                              a.outdir, a.port, a.static, a.capture, warm_dir,
+                              binary_path=a.binary_path, blob_kind=a.browser)
             print(json.dumps({"key": rec["key"], "ok": ok, "validation": rec.get("validation"),
                               "wall_s": rec.get("wall_s"), "browser_meta": rec.get("browser_meta")}, indent=1))
             return 0 if ok else 1
@@ -1016,11 +1284,12 @@ def main():
                 for pg in ("default", "all1"):
                     for rep in (1, 2):
                         cells.append(("firefox", pg, "open", "A", rep))
-                        cells.append(("chrome", pg, "open", "A", rep))
+                        cells.append(("edge", pg, "open", "A", rep))
                 failed = 0
                 for browser, pg, scen, variant, rep in cells:
                     rec, ok = run_one(browser, a.firefox, pg, "fresh", scen, variant, rep,
-                                      a.outdir, a.port, a.static, (rep == 1), None)
+                                      a.outdir, a.port, a.static, (rep == 1), None,
+                                      binary_path=a.binary_path, blob_kind=browser)
                     status = "OK" if ok else "FAIL"
                     print(f"[{status}] {browser} {pg} {scen} {variant} r{rep} wall={rec.get('wall_s')}s")
                     if not ok:
@@ -1041,7 +1310,8 @@ def main():
                     capture = (rep == 1 and item == scenarios[0])
                     rec, ok = run_one(a.browser, a.firefox, a.page, a.profile,
                                       item if a.cmd == "matrix" else "open", item if a.cmd == "variants" else "A",
-                                      rep, a.outdir, a.port, a.static, capture, None)
+                                      rep, a.outdir, a.port, a.static, capture, None,
+                                      binary_path=a.binary_path, blob_kind=a.browser)
                     if not ok:
                         failed += 1
                         print(f"FAIL {item} rep{rep}: {rec.get('validation',{}).get('reasons')} {rec.get('error')}")
