@@ -1,8 +1,11 @@
 name: Magpie Contributors Firefox vs Blink diagnostic
 
-# Manual-only. Runs the frozen-fixture matrix on GitHub-hosted Windows VMs.
-# The matrix is HARDCODED (fork dispatch drops workflow_dispatch inputs, so
-# parametrizing via inputs is unreliable). To vary a cell, edit this file.
+# Manual-only (workflow_dispatch). Runs the frozen-fixture matrix on a
+# GitHub-hosted Windows 2025 VM. The matrix is HARDCODED because fork
+# dispatch drops workflow_dispatch inputs; to vary a cell, edit this file.
+#
+# Layout note: the harness + fixture live under magpie-contributors/, so the
+# workflow calls $GITHUB_WORKSPACE\magpie-contributors\diag_harness.py.
 on:
   # push on the artifacts branch registers the workflow for workflow_dispatch
   # (GitHub only discovers workflows from the default branch; a non-default
@@ -15,18 +18,14 @@ permissions:
   contents: read
 
 jobs:
-  matrix:
-    name: 'matrix ${{ matrix.browser }}/${{ matrix.page }}/${{ matrix.profile }}'
-    runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [firefox]
-        page: [static]
-        profile: [fresh]
-    timeout-minutes: 180
+  diagnostic:
+    name: 'diagnostic FF162+Edge (page=default,all1)'
+    runs-on: windows-2025
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+
+      # --- browsers: install Firefox 162 into RUNNER_TEMP, use preinstalled Edge ---
       - name: Download Firefox 162 (MSI)
         shell: pwsh
         run: |
@@ -46,66 +45,11 @@ jobs:
           if (-not $ff) { $ff='C:\Program Files\Mozilla Firefox\firefox.exe' }
           if (-not $ff -or -not (Test-Path $ff)) { throw "Firefox install failed: no firefox.exe found" }
           "FF=$ff" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install selenium + psutil
-        shell: pwsh
-        run: |
-          python -m pip install --quiet selenium psutil websocket-client
-      - name: Run matrix
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $out="$env:GITHUB_WORKSPACE\out"
-          New-Item -ItemType Directory -Force -Path $out | Out-Null
-          $page='${{ matrix.page }}'
-          $prof='${{ matrix.profile }}'
-          $b='${{ matrix.browser }}'
-          python "$env:GITHUB_WORKSPACE\diag_harness.py" matrix --browser $b --page $page --profile $prof --reps 5 --static --outdir $out --port 8801
-          if ($LASTEXITCODE -ne 0) { throw "matrix failed for $b/$page/$prof" }
-          python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $out --outcsv "$env:GITHUB_WORKSPACE\summary.csv"
-      - name: Upload results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: magpie-matrix-${{ matrix.browser }}-${{ matrix.page }}-${{ matrix.profile }}
-          path: |
-            summary.csv
-            out/run-*.json
-            out/sampler.json
-          if-no-files-found: error
-          retention-days: 14
+          $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+          if (-not (Test-Path $edge)) { $edge='C:\Program Files\Microsoft\Edge\Application\msedge.exe' }
+          if (-not (Test-Path $edge)) { throw "Edge not found at $edge" }
+          "EDGE=$edge" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
 
-  variants:
-    name: 'variants ${{ matrix.browser }}/${{ matrix.page }}'
-    runs-on: windows-latest
-    needs: matrix
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [firefox]
-        page: [static]
-    timeout-minutes: 240
-    steps:
-      - uses: actions/checkout@v4
-      - name: Download Firefox 162 (MSI)
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $url='https://ftp.mozilla.org/pub/firefox/releases/162.0/win64/en-US/Firefox Setup 162.0.msi'
-          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\Firefox162.msi" -UseBasicParsing
-      - name: Install Firefox 162
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $dst="$env:RUNNER_TEMP\Firefox162"
-          New-Item -ItemType Directory -Force -Path $dst | Out-Null
-          $p=Start-Process -FilePath msiexec.exe -ArgumentList @('/i', "$env:RUNNER_TEMP\Firefox162.msi", '/qn', "TARGETDIR=$dst") -Wait -PassThru
-          $ff=(Get-ChildItem $dst -Filter firefox.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
-          if (-not $ff) { $ff='C:\Program Files\Mozilla Firefox\firefox.exe' }
-          if (-not $ff -or -not (Test-Path $ff)) { throw "Firefox install failed" }
-          "FF=$ff" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -113,24 +57,103 @@ jobs:
         shell: pwsh
         run: |
           python -m pip install --quiet selenium psutil websocket-client
-      - name: Run variants
+
+      # --- record environment / versions for the audit trail ---
+      - name: Record versions and environment
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $out="$env:GITHUB_WORKSPACE\outv"
+          $envinfo = [ordered]@{
+            runner_os      = $env:RUNNER_OS
+            runner_arch    = $env:RUNNER_ARCH
+            runner_name    = $env:RUNNER_NAME
+            python         = (python --version 2>&1).ToString()
+            selenium       = (python -c "import selenium;print(selenium.__version__)").ToString()
+            firefox        = (& "$env:FF" --version 2>&1).ToString()
+            edge           = (& "$env:EDGE" --version 2>&1).ToString()
+          }
+          $envinfo | ConvertTo-Json | Out-File -FilePath "$env:GITHUB_WORKSPACE\env.json" -Encoding utf8
+          Write-Host ($envinfo | ConvertTo-Json)
+
+      # --- phase 1: default page, live fixture (wall.json 200) ---
+      - name: Run matrix default/live
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $out="$env:GITHUB_WORKSPACE\out-default"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
-          $page='${{ matrix.page }}'
-          $b='${{ matrix.browser }}'
-          python "$env:GITHUB_WORKSPACE\diag_harness.py" variants --browser $b --page $page --profile fresh --reps 5 --static --outdir $out --port 8802
-          if ($LASTEXITCODE -ne 0) { throw "variants failed for $b/$page" }
-          python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $out --outcsv "$env:GITHUB_WORKSPACE\variants.csv"
+          # default page, live mode, 9 scenarios x 5 reps
+          python "$harness" matrix --browser firefox --page default --profile fresh --reps 5 --outdir $out --port 8801 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "matrix default live FAILED (firefox)" }
+          python "$harness" matrix --browser chrome  --page default --profile fresh --reps 5 --outdir $out --port 8801 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "matrix default live FAILED (edge)" }
+
+      # --- phase 2: all1 page, live fixture (wall.json 200) ---
+      - name: Run matrix all1/live
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $out="$env:GITHUB_WORKSPACE\out-all1"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          python "$harness" matrix --browser firefox --page all1 --profile fresh --reps 5 --outdir $out --port 8802 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "matrix all1 live FAILED (firefox)" }
+          python "$harness" matrix --browser chrome  --page all1 --profile fresh --reps 5 --outdir $out --port 8802 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "matrix all1 live FAILED (edge)" }
+
+      # --- phase 3: default page, STATIC fixture (wall.json 404 -> full static table) ---
+      - name: Run matrix default/static
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $out="$env:GITHUB_WORKSPACE\out-default-static"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          python "$harness" matrix --browser firefox --page default --profile fresh --reps 5 --static --outdir $out --port 8803 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "matrix default static FAILED (firefox)" }
+          python "$harness" matrix --browser chrome  --page default --profile fresh --reps 5 --static --outdir $out --port 8803 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "matrix default static FAILED (edge)" }
+
+      # --- phase 4: variants A/B/C/D3/E1 on default page, live fixture ---
+      - name: Run variants default/live
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $out="$env:GITHUB_WORKSPACE\outv-default"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          python "$harness" variants --browser firefox --page default --profile fresh --reps 3 --variants A,B,C,D3,E1 --outdir $out --port 8804 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "variants default live FAILED (firefox)" }
+          python "$harness" variants --browser chrome  --page default --profile fresh --reps 3 --variants A,B,C,D3,E1 --outdir $out --port 8804 --firefox "$env:FF"
+          if ($LASTEXITCODE -ne 0) { throw "variants default live FAILED (edge)" }
+
+      # --- aggregate ---
+      - name: Aggregate all phases
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $harness="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\out-default" --outcsv "$env:GITHUB_WORKSPACE\summary-default.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate default live FAILED" }
+          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\out-all1" --outcsv "$env:GITHUB_WORKSPACE\summary-all1.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate all1 live FAILED" }
+          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\out-default-static" --outcsv "$env:GITHUB_WORKSPACE\summary-default-static.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate default static FAILED" }
+          python "$harness" aggregate --indir "$env:GITHUB_WORKSPACE\outv-default" --outcsv "$env:GITHUB_WORKSPACE\summary-variants.csv"
+          if ($LASTEXITCODE -ne 0) { throw "aggregate variants FAILED" }
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: magpie-variants-${{ matrix.browser }}-${{ matrix.page }}
+          name: magpie-diagnostic-results
           path: |
-            variants.csv
-            outv/run-*.json
+            env.json
+            summary-*.csv
+            out-default/**/*.json
+            out-all1/**/*.json
+            out-default-static/**/*.json
+            outv-default/**/*.json
           if-no-files-found: error
           retention-days: 14

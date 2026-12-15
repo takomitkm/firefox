@@ -1,16 +1,18 @@
 # Magpie Contributors page — Firefox (Gecko) vs Blink diagnostic harness.
-# Pure stdlib + selenium. Runs on GitHub Actions windows-latest and locally.
+# Pure stdlib + selenium + psutil. Runs on GitHub Actions and locally.
 #
 # Subcommands:
-#   serve            -> start the frozen-fixture HTTP server (blocking)
-#   run              -> run one (browser, page, profile, scenario, variant, rep) cell
-#   matrix           -> run the full scenario matrix for one browser/page/profile
-#   variants         -> run cw-wrap A-E variant matrix for one browser/page/profile
-#   aggregate        -> merge run-*.json into a summary CSV/JSON
+#   serve        -> start the frozen-fixture HTTP server (blocking, has /healthz)
+#   run          -> run ONE (browser, page, profile, scenario, variant, rep) cell
+#   matrix       -> run the 9-scenario matrix for one browser/page/profile
+#   variants     -> run cw-wrap variant matrix for one browser/page/profile
+#   aggregate    -> merge run-*.json into a summary CSV/JSON
+#   smoke        -> the 8-run acceptance smoke (FF162+Edge, default/all1, open, x2, alternating)
 #
-# Each run writes out/run-<key>.json with wall-clock, nav, frame, longtask,
-# DOM and (optionally) profiler/trace presence. Raw profiles/traces are kept
-# OUT of the repo; the harness only records their filename + SHA-256.
+# Every run writes out/<scenario>/run-<key>.json with a validation block; a run
+# FAILS (non-zero exit) if the page didn't load / instrumentation missing / DOM
+# shape wrong. The server is started by matrix/variants/smoke (not only serve).
+# Raw profiles/traces stay in the out dir; run JSON records filename+SHA-256.
 
 import argparse
 import csv
@@ -20,7 +22,6 @@ import json
 import os
 import posixpath
 import shutil
-import subprocess
 import threading
 import time
 import urllib.parse
@@ -48,12 +49,35 @@ ALIASES = {
     "/contributors/wall.json": "wall.json",
     "/img/magpie-small.svg": "magpie-small.svg",
 }
+# DOM shape acceptance (mounted .cw-who rows in .cw-wrap).
+# Row count is scenario-dependent for default (virtualizer mounts a window that
+# grows on scroll; bfcache restore re-renders the static 30-row table), so the
+# default-page gate is "page loaded with real content" (bodyH + desc), and rows
+# is recorded as a measurement. all1 is deterministic (3545 SSR rows) and gated.
+#
+# LIVE default (wall.json 200): wall.js virtualizes -> 2-3 rows mounted in a tall
+#   spacer (bodyH ~408k); scrolling mounts 10-13; back/forward bfcache re-renders
+#   the 30-row static table (bodyH ~7.6k).
+# STATIC default (wall.json 404): full 30-row static table (bodyH ~7.6k).
+# all1: full 3545-row table regardless of mode.
+EXPECT_ROWS = {
+    "default": {"live": (1, 45), "static": (25, 40)},
+    "all1": {"live": (3000, 4000), "static": (3000, 4000)},
+}
+MIN_BODYH = {"default": 3000, "all1": 300000}
+MIN_DESC = {"default": 50, "all1": 30000}
 
-# --- in-page instrumentation (shared body) ---
+# --- in-page instrumentation (document-start, shared body) ---
+# We record observer registrations so E1 can PROVE it blocked them.
 _INST_BODY = r"""
   try {
-    window.__diag = { t0: performance.now(), frames: [], longtasks: [], marks: [], mem: [] };
+    window.__diag = { t0: performance.now(), frames: [], longtasks: [], marks: [],
+                      observers: { ro: 0, io: 0, mo: 0 }, preload: true };
     var D = window.__diag;
+    var _RO = window.ResizeObserver, _IO = window.IntersectionObserver, _MO = window.MutationObserver;
+    if (_RO) { var oldRO = _RO; window.ResizeObserver = function (cb) { D.observers.ro++; return new oldRO(cb); }; window.ResizeObserver.prototype = oldRO.prototype; }
+    if (_IO) { var oldIO = _IO; window.IntersectionObserver = function (cb, o) { D.observers.io++; return new oldIO(cb, o); }; window.IntersectionObserver.prototype = oldIO.prototype; }
+    if (_MO) { var oldMO = _MO; window.MutationObserver = function (cb) { D.observers.mo++; return new oldMO(cb); }; window.MutationObserver.prototype = oldMO.prototype; }
     try {
       new PerformanceObserver(function (list) {
         for (var i = 0; i < list.getEntries().length; i++) {
@@ -80,10 +104,22 @@ _INST_BODY = r"""
     window.__mark = function (name) { D.marks.push({ name: name, t: performance.now() }); };
   } catch (e) { window.__diagErr = String(e); }
 """
-# Firefox BiDi pin expects a function declaration (geckodriver invokes it per doc).
 PIN_FF = "() => {\n" + _INST_BODY + "\n}"
-# Chrome addScriptToEvaluateOnNewDocument expects a script source.
 SRC_CHROME = "(() => {\n" + _INST_BODY + "\n})()"
+
+# E1 preload: replace observers at document-start (before page scripts run).
+# E1 runs the observer no-op FIRST, then the SAME instrumentation as PIN_FF/SRC_CHROME,
+# so __diag exists and E1 proves (via __diag.observers.*) how many registrations survived.
+_E1_OBSERVER_NOOP = r"""
+  try {
+    window.ResizeObserver = function(){return{observe:function(){},unobserve:function(){},disconnect:function(){},takeRecords:function(){return[]}};};
+    window.IntersectionObserver = function(){return{observe:function(){},unobserve:function(){},disconnect:function(){},takeRecords:function(){return[]}};};
+    window.__diagE1 = true;
+  } catch (e) { window.__diagE1Err = String(e); }
+"""
+E1_PRELOAD_FF = "() => {\n" + _E1_OBSERVER_NOOP + "\n" + _INST_BODY + "\n}"
+E1_PRELOAD_CHROME = "(() => {\n" + _E1_OBSERVER_NOOP + "\n" + _INST_BODY + "\n})()"
+
 
 # --- variant stylesheets (injected after load, DevTools-style, never committed) ---
 VARIANTS = {
@@ -93,37 +129,57 @@ VARIANTS = {
     "D1": "*,*::before,*::after{transition:none!important}",
     "D2": "*,*::before,*::after{animation:none!important}",
     "D3": "*,*::before,*::after{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
-    "E1": None,  # ResizeObserver/IntersectionObserver no-op (see code path note)
-    "E2": None,  # block PostHog array.js + network
-    "STATIC": None,  # block wall.json so wall.js falls back to the full static table
+    "E1": None,   # preload observer no-op (document-start)
+    "E2": None,   # external-resource isolation (hosts blocked; real code path: avatars + analytics)
 }
-E1_SRC = "window.ResizeObserver=window.IntersectionObserver=function(){return{observe:function(){},unobserve:function(){},disconnect:function(){},takeRecords:function(){return[]}}};"
-E2_SRC = "window.posthog=undefined;Object.defineProperty(window,'XMLHttpRequest',{value:window.XMLHttpRequest});"
-STATIC_HEADER = "/*static-block*/"  # served when --static is set (see Handler.mode)
+# External hosts the fixture references (avatars.githubusercontent.com, pbs.twimg.com,
+# posthog via /r, cloudflare). E2 blocks them by serving local placeholders / 404.
+E2_BLOCKED_HOSTS = ("avatars.githubusercontent.com", "pbs.twimg.com", "us.posthog.com")
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
     """Serves the frozen fixture. Never writes to disk.
 
-    ``mode`` is a module-global set by the runner: if ``"static"``, any request
-    for wall.json is answered 404 so wall.js falls back to the full static table
-    (the pre-virtualization shape). This mirrors the page's own noscript path.
+    ``mode``: "live" (wall.json 200) or "static" (wall.json 404 -> full static table).
+    ``block_external``: when true, requests whose Host header matches
+    E2_BLOCKED_HOSTS get a deterministic 1x1 SVG placeholder (for images) or 404.
+    ``requests``: list of {path, host, status} for network accounting.
     """
 
     mode = "live"
+    block_external = False
+    requests = []
 
     def log_message(self, fmt, *args):
         pass
+
+    def _send(self, code, body, ctype="application/octet-stream"):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
 
     def do_GET(self):  # noqa: N802
         parsed = urllib.parse.urlsplit(self.path)
         path = posixpath.normpath(urllib.parse.unquote(parsed.path))
         qs = urllib.parse.parse_qs(parsed.query)
+        host = self.headers.get("Host", "").split(":")[0]
+        Handler.requests.append({"path": path, "host": host, "t": round(time.time(), 2)})
+        if path == "/healthz":
+            self._send(200, json.dumps({"fixture": "magpie-contributors", "mode": Handler.mode,
+                                        "block_external": Handler.block_external}).encode(), "application/json")
+            return
+        if host in E2_BLOCKED_HOSTS and Handler.block_external:
+            if path.endswith((".png", ".jpg", ".jpeg", ".webp")):
+                svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#eee"/></svg>'
+                self._send(200, svg, "image/svg+xml")
+            else:
+                self._send(404, b"blocked")
+            return
         if Handler.mode == "static" and path == "/contributors/wall.json":
-            self.send_response(404)
-            self.send_header("Content-Length", "2")
-            self.end_headers()
-            self.wfile.write(b"nf")
+            self._send(404, b"nf")
             return
         if path in ("/docs/contributors", "/contributors"):
             name = "all1.html" if qs.get("all") == ["1"] else "default.html"
@@ -131,26 +187,30 @@ class Handler(http.server.BaseHTTPRequestHandler):
             name = ALIASES.get(path, path.lstrip("/"))
         full = os.path.join(FIX, name)
         if not os.path.isfile(full):
-            self.send_response(404)
-            self.send_header("Content-Length", "2")
-            self.end_headers()
-            self.wfile.write(b"nf")
+            self._send(404, b"nf")
             return
         with open(full, "rb") as fh:
             body = fh.read()
         ext = os.path.splitext(full)[1].lower()
-        self.send_response(200)
-        self.send_header("Content-Type", MIME.get(ext, "application/octet-stream"))
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
+        self._send(200, body, MIME.get(ext, "application/octet-stream"))
 
 
 def start_server(port):
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
+
+
+def check_health(port):
+    """Return True if the fixture server answers /healthz correctly."""
+    try:
+        import urllib.request
+
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/healthz", timeout=3) as r:
+            d = json.loads(r.read())
+            return d.get("fixture") == "magpie-contributors"
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def sha256(path):
@@ -171,27 +231,50 @@ def frame_stats(frames):
     if not frames:
         return {}
     s = sorted(frames)
-    return {
-        "n": len(frames),
-        "p50_ms": pct(s, 0.5),
-        "p95_ms": pct(s, 0.95),
-        "max_ms": round(s[-1], 2),
-        "over100": sum(1 for f in frames if f > 100),
-        "over50": sum(1 for f in frames if f > 50),
-    }
+    return {"n": len(frames), "p50_ms": pct(s, 0.5), "p95_ms": pct(s, 0.95),
+            "max_ms": round(s[-1], 2), "over100": sum(1 for f in frames if f > 100),
+            "over50": sum(1 for f in frames if f > 50)}
 
 
-def longtask_stats(lt):
-    if lt is None:
-        return {}
+def longtask_stats(lt, supported):
+    """lt=None when the API threw (unsupported); [] when supported with zero entries."""
+    if not supported:
+        return {"status": "unsupported", "n": 0, "max_ms": None, "total_ms": None}
     if not lt:
-        return {"n": 0, "max_ms": 0, "total_ms": 0}
-    return {"n": len(lt), "max_ms": round(max(e["dur"] for e in lt), 2),
+        return {"status": "supported-zero", "n": 0, "max_ms": 0, "total_ms": 0}
+    return {"status": "supported", "n": len(lt), "max_ms": round(max(e["dur"] for e in lt), 2),
             "total_ms": round(sum(e["dur"] for e in lt), 2)}
 
 
+def process_tree(root_pid):
+    """Return {pid: {name, role, rss_mb}} for root_pid and all descendants."""
+    out = {}
+    if psutil is None or not root_pid:
+        return out
+    try:
+        root = psutil.Process(root_pid)
+        procs = [root] + root.children(recursive=True)
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        return out
+    for p in procs:
+        try:
+            name = p.name()
+            cmd = " ".join(p.cmdline() or [])
+            role = "root"
+            if "-contentproc" in cmd or "--type=renderer" in cmd:
+                role = "content/renderer"
+            elif "--type=gpu" in cmd:
+                role = "gpu"
+            elif "--type=utility" in cmd or "-utility" in cmd:
+                role = "utility"
+            out[p.pid] = {"name": name, "role": role,
+                          "rss_mb": round(p.memory_info().rss / 1e6, 1)}
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+    return out
+
+
 def find_browser_root(name_hint):
-    """Return pid/RSS of the browser root process (parent, not content procs)."""
     if psutil is None:
         return None
     best = None
@@ -201,12 +284,7 @@ def find_browser_root(name_hint):
             if name_hint not in nm:
                 continue
             cmd = " ".join(p.info["cmdline"] or [])
-            if "--marionette" in cmd or "--type=" in cmd:
-                continue
-            if name_hint == "firefox" and "--remote-debugging-port" not in cmd and "-contentproc" in cmd:
-                continue
-            # root = the one whose cmdline names no -contentproc/-type=
-            if "-contentproc" in cmd or "--type=" in cmd:
+            if "-contentproc" in cmd or "--type=" in cmd or "--marionette" in cmd:
                 continue
             if best is None or p.info["create_time"] > best[0]:
                 best = (p.info["create_time"], p.info["pid"], nm)
@@ -216,7 +294,7 @@ def find_browser_root(name_hint):
 
 
 class Sampler:
-    """Samples CPU% and RSS of the browser root every 300 ms in a thread."""
+    """Samples root + process-tree CPU/RSS every 300 ms. Bounded."""
 
     def __init__(self, name_hint, outdir):
         self.name_hint = name_hint
@@ -232,42 +310,42 @@ class Sampler:
     def _run(self):
         pid = find_browser_root(self.name_hint)
         proc = psutil.Process(pid) if psutil and pid else None
-        # Bounded sample loop: every run is a short experiment (<= 120 s).
-        while len(self.samples) < 400 and not self.stop.wait(0.3):
+        while len(self.samples) < 500 and not self.stop.wait(0.3):
             t = time.time()
             try:
                 if proc is None and psutil:
                     pid = find_browser_root(self.name_hint)
                     proc = psutil.Process(pid) if pid else None
-                if proc is not None:
+                if proc is not None and proc.is_running():
+                    tree = process_tree(pid)
+                    rss = sum(v["rss_mb"] for v in tree.values())
                     cpu = proc.cpu_percent(interval=None)
-                    rss = proc.memory_info().rss if proc.is_running() else 0
-                    self.samples.append({"t": round(t, 2), "cpu": round(cpu, 1), "rss_mb": round(rss / 1e6, 1)})
-            except (psutil.NoSuchProcess, psutil.AccessDenied) if psutil else ():
+                    self.samples.append({"t": round(t, 2), "cpu": round(cpu, 1),
+                                         "rss_mb": round(rss, 1),
+                                         "n_procs": len(tree),
+                                         "roles": {k: sum(1 for v in tree.values() if v["role"] == k) for k in ("root", "content/renderer", "gpu", "utility")}})
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
                 pass
 
     def stop_and_save(self):
         self.stop.set()
         if self.thread:
             self.thread.join(timeout=2)
-        if self.samples:
-            cpus = [s["cpu"] for s in self.samples]
-            rss = [s["rss_mb"] for s in self.samples]
-            with open(self.out, "w", encoding="utf-8") as fh:
-                json.dump({"n": len(self.samples), "cpu_p95": round(sorted(cpus)[int(len(cpus) * 0.95)], 1),
-                           "cpu_max": round(max(cpus), 1), "rss_peak_mb": round(max(rss), 1),
-                           "rss_end_mb": round(rss[-1], 1), "samples": self.samples[-60:]}, fh)
-            return {"n": len(self.samples), "cpu_p95": round(sorted(cpus)[int(len(cpus) * 0.95)], 1),
-                    "cpu_max": round(max(cpus), 1), "rss_peak_mb": round(max(rss), 1),
-                    "rss_end_mb": round(rss[-1], 1)}
-        return {"n": 0}
+        if not self.samples:
+            return {"n": 0}
+        cpus = [s["cpu"] for s in self.samples]
+        rss = [s["rss_mb"] for s in self.samples]
+        summ = {"n": len(self.samples), "cpu_p95": round(sorted(cpus)[int(len(cpus) * 0.95)], 1),
+                "cpu_max": round(max(cpus), 1), "rss_peak_mb": round(max(rss), 1),
+                "rss_end_mb": round(rss[-1], 1),
+                "peak_procs": max(s["n_procs"] for s in self.samples),
+                "peak_roles": max(self.samples, key=lambda s: s["n_procs"]).get("roles", {})}
+        with open(self.out, "w", encoding="utf-8") as fh:
+            json.dump({"summary": summ, "samples": self.samples[-60:]}, fh)
+        return summ
 
 
 # --- scenario execution ---
-def exec_js(driver, script):
-    return driver.execute_script(script)
-
-
 def scroll_to(driver, delta_y, steps=8):
     return driver.execute_async_script(
         "const done=arguments[arguments.length-1];const dy=arguments[0];const steps=arguments[1];"
@@ -275,8 +353,7 @@ def scroll_to(driver, delta_y, steps=8):
         "window.__mark&&window.__mark('scroll-start');requestAnimationFrame(step);", delta_y, steps)
 
 
-def run_scenario(driver, scenario, port):
-    """Execute one scenario against the already-loaded page. Returns nothing."""
+def run_scenario(driver, scenario, port, page_url):
     if scenario == "open":
         time.sleep(1.0)
     elif scenario == "refresh":
@@ -301,10 +378,13 @@ def run_scenario(driver, scenario, port):
         time.sleep(0.8)
     elif scenario == "tab_switch":
         driver.switch_to.new_window("tab")
-        driver.get(f"http://127.0.0.1:{port}/docs/contributors")
+        driver.get(page_url)
         time.sleep(0.5)
+        # mark that this window is now backgrounded
+        driver.execute_script("window.__diag && (window.__diag.tabHidden=true)")
         driver.switch_to.window(driver.window_handles[0])
         time.sleep(1.0)
+        driver.execute_script("window.__diag && (window.__diag.tabRestored=true)")
     elif scenario == "back_forward":
         driver.back()
         time.sleep(1.0)
@@ -314,56 +394,84 @@ def run_scenario(driver, scenario, port):
         raise ValueError(f"unknown scenario {scenario}")
 
 
-def collect_metrics(driver):
+def collect_metrics(driver, page, static):
     return driver.execute_script(
         "return (() => {"
         "const D=window.__diag||{};const n=performance.getEntriesByType('navigation')[0];"
         "const p=performance.getEntriesByName('first-contentful-paint')[0];"
         "const wall=document.querySelector('.cw-wrap');const table=document.querySelector('.cw-wrap table.cw');"
-        "const parts=document.querySelectorAll('.cw-part');"
-        "const nav=document.querySelector('nav');"
-        "return {ready:document.readyState,"
+        "const parts=document.querySelectorAll('.cw-part');const nav=document.querySelector('nav');"
+        "const h=document.documentElement;"
+        "return {ready:document.readyState,url:location.href,title:document.title,"
+        " cwWrapPresent:!!wall,"
         " rows:document.querySelectorAll('.cw-who').length,trs:document.querySelectorAll('tr').length,"
         " details:document.querySelectorAll('details').length,imgs:document.querySelectorAll('img').length,"
         " parts:parts.length,desc:document.querySelectorAll('#wall *').length,"
+        " bodyH:Math.round(h.scrollHeight),"
         " wallRect:wall?{w:Math.round(wall.getBoundingClientRect().width),h:Math.round(wall.getBoundingClientRect().height)}:null,"
         " wallStyle:wall?{display:getComputedStyle(wall).display,contentVisibility:getComputedStyle(wall).contentVisibility}:null,"
         " navStyle:nav?{position:getComputedStyle(nav).position,backdrop:getComputedStyle(nav).backdropFilter}:null,"
         " cv:(function(){try{return [...parts].slice(0,3).map(e=>getComputedStyle(e).contentVisibility)}catch(e){return null}})(),"
         " nav:n?{dcl:n.domContentLoadedEventEnd,load:n.loadEventEnd,ttfb:n.responseStart}:null,"
         " fcp:p?Math.round(p.startTime):null,"
-        " frames:D.frames||[],lt:D.longtasks||[],ltSupported:D.longtaskSupported||false,"
+        " frames:D.frames||[],lt:D.longtasks||[],ltSupported:!!D.longtaskSupported,"
         " ltSupportedByBrowser:(D.longtaskSupportedByBrowser===undefined?null:!!D.longtaskSupportedByBrowser),"
+        " observers:D.observers||{ro:0,io:0,mo:0},preload:!!D.preload,"
+        " tabHidden:!!D.tabHidden,tabRestored:!!D.tabRestored,diagE1:!!window.__diagE1,diagE1Err:window.__diagE1Err||null,"
         " diagErr:window.__diagErr||null};})()")
 
 
-def apply_variant(driver, variant):
-    """Inject a variant stylesheet / preload override after load (DevTools-style)."""
+def apply_variant(driver, variant, page):
+    """Inject a variant stylesheet / preload override. Returns the injected CSS (or '')."""
+    if variant == "A":
+        return ""
+    if variant == "E2":
+        driver.execute_script("window.posthog=undefined;")
+        return "E2:posthog-undefined"
     css = VARIANTS.get(variant)
     if css:
+        t0 = time.time()
         driver.execute_script(
             "const s=document.createElement('style');s.id='__diagvariant';"
             "s.textContent=arguments[0];document.documentElement.appendChild(s);", css)
-        return True
-    if variant == "E1":
-        driver.execute_script(E1_SRC)
-        return True
-    if variant == "E2":
-        driver.execute_script("window.posthog=undefined;")
-        return True
-    return False
+        return f"{variant}:css-injected-{round((time.time()-t0)*1000,1)}ms"
+    return ""
 
 
 # --- browser launchers ---
-def launch_firefox(outdir, profile_dir=None, capture_profile=False):
+def browser_meta(driver, kind):
+    """Return version/driver info from capabilities; never raises."""
+    try:
+        caps = driver.capabilities
+    except Exception:  # noqa: BLE001
+        caps = {}
+    out = {"kind": kind}
+    if kind == "firefox":
+        out["browser_version"] = caps.get("browserVersion") or caps.get("moz:geckodriverVersion")
+        out["driver"] = {"name": "geckodriver", "version": caps.get("moz:geckodriverVersion")}
+        out["profile"] = caps.get("moz:profile")
+    else:
+        out["browser_version"] = caps.get("browserVersion")
+        out["driver"] = {"name": "chromedriver"}
+    try:
+        out["browser_caps"] = {k: v for k, v in caps.items() if k in ("browserName", "browserVersion", "platformName", "moz:headless", "moz:buildID")}
+    except Exception:  # noqa: BLE001
+        out["browser_caps"] = {}
+    return out
+
+
+def launch_firefox(outdir, ff_path, profile_dir=None, capture_profile=False, preload=PIN_FF):
     from selenium.webdriver.firefox.firefox_profile import FirefoxProfile
     from selenium.webdriver.firefox.options import Options
+    from selenium import webdriver
 
     opts = Options()
     opts.add_argument("-headless")
     opts.add_argument("--width=1280")
     opts.add_argument("--height=942")
     opts.enable_bidi = True
+    if ff_path and os.path.isfile(ff_path):
+        opts.binary_location = ff_path
     if profile_dir and os.path.isdir(profile_dir):
         opts.profile = FirefoxProfile(profile_dir)
     else:
@@ -377,17 +485,15 @@ def launch_firefox(outdir, profile_dir=None, capture_profile=False):
             "MOZ_PROFILER_STARTUP_FEATURES": "cpu,js,leaf,stackwalk,responsiveness,ipcmessages,processcpu",
             "MOZ_PROFILER_SHUTDOWN": dump,
         })
-    from selenium import webdriver
-
     d = webdriver.Firefox(options=opts)
-    try:
-        d.script.pin(PIN_FF)
-    except Exception:  # noqa: BLE001
-        pass
-    return d, "firefox"
+    if preload:
+        pinned = d.script.pin(preload)
+        if pinned is None:
+            raise RuntimeError("Firefox BiDi preload pin returned None (preload not registered)")
+    return d, browser_meta(d, "firefox")
 
 
-def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrome"):
+def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrome", preload=SRC_CHROME):
     from selenium import webdriver
 
     candidates = []
@@ -403,12 +509,10 @@ def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrom
         raise RuntimeError("no Chromium browser found (Chrome/Edge)")
     if name == "msedge":
         from selenium.webdriver.edge.options import Options
-        from selenium.webdriver.edge.service import Service as EdgeService
+        from selenium.webdriver.edge.service import Service as Svc
     else:
         from selenium.webdriver.chrome.options import Options
-        from selenium.webdriver.chrome.service import Service as ChromeService
-
-        EdgeService = ChromeService
+        from selenium.webdriver.chrome.service import Service as Svc
     opts = Options()
     opts.binary_location = binpath
     opts.add_argument("--headless=new")
@@ -417,24 +521,64 @@ def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrom
     opts.add_argument("--no-default-browser-check")
     if profile_dir and os.path.isdir(profile_dir):
         opts.add_argument(f"--user-data-dir={profile_dir}")
-    if name == "msedge":
-        d = webdriver.Edge(options=opts, service=EdgeService())
-    else:
-        d = webdriver.Chrome(options=opts, service=EdgeService())
-    try:
-        d.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": SRC_CHROME})
-    except Exception:  # noqa: BLE001
+    if capture_profile:
+        # Chromium tracing via CDP is implemented in capture_chromium_trace(), not here.
         pass
-    return d, name
+    d = webdriver.Edge(options=opts, service=Svc()) if name == "msedge" else webdriver.Chrome(options=opts, service=Svc())
+    if preload:
+        try:
+            d.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": preload})
+        except Exception as exc:  # noqa: BLE001
+            raise RuntimeError(f"Chromium preload registration failed: {exc}") from exc
+    return d, browser_meta(d, name)
 
 
-# --- profile state helpers ---
-def seed_warm_profile(browser, page_url, port, outdir):
+def capture_chromium_trace(driver, outdir):
+    """Best-effort CDP Tracing capture; returns trace file info or None."""
+    import websocket  # optional; workflow installs it
+    import urllib.request
+
+    # Use the debugger address from capabilities to find the ws URL.
+    try:
+        dbg = driver.capabilities.get("goog:chromeOptions", {}).get("debuggerAddress")
+        if not dbg:
+            return None
+        host, port = dbg.split(":")
+        targets = json.load(urllib.request.urlopen(f"http://{host}:{port}/json", timeout=5))
+        page = next((t for t in targets if t.get("type") == "page"), None)
+        if not page:
+            return None
+        ws = websocket.create_connection(page["webSocketDebuggerUrl"], timeout=30)
+        ws.send(json.dumps({"id": 1, "method": "Tracing.start", "params": {
+            "categories": "devtools.timeline,disabled-by-default-devtools.timeline,blink.user_timing",
+            "options": "recordAsMuchAsPossible", "transferMode": "ReportEvents"}}))
+        events = []
+        done = False
+        deadline = time.time() + 15
+        while not done and time.time() < deadline:
+            msg = json.loads(ws.recv())
+            if msg.get("method") == "Tracing.dataCollected":
+                events.extend(msg["params"]["value"])
+            elif msg.get("method") == "Tracing.tracingComplete":
+                done = True
+        ws.send(json.dumps({"id": 2, "method": "Tracing.end"}))
+        ws.close()
+        if not events:
+            return None
+        trace = os.path.join(outdir, "chromium-trace.json")
+        with open(trace, "w", encoding="utf-8") as fh:
+            json.dump(events, fh)
+        return {"file": os.path.basename(trace), "bytes": os.path.getsize(trace), "sha256": sha256(trace),
+                "events": len(events)}
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def seed_warm_profile(browser, ff_path, page_url, port, outdir):
     """Run the page once in a throwaway profile; copy the realized moz:profile dir."""
     if browser != "firefox":
-        # Chromium: a --user-data-dir is inherently persistent across launches.
         return None
-    d, _ = launch_firefox(os.path.join(outdir, "seed"), None, capture_profile=False)
+    d, _ = launch_firefox(os.path.join(outdir, "seed"), ff_path, None, capture_profile=False)
     real = None
     try:
         d.get(page_url)
@@ -455,16 +599,187 @@ def seed_warm_profile(browser, page_url, port, outdir):
     return None
 
 
+# --- run validation ---
+def validate_run(metrics, page, static, variant="A"):
+    """Return (ok, reasons[]). Fails on error page / missing instrumentation / DOM shape.
+
+    Row acceptance is variant-aware: E1 (observer no-op) and E2 (external block) may
+    legitimately change the rendered row count (that is the signal), so for them we
+    only require that SOME rows rendered (> 0) and no error/blank page. For the CSS
+    variants (A/B/C/D*) the normal band applies.
+    """
+    reasons = []
+    if not metrics.get("cwWrapPresent"):
+        reasons.append("no .cw-wrap in DOM")
+    if metrics.get("ready") != "complete":
+        reasons.append(f"readyState={metrics.get('ready')}")
+    if metrics.get("diagErr"):
+        reasons.append(f"__diagErr={metrics.get('diagErr')}")
+    if not metrics.get("preload"):
+        reasons.append("instrumentation preload not present (__diag.preload=false)")
+    frames = metrics.get("frames") or []
+    if len(frames) == 0:
+        reasons.append("zero rAF samples")
+    rows = metrics.get("rows") or 0
+    body_h = metrics.get("bodyH") or 0
+    desc = metrics.get("desc") or 0
+    if variant in ("E1", "E2"):
+        if rows <= 0:
+            reasons.append(f"rows={rows} (variant {variant} rendered no rows)")
+    else:
+        band = EXPECT_ROWS[page]["static" if static else "live"]
+        lo, hi = band
+        if not (lo <= rows <= hi):
+            reasons.append(f"rows={rows} not in [{lo},{hi}] for page={page} mode={'static' if static else 'live'}")
+    # The page must have real content (not an error/blank page). bodyH + desc
+    # discriminate a loaded page from about:neterror (tiny DOM). Variants B/C
+    # intentionally hide/empty the wall (that IS the signal), so exempt them.
+    if variant not in ("B", "C", "E1", "E2"):
+        if body_h < MIN_BODYH[page]:
+            reasons.append(f"bodyH={body_h} < {MIN_BODYH[page]} (blank/error page)")
+        if desc < MIN_DESC[page]:
+            reasons.append(f"#wall descendants={desc} < {MIN_DESC[page]} (blank/error page)")
+    return (len(reasons) == 0), reasons
+
+
+def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdir, port,
+            static, capture, warm_dir=None):
+    """Run a single cell. Returns (rec, ok). Never raises on browser failures."""
+    os.makedirs(os.path.join(outdir, scenario), exist_ok=True)
+    sc_dir = os.path.join(outdir, scenario)
+    page_url = f"http://127.0.0.1:{port}/docs/contributors" + ("?all=1" if page == "all1" else "")
+    # E1 is document-start, so it must be part of the preload; others post-load.
+    preload = E1_PRELOAD_FF if variant == "E1" and browser == "firefox" else PIN_FF
+    preload_c = E1_PRELOAD_CHROME if variant == "E1" and browser != "firefox" else SRC_CHROME
+    t0 = time.time()
+    sampler = Sampler("firefox" if browser == "firefox" else "msedge", sc_dir)
+    d = None
+    rec = {"browser": browser, "page": page, "profile_state": profile_state, "scenario": scenario,
+           "variant": variant, "rep": rep, "static": static, "capture": capture,
+           "fixture": {"page_url": page_url, "mode": Handler.mode,
+                       "block_external": Handler.block_external}}
+    try:
+        if browser == "firefox":
+            d, meta = launch_firefox(sc_dir, ff_path, warm_dir, capture, preload=preload)
+        else:
+            d, meta = launch_chrome(sc_dir, warm_dir, capture, prefer="chrome", preload=preload_c)
+        rec["browser_meta"] = meta
+        sampler.start()
+        d.get(page_url)
+        time.sleep(0.5)
+        variant_note = apply_variant(d, variant, page)
+        time.sleep(0.3)
+        run_scenario(d, scenario, port, page_url)
+        time.sleep(0.5)
+        metrics = collect_metrics(d, page, static)
+        rec["variant_note"] = variant_note
+        ok, reasons = validate_run(metrics, page, static, variant)
+        rec["validation"] = {"ok": ok, "reasons": reasons}
+        rec["frames"] = frame_stats(metrics.pop("frames", []))
+        rec["longtasks"] = longtask_stats(metrics.pop("lt", []), metrics.get("ltSupported", False))
+        rec["lt_supported"] = metrics.pop("ltSupported", None)
+        rec["lt_supported_by_browser"] = metrics.pop("ltSupportedByBrowser", None)
+        rec["observers"] = metrics.pop("observers", None)
+        rec["tab_hidden_metrics"] = bool(metrics.get("tabHidden")) or None
+        rec["dom"] = metrics
+        try:
+            rec["js_heap_mb"] = d.execute_script(
+                "return performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):null")
+        except Exception:  # noqa: BLE001
+            rec["js_heap_mb"] = None
+        if capture and browser == "firefox":
+            prof = os.path.join(sc_dir, "profile.json")
+            if os.path.exists(prof):
+                rec["profile_capture"] = {"file": os.path.basename(prof), "bytes": os.path.getsize(prof),
+                                          "sha256": sha256(prof), "parseable": os.path.getsize(prof) > 1000}
+        if capture and browser != "firefox":
+            trace = capture_chromium_trace(d, sc_dir)
+            if trace:
+                rec["trace_capture"] = trace
+            else:
+                rec["trace_capture"] = None
+                rec["trace_failure"] = "Chromium CDP Tracing not captured (see harness-audit.md)"
+    except Exception as exc:  # noqa: BLE001
+        rec["error"] = str(exc)
+        rec["validation"] = {"ok": False, "reasons": [f"exception: {exc}"[:200]]}
+    finally:
+        rec["wall_s"] = round(time.time() - t0, 2)
+        rec["system"] = sampler.stop_and_save()
+        if d is not None:
+            try:
+                d.quit()
+            except Exception:  # noqa: BLE001
+                pass
+    rec["key"] = f"{browser}-{page}-{profile_state}-{scenario}-{variant}-r{rep}"
+    out = os.path.join(sc_dir, f"run-{rec['key']}.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(rec, fh, indent=1)
+    return rec, rec.get("validation", {}).get("ok", False)
+
+
+def aggregate(indir, outcsv):
+    """Merge run-*.json (recursive) into a CSV. Returns (n_runs, n_ok, n_bad)."""
+    runs = []
+    for root, _dirs, files in os.walk(indir):
+        for fn in sorted(files):
+            if not fn.startswith("run-") or not fn.endswith(".json"):
+                continue
+            try:
+                r = json.load(open(os.path.join(root, fn), encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            runs.append(r)
+    if not runs:
+        return 0, 0, 0
+    rows = []
+    for r in runs:
+        rows.append({
+            "browser": r.get("browser"), "page": r.get("page"), "profile": r.get("profile_state"),
+            "scenario": r.get("scenario"), "variant": r.get("variant"), "rep": r.get("rep"),
+            "ok": (r.get("validation") or {}).get("ok"), "error": r.get("error"),
+            "wall_s": r.get("wall_s"),
+            "dcl_ms": (r.get("dom") or {}).get("nav", {}).get("dcl"),
+            "load_ms": (r.get("dom") or {}).get("nav", {}).get("load"),
+            "fcp_ms": (r.get("dom") or {}).get("fcp"),
+            "rows": (r.get("dom") or {}).get("rows"),
+            "desc": (r.get("dom") or {}).get("desc"),
+            "frames_n": (r.get("frames") or {}).get("n"),
+            "frame_p95_ms": (r.get("frames") or {}).get("p95_ms"),
+            "frame_max_ms": (r.get("frames") or {}).get("max_ms"),
+            "frame_over100": (r.get("frames") or {}).get("over100"),
+            "lt_status": (r.get("longtasks") or {}).get("status"),
+            "lt_max_ms": (r.get("longtasks") or {}).get("max_ms"),
+            "lt_total_ms": (r.get("longtasks") or {}).get("total_ms"),
+            "lt_supported_by_browser": r.get("lt_supported_by_browser"),
+            "cpu_p95": (r.get("system") or {}).get("cpu_p95"),
+            "rss_peak_mb": (r.get("system") or {}).get("rss_peak_mb"),
+            "peak_procs": (r.get("system") or {}).get("peak_procs"),
+            "js_heap_mb": r.get("js_heap_mb"),
+            "wall_h": (r.get("dom") or {}).get("wallRect", {}).get("h"),
+            "profile_sha": (r.get("profile_capture") or {}).get("sha256"),
+            "trace_events": (r.get("trace_capture") or {}).get("events"),
+            "validation_reasons": "; ".join((r.get("validation") or {}).get("reasons") or []),
+        })
+    with open(outcsv, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    n_ok = sum(1 for r in runs if (r.get("validation") or {}).get("ok"))
+    return len(runs), n_ok, len(runs) - n_ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("serve")
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
+    p.add_argument("--static", action="store_true")
+    p.add_argument("--block-external", action="store_true")
 
     p = sub.add_parser("run")
     p.add_argument("--browser", choices=["firefox", "chrome"], required=True)
-    p.add_argument("--page", choices=["default", "all1"], default="all1")
+    p.add_argument("--page", choices=["default", "all1"], required=True)
     p.add_argument("--profile", choices=["fresh", "warm"], default="fresh")
     p.add_argument("--scenario", choices=["open", "refresh", "idle10s", "scroll_down", "scroll_up",
                                           "scroll_10x", "resize", "tab_switch", "back_forward"], required=True)
@@ -472,26 +787,40 @@ def main():
     p.add_argument("--rep", type=int, default=1)
     p.add_argument("--outdir", required=True)
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
-    p.add_argument("--capture", action="store_true", help="also capture profiler/trace")
-    p.add_argument("--static", action="store_true", help="block wall.json so the full static table renders")
+    p.add_argument("--capture", action="store_true")
+    p.add_argument("--static", action="store_true")
+    p.add_argument("--block-external", action="store_true")
+    p.add_argument("--firefox", default=None, help="path to firefox.exe")
 
     p = sub.add_parser("matrix")
     p.add_argument("--browser", required=True)
-    p.add_argument("--page", choices=["default", "all1"], default="all1")
+    p.add_argument("--page", choices=["default", "all1"], required=True)
     p.add_argument("--profile", choices=["fresh", "warm"], default="fresh")
-    p.add_argument("--static", action="store_true")
     p.add_argument("--reps", type=int, default=5)
     p.add_argument("--outdir", required=True)
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
+    p.add_argument("--static", action="store_true")
+    p.add_argument("--block-external", action="store_true")
+    p.add_argument("--firefox", default=None)
 
     p = sub.add_parser("variants")
     p.add_argument("--browser", required=True)
-    p.add_argument("--page", choices=["default", "all1"], default="all1")
+    p.add_argument("--page", choices=["default", "all1"], required=True)
     p.add_argument("--profile", choices=["fresh", "warm"], default="fresh")
-    p.add_argument("--static", action="store_true")
-    p.add_argument("--reps", type=int, default=5)
+    p.add_argument("--reps", type=int, default=3)
     p.add_argument("--outdir", required=True)
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
+    p.add_argument("--static", action="store_true")
+    p.add_argument("--block-external", action="store_true")
+    p.add_argument("--firefox", default=None)
+    p.add_argument("--variants", default="A,B,C,D3,E1")
+
+    p = sub.add_parser("smoke")
+    p.add_argument("--outdir", required=True)
+    p.add_argument("--port", type=int, default=DEFAULT_PORT)
+    p.add_argument("--firefox", default=None)
+    p.add_argument("--block-external", action="store_true")
+    p.add_argument("--static", action="store_true")
 
     p = sub.add_parser("aggregate")
     p.add_argument("--indir", required=True)
@@ -500,8 +829,10 @@ def main():
     a = ap.parse_args()
 
     if a.cmd == "serve":
+        Handler.mode = "static" if a.static else "live"
+        Handler.block_external = a.block_external
         srv = start_server(a.port)
-        print(f"serving {FIX} on 127.0.0.1:{a.port}")
+        print(f"serving {FIX} on 127.0.0.1:{a.port} mode={Handler.mode} block_external={Handler.block_external}")
         try:
             while True:
                 time.sleep(3600)
@@ -511,132 +842,85 @@ def main():
 
     if a.cmd == "run":
         os.makedirs(a.outdir, exist_ok=True)
-        if a.static:
-            Handler.mode = "static"
-        page_url = f"http://127.0.0.1:{a.port}/docs/contributors" + ("?all=1" if a.page == "all1" else "")
-        warm_dir = None
-        if a.profile == "warm":
-            warm_dir = seed_warm_profile(a.browser, page_url, a.port, a.outdir) if a.browser == "firefox" else None
-        sampler = Sampler("firefox" if a.browser == "firefox" else "msedge", a.outdir)
-        capture = a.capture or a.scenario == "open"
-        t0 = time.time()
-        d, actual_browser = (launch_firefox(a.outdir, warm_dir, capture) if a.browser == "firefox"
-                             else launch_chrome(a.outdir, warm_dir, capture))
-        rec = {"browser": actual_browser, "requested": a.browser, "page": a.page, "profile_state": a.profile,
-               "scenario": a.scenario, "variant": a.variant, "rep": a.rep, "static": a.static,
-               "profile_dir": warm_dir, "capture": capture}
+        Handler.mode = "static" if a.static else "live"
+        Handler.block_external = a.block_external
+        # run starts its OWN server so --static/--block-external actually take
+        # effect (an externally-started `serve` holds whatever mode it was given).
+        srv = start_server(a.port)
         try:
-            sampler.start()
-            d.get(page_url)
-            time.sleep(0.5)
-            apply_variant(d, a.variant)
-            time.sleep(0.3)
-            run_scenario(d, a.scenario, a.port)
-            time.sleep(0.5)
-            metrics = collect_metrics(d)
-            rec["frames"] = frame_stats(metrics.pop("frames", []))
-            rec["longtasks"] = longtask_stats(metrics.pop("lt", []))
-            rec["lt_supported"] = metrics.pop("ltSupported", None)
-            rec["lt_supported_by_browser"] = metrics.pop("ltSupportedByBrowser", None)
-            rec["dom"] = metrics
-            rec["js_heap_mb"] = d.execute_script(
-                "return performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):null")
-        except Exception as exc:  # noqa: BLE001
-            rec["error"] = str(exc)
+            if not check_health(a.port):
+                print(f"ERROR: fixture server not healthy on {a.port}")
+                return 1
+            warm_dir = None
+            if a.profile == "warm":
+                page_url = f"http://127.0.0.1:{a.port}/docs/contributors" + ("?all=1" if a.page == "all1" else "")
+                warm_dir = seed_warm_profile(a.browser, a.firefox, page_url, a.port, a.outdir) if a.browser == "firefox" else None
+            rec, ok = run_one(a.browser, a.firefox, a.page, a.profile, a.scenario, a.variant, a.rep,
+                              a.outdir, a.port, a.static, a.capture, warm_dir)
+            print(json.dumps({"key": rec["key"], "ok": ok, "validation": rec.get("validation"),
+                              "wall_s": rec.get("wall_s"), "browser_meta": rec.get("browser_meta")}, indent=1))
+            return 0 if ok else 1
         finally:
-            rec["wall_s"] = round(time.time() - t0, 2)
-            rec["system"] = sampler.stop_and_save()
-            try:
-                d.quit()
-            except Exception:  # noqa: BLE001
-                pass
-        profile = os.path.join(a.outdir, "profile.json")
-        if capture and os.path.exists(profile):
-            rec["profile_capture"] = {"file": "profile.json", "bytes": os.path.getsize(profile),
-                                      "sha256": sha256(profile)}
-        rec["key"] = f"{actual_browser}-{a.page}-{a.profile}-{a.scenario}-{a.variant}-r{a.rep}"
-        out = os.path.join(a.outdir, f"run-{rec['key']}.json")
-        with open(out, "w", encoding="utf-8") as fh:
-            json.dump(rec, fh, indent=1)
-        print(json.dumps(rec, indent=1))
-        return 0 if not rec.get("error") else 1
+            srv.shutdown()
 
-    if a.cmd == "matrix" or a.cmd == "variants":
+    if a.cmd == "matrix" or a.cmd == "variants" or a.cmd == "smoke":
         os.makedirs(a.outdir, exist_ok=True)
-        if a.static:
-            Handler.mode = "static"
-        # Each `run` subprocess re-seeds its own warm profile; no seed needed here.
-        scenarios = (["open", "refresh", "idle10s", "scroll_down", "scroll_up", "scroll_10x",
-                      "resize", "tab_switch", "back_forward"] if a.cmd == "matrix"
-                     else ["A", "B", "C", "D1", "D2", "D3", "E1", "E2"])
-        failed = 0
-        for item in scenarios:
-            for rep in range(1, a.reps + 1):
-                capture = (rep == 1 and item == scenarios[0]) if a.cmd == "matrix" else False
-                cmd = [sys_exec(), os.path.abspath(__file__), "run", "--browser", a.browser, "--page", a.page,
-                       "--profile", a.profile, "--outdir", a.outdir, "--port", str(a.port), "--rep", str(rep)]
-                if a.cmd == "matrix":
-                    cmd += ["--scenario", item]
-                else:
-                    cmd += ["--variant", item]
-                if a.static:
-                    cmd += ["--static"]
-                if capture:
-                    cmd += ["--capture"]
-                res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
-                if res.returncode != 0:
-                    failed += 1
-                    print(f"FAIL {item} rep{rep}: {res.stderr[-300:]}")
-        print(f"matrix done: {len(scenarios) * a.reps - failed}/{len(scenarios) * a.reps} ok")
-        return 0
+        Handler.mode = "static" if a.static else "live"
+        Handler.block_external = a.block_external
+        srv = start_server(a.port)
+        try:
+            if not check_health(a.port):
+                print("ERROR: fixture server did not come healthy")
+                return 1
+            if a.cmd == "smoke":
+                # 8 runs: FF162+Edge x default/all1 x open x2, alternating browsers.
+                cells = []
+                for pg in ("default", "all1"):
+                    for rep in (1, 2):
+                        cells.append(("firefox", pg, "open", "A", rep))
+                        cells.append(("chrome", pg, "open", "A", rep))
+                failed = 0
+                for browser, pg, scen, variant, rep in cells:
+                    rec, ok = run_one(browser, a.firefox, pg, "fresh", scen, variant, rep,
+                                      a.outdir, a.port, a.static, (rep == 1), None)
+                    status = "OK" if ok else "FAIL"
+                    print(f"[{status}] {browser} {pg} {scen} {variant} r{rep} wall={rec.get('wall_s')}s")
+                    if not ok:
+                        failed += 1
+                        print("  reasons:", rec.get("validation", {}).get("reasons"), "err:", rec.get("error"))
+                total = len(cells)
+                agg = os.path.join(a.outdir, "smoke-results.csv")
+                n, n_ok, n_bad = aggregate(a.outdir, agg)
+                print(f"SMOKE done: {n_ok}/{n} ok, {failed} cell failures, csv={agg}")
+                return 0 if failed == 0 and n_bad == 0 else 1
+            scenarios = (["open", "refresh", "idle10s", "scroll_down", "scroll_up", "scroll_10x",
+                          "resize", "tab_switch", "back_forward"] if a.cmd == "matrix"
+                         else a.variants.split(","))
+            failed = 0
+            total = len(scenarios) * a.reps
+            for item in scenarios:
+                for rep in range(1, a.reps + 1):
+                    capture = (rep == 1 and item == scenarios[0])
+                    rec, ok = run_one(a.browser, a.firefox, a.page, a.profile,
+                                      item if a.cmd == "matrix" else "open", item if a.cmd == "variants" else "A",
+                                      rep, a.outdir, a.port, a.static, capture, None)
+                    if not ok:
+                        failed += 1
+                        print(f"FAIL {item} rep{rep}: {rec.get('validation',{}).get('reasons')} {rec.get('error')}")
+            print(f"done: {total - failed}/{total} ok")
+            return 0 if failed == 0 else 1
+        finally:
+            srv.shutdown()
 
     if a.cmd == "aggregate":
-        rows = []
-        for fn in sorted(os.listdir(a.indir)):
-            if not fn.startswith("run-") or not fn.endswith(".json"):
-                continue
-            try:
-                d = json.load(open(os.path.join(a.indir, fn), encoding="utf-8"))
-            except Exception:  # noqa: BLE001
-                continue
-            if "error" in d:
-                continue
-            row = {
-                "browser": d.get("browser"), "page": d.get("page"), "profile": d.get("profile_state"),
-                "scenario": d.get("scenario"), "variant": d.get("variant"), "rep": d.get("rep"),
-                "wall_s": d.get("wall_s"),
-                "dcl_ms": (d.get("dom") or {}).get("nav", {}).get("dcl"),
-                "load_ms": (d.get("dom") or {}).get("nav", {}).get("load"),
-                "fcp_ms": (d.get("dom") or {}).get("fcp"),
-                "rows": (d.get("dom") or {}).get("rows"),
-                "desc": (d.get("dom") or {}).get("desc"),
-                "frames_n": (d.get("frames") or {}).get("n"),
-                "frame_p95_ms": (d.get("frames") or {}).get("p95_ms"),
-                "frame_max_ms": (d.get("frames") or {}).get("max_ms"),
-                "frame_over100": (d.get("frames") or {}).get("over100"),
-                "lt_n": (d.get("longtasks") or {}).get("n"),
-                "lt_max_ms": (d.get("longtasks") or {}).get("max_ms"),
-                "lt_total_ms": (d.get("longtasks") or {}).get("total_ms"),
-                "lt_supported": d.get("lt_supported"),
-                "lt_supported_by_browser": d.get("lt_supported_by_browser"),
-                "cpu_p95": (d.get("system") or {}).get("cpu_p95"),
-                "rss_peak_mb": (d.get("system") or {}).get("rss_peak_mb"),
-                "js_heap_mb": d.get("js_heap_mb"),
-                "wall_h": (d.get("dom") or {}).get("wallRect", {}).get("h"),
-                "profile_sha": (d.get("profile_capture") or {}).get("sha256"),
-            }
-            rows.append(row)
-        with open(a.outcsv, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else [])
-            if rows:
-                w.writeheader()
-                w.writerows(rows)
-        print(f"aggregated {len(rows)} runs -> {a.outcsv}")
-        return 0
+        n, n_ok, n_bad = aggregate(a.indir, a.outcsv)
+        if n == 0:
+            print("ERROR: no valid run JSON found; refusing to write empty summary")
+            return 1
+        print(f"aggregated {n} runs ({n_ok} ok / {n_bad} bad) -> {a.outcsv}")
+        return 0 if n_bad == 0 else 1
 
-
-def sys_exec():
-    return os.environ.get("PYTHON_EXE", "python")
+    return 0
 
 
 if __name__ == "__main__":
