@@ -20,11 +20,12 @@ All original ETL/profiler artifacts untouched; fork copy is text/CSV/JSON only.
    opcode 36 v5 28B) OUT/IN pairing for parent/content GeckoMain TIDs, official
    WaitReason names, WaitMode byte 13 NOT VERIFIED, 0 timestamp regressions.
    ReadyThread raw offset NOT VERIFIED → counts null.
-4. **HardFault correlation** (`hardfault-file-correlation.csv`): 1,481 parent-GM
-   HardFault rows from the 3 B1 captures (cached raw arrays; FileObject preserved,
-   FileName unresolved → font attribution NOT VERIFIED). FileIO/DiskIO join is
-   `fileio-font-correlation.csv` = NOT REPARSED for all (disk limit: ~23 GB free;
-   decoded XML only exists for 3 B1s and the cached join was not re-extracted).
+4. **HardFault correlation** (`hardfault-file-correlation.csv`): 2,161 parent-GM
+   HardFault rows from the 4 B1 ETLs with decoded XML (b1-preflight2 + warm-r1/r2/r3),
+   re-extracted from XML this phase. FileObject preserved, FileName unresolved →
+   font attribution NOT VERIFIED. FileIO/DiskIO join (`fileio-font-correlation.csv`)
+   produced 0 resolved rows: no FileRundown path maps to a FileObject in these XMLs;
+   the other 3 ETLs were NOT REPARSED for these classes (disk limit ~23 GB free).
 5. **Experiment matrix** A1–A5 / B1–B3 designed (`capture-matrix.csv`,
    `capture-environment.json`), frozen fixture sha256 verified, GHA workflow
    available — but **no run executed**, all conditions PENDING AUTHORIZATION.

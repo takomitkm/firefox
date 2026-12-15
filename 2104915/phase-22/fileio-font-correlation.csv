@@ -1,4 +1,1 @@
-capture,status,note
-b1-warm-r1,NOT REPARSED,FileIO/DiskIO FileObject→FileName join requires decoded XML; 4 ETLs not decoded due to disk limit; B1 XML exists but raw join not re-extracted this phase
-b1-warm-r2,NOT REPARSED,FileIO/DiskIO FileObject→FileName join requires decoded XML; 4 ETLs not decoded due to disk limit; B1 XML exists but raw join not re-extracted this phase
-b1-warm-r3,NOT REPARSED,FileIO/DiskIO FileObject→FileName join requires decoded XML; 4 ETLs not decoded due to disk limit; B1 XML exists but raw join not re-extracted this phase
+capture,timestamp_xml,event,type,file_object,resolved_path,is_font_path

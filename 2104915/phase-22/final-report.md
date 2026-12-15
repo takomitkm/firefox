@@ -18,10 +18,10 @@ workspace.
   are almost fully paired (e.g. pilot5 parent 8,951/8,951 out/in, 8,950 paired);
   median off-CPU 0.37–0.55 ms; CPU migrations common. WaitReason byte-12 uses
   the official enum; byte-13 WaitMode remains NOT VERIFIED; 28-byte payload retained.
-- HardFault correlation covers the 3 B1 ETLs (1,481 parent-GM rows; FileObject
-  preserved, FileName unresolved → no font attribution). FileIO/DiskIO join is
-  NOT REPARSED for all 7 ETLs (`fileio-font-correlation.csv` marks this explicitly)
-  because decoded XML exists only for 3 B1s and disk headroom was ~23 GB.
+- HardFault correlation covers the 4 B1 ETLs with decoded XML (2,161 parent-GM
+  rows, including b1-preflight2; FileObject preserved, FileName unresolved → no
+  font attribution). FileIO/DiskIO join produced 0 rows (no FileRundown path
+  resolved) and the other 3 ETLs remain NOT REPARSED (disk headroom ~23 GB).
 - Experiment matrix A1–A5 / B1–B3 is designed with frozen fixture verification,
   but **no run executed**: isolated cold VM/runner authorization is pending.
   A/B conditions are marked PENDING AUTHORIZATION, not silently downgraded.
@@ -61,9 +61,9 @@ TX4≈64.029 dispatch, TX6≈24.692 handler), B1/B2/B3 no-BiDi warm 12.7/13.3/25
   OldThreadState byte 14; bytes 24–27 preserved.
 - ReadyThread raw MOF offset could not be independently validated → counts marked
   NOT VERIFIED in `thread-scheduling.csv`; no ready-delay numbers are claimed.
-- HardFault: `hardfault-file-correlation.csv` (3 B1 ETLs, FileObject only);
-  FileIO/DiskIO: `fileio-font-correlation.csv` = NOT REPARSED. No font-path
-  attribution without a resolved `Windows\Fonts` path.
+- HardFault: `hardfault-file-correlation.csv` (4 B1 ETLs, 2,161 rows, FileObject
+  only); FileIO/DiskIO: `fileio-font-correlation.csv` has 0 resolved rows / other
+  3 ETLs NOT REPARSED. No font-path attribution without a resolved `Windows\Fonts` path.
 
 ## 7. Experiment matrix (not executed)
 `capture-matrix.csv` / `capture-environment.json`: frozen fixture
@@ -89,7 +89,7 @@ See `root-cause-evidence-matrix.md`. Verification:
 - [x] 7 ETLs reparsed + selftests pass + SHA256 verified
 - [x] CSwitch 28B schema + WaitMode NOT VERIFIED + official WaitReason names
 - [x] CSwitch OUT/IN pairing across 7 ETLs; ReadyThread delay NOT VERIFIED
-- [x] HardFault correlation for 3 B1 ETLs, FileIO NOT REPARSED, clearly scoped
+- [x] HardFault correlation for 4 B1 ETLs (2,161 rows), FileIO 0 resolved / 3 ETLs NOT REPARSED, clearly scoped
 - [x] pilot5/GHA/B1 provenance kept distinct
 - [ ] A1–A5 / B1–B3 runs: PENDING AUTHORIZATION (no cold runner dispatch)
 - [x] Independent capture ID per planned condition (matrix IDs, not executed)
