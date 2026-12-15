@@ -15,6 +15,21 @@ import json
 import os
 
 
+def _artifact_roots(r, root):
+    """Candidate dirs where this run's sampler file could live.
+
+    The artifact layout is ``<root>/iso-<browser>/<variant>/<scenario>/``. When the
+    ``sampler_full`` absolute runner path doesn't exist locally (downloaded
+    artifact), the sampler is looked up by basename under the run's own dirs.
+    """
+    b = (r.get("browser") or "").replace("firefox", "ff")
+    v = r.get("variant") or ""
+    s = r.get("scenario") or ""
+    if b and v and s:
+        return [os.path.join(root, f"iso-{b}", v, s)]
+    return [root]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
@@ -32,7 +47,13 @@ def main():
     for r in runs:
         sf = r.get("sampler_full")
         if sf and not os.path.exists(sf):
-            missing_sampler.append(r.get("key"))
+            # sampler_full is an absolute path on the CI runner (D:\a\...). When
+            # the artifact is downloaded to a different host, resolve the recorded
+            # path relative to the artifact root by its basename.
+            base = os.path.basename(sf)
+            if not any(os.path.exists(os.path.join(d, base))
+                       for d in _artifact_roots(r, a.root)):
+                missing_sampler.append(r.get("key"))
         elif not sf:
             missing_sampler.append(f"{r.get('key')} (no sampler_full)")
     neg = [r.get("key") for r in runs if (r.get("system") or {}).get("negative_deltas", 0) > 0]

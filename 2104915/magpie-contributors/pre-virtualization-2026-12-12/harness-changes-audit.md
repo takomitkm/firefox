@@ -185,6 +185,40 @@ first paint), `initial_load_max = max(nav_max, fp_max)`, `idle_max`, and each
 interaction phase max are all recorded with explicit `phase_windows` definitions.
 The aggregate CSV adds `nav_over100`, `initial_load_max_ms`.
 
+## 2026-12-16 post-run fixes
+
+### Transient cell failure: retry once
+
+**Symptom**: run 49614037261 was 179/180 ok — a single FF cell (G1 scroll_down
+r1) failed with `Timed out waiting for response to BiDi command 1` after 47.92s
+(vs ~10.5s normal; the same cell passed r2–r5 and every other G1 cell passed).
+
+**Fix**: the `isolate` loop retries a failed cell ONCE (each `run_one` launches
+a fresh browser+driver, so the transient stall is not carried forward); a cell
+that fails twice is a real failure. Retried cells are marked `rec['retried']=True`
+and re-persisted via `_save_run_rec` so the artifact is self-documenting.
+
+**Result**: run 49624715361 had **0 retried cells** — the transient stall did
+not recur; every cell passed first attempt.
+
+### F (Firefox) is a no-op — disclosed, not a result
+
+**Symptom**: in the isolation run, the FF F cells recorded
+`variant_note=F:bidi-FAILED:Message: invalid argument: Expected "phases" values
+to be one of authRequired,beforeRequestSent,responseStarted, got req...`.
+
+**Root cause**: the Selenium BiDi client's `network.add_intercept(phases=[...])`
+enum does not accept `"request"` for Firefox (only `authRequired`,
+`beforeRequestSent`, `responseStarted`), so the FF external-network block was
+rejected at call time. F is a **no-op on Firefox**; the FF F cells are a
+baseline re-run.
+
+**Disclosure**: recorded in the run JSONs (`variant_note`), disclosed in the
+isolation report §D. The conclusion "external network is not the driver" rests
+on the Edge F (which worked, `F:cdp-setBlockedURLs(6)`) and on the design fact
+that the fixture is fully local except avatar images. Not re-run — the
+experiment's conclusion does not hinge on F.
+
 ## Backward compatibility
 
 Verified: current fixture with **no** `--fixture-dir` yields `kind=current`,
