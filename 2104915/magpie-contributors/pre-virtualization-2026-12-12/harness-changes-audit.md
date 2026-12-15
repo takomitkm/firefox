@@ -117,6 +117,74 @@ correctness issues were fixed:
    `tab_switch_max_ms`/`back_forward_max_ms`) let a first-paint freeze claim be
    made only when timestamp-correlated to the nav/first-paint phase.
 
+## 2026-12-16 correctness fixes (F1–F5)
+
+Five measurement defects were confirmed and fixed (see
+`magpie-contributors/diag_harness.py`; unit tests in `tests/test_diag_harness_fixes.py`):
+
+### F1: negative CPU delta + wrong interval
+
+**Defect**: `_run` summed CPU deltas over `set(cur) | set(self._prev)`, so a PID
+present in `_prev` but gone from `cur` (a child that exited) contributed
+`0 - prev[k]` — a **negative** CPU value. The denominator was hardcoded `0.3` s
+(`time.time()` wall clock), so a delayed sample inflated CPU%.
+
+**Fix**: `_tree_cpu_delta(cur, prev)` sums over **live** PIDs only; a new PID uses
+0 as its previous value; an exited PID is excluded (never negative); a backwards
+counter is clamped to 0. The interval is the **actual** `time.monotonic()` delta
+(`interval_s` per sample), and the definition is recorded: CPU% is the sum of
+per-process `user+system` cumulative deltas over the live tree ÷ the measured
+interval, and **may exceed 100%** (multi-core). The CPU a child consumes between
+its last sample and exit is documented as **not observable** (bounded
+underestimate, never back-filled). Summary gains `interval_*_s`, `cpu_definition`,
+`negative_deltas`, `exited_pids_observed`.
+
+### F2: sampler.json overwritten
+
+**Defect**: `Sampler.__init__` wrote a fixed `sampler.json` per scenario dir, so
+repetition/browser cells reused the same dir and **overwrote each other's raw
+samples**.
+
+**Fix**: each cell writes `sampler-<kind>-<page>-<profile>-<scenario>-<variant>-r<rep>.json`;
+the run JSON records `sampler_file` + `sampler_full`, and the aggregate CSV adds
+`sampler_file`. `check_isolation_integrity.py` asserts every run references a
+sampler file that exists.
+
+### F3: driver metadata / PID semantics
+
+**Defect**: `browser_meta` wrote `{"name": "chromedriver"}` for every non-Firefox
+path (Edge got "chromedriver"); `launched_pid` was `svc.process.pid` (the
+**driver service** PID, not the browser); `cpu_root_p95` was ambiguous.
+
+**Fix**: driver name is correct per browser (`geckodriver`/`msedgedriver`/
+`chromedriver`); driver version + `driver_exe` recorded; `service_pid` and
+`browser_pid` recorded separately (`_resolve_browser_child_pid` finds the browser
+main process as the service's child matching the binary); the sampler roots at
+`browser_pid` (falls back to `service_pid` only when unresolved, recorded as
+`pin_pid_origin`); `cpu_root_p95` is labeled by `sampler_root_identity`
+(`browser-main` vs `driver-service-fallback`).
+
+### F4: Chromium CDP trace lifecycle
+
+**Defect**: `capture_chromium_trace` sent `Tracing.start` then **looped waiting for
+`tracingComplete` BEFORE sending `Tracing.end`** — tracing never completed, so
+every Edge capture returned None (Run #17: all Edge traces failed).
+
+**Fix**: split into `start_chromium_trace` (open ws + `Tracing.start`, before the
+scenario) and `stop_chromium_trace` (send `Tracing.end`, collect
+`dataCollected`, wait `tracingComplete`, write file, verify non-empty). The run
+JSON records `trace_capture` or `trace_failure` with the exact reason.
+
+### F5: phase metric definitions
+
+**Defect**: reports used only `fp_max` (the FCP+500ms window), hiding pre-FCP long
+frames; `initial_load_max` was not defined.
+
+**Fix**: `nav_max` (before FCP), `fp_max` (FCP+500ms, explicitly NOT the full
+first paint), `initial_load_max = max(nav_max, fp_max)`, `idle_max`, and each
+interaction phase max are all recorded with explicit `phase_windows` definitions.
+The aggregate CSV adds `nav_over100`, `initial_load_max_ms`.
+
 ## Backward compatibility
 
 Verified: current fixture with **no** `--fixture-dir` yields `kind=current`,

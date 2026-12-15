@@ -10,7 +10,8 @@ One harness, pure stdlib + selenium + psutil, that:
 - drives Firefox (Gecko, via WebDriver BiDi) and Chromium/Edge (Blink, via CDP);
 - runs the 9-scenario matrix (open/refresh/idle10s/scroll_down/scroll_up/
   scroll_10x/resize/tab_switch/back_forward) and the `cw-wrap` variants
-  A/B/C/D3/E1/E2;
+  A/B/C/D3/E1/E2 (at this commit — re-lettered 2026-12-16 for the isolation
+  experiment to A/B/C/D/E1/E2/F/G1/G2; see `isolation-experiment.md`);
 - records wall-clock, Navigation Timing, FCP, rAF frame deltas, Long-Task entries
   (where supported), DOM shape, psutil root-browser CPU/RSS, optional Firefox
   startup profile / Chromium trace;
@@ -63,16 +64,17 @@ blank/error-page floor is `bodyH` + `#wall *` descendants.
 Variants B/C intentionally hide/empty the wall (that IS the signal), so they are
 **exempt** from the bodyH/desc floor.
 
-### E2 browser-side network block
+### E2 browser-side network block (re-lettered to F in 2026-12-16)
 
 **Original bug**: E2 set `window.posthog=undefined` and relied on the fixture
 server's Host-header block — but avatars are direct external URLs fetched by the
 browser, which the local server can never see. `external: 0` was recorded even
 with 2360 avatars in the DOM.
 
-**Fix**: E2 now blocks at the network layer:
+**Fix**: E2 now blocks at the network layer (renamed variant **F** in the
+2026-12-16 isolation experiment, where E2 is the IntersectionObserver no-op):
 - Chromium: CDP `Network.enable` + `Network.setBlockedURLs` for all
-  `E2_BLOCKED_HOSTS` (proven: `variant_note="E2:cdp-setBlockedURLs(6)"`).
+  `E2_BLOCKED_HOSTS` (proven: `variant_note="F:cdp-setBlockedURLs(6)"`).
 - Firefox: BiDi `network.addIntercept(phases=["request"], url_patterns=[...])`.
 
 `E2_BLOCKED_HOSTS` broadened to every host the fixture actually fetches

@@ -1,0 +1,162 @@
+name: Magpie Contributors isolation experiment (historical fixture)
+
+# Manual-only. Runs the ISOLATION matrix on the corrected Dec-12 historical
+# fixture (magpie-contributors/fixture-dec12, 2688 rows @ 6f4848f0c5), FF + Edge,
+# on a GitHub-hosted Windows 2025 runner. Variants A/B/C/D/E1/E2/F/G1/G2 isolate
+# the long-frame source (see 2104915/magpie-contributors/isolation-experiment.md).
+#
+# This is a SEPARATE workflow from magpie-contributors.yml (the historical-vs-
+# current comparison) so its artifact is distinct and the comparison run is not
+# re-triggered or overwritten.
+#
+# The matrix is HARDCODED because fork dispatch drops workflow_dispatch inputs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolation:
+    name: 'isolation FF162+Edge historical fixture (A-G)'
+    runs-on: windows-2025
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- browsers: install Firefox 162 into RUNNER_TEMP, use preinstalled Edge ---
+      - name: Download Firefox 162 (MSI)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $url='https://ftp.mozilla.org/pub/firefox/releases/162.0/win64/en-US/Firefox Setup 162.0.msi'
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\Firefox162.msi" -UseBasicParsing
+          Write-Host ("MSI size: " + (Get-Item "$env:RUNNER_TEMP\Firefox162.msi").Length)
+      - name: Install Firefox 162
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $dst="$env:RUNNER_TEMP\Firefox162"
+          New-Item -ItemType Directory -Force -Path $dst | Out-Null
+          $p=Start-Process -FilePath msiexec.exe -ArgumentList @('/i', "$env:RUNNER_TEMP\Firefox162.msi", '/qn', "TARGETDIR=$dst") -Wait -PassThru
+          Write-Host "msiexec exit=$($p.ExitCode)"
+          $cands = @()
+          $inDst = Get-ChildItem $dst -Filter firefox.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($inDst) { $cands += $inDst.FullName }
+          $cands += 'C:\Program Files\Mozilla Firefox\firefox.exe'
+          $cands += 'C:\Program Files (x86)\Mozilla Firefox\firefox.exe'
+          $ff = $cands | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (-not $ff) { throw "Firefox install failed: no firefox.exe found (msiexec=$($p.ExitCode))" }
+          Write-Host "FF resolved to: $ff"
+          "FF=$ff" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
+          $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+          if (-not (Test-Path $edge)) { $edge='C:\Program Files\Microsoft\Edge\Application\msedge.exe' }
+          if (-not (Test-Path $edge)) { throw "Edge not found at $edge" }
+          "EDGE=$edge" | Out-File -FilePath "$env:GITHUB_ENV" -Append -Encoding utf8
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install selenium + psutil + websocket
+        shell: pwsh
+        run: |
+          python -m pip install --quiet selenium psutil websocket-client
+
+      # --- record environment / versions for the audit trail ---
+      - name: Record versions and environment
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          function SafeStr($v) { if ($null -eq $v) { return '' } return [string]$v }
+          $ffv = ''; $edgev = ''; $pyv = ''; $selv = ''
+          try { $ffv = SafeStr ((& "$env:FF" --version 2>&1) -join ' ') } catch { $ffv = "ERR:$($_.Exception.Message)" }
+          try { $edgev = SafeStr ((& "$env:EDGE" --version 2>&1) -join ' ') } catch { $edgev = "ERR:$($_.Exception.Message)" }
+          try { $pyv = SafeStr ((python --version 2>&1) -join ' ') } catch { $pyv = "ERR:$($_.Exception.Message)" }
+          try { $selv = SafeStr ((python -c "import selenium;print(selenium.__version__)") -join ' ') } catch { $selv = "ERR:$($_.Exception.Message)" }
+          $envinfo = [ordered]@{
+            runner_os      = SafeStr $env:RUNNER_OS
+            runner_arch    = SafeStr $env:RUNNER_ARCH
+            runner_name    = SafeStr $env:RUNNER_NAME
+            ff_path        = SafeStr $env:FF
+            edge_path      = SafeStr $env:EDGE
+            python         = $pyv
+            selenium       = $selv
+            firefox        = $ffv
+            edge           = $edgev
+            variants       = 'A,B,C,D,E1,E2,F,G1,G2'
+            scenarios      = 'open,idle10s,scroll_down,resize'
+            fixture        = 'fixture-dec12'
+          }
+          $envinfo | ConvertTo-Json | Out-File -FilePath "$env:GITHUB_WORKSPACE\env.json" -Encoding utf8
+          Write-Host ($envinfo | ConvertTo-Json)
+
+      # --- isolation matrix: FF + Edge, interleaved (rep-outer), on historical fixture ---
+      - name: Isolation matrix (firefox)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $f="$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12"
+          $out="$env:GITHUB_WORKSPACE\iso-ff"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          python "$h" isolate --browser firefox --reps 5 --outdir $out --port 8855 --binary-path "$env:FF" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "isolation (firefox) FAILED" }
+      - name: Isolation matrix (edge)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $f="$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12"
+          $out="$env:GITHUB_WORKSPACE\iso-edge"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          python "$h" isolate --browser edge --reps 5 --outdir $out --port 8856 --binary-path "$env:EDGE" --fixture-dir $f
+          if ($LASTEXITCODE -ne 0) { throw "isolation (edge) FAILED" }
+
+      # --- aggregate each variant into one CSV per browser ---
+      - name: Aggregate isolation results
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $h="$env:GITHUB_WORKSPACE\magpie-contributors\diag_harness.py"
+          $variants = @('A','B','C','D','E1','E2','F','G1','G2')
+          foreach ($b in @('ff','edge')) {
+            $root = "$env:GITHUB_WORKSPACE\iso-$b"
+            foreach ($v in $variants) {
+              $vd = "$root\$v"
+              if (Test-Path $vd) {
+                python "$h" aggregate --indir $vd --outcsv "$env:GITHUB_WORKSPACE\summary-iso-$b-$v.csv"
+                if ($LASTEXITCODE -ne 0) { throw "aggregate iso-$b-$v FAILED" }
+              }
+            }
+          }
+
+      # --- artifact integrity checks: unique sampler, no negative delta, trace ---
+      - name: Artifact integrity checks
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          python "$env:GITHUB_WORKSPACE\magpie-contributors\check_isolation_integrity.py" --root "$env:GITHUB_WORKSPACE" --fail-hard
+          if ($LASTEXITCODE -ne 0) { throw "artifact integrity checks FAILED" }
+
+      # --- provenance: fixture manifest ---
+      - name: Copy fixture manifest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          New-Item -ItemType Directory -Force -Path "$env:GITHUB_WORKSPACE\fixtures" | Out-Null
+          Copy-Item "$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12\fixture-manifest.json" "$env:GITHUB_WORKSPACE\fixtures\fixture-dec12-manifest.json" -Force
+          Copy-Item "$env:GITHUB_WORKSPACE\magpie-contributors\fixture-dec12\SHA256SUMS.json" "$env:GITHUB_WORKSPACE\fixtures\fixture-dec12-SHA256SUMS.json" -Force
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: magpie-isolation-results
+          path: |
+            env.json
+            summary-iso-*.csv
+            fixtures/*.json
+            iso-ff/**/*.json
+            iso-edge/**/*.json
+          if-no-files-found: error
+          retention-days: 14

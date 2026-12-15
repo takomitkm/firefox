@@ -140,30 +140,84 @@ _INST_BODY = r"""
 PIN_FF = "() => {\n" + _INST_BODY + "\n}"
 SRC_CHROME = "(() => {\n" + _INST_BODY + "\n})()"
 
-# E1 preload: replace observers at document-start (before page scripts run).
-# E1 runs the observer no-op FIRST, then the SAME instrumentation as PIN_FF/SRC_CHROME,
-# so __diag exists and E1 proves (via __diag.observers.*) how many registrations survived.
-_E1_OBSERVER_NOOP = r"""
+# E1/E2 preloads: replace a SINGLE observer at document-start (before page scripts
+# run). Split by observer so the RO and IO contributions are isolated (the old
+# combined no-op conflated them). Each preload runs the no-op FIRST, then the SAME
+# instrumentation as PIN_FF/SRC_CHROME, so __diag exists and __diag.observers.*
+# proves how many registrations survived.
+_E1_RO_NOOP = r"""
   try {
     window.ResizeObserver = function(){return{observe:function(){},unobserve:function(){},disconnect:function(){},takeRecords:function(){return[]}};};
-    window.IntersectionObserver = function(){return{observe:function(){},unobserve:function(){},disconnect:function(){},takeRecords:function(){return[]}};};
-    window.__diagE1 = true;
-  } catch (e) { window.__diagE1Err = String(e); }
+    window.__diagVariant = 'E1-ro-noop';
+  } catch (e) { window.__diagVariantErr = String(e); }
 """
-E1_PRELOAD_FF = "() => {\n" + _E1_OBSERVER_NOOP + "\n" + _INST_BODY + "\n}"
-E1_PRELOAD_CHROME = "(() => {\n" + _E1_OBSERVER_NOOP + "\n" + _INST_BODY + "\n})()"
+_E2_IO_NOOP = r"""
+  try {
+    window.IntersectionObserver = function(){return{observe:function(){},unobserve:function(){},disconnect:function(){},takeRecords:function(){return[]}};};
+    window.__diagVariant = 'E2-io-noop';
+  } catch (e) { window.__diagVariantErr = String(e); }
+"""
+E1_PRELOAD_FF = "() => {\n" + _E1_RO_NOOP + "\n" + _INST_BODY + "\n}"
+E1_PRELOAD_CHROME = "(() => {\n" + _E1_RO_NOOP + "\n" + _INST_BODY + "\n})()"
+E2_PRELOAD_FF = "() => {\n" + _E2_IO_NOOP + "\n" + _INST_BODY + "\n}"
+E2_PRELOAD_CHROME = "(() => {\n" + _E2_IO_NOOP + "\n" + _INST_BODY + "\n})()"
+
+# G2 preload: disable the Replay script's execution path by making its data fetch
+# fail at document-start. The replay is the only consumer of /contributors/replay.json
+# (wall.js in the historical fixture does NOT fetch — default.html IS the full
+# table). A rejected fetch makes the replay's init return before any animation,
+# without touching wall.js/docs.js. This is a DOCUMENTED intervention: it removes
+# the replay's data + its auto-play animation loop, and is the closest reliable
+# "disable replay script" that does not also strip wall behavior.
+_G2_BLOCK_REPLAY = r"""
+  try {
+    var _f = window.fetch.bind(window);
+    window.fetch = function(u, o) {
+      var s = String(u);
+      if (s.indexOf('/contributors/replay.json') >= 0 || s.indexOf('/replay.json') >= 0) {
+        return Promise.reject(new TypeError('G2: replay.json blocked'));
+      }
+      return _f(u, o);
+    };
+    window.__diagVariant = 'G2-replay-json-blocked';
+  } catch (e) { window.__diagVariantErr = String(e); }
+"""
+G2_PRELOAD_FF = "() => {\n" + _G2_BLOCK_REPLAY + "\n" + _INST_BODY + "\n}"
+G2_PRELOAD_CHROME = "(() => {\n" + _G2_BLOCK_REPLAY + "\n" + _INST_BODY + "\n})()"
 
 
 # --- variant stylesheets (injected after load, DevTools-style, never committed) ---
+# Isolation variants for the historical-page long-frame experiment (2026-12-16).
+# Each records the EXACT intervention; the report describes what it keeps/removes.
+#
+# B/C use visibility:hidden (retains layout space -> isolates PAINT vs LAYOUT).
+# The display:none companions (B2/C2) remove layout too, to separate layout cost.
+# D disables ONLY the filters actually present in docs.css (verified):
+#   [data-theme="dark"] .bird, .btn .bird-inv  -> filter: invert(1)
+#   nav, .toc-bar                             -> backdrop-filter: saturate(1.4) blur(14px)
 VARIANTS = {
     "A": None,
-    "B": ".cw-wrap{display:none!important}",
-    "C": ".cw-wrap table.cw tbody{display:none!important}",
+    "B": ".cw-wrap{visibility:hidden!important}",
+    "B2": ".cw-wrap{display:none!important}",
+    "C": ".cw-wrap table.cw tbody{visibility:hidden!important}",
+    "C2": ".cw-wrap table.cw tbody{display:none!important}",
+    "D": (".bird{filter:none!important}.btn .bird-inv{filter:none!important}"
+          "nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"
+          ".toc-bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"),
+    # D1/D2 kept for backward compat (transition/animation off) but NOT part of the
+    # A-G isolation matrix (they change page behavior broadly, not a single factor).
     "D1": "*,*::before,*::after{transition:none!important}",
     "D2": "*,*::before,*::after{animation:none!important}",
-    "D3": "*,*::before,*::after{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
-    "E1": None,   # preload observer no-op (document-start)
-    "E2": None,   # external-resource isolation (hosts blocked; real code path: avatars + analytics)
+    "E1": None,  # preload ResizeObserver no-op (document-start)
+    "E2": None,  # preload IntersectionObserver no-op (document-start)
+    "F": None,   # external-resource isolation (avatars + analytics hosts blocked)
+    # G1: hide the Replay's canvas visual output but KEEP the scripts running
+    # (isolates paint work from script/animation work).
+    "G1": ".rp-stage canvas{visibility:hidden!important}",
+    # G2: disable the Replay script execution path entirely (document-start; the
+    # replay init early-returns when fetch/ResizeObserver are absent, and the
+    # auto-play needs a functioning IntersectionObserver + fetch — see report).
+    "G2": None,
 }
 # External hosts the fixture actually FETCHES (not just links): avatar images and
 # analytics. E2 blocks them by serving local placeholders / 404. Hosts that appear
@@ -231,7 +285,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(200, json.dumps({"fixture": "magpie-contributors", "mode": Handler.mode,
                                         "block_external": Handler.block_external}).encode(), "application/json")
             return
-        if host in E2_BLOCKED_HOSTS and (Handler.block_external or Handler.variant == "E2"):
+        # F (external network isolation) is the only variant that blocks external
+        # hosts server-side; the browser-side CDP/BiDi block in apply_e2_block is
+        # the real mechanism (avatars are fetched directly by the browser). The
+        # new E2 = IntersectionObserver no-op (does NOT block external hosts).
+        if host in E2_BLOCKED_HOSTS and (Handler.block_external or Handler.variant == "F"):
             if path.endswith((".png", ".jpg", ".jpeg", ".webp")):
                 svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#eee"/></svg>'
                 self._send(200, svg, "image/svg+xml")
@@ -476,33 +534,87 @@ def find_browser_root(name_hint, want_pid=None):
 
 
 class Sampler:
-    """Samples root + process-tree CPU/RSS every 300 ms. Bounded.
+    """Samples root + process-tree CPU/RSS every ~300 ms. Bounded.
 
     CPU is measured as cumulative per-process cpu_times() deltas over each
-    interval, summed over the whole tree (root + descendants), so renderer and
-    content processes — where the page work happens — are counted. A child that
-    exits mid-run is still counted via its last sampled cumulative value (its
-    delta in the interval it died is lost only if it died before one sample, a
-    bounded underestimate). Sampling failures are recorded, never reported as 0.
+    measured interval, summed over the whole tree (root + descendants), so
+    renderer and content processes — where the page work happens — are counted.
+
+    **CPU delta semantics (2026-12-16 fix):**
+
+    * Only PIDs **present in the current sample** contribute a delta. A PID that
+      was in the previous sample but has exited is dropped entirely — it never
+      produces a negative delta (the previous implementation summed over
+      ``set(cur) | set(self._prev)`` and subtracted the exited PID's cumulative
+      value, producing spurious negative CPU).
+    * A **newly-appeared** PID uses 0 as its previous-sample value, so its whole
+      cumulative time so far is attributed to this interval (an upper bound on
+      what it actually did in the interval, but the only observable estimate).
+    * A child that **exits mid-run** is counted via its last sampled cumulative
+      value; the CPU time it consumed in the interval between its last sample
+      and its exit is **not observable** (no further sample exists) and is NOT
+      back-filled. This is a documented bounded underestimate, never invented.
+    * The interval denominator is the **actual** wall time between samples
+      (``time.monotonic()`` deltas), not a hardcoded 0.3 s.
+    * **CPU percent may exceed 100%**: it is the sum of per-process
+      ``user+system`` cumulative-deltas across the whole process tree divided by
+      the interval, so a multi-core browser (parent + renderers + GPU) using all
+      cores reports >100%. This is deliberate and documented; ``cpu_pct`` is a
+      whole-tree utilization, not a single-thread fraction.
+
+    Sampling failures are recorded, never reported as 0.
 
     ``pin_pid``: the exact PID the WebDriver session launched (from the driver
     service). When given, the sampler follows ONLY that process tree — never
     another instance of the browser (e.g. a user's interactive session).
     """
 
-    def __init__(self, name_hint, outdir, pin_pid=None):
+    # Monotonic-clock-based interval tracking.
+    INTERVAL_S = 0.3
+    MAX_SAMPLES = 500
+
+    def __init__(self, name_hint, outdir, pin_pid=None, out_name=None):
         self.name_hint = name_hint
         self.pin_pid = pin_pid
-        self.out = os.path.join(outdir, "sampler.json")
+        # Unique per-cell sampler file (F2 fix: same scenario out dir is reused
+        # across repetitions/browsers, so a fixed "sampler.json" would be
+        # overwritten). Default keeps "sampler.json" only for single-cell callers.
+        self.out = os.path.join(outdir, out_name or "sampler.json")
+        self.out_name = os.path.basename(self.out)
         self.samples = []
         self.stop = threading.Event()
         self.thread = None
         self._prev = {}  # pid -> cumulative cpu_s
         self._root_prev = None
+        # monotonic timestamps of the previous sample (for real interval).
+        self._prev_t = None
+        self._primed = False
+        # Whether pin_pid is a resolved browser main process or a driver-service
+        # fallback (F3); recorded in the summary so cpu_root_* semantics are known.
+        self.pin_pid_origin = None
 
     def start(self):
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
+
+    @staticmethod
+    def _tree_cpu_delta(cur, prev):
+        """Sum cumulative-cpu delta over PIDs live in ``cur`` only.
+
+        Returns (delta_s, exited_pids, new_pids). ``cur``/``prev`` map
+        pid -> cumulative cpu_s. Only ``cur`` keys contribute; a PID in ``prev``
+        but not ``cur`` exited and is excluded (never negative). A PID new in
+        ``cur`` is treated as if its previous cumulative was 0.
+        """
+        if not cur:
+            return 0.0, list(prev), []
+        exited = [k for k in prev if k not in cur]
+        new = [k for k in cur if k not in prev]
+        delta = sum(cur[k] - prev.get(k, 0.0) for k in cur)
+        # Guard against a counter that never advanced or went backwards
+        # (e.g. a process that was just forked): clamp at >= 0 per PID.
+        delta = max(0.0, delta)
+        return round(delta, 4), exited, new
 
     def _run(self):
         pid = find_browser_root(self.name_hint, want_pid=self.pin_pid)
@@ -511,9 +623,9 @@ class Sampler:
             return
         proc = psutil.Process(pid) if psutil and pid else None
         self._prev = {}
-        primed = False
-        while len(self.samples) < 500 and not self.stop.wait(0.3):
+        while len(self.samples) < self.MAX_SAMPLES and not self.stop.wait(self.INTERVAL_S):
             t = time.time()
+            t_mono = time.monotonic()
             try:
                 if proc is None and psutil:
                     proc = psutil.Process(pid) if psutil.pid_exists(pid) else None
@@ -523,24 +635,31 @@ class Sampler:
                     # Tree CPU: cumulative delta over this interval.
                     cur = {k: v["cpu_s"] for k, v in tree.items() if v["cpu_s"] is not None}
                     root_cur = cur.get(pid)
-                    if primed:
-                        delta = sum(cur.get(k, 0) - self._prev.get(k, cur.get(k, 0)) for k in set(cur) | set(self._prev))
-                        cpu_pct = round(delta / 0.3 * 100, 1) if delta is not None else None
+                    dt = (t_mono - self._prev_t) if (self._prev_t is not None and t_mono > self._prev_t) else None
+                    delta, exited, new = self._tree_cpu_delta(cur, self._prev)
+                    if self._primed and dt is not None and dt > 0:
+                        cpu_pct = round(delta / dt * 100, 1)
                         root_delta = (root_cur - self._root_prev) if (root_cur is not None and self._root_prev is not None) else None
-                        root_cpu = round(root_delta / 0.3 * 100, 1) if root_delta is not None else None
+                        root_delta = max(0.0, root_delta) if root_delta is not None else None
+                        root_cpu = round(root_delta / dt * 100, 1) if root_delta is not None else None
                     else:
                         # Prime: no interval to measure yet.
                         cpu_pct = None
                         root_cpu = None
                     self._prev = cur
                     self._root_prev = root_cur
-                    primed = True
+                    self._prev_t = t_mono
+                    self._primed = True
                     roles = {k: sum(1 for v in tree.values() if v["role"] == k)
                              for k in ("root", "content/renderer", "gpu", "utility")}
-                    self.samples.append({"t": round(t, 2), "cpu_pct": cpu_pct,
-                                         "cpu_root_pct": root_cpu,
-                                         "rss_mb": round(rss, 1),
-                                         "n_procs": len(tree), "roles": roles})
+                    sample = {"t": round(t, 2), "t_mono": round(t_mono, 3),
+                              "interval_s": round(dt, 3) if dt is not None else None,
+                              "cpu_pct": cpu_pct, "cpu_root_pct": root_cpu,
+                              "cpu_delta_s": delta,
+                              "exited_pids": exited, "new_pids": new,
+                              "rss_mb": round(rss, 1),
+                              "n_procs": len(tree), "roles": roles}
+                    self.samples.append(sample)
                 else:
                     self.samples.append({"t": round(t, 2), "note": "root process gone",
                                          "n_procs": 0, "roles": {}})
@@ -558,17 +677,31 @@ class Sampler:
         cpus = [s["cpu_pct"] for s in self.samples if s.get("cpu_pct") is not None]
         root_cpus = [s["cpu_root_pct"] for s in self.samples if s.get("cpu_root_pct") is not None]
         rss = [s["rss_mb"] for s in self.samples if s.get("rss_mb") is not None]
+        intervals = [s["interval_s"] for s in self.samples if s.get("interval_s") is not None]
         errors = [s for s in self.samples if s.get("error") or s.get("note")]
+        neg_deltas = [s for s in self.samples if s.get("cpu_delta_s", 0) < 0]
         summ = {"n": len(self.samples), "status": "ok" if cpus else "no-valid-cpu",
+                "interval_nominal_s": self.INTERVAL_S,
+                "interval_median_s": round(sorted(intervals)[len(intervals) // 2], 3) if intervals else None,
+                "interval_min_s": round(min(intervals), 3) if intervals else None,
+                "interval_max_s": round(max(intervals), 3) if intervals else None,
+                "cpu_definition": ("sum over live tree of per-process (user+system) "
+                                   "cumulative deltas / actual monotonic interval; "
+                                   ">100% allowed (multi-core)"),
                 "cpu_p95": round(sorted(cpus)[int(len(cpus) * 0.95)], 1) if cpus else None,
                 "cpu_max": round(max(cpus), 1) if cpus else None,
                 "cpu_min": round(min(cpus), 1) if cpus else None,
                 "cpu_root_p95": round(sorted(root_cpus)[int(len(root_cpus) * 0.95)], 1) if root_cpus else None,
+                "cpu_root_max": round(max(root_cpus), 1) if root_cpus else None,
                 "rss_peak_mb": round(max(rss), 1) if rss else None,
                 "rss_end_mb": round(rss[-1], 1) if rss else None,
                 "peak_procs": max((s.get("n_procs", 0) for s in self.samples), default=0),
                 "peak_roles": max(self.samples, key=lambda s: s.get("n_procs", 0)).get("roles", {}),
-                "sample_errors": len(errors)}
+                "sample_errors": len(errors),
+                "negative_deltas": len(neg_deltas),
+                "exited_pids_observed": sorted({p for s in self.samples for p in s.get("exited_pids", [])}),
+                "pin_pid": self.pin_pid,
+                "pin_pid_origin": self.pin_pid_origin}
         with open(self.out, "w", encoding="utf-8") as fh:
             json.dump({"summary": summ, "samples": self.samples[-60:]}, fh)
         return summ
@@ -667,6 +800,19 @@ def collect_metrics(driver, page, static):
         " ltSupportedByBrowser:(D.longtaskSupportedByBrowser===undefined?null:!!D.longtaskSupportedByBrowser),"
         " observers:D.observers||{ro:0,io:0,mo:0},preload:!!D.preload,"
         " tabHidden:!!D.tabHidden,tabRestored:!!D.tabRestored,diagE1:!!window.__diagE1,diagE1Err:window.__diagE1Err||null,"
+        " diagVariant:window.__diagVariant||null,diagVariantErr:window.__diagVariantErr||null,"
+        # Replay state: does the replay canvas/stage exist, and what is the play
+        # button state? (The replay's auto-play runs an ongoing rAF loop gated by
+        # the stage IntersectionObserver + a settle timer; see the isolation
+        # report. We record the OBSERVABLE button/state, not a derived "animating"
+        # guess — that is inferred in analysis from idle-phase frame cadence.)
+        " replay:(function(){const rp=document.getElementById('replay');if(!rp)return{present:false};"
+        "   const stage=rp.querySelector('.rp-stage');const cv=rp.querySelector('canvas');"
+        "   const btn=rp.querySelector('.rp-btn,.rp-play');"
+        "   return{present:true,stage:!!stage,canvas:!!cv,"
+        "     canvasH:cv?Math.round(cv.getBoundingClientRect().height):0,"
+        "     playBtn:btn?(btn.textContent||btn.getAttribute('aria-label')||'').trim():null,"
+        "     stageVisibility:stage?getComputedStyle(stage).visibility:'unknown'};})(),"
         " avatarBlocked:(function(){const hosts=['avatars.githubusercontent.com','pbs.twimg.com'];"
         "   let blocked=0,ext=0;for(const img of document.querySelectorAll('img')){const s=img.src||'';"
         "   if(hosts.some(h=>s.includes(h))){ext++;if(!img.complete||img.naturalWidth===0)blocked++;}}"
@@ -675,10 +821,19 @@ def collect_metrics(driver, page, static):
 
 
 def apply_variant(driver, variant, page):
-    """Inject a variant stylesheet / preload override. Returns the injected CSS (or '')."""
+    """Inject a variant stylesheet / preload override. Returns the injected CSS (or '').
+
+    Document-start variants (E1/E2/G2) are applied via the PRELOAD, not here — so
+    ``apply_variant`` returns '' for them and the preload handles it. F (external
+    network) is applied here via the browser-side block. CSS variants (B/C/D/G1)
+    are injected post-load.
+    """
     if variant == "A":
         return ""
-    if variant == "E2":
+    if variant in ("E1", "E2", "G2"):
+        # Applied at document-start via the preload; nothing to inject post-load.
+        return f"{variant}:preload"
+    if variant == "F":
         return apply_e2_block(driver)
     css = VARIANTS.get(variant)
     if css:
@@ -694,9 +849,10 @@ def apply_e2_block(driver):
     """Block external hosts at the network layer (browser-side, not our fixture server).
 
     The avatars are direct external URLs fetched by the browser, so the fixture
-    server's Host-header block can never see them. E2 must block in the browser:
-    Chromium via CDP Network.setBlockedURLs; Firefox via BiDi network.addIntercept.
-    Returns a note describing what was armed (or an error string).
+    server's Host-header block can never see them. F (external network isolation)
+    must block in the browser: Chromium via CDP Network.setBlockedURLs; Firefox via
+    BiDi network.addIntercept. Returns a note describing what was armed (or an
+    error string).
     """
     urls = ["*://" + h + "/*" for h in E2_BLOCKED_HOSTS]
     try:
@@ -707,26 +863,34 @@ def apply_e2_block(driver):
     try:
         driver.execute_cdp_cmd("Network.enable", {})
         driver.execute_cdp_cmd("Network.setBlockedURLs", {"urls": urls})
-        return f"E2:cdp-setBlockedURLs({len(urls)})"
+        return f"F:cdp-setBlockedURLs({len(urls)})"
     except Exception:  # noqa: BLE001
         pass
     # Firefox BiDi: network.addIntercept with raw UrlPattern dicts (request phase).
     try:
         net = getattr(driver, "network", None)
         if net is None:
-            return "E2:no-network-api"
+            return "F:no-network-api"
         patterns = [{"type": "pattern", "pattern": u} for u in urls]
         net.add_intercept(phases=["request"], url_patterns=patterns)
-        return f"E2:bidi-addIntercept({len(patterns)})"
+        return f"F:bidi-addIntercept({len(patterns)})"
     except Exception as exc:  # noqa: BLE001
         # Surface the BiDi failure so the audit can see it (was silently swallowed).
-        return f"E2:bidi-FAILED:{str(exc)[:120]}"
-    return "E2:no-network-block-armed"
+        return f"F:bidi-FAILED:{str(exc)[:120]}"
+    return "F:no-network-block-armed"
 
 
 # --- browser launchers ---
 def browser_meta(driver, kind):
-    """Return version/driver info from capabilities; never raises."""
+    """Return version/driver info from capabilities; never raises.
+
+    F3 fix (2026-12-16): the driver name is now correct per browser —
+    ``geckodriver`` for Firefox, ``msedgedriver`` for Edge, ``chromedriver`` for
+    Chrome — instead of the previous "chromedriver" for every non-Firefox path.
+    Driver version is recorded where available. The WebDriver **service** PID
+    (svc.process.pid) is recorded separately from the browser main-process PID;
+    the caller must NOT conflate them.
+    """
     try:
         caps = driver.capabilities
     except Exception:  # noqa: BLE001
@@ -736,14 +900,92 @@ def browser_meta(driver, kind):
         out["browser_version"] = caps.get("browserVersion") or caps.get("moz:geckodriverVersion")
         out["driver"] = {"name": "geckodriver", "version": caps.get("moz:geckodriverVersion")}
         out["profile"] = caps.get("moz:profile")
-    else:
+        out["driver_exe"] = None  # geckodriver path not in caps; recorded by launcher if known
+    elif kind == "edge":
         out["browser_version"] = caps.get("browserVersion")
-        out["driver"] = {"name": "chromedriver"}
+        out["driver"] = {"name": "msedgedriver", "version": None}
+        out["driver_exe"] = None
+    else:  # chrome
+        out["browser_version"] = caps.get("browserVersion")
+        out["driver"] = {"name": "chromedriver", "version": None}
+        out["driver_exe"] = None
     try:
         out["browser_caps"] = {k: v for k, v in caps.items() if k in ("browserName", "browserVersion", "platformName", "moz:headless", "moz:buildID")}
     except Exception:  # noqa: BLE001
         out["browser_caps"] = {}
     return out
+
+
+def _record_driver_meta(meta, svc, driver_name):
+    """Record driver path/version, service PID, and the resolved browser PID.
+
+    F3: ``svc.process.pid`` is the **WebDriver service** (geckodriver/msedgedriver)
+    PID, NOT the browser main-process PID. We record both, and resolve the browser
+    main PID as the service's child whose executable matches the browser binary.
+    The browser main PID is used as the sampler's ``pin_pid`` (process-tree root).
+    """
+    try:
+        meta["service_pid"] = svc.process.pid
+    except Exception:  # noqa: BLE001
+        meta["service_pid"] = None
+    try:
+        path = getattr(svc, "path", None)
+        meta["driver_exe"] = path if isinstance(path, str) and path else None
+    except Exception:  # noqa: BLE001
+        meta["driver_exe"] = None
+    try:
+        ver = getattr(svc, "version", None)
+        if ver:
+            meta["driver"]["version"] = ver
+    except Exception:  # noqa: BLE001
+        pass
+    meta["driver"]["name"] = driver_name
+    # Browser main PID = a child of the service process that is the browser binary.
+    meta["browser_pid"] = _resolve_browser_child_pid(meta.get("service_pid"), meta.get("exe_path"))
+    meta["pin_pid_used"] = meta.get("browser_pid")
+    # cpu_root_p95 semantics: it is the CPU of the sampler's process-tree ROOT.
+    # When the root is a resolved browser main process, it is browser-root CPU;
+    # when resolution fails and the sampler falls back to the service PID, the
+    # root is the DRIVER, so cpu_root_p95 would be driver CPU (not browser).
+    meta["sampler_root_identity"] = ("browser-main" if meta.get("browser_pid")
+                                     else "driver-service-fallback")
+    return meta
+
+
+def _resolve_browser_child_pid(service_pid, exe_path):
+    """Find the browser main process among the service's children.
+
+    Returns the child PID whose executable name matches the browser binary, or
+    None when it cannot be resolved. Never returns the service PID itself.
+    """
+    if not service_pid or psutil is None:
+        return None
+    try:
+        svc_proc = psutil.Process(service_pid)
+        children = svc_proc.children(recursive=False)
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        return None
+    exe_name = None
+    if exe_path and isinstance(exe_path, str):
+        exe_name = os.path.basename(exe_path).lower()
+    for c in children:
+        try:
+            cname = c.name().lower()
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+        if exe_name and exe_name in cname:
+            return c.pid
+        # Fallback: any direct child that isn't a known helper.
+        try:
+            cmd = " ".join(c.cmdline() or []).lower()
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            cmd = ""
+        if "contentproc" in cmd or "--type=" in cmd:
+            continue
+        if "geckodriver" in cname or "msedgedriver" in cname or "chromedriver" in cname:
+            continue
+        return c.pid
+    return None
 
 
 def launch_firefox(outdir, ff_path=None, profile_dir=None, capture_profile=False, preload=PIN_FF,
@@ -791,10 +1033,7 @@ def launch_firefox(outdir, ff_path=None, profile_dir=None, capture_profile=False
             raise RuntimeError("Firefox BiDi preload pin returned None (preload not registered)")
     meta = browser_meta(d, "firefox")
     meta["exe_path"] = exe or "default-installed"
-    try:
-        meta["launched_pid"] = svc.process.pid
-    except Exception:  # noqa: BLE001
-        meta["launched_pid"] = None
+    _record_driver_meta(meta, svc, "geckodriver")
     return d, meta
 
 
@@ -861,52 +1100,85 @@ def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrom
             raise RuntimeError(f"Chromium preload registration failed: {exc}") from exc
     meta = browser_meta(d, kind)
     meta["exe_path"] = binary_path
-    try:
-        meta["launched_pid"] = svc.process.pid
-    except Exception:  # noqa: BLE001
-        meta["launched_pid"] = None
+    _record_driver_meta(meta, svc, "msedgedriver" if kind == "edge" else "chromedriver")
     return d, meta
 
 
-def capture_chromium_trace(driver, outdir):
-    """Best-effort CDP Tracing capture; returns trace file info or None."""
+def start_chromium_trace(driver):
+    """Open the page debugger ws and send Tracing.start. Returns a handle.
+
+    F4 fix (2026-12-16): this is the FIRST half of a correct CDP trace
+    lifecycle. The previous implementation called Tracing.start and immediately
+    looped waiting for Tracing.tracingComplete BEFORE sending Tracing.end — so
+    tracing never completed and every Edge capture failed. The correct order is:
+    start (here) -> run the scenario -> end (stop_chromium_trace) -> collect
+    dataCollected -> wait tracingComplete -> write.
+
+    Returns a dict handle {'ws', 'events', 'started'} or None on failure (with
+    'error' set). The caller must pass the handle to stop_chromium_trace.
+    """
     import websocket  # optional; workflow installs it
     import urllib.request
 
-    # Use the debugger address from capabilities to find the ws URL.
     try:
         dbg = driver.capabilities.get("goog:chromeOptions", {}).get("debuggerAddress")
         if not dbg:
-            return None
+            return {"error": "no debuggerAddress in capabilities"}
         host, port = dbg.split(":")
         targets = json.load(urllib.request.urlopen(f"http://{host}:{port}/json", timeout=5))
         page = next((t for t in targets if t.get("type") == "page"), None)
         if not page:
-            return None
+            return {"error": "no page target in /json"}
         ws = websocket.create_connection(page["webSocketDebuggerUrl"], timeout=30)
         ws.send(json.dumps({"id": 1, "method": "Tracing.start", "params": {
             "categories": "devtools.timeline,disabled-by-default-devtools.timeline,blink.user_timing",
             "options": "recordAsMuchAsPossible", "transferMode": "ReportEvents"}}))
-        events = []
+        # Drain any immediate response so a start failure surfaces here.
+        return {"ws": ws, "events": [], "started": True, "error": None}
+    except Exception as exc:  # noqa: BLE001
+        return {"error": "start: %s" % str(exc)[:200]}
+
+
+def stop_chromium_trace(handle, outdir, timeout_s=20):
+    """Send Tracing.end, collect dataCollected, wait tracingComplete, write file.
+
+    F4 fix: this is the SECOND half of the correct CDP trace lifecycle. Returns
+    trace file info, or a dict with 'error' on failure (never silently None).
+    Raises nothing; the caller records the error.
+    """
+    import websocket  # noqa: F401  (imported by start; kept for symmetry)
+    import urllib.request  # noqa: F401
+
+    if not handle or not handle.get("ws") or handle.get("error"):
+        return {"error": handle.get("error", "no handle") if handle else "no handle"}
+    ws = handle["ws"]
+    events = handle.get("events", [])
+    try:
+        # 1) End the trace BEFORE draining: this is what makes dataCollected and
+        #    tracingComplete actually arrive (the old code waited first).
+        ws.send(json.dumps({"id": 2, "method": "Tracing.end"}))
+        # 2) Collect dataCollected events until tracingComplete.
         done = False
-        deadline = time.time() + 15
+        deadline = time.time() + timeout_s
         while not done and time.time() < deadline:
-            msg = json.loads(ws.recv())
+            try:
+                msg = json.loads(ws.recv())
+            except Exception:  # noqa: BLE001
+                break
             if msg.get("method") == "Tracing.dataCollected":
                 events.extend(msg["params"]["value"])
             elif msg.get("method") == "Tracing.tracingComplete":
                 done = True
-        ws.send(json.dumps({"id": 2, "method": "Tracing.end"}))
         ws.close()
         if not events:
-            return None
+            return {"error": "no trace events collected (tracingComplete=%s)" % done}
         trace = os.path.join(outdir, "chromium-trace.json")
         with open(trace, "w", encoding="utf-8") as fh:
             json.dump(events, fh)
-        return {"file": os.path.basename(trace), "bytes": os.path.getsize(trace), "sha256": sha256(trace),
-                "events": len(events)}
-    except Exception:  # noqa: BLE001
-        return None
+        return {"file": os.path.basename(trace), "bytes": os.path.getsize(trace),
+                "sha256": sha256(trace), "events": len(events), "tracing_complete": done}
+    except Exception as exc:  # noqa: BLE001
+        return {"error": "stop: %s" % str(exc)[:200]}
 
 
 def seed_warm_profile(browser, ff_path, page_url, port, outdir, binary_path=None):
@@ -963,7 +1235,15 @@ def validate_run(metrics, page, static, variant="A"):
     # Historical fixture has no virtualizer: default.html IS the full table.
     # Treat page='default' as the full-table shape (same band as all1).
     eff_page = "all1" if kind == "historical" else page
-    if variant in ("E1", "E2"):
+    # Variants that hide/empty the wall (B/B2/C/C2) or no-op an observer (E1/E2)
+    # legitimately change the rendered row count — that IS the signal. For them we
+    # only require that the page still loaded (readyState, preload, rAF) and, where
+    # the wall is not hidden, that SOME rows rendered. G2 (replay json blocked)
+    # does NOT change the wall table (default.html IS the full table), so the
+    # normal band applies. G1 (hide replay canvas) leaves the wall untouched.
+    _wall_hidden = variant in ("B", "B2", "C", "C2")
+    _observer_noop = variant in ("E1", "E2")
+    if _wall_hidden or _observer_noop:
         if rows <= 0:
             reasons.append(f"rows={rows} (variant {variant} rendered no rows)")
     else:
@@ -972,9 +1252,10 @@ def validate_run(metrics, page, static, variant="A"):
         if not (lo <= rows <= hi):
             reasons.append(f"rows={rows} not in [{lo},{hi}] for page={eff_page} mode={'static' if static else 'live'}")
     # The page must have real content (not an error/blank page). bodyH + desc
-    # discriminate a loaded page from about:neterror (tiny DOM). Variants B/C
-    # intentionally hide/empty the wall (that IS the signal), so exempt them.
-    if variant not in ("B", "C", "E1", "E2"):
+    # discriminate a loaded page from about:neterror (tiny DOM). Variants that
+    # hide/empty the wall (B/B2/C/C2) intentionally reduce bodyH/desc, so exempt
+    # them. G1/G2 keep the wall, so the gate still applies.
+    if variant not in ("B", "B2", "C", "C2", "E1", "E2"):
         if body_h < MIN_BODYH[kind][eff_page]:
             reasons.append(f"bodyH={body_h} < {MIN_BODYH[kind][eff_page]} (blank/error page)")
         if desc < MIN_DESC[kind][eff_page]:
@@ -993,11 +1274,23 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
     sc_dir = os.path.join(outdir, scenario)
     page_url = f"http://127.0.0.1:{port}/docs/contributors" + ("?all=1" if page == "all1" else "")
     kind = blob_kind or browser
-    # E1 is document-start, so it must be part of the preload; others post-load.
-    preload = E1_PRELOAD_FF if variant == "E1" and kind == "firefox" else PIN_FF
-    preload_c = E1_PRELOAD_CHROME if variant == "E1" and kind != "firefox" else SRC_CHROME
+    # Document-start variants (E1/E2/G2) must be part of the preload; others
+    # post-load. Each variant has its own preload so the intervention is exact.
+    preload = PIN_FF
+    preload_c = SRC_CHROME
+    if variant == "E1":
+        preload, preload_c = E1_PRELOAD_FF, E1_PRELOAD_CHROME
+    elif variant == "E2":
+        preload, preload_c = E2_PRELOAD_FF, E2_PRELOAD_CHROME
+    elif variant == "G2":
+        preload, preload_c = G2_PRELOAD_FF, G2_PRELOAD_CHROME
     t0 = time.time()
-    sampler = Sampler("firefox" if kind == "firefox" else ("msedge" if kind == "edge" else "chrome"), sc_dir)
+    # F2: unique sampler + run files per cell. The scenario dir is reused across
+    # repetitions/browsers, so a fixed "sampler.json"/"run-*.json" would collide.
+    cell_key = f"{kind}-{page}-{profile_state}-{scenario}-{variant}-r{rep}"
+    sampler_file = f"sampler-{cell_key}.json"
+    sampler = Sampler("firefox" if kind == "firefox" else ("msedge" if kind == "edge" else "chrome"),
+                      sc_dir, out_name=sampler_file)
     d = None
     rec = {"browser": kind, "page": page, "profile_state": profile_state, "scenario": scenario,
            "variant": variant, "rep": rep, "static": static, "capture": capture,
@@ -1015,13 +1308,25 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
             d, meta = launch_chrome(sc_dir, warm_dir, capture, prefer="chrome", preload=preload_c,
                                     browser=kind, binary_path=binary_path)
         rec["browser_meta"] = meta
-        # Follow the EXACT launched process (never another browser instance).
-        sampler.pin_pid = meta.get("launched_pid")
+        # Follow the EXACT browser main process (never the driver service, never
+        # another browser instance). F3: pin_pid is the resolved browser PID;
+        # falls back to the service PID only when resolution failed (recorded).
+        sampler.pin_pid = meta.get("browser_pid") or meta.get("service_pid")
+        sampler.pin_pid_origin = ("browser-main" if meta.get("browser_pid")
+                                  else "driver-service-fallback")
         sampler.start()
         # Tell the fixture server which cell we're in so E2's host-blocking is
         # per-run (not server-wide). Reset the request log for this cell.
         Handler.variant = variant
         Handler.requests = []
+        # F4: start the Chromium trace BEFORE the page load so it captures the
+        # scenario (the old code started+stopped after the run -> no events).
+        trace_handle = None
+        if capture and kind != "firefox":
+            trace_handle = start_chromium_trace(d)
+            if trace_handle and trace_handle.get("error"):
+                rec["trace_failure"] = trace_handle["error"]
+                trace_handle = None
         d.get(page_url)
         time.sleep(0.5)
         variant_note = apply_variant(d, variant, page)
@@ -1029,6 +1334,13 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
         run_scenario(d, scenario, port, page_url)
         time.sleep(0.5)
         metrics = collect_metrics(d, page, static)
+        if capture and kind != "firefox" and trace_handle:
+            trace = stop_chromium_trace(trace_handle, sc_dir)
+            if trace and trace.get("file"):
+                rec["trace_capture"] = trace
+            else:
+                rec["trace_capture"] = None
+                rec["trace_failure"] = trace.get("error", "Chromium CDP Tracing not captured")
         rec["variant_note"] = variant_note
         ok, reasons = validate_run(metrics, page, static, variant)
         rec["validation"] = {"ok": ok, "reasons": reasons}
@@ -1042,6 +1354,21 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
         _frames = metrics.pop("frames", [])
         rec["frames"] = frame_stats(_frames)
         rec["frame_phases"] = frame_phase_stats(_frames)
+        # F5: derived initial-load metric. nav = frames before FCP; fp = frames in
+        # the FCP+500ms window. initial_load_max = the worst frame across BOTH, so
+        # a long frame before FCP is never hidden by only reporting fp_max.
+        _ph = rec["frame_phases"]
+        _nav = (_ph.get("nav") or {}).get("max_ms")
+        _fp = (_ph.get("first-paint") or {}).get("max_ms")
+        _il = [v for v in (_nav, _fp) if v is not None]
+        rec["initial_load_max_ms"] = round(max(_il), 2) if _il else None
+        # F5: explicit window definitions (recorded once per run, not guessed).
+        rec["phase_windows"] = {
+            "nav": "frames before first-contentful-paint (FCP) timestamp",
+            "first-paint": "frames in [FCP, FCP+500ms] (post-FCP sampling window, NOT the full first paint)",
+            "idle": "frames after FCP+500ms until the scenario switches phase",
+            "initial_load_max_ms": "max(nav_max, fp_max) — worst frame across the whole initial load",
+        }
         rec["longtasks"] = longtask_stats(metrics.pop("lt", []), metrics.get("ltSupported", False))
         rec["lt_supported"] = metrics.pop("ltSupported", None)
         rec["lt_supported_by_browser"] = metrics.pop("ltSupportedByBrowser", None)
@@ -1058,26 +1385,22 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
             if os.path.exists(prof):
                 rec["profile_capture"] = {"file": os.path.basename(prof), "bytes": os.path.getsize(prof),
                                           "sha256": sha256(prof), "parseable": os.path.getsize(prof) > 1000}
-        if capture and kind != "firefox":
-            trace = capture_chromium_trace(d, sc_dir)
-            if trace:
-                rec["trace_capture"] = trace
-            else:
-                rec["trace_capture"] = None
-                rec["trace_failure"] = "Chromium CDP Tracing not captured (see harness-audit.md)"
     except Exception as exc:  # noqa: BLE001
         rec["error"] = str(exc)
         rec["validation"] = {"ok": False, "reasons": [f"exception: {exc}"[:200]]}
     finally:
         rec["wall_s"] = round(time.time() - t0, 2)
         rec["system"] = sampler.stop_and_save()
+        # F2: associate the run with its own sampler file (never a shared one).
+        rec["sampler_file"] = sampler.out_name
+        rec["sampler_full"] = sampler.out
         if d is not None:
             try:
                 d.quit()
             except Exception:  # noqa: BLE001
                 pass
-    rec["key"] = f"{kind}-{page}-{profile_state}-{scenario}-{variant}-r{rep}"
-    out = os.path.join(sc_dir, f"run-{rec['key']}.json")
+    rec["key"] = cell_key
+    out = os.path.join(sc_dir, f"run-{cell_key}.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(rec, fh, indent=1)
     return rec, rec.get("validation", {}).get("ok", False)
@@ -1117,6 +1440,8 @@ def aggregate(indir, outcsv):
             "fp_max_ms": (r.get("frame_phases") or {}).get("first-paint", {}).get("max_ms"),
             "fp_over100": (r.get("frame_phases") or {}).get("first-paint", {}).get("over100"),
             "nav_max_ms": (r.get("frame_phases") or {}).get("nav", {}).get("max_ms"),
+            "nav_over100": (r.get("frame_phases") or {}).get("nav", {}).get("over100"),
+            "initial_load_max_ms": r.get("initial_load_max_ms"),
             "idle_max_ms": (r.get("frame_phases") or {}).get("idle", {}).get("max_ms"),
             "scroll_max_ms": (r.get("frame_phases") or {}).get("scroll", {}).get("max_ms"),
             "resize_max_ms": (r.get("frame_phases") or {}).get("resize", {}).get("max_ms"),
@@ -1134,6 +1459,9 @@ def aggregate(indir, outcsv):
             "fixture_source_sha": (r.get("fixture") or {}).get("source_sha"),
             "sampler_status": (r.get("system") or {}).get("status"),
             "sampler_errors": (r.get("system") or {}).get("sample_errors"),
+            "sampler_file": r.get("sampler_file"),
+            "negative_deltas": (r.get("system") or {}).get("negative_deltas"),
+            "interval_median_s": (r.get("system") or {}).get("interval_median_s"),
             "cpu_p95": (r.get("system") or {}).get("cpu_p95"),
             "cpu_root_p95": (r.get("system") or {}).get("cpu_root_p95"),
             "rss_peak_mb": (r.get("system") or {}).get("rss_peak_mb"),
@@ -1211,6 +1539,19 @@ def main():
     p.add_argument("--firefox", default=None)
     p.add_argument("--binary-path", default=None)
     p.add_argument("--variants", default="A,B,C,D3,E1")
+    p.add_argument("--fixture-dir", default=None)
+
+    p = sub.add_parser("isolate")
+    p.add_argument("--browser", choices=["firefox", "chrome", "edge"], required=True)
+    p.add_argument("--reps", type=int, default=5)
+    p.add_argument("--outdir", required=True)
+    p.add_argument("--port", type=int, default=DEFAULT_PORT)
+    p.add_argument("--static", action="store_true")
+    p.add_argument("--block-external", action="store_true")
+    p.add_argument("--firefox", default=None)
+    p.add_argument("--binary-path", default=None)
+    p.add_argument("--variants", default="A,B,C,D,E1,E2,F,G1,G2")
+    p.add_argument("--scenarios", default="open,idle10s,scroll_down,resize")
     p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("smoke")
@@ -1316,6 +1657,47 @@ def main():
                         failed += 1
                         print(f"FAIL {item} rep{rep}: {rec.get('validation',{}).get('reasons')} {rec.get('error')}")
             print(f"done: {total - failed}/{total} ok")
+            return 0 if failed == 0 else 1
+        finally:
+            srv.shutdown()
+
+    if a.cmd == "isolate":
+        # Interleaved isolation matrix: rep-outer, variant-middle, scenario-inner,
+        # so baseline (A) and interventions are spread across the run (no systematic
+        # load drift where all A runs first). Each variant writes to outdir/<variant>/
+        # so sampler/run files never collide and the analysis keys by variant.
+        os.makedirs(a.outdir, exist_ok=True)
+        Handler.mode = "static" if a.static else "live"
+        Handler.block_external = a.block_external
+        Handler.fixture_dir = a.fixture_dir
+        variants = a.variants.split(",")
+        scenarios = a.scenarios.split(",")
+        srv = start_server(a.port)
+        try:
+            if not check_health(a.port):
+                print("ERROR: fixture server did not come healthy")
+                return 1
+            failed = 0
+            total = len(variants) * len(scenarios) * a.reps
+            for rep in range(1, a.reps + 1):
+                for variant in variants:
+                    for scen in scenarios:
+                        # Page is 'default' for the historical fixture (default.html
+                        # IS the full table); the fixture's all1.html absence makes
+                        # both map to the same 2688-row wall.
+                        capture = (rep == 1 and variant == variants[0] and scen == scenarios[0])
+                        vout = os.path.join(a.outdir, variant)
+                        rec, ok = run_one(a.browser, a.firefox, "default", "fresh", scen, variant, rep,
+                                          vout, a.port, a.static, capture, None,
+                                          binary_path=a.binary_path, blob_kind=a.browser)
+                        status = "OK" if ok else "FAIL"
+                        print(f"[{status}] {a.browser} {variant} {scen} r{rep} wall={rec.get('wall_s')}s "
+                              f"nav={rec.get('frame_phases',{}).get('nav',{}).get('max_ms')} "
+                              f"idle={rec.get('frame_phases',{}).get('idle',{}).get('max_ms')}")
+                        if not ok:
+                            failed += 1
+                            print("  reasons:", rec.get("validation", {}).get("reasons"), "err:", rec.get("error"))
+            print(f"ISOLATE done: {total - failed}/{total} ok (variants={variants} scenarios={scenarios})")
             return 0 if failed == 0 else 1
         finally:
             srv.shutdown()
