@@ -37,14 +37,14 @@ permissions:
 jobs:
   matrix:
     name: 'matrix ${{ matrix.browser }}/${{ matrix.page }}/${{ matrix.profile }}'
-    if: ${{ github.event.inputs.browsers != '' }}
+    if: ${{ inputs.browsers != '' && inputs.page != '' && inputs.profile != '' }}
     runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ fromJSON(format('[{0}]', github.event.inputs.browsers)) }}
-        page: ${{ fromJSON(format('[{0}]', github.event.inputs.page)) }}
-        profile: ${{ fromJSON(format('[{0}]', github.event.inputs.profile)) }}
+        browser: ${{ fromJSON(format('[{0}]', inputs.browsers)) }}
+        page: ${{ fromJSON(format('[{0}]', inputs.page)) }}
+        profile: ${{ fromJSON(format('[{0}]', inputs.profile)) }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -81,7 +81,7 @@ jobs:
           $out="$env:GITHUB_WORKSPACE\out"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $page='${{ matrix.page }}'
-          $reps='${{ github.event.inputs.reps }}'
+          $reps='${{ inputs.reps }}'
           $prof='${{ matrix.profile }}'
           $b='${{ matrix.browser }}'
           python "$env:GITHUB_WORKSPACE\diag_harness.py" matrix --browser $b --page $page --profile $prof --reps $reps --static --outdir $out --port 8801
@@ -106,9 +106,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ fromJSON(format('[{0}]', github.event.inputs.browsers)) }}
-        page: ${{ fromJSON(format('[{0}]', github.event.inputs.page)) }}
-        profile: ${{ fromJSON(format('[{0}]', github.event.inputs.profile)) }}
+        browser: ${{ fromJSON(format('[{0}]', inputs.browsers)) }}
+        page: ${{ fromJSON(format('[{0}]', inputs.page)) }}
+        profile: ${{ fromJSON(format('[{0}]', inputs.profile)) }}
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
@@ -145,7 +145,7 @@ jobs:
           $page='${{ matrix.page }}'
           $prof='${{ matrix.profile }}'
           $b='${{ matrix.browser }}'
-          $reps='${{ github.event.inputs.reps }}'
+          $reps='${{ inputs.reps }}'
           python "$env:GITHUB_WORKSPACE\diag_harness.py" variants --browser $b --page $page --profile $prof --reps $reps --static --outdir $outv --port 8802
           if ($LASTEXITCODE -ne 0) { throw "variants failed for $b/$page/$prof" }
           python "$env:GITHUB_WORKSPACE\diag_harness.py" aggregate --indir $outv --outcsv "$env:GITHUB_WORKSPACE\variants.csv"
