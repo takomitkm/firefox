@@ -220,9 +220,10 @@ VARIANTS = {
     "G2": None,
 }
 # External hosts the fixture actually FETCHES (not just links): avatar images and
-# analytics. E2 blocks them by serving local placeholders / 404. Hosts that appear
-# only as href/src links in the HTML (github.com, npmjs.com, x.com, discord.gg) are
-# not fetched by the browser and need no blocking.
+# analytics. F (external network isolation) blocks them by serving local
+# placeholders / 404. Hosts that appear only as href/src links in the HTML
+# (github.com, npmjs.com, x.com, discord.gg) are not fetched by the browser and
+# need no blocking.
 E2_BLOCKED_HOSTS = (
     "avatars.githubusercontent.com",
     "pbs.twimg.com",
@@ -1406,6 +1407,22 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
     return rec, rec.get("validation", {}).get("ok", False)
 
 
+def _save_run_rec(rec, outdir, scenario):
+    """Rewrite a cell's run JSON after a post-hoc flag change (e.g. `retried`).
+
+    `run_one` writes the run JSON with the validation result; if the isolate loop
+    later marks a retried cell as `retried=True`, this re-persists the SAME record
+    (same key/cell path) so the artifact is self-documenting. Never raises.
+    """
+    try:
+        sc_dir = os.path.join(outdir, scenario)
+        out = os.path.join(sc_dir, f"run-{rec['key']}.json")
+        with open(out, "w", encoding="utf-8") as fh:
+            json.dump(rec, fh, indent=1)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def aggregate(indir, outcsv):
     """Merge run-*.json (recursive) into a CSV. Returns (n_runs, n_ok, n_bad)."""
     runs = []
@@ -1687,9 +1704,23 @@ def main():
                         # both map to the same 2688-row wall.
                         capture = (rep == 1 and variant == variants[0] and scen == scenarios[0])
                         vout = os.path.join(a.outdir, variant)
-                        rec, ok = run_one(a.browser, a.firefox, "default", "fresh", scen, variant, rep,
-                                          vout, a.port, a.static, capture, None,
-                                          binary_path=a.binary_path, blob_kind=a.browser)
+                        # Retry a failed cell ONCE. Each run_one launches a FRESH
+                        # browser + driver, so a transient Selenium/BiDi stall (the
+                        # observed flake: "Timed out waiting for response to BiDi
+                        # command N" after ~48s on one cell, 179/180 ok otherwise)
+                        # is cleared by re-running the cell, not by carrying a bad
+                        # state forward. A cell that fails twice is a real failure.
+                        for attempt in (1, 2):
+                            rec, ok = run_one(a.browser, a.firefox, "default", "fresh", scen, variant, rep,
+                                              vout, a.port, a.static, capture, None,
+                                              binary_path=a.binary_path, blob_kind=a.browser)
+                            if ok:
+                                if attempt > 1:
+                                    rec["retried"] = True
+                                    _save_run_rec(rec, vout, scen)
+                                break
+                            print(f"  retry r{rep} {variant} {scen} attempt {attempt} failed: "
+                                  f"{rec.get('validation',{}).get('reasons')} {rec.get('error')}")
                         status = "OK" if ok else "FAIL"
                         print(f"[{status}] {a.browser} {variant} {scen} r{rep} wall={rec.get('wall_s')}s "
                               f"nav={rec.get('frame_phases',{}).get('nav',{}).get('max_ms')} "

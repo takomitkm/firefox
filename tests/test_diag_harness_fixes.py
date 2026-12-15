@@ -134,6 +134,31 @@ def test_driver_meta_names():
     print("PASS test_driver_meta_names")
 
 
+def test_save_run_rec_rewrites_same_path():
+    """A retried cell re-persists the SAME run JSON (no duplicate files)."""
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, "open"))
+        rec = {"key": "firefox-default-fresh-open-A-r1", "scenario": "open",
+               "validation": {"ok": True}, "retried": True}
+        dh._save_run_rec(rec, d, "open")
+        out = os.path.join(d, "open", "run-firefox-default-fresh-open-A-r1.json")
+        assert os.path.exists(out), "run JSON not rewritten"
+        # Only one file; the retried flag is persisted.
+        files = [f for f in os.listdir(os.path.join(d, "open")) if f.startswith("run-")]
+        assert len(files) == 1, files
+        import json
+        got = json.load(open(out, encoding="utf-8"))
+        assert got["retried"] is True
+        assert got["key"] == rec["key"]
+    print("PASS test_save_run_rec_rewrites_same_path")
+
+
+def test_save_run_rec_never_raises():
+    """Bad args (missing dir) must not raise — the helper is defensive."""
+    dh._save_run_rec({"key": "x", "scenario": "nope"}, "Z:/no/such/dir/definitely", "nope")
+    print("PASS test_save_run_rec_never_raises")
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for t in tests:

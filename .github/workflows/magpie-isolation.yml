@@ -15,6 +15,10 @@ name: Magpie Contributors isolation experiment (historical fixture)
 # a `push` trigger filtered to THIS file (paths), so a single commit to
 # magpie-isolation.yml runs the isolation matrix exactly once. Editing the
 # workflow is how you re-run it here.
+#
+# 2026-12-16: the harness's `isolate` loop retries a failed cell once (a
+# transient Selenium/BiDi stall on one FF cell, 179/180 ok, is not a signal);
+# this file is touched alongside that harness change so the paths filter fires.
 on:
   push:
     branches: [bug-2104915-artifacts]
