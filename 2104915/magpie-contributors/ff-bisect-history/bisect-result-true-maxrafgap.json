@@ -1,0 +1,674 @@
+{
+  "sequence": [
+    {
+      "sha": "0070d36e1c99d9179b6b5b510a81f344f0127bf3",
+      "class": "BAD",
+      "reasons": [
+        "load=4307",
+        "maxRafGap=5104"
+      ]
+    },
+    {
+      "sha": "05e9e78d56265d5c418841e7ce96f7bbfd0d8ad8",
+      "class": "BAD",
+      "reasons": [
+        "load=3376",
+        "maxRafGap=3624"
+      ]
+    },
+    {
+      "sha": "06cd5f2d6c79fc151907217474052545bcff0b6f",
+      "class": "BAD",
+      "reasons": [
+        "load=4331",
+        "maxRafGap=4364"
+      ]
+    },
+    {
+      "sha": "076c3b77ffa1fbd892700e3486817ade98d5dda1",
+      "class": "BAD",
+      "reasons": [
+        "load=5273",
+        "maxRafGap=5545"
+      ]
+    },
+    {
+      "sha": "123bd85f00c26ab527253295177a932f17d43866",
+      "class": "BAD",
+      "reasons": [
+        "load=3101",
+        "maxRafGap=3457"
+      ]
+    },
+    {
+      "sha": "1d361933122d10014566dbcfc4c64e52e1551158",
+      "class": "BAD",
+      "reasons": [
+        "load=2467",
+        "maxRafGap=2859"
+      ]
+    },
+    {
+      "sha": "1f3771cad5f35725006dfd22331f1f07ac719c94",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=2035"
+      ]
+    },
+    {
+      "sha": "2099f741aa16ae45704f21f2d2f67438b0b2e68b",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1724"
+      ]
+    },
+    {
+      "sha": "21a91885b4e739088f3b2e221f304c2fe7c1bb53",
+      "class": "BAD",
+      "reasons": [
+        "load=2493",
+        "maxRafGap=2796"
+      ]
+    },
+    {
+      "sha": "255aa9a98282adadb9a075d8af77491be196a36a",
+      "class": "BAD",
+      "reasons": [
+        "load=2466",
+        "maxRafGap=2610"
+      ]
+    },
+    {
+      "sha": "25e0571004e134947e9c1a22d3bb0187ea3f47d0",
+      "class": "BAD",
+      "reasons": [
+        "load=2429",
+        "maxRafGap=2677"
+      ]
+    },
+    {
+      "sha": "27035e2f8ca1435220ff27335d264b7e47c2e416",
+      "class": "BAD",
+      "reasons": [
+        "load=2274",
+        "maxRafGap=2307"
+      ]
+    },
+    {
+      "sha": "28fdf46f57e393f700cc799cd58015f486c0b118",
+      "class": "BAD",
+      "reasons": [
+        "load=8398",
+        "maxRafGap=8415"
+      ]
+    },
+    {
+      "sha": "2d69436e6a820fed671a0afbc2aaa5c7eb374c2f",
+      "class": "BAD",
+      "reasons": [
+        "load=2156",
+        "maxRafGap=2435"
+      ]
+    },
+    {
+      "sha": "3acac52e17c02560208a584b4ac1b1e51a7ac210",
+      "class": "BAD",
+      "reasons": [
+        "load=8313",
+        "maxRafGap=8366"
+      ]
+    },
+    {
+      "sha": "3f02da2efb3554ec78a5877273c9cbf04e39fd16",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1989"
+      ]
+    },
+    {
+      "sha": "4168833ceefd8da384b6a45799c6e6be517f9011",
+      "class": "BAD",
+      "reasons": [
+        "load=12233",
+        "maxRafGap=12454"
+      ]
+    },
+    {
+      "sha": "4222e7cfaff51f996dcd1f31d0e4af976090cd42",
+      "class": "BAD",
+      "reasons": [
+        "load=2192",
+        "maxRafGap=2407"
+      ]
+    },
+    {
+      "sha": "46e0fe391decf908a580993aed069d13732a01f8",
+      "class": "BAD",
+      "reasons": [
+        "load=6755",
+        "maxRafGap=6813"
+      ]
+    },
+    {
+      "sha": "47f6c68bbcb940736bc38b5bfe7e6948b5ac85c3",
+      "class": "BAD",
+      "reasons": [
+        "load=2151",
+        "maxRafGap=2250"
+      ]
+    },
+    {
+      "sha": "4c62e4d71329a5fbfe00c12db2da66d6ec5b68c2",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=2122"
+      ]
+    },
+    {
+      "sha": "52bbf09fcf0f056c09745c24b15d29647a785ab9",
+      "class": "BAD",
+      "reasons": [
+        "load=3946",
+        "maxRafGap=3972"
+      ]
+    },
+    {
+      "sha": "5525f803fbf36bfb119e511f466a7270e854f31c",
+      "class": "BAD",
+      "reasons": [
+        "load=3778",
+        "maxRafGap=3799"
+      ]
+    },
+    {
+      "sha": "59659fb84a5b88078844859c94e9f4143adfcdd7",
+      "class": "BAD",
+      "reasons": [
+        "load=2162",
+        "maxRafGap=2250"
+      ]
+    },
+    {
+      "sha": "59edc964ed7952784f1dc2e6162f11115bbfb66d",
+      "class": "BAD",
+      "reasons": [
+        "load=2983",
+        "maxRafGap=3784"
+      ]
+    },
+    {
+      "sha": "59f69678d402481c79c552c9c64719f7f9efff65",
+      "class": "BAD",
+      "reasons": [
+        "load=4785",
+        "maxRafGap=4843"
+      ]
+    },
+    {
+      "sha": "5c5d09b289c9947c9ba4398e47afc4a4eff44afd",
+      "class": "BAD",
+      "reasons": [
+        "load=2692",
+        "maxRafGap=2952"
+      ]
+    },
+    {
+      "sha": "5ecf38e5937af505adce7ad94472c1e6e0f80105",
+      "class": "BAD",
+      "reasons": [
+        "load=2380",
+        "maxRafGap=2540"
+      ]
+    },
+    {
+      "sha": "5f952c8f1ba3007acd5f1ec1a740f562a21dc5a6",
+      "class": "BAD",
+      "reasons": [
+        "load=4908",
+        "maxRafGap=5999"
+      ]
+    },
+    {
+      "sha": "615d505c7231fb2efeca4cd50338aa05c585fa6f",
+      "class": "BAD",
+      "reasons": [
+        "hung=True"
+      ]
+    },
+    {
+      "sha": "66ffecd6d7369302f6807daf98769d0f564a9361",
+      "class": "BAD",
+      "reasons": [
+        "load=3016",
+        "maxRafGap=3345"
+      ]
+    },
+    {
+      "sha": "6c2f0cd27ad4821152c058c58d51f2d463f717ab",
+      "class": "BAD",
+      "reasons": [
+        "load=2371",
+        "maxRafGap=2398"
+      ]
+    },
+    {
+      "sha": "6eeec922770356f56c5bd462850b463cf72073a3",
+      "class": "BAD",
+      "reasons": [
+        "load=5412",
+        "maxRafGap=5822"
+      ]
+    },
+    {
+      "sha": "7062cab3c9d22e5bc9884b0334afad9021c2309f",
+      "class": "BAD",
+      "reasons": [
+        "load=2245",
+        "maxRafGap=2459"
+      ]
+    },
+    {
+      "sha": "70b073db5b27faa227117bed7f0910b1d69523fd",
+      "class": "BAD",
+      "reasons": [
+        "load=4467",
+        "maxRafGap=4560"
+      ]
+    },
+    {
+      "sha": "7b4e8f5e6e6d9d3c5e697d48be20a5ee045cfa7c",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1755"
+      ]
+    },
+    {
+      "sha": "7c0a6023524d2cd1d7ed999e9fa9315108a764df",
+      "class": "BAD",
+      "reasons": [
+        "load=5182",
+        "maxRafGap=5251"
+      ]
+    },
+    {
+      "sha": "7c252f899bafb53d44eae0da360d620bacb7ecfc",
+      "class": "BAD",
+      "reasons": [
+        "load=3413",
+        "maxRafGap=3440"
+      ]
+    },
+    {
+      "sha": "85cdb3bb724ae4eccf2cd74556e90f51582b349b",
+      "class": "BAD",
+      "reasons": [
+        "load=4125",
+        "maxRafGap=4378"
+      ]
+    },
+    {
+      "sha": "8a4610ea21735899395f57533a694bf8142f9b2a",
+      "class": "BAD",
+      "reasons": [
+        "load=4447",
+        "maxRafGap=4741"
+      ]
+    },
+    {
+      "sha": "8d91dd01b98ac7121c3e60827da2546dac7557d8",
+      "class": "BAD",
+      "reasons": [
+        "load=2045",
+        "maxRafGap=2138"
+      ]
+    },
+    {
+      "sha": "90b3fac60616c61415150e337b0fd8e08e3bb6b4",
+      "class": "BAD",
+      "reasons": [
+        "load=2088",
+        "maxRafGap=2202"
+      ]
+    },
+    {
+      "sha": "92de65e5ee9673e247694d9aba461841ac31bc6e",
+      "class": "BAD",
+      "reasons": [
+        "load=2312",
+        "maxRafGap=2789"
+      ]
+    },
+    {
+      "sha": "975bef62d463c01b3d178c9750bfd4ae9dfe1c67",
+      "class": "BAD",
+      "reasons": [
+        "load=2371",
+        "maxRafGap=2412"
+      ]
+    },
+    {
+      "sha": "9b6bc9d533494153d63fd0cdc94f3756d7a40eca",
+      "class": "BAD",
+      "reasons": [
+        "load=2236",
+        "maxRafGap=2734"
+      ]
+    },
+    {
+      "sha": "9c67a4a2994d1157580752200408d66d5ea9f3f4",
+      "class": "BAD",
+      "reasons": [
+        "load=3543",
+        "maxRafGap=3577"
+      ]
+    },
+    {
+      "sha": "9e9332164c762339ca5e2115bf89f8af132f8581",
+      "class": "BAD",
+      "reasons": [
+        "load=2731",
+        "maxRafGap=2908"
+      ]
+    },
+    {
+      "sha": "a02ad666f77ee2345808e791f04008626730b188",
+      "class": "BAD",
+      "reasons": [
+        "load=3633",
+        "maxRafGap=3999"
+      ]
+    },
+    {
+      "sha": "a08c6a6a8618df00ee861c48025275a784cc572c",
+      "class": "BAD",
+      "reasons": [
+        "load=3117",
+        "maxRafGap=3230"
+      ]
+    },
+    {
+      "sha": "a9d228fe1cc487c977e3bcd248fa08324994c655",
+      "class": "BAD",
+      "reasons": [
+        "load=4789",
+        "maxRafGap=5701"
+      ]
+    },
+    {
+      "sha": "aa7e58e394456b4c20b37d7ecad2ff580c073d91",
+      "class": "BAD",
+      "reasons": [
+        "load=2898",
+        "maxRafGap=2931"
+      ]
+    },
+    {
+      "sha": "ab81a66f83ac8fb4b311b42b8b9ee18dae4f88cd",
+      "class": "BAD",
+      "reasons": [
+        "load=2532",
+        "maxRafGap=2586"
+      ]
+    },
+    {
+      "sha": "ac130cbd0af960cdb842ae8320c23218079ad010",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=2053"
+      ]
+    },
+    {
+      "sha": "ad82c52d49a5a814e469f4a0a51b54b9dbc81514",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1987"
+      ]
+    },
+    {
+      "sha": "b21772199a440d488d3eeec6e58cbd755b140e12",
+      "class": "BAD",
+      "reasons": [
+        "load=5906",
+        "maxRafGap=6555"
+      ]
+    },
+    {
+      "sha": "b21bf431d926d64f40434e87b7b06f0ad53c4f5a",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=2144"
+      ]
+    },
+    {
+      "sha": "b466aa2803f0c3503fdecfe03d0c97f762221636",
+      "class": "BAD",
+      "reasons": [
+        "load=4909",
+        "maxRafGap=5396"
+      ]
+    },
+    {
+      "sha": "b634149b9ebb8b1e1367bf018ac9792d60a56576",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1842"
+      ]
+    },
+    {
+      "sha": "b70c45048939c25478eeff2d5cb3a7b0bd5b4082",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1928"
+      ]
+    },
+    {
+      "sha": "b751729b6a63ea554c3f5b482534f819b73fe379",
+      "class": "BAD",
+      "reasons": [
+        "load=3012",
+        "maxRafGap=3270"
+      ]
+    },
+    {
+      "sha": "b9f895138ca43dda4b7c442232cbdbc8ec82a8ea",
+      "class": "BAD",
+      "reasons": [
+        "load=4706",
+        "maxRafGap=4773"
+      ]
+    },
+    {
+      "sha": "be235c22bd34265e1229dd011095ee06dea65949",
+      "class": "BAD",
+      "reasons": [
+        "load=2021",
+        "maxRafGap=2352"
+      ]
+    },
+    {
+      "sha": "bf6eb4331291ffde19d788b0d8c9fe1a07862168",
+      "class": "BAD",
+      "reasons": [
+        "load=6636",
+        "maxRafGap=7604"
+      ]
+    },
+    {
+      "sha": "c34f12aa7e49a7f7da96174ee0d32f084f677c6c",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=2084"
+      ]
+    },
+    {
+      "sha": "ccddf810904c4266828c0bdd700b9755761aa1d8",
+      "class": "BAD",
+      "reasons": [
+        "load=6707",
+        "maxRafGap=6802"
+      ]
+    },
+    {
+      "sha": "cf42e97b30af6fb7adb3dc6f77c5010c340ded58",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1968"
+      ]
+    },
+    {
+      "sha": "cfe15b35fe08a41fde4248d599d0514540614f35",
+      "class": "BAD",
+      "reasons": [
+        "load=2171",
+        "maxRafGap=2366"
+      ]
+    },
+    {
+      "sha": "d17a1bd2ef5aa63f7d77d38ec628710efa6eb43f",
+      "class": "BAD",
+      "reasons": [
+        "load=6071",
+        "maxRafGap=6096"
+      ]
+    },
+    {
+      "sha": "d60b43507574acb34b0e39bc6c0f8b3c3e01ab80",
+      "class": "BAD",
+      "reasons": [
+        "maxRafGap=1991"
+      ]
+    },
+    {
+      "sha": "da9782739271a3088fa4e64e0e0c3c659b1d3dbf",
+      "class": "BAD",
+      "reasons": [
+        "load=2186",
+        "maxRafGap=2317"
+      ]
+    },
+    {
+      "sha": "de872bdd0c178988872ef0a32bb4ada4a9585979",
+      "class": "BAD",
+      "reasons": [
+        "load=2554",
+        "maxRafGap=2682"
+      ]
+    },
+    {
+      "sha": "df7cb9e075d6924de10fb7a8f2c90da1c61c77a6",
+      "class": "BAD",
+      "reasons": [
+        "load=4453",
+        "maxRafGap=4516"
+      ]
+    },
+    {
+      "sha": "e1ff55d55fd4c812ddb7f599a0189f3273509103",
+      "class": "BAD",
+      "reasons": [
+        "load=10248",
+        "maxRafGap=10438"
+      ]
+    },
+    {
+      "sha": "e3867ee11fde426dc28b090fa3d4b2bcdd9066be",
+      "class": "BAD",
+      "reasons": [
+        "load=3703",
+        "maxRafGap=4325"
+      ]
+    },
+    {
+      "sha": "e4d61012ffacc9e1a317dd89db7c1839f4c0852b",
+      "class": "BAD",
+      "reasons": [
+        "load=2743",
+        "maxRafGap=2776"
+      ]
+    },
+    {
+      "sha": "e5c2eb9415011e668b20baca25f364bc47402d6b",
+      "class": "BAD",
+      "reasons": [
+        "load=2127",
+        "maxRafGap=2208"
+      ]
+    },
+    {
+      "sha": "e752778cf6aef2f9f809739b1d462059941635ee",
+      "class": "BAD",
+      "reasons": [
+        "load=6559",
+        "maxRafGap=6586"
+      ]
+    },
+    {
+      "sha": "ed68053d82c30aea57cdfbad705d434bb993776d",
+      "class": "BAD",
+      "reasons": [
+        "load=2657",
+        "maxRafGap=2956"
+      ]
+    },
+    {
+      "sha": "f211b0b140b766fac8fa0f3a554a628ec8e096dc",
+      "class": "BAD",
+      "reasons": [
+        "load=3753",
+        "maxRafGap=3778"
+      ]
+    },
+    {
+      "sha": "f2b92702fde0e7e10c46c858fb30a7409b6b8ecf",
+      "class": "BAD",
+      "reasons": [
+        "load=2395",
+        "maxRafGap=2489"
+      ]
+    },
+    {
+      "sha": "f3aa80a4731fdf8a2edc6ff5960936d12036e491",
+      "class": "BAD",
+      "reasons": [
+        "load=3032",
+        "maxRafGap=3242"
+      ]
+    },
+    {
+      "sha": "f6d3f7ec7c2143cde08f4d5ad912678e7abfbe19",
+      "class": "BAD",
+      "reasons": [
+        "load=2208",
+        "maxRafGap=2599"
+      ]
+    },
+    {
+      "sha": "fa9bf3fa954d7636d675db46f75c13c6c3dd1776",
+      "class": "BAD",
+      "reasons": [
+        "load=3568",
+        "maxRafGap=4123"
+      ]
+    },
+    {
+      "sha": "fd4e4ce52c9a2268c822fb1d1299726067b04e5b",
+      "class": "BAD",
+      "reasons": [
+        "load=3480",
+        "maxRafGap=3620"
+      ]
+    },
+    {
+      "sha": "ff48792b59f2144989a703b5409014cf69e8cd96",
+      "class": "BAD",
+      "reasons": [
+        "load=2103",
+        "maxRafGap=2310"
+      ]
+    }
+  ],
+  "first_bad": "0070d36e1c99d9179b6b5b510a81f344f0127bf3",
+  "non_monotonic": false,
+  "method": "TRUE maxRafGap (recomputed from raw rafGaps deltas) + load>=2000 + hung",
+  "note": "maxRafGap recomputed from the raw rafGaps (absolute timestamps): max(t[0], t[i]-t[i-1]). Single-sample rafGaps = freeze before first frame."
+}

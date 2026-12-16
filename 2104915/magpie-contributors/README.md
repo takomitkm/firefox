@@ -107,3 +107,15 @@ was reconstructed and measured under the same harness — see
 > `pre-virtualization-2026-12-12/fixture/` as a **separate documented reference**
 > (page-files byte-identical, but generated-wall content from Dec-14 — 3150 rows,
 > superseded by the corrected 2688-row Dec-12 wall).
+
+## History bisect (2026-12-17)
+
+`ff-bisect-history/` reconstructs the contributors page across 86 upstream
+revisions (2026-11-15 .. 2026-12-16), measures each in a clean Firefox 162
+profile, and bisects the freeze. Headline: **the severe freeze is a property
+of the large static wall, not a single regression commit** — with the true
+max frame gap, all 85 Track B revisions freeze 1.7-12.4 s handling the
+frozen 3577-person wall, present from the earliest revision measured.
+Virtualization (`8d91dd01b9`) drops the initial DOM to 295 but the replay
+animation still yields 2-10 s frame gaps (a partial fix, not complete).
+See `ff-bisect-history/README.md` and `analysis-report-run-49888891828.md`.
