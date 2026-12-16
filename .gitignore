@@ -1,3 +1,8 @@
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# Local real-browser smoke output (profiles, traces, downloads) — never committed
+.tmp_smoke/
+.tmp_iso_mini/
+smoke-out/

@@ -205,12 +205,12 @@ VARIANTS = {
           "nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"
           ".toc-bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"),
     # D1/D2 kept for backward compat (transition/animation off) but NOT part of the
-    # A-G isolation matrix (they change page behavior broadly, not a single factor).
+    # isolation matrix (they change page behavior broadly, not a single factor).
     "D1": "*,*::before,*::after{transition:none!important}",
     "D2": "*,*::before,*::after{animation:none!important}",
     "E1": None,  # preload ResizeObserver no-op (document-start)
     "E2": None,  # preload IntersectionObserver no-op (document-start)
-    "F": None,   # external-resource isolation (avatars + analytics hosts blocked)
+    "F": None,   # external-resource isolation (browser-side block armed BEFORE navigation)
     # G1: hide the Replay's canvas visual output but KEEP the scripts running
     # (isolates paint work from script/animation work).
     "G1": ".rp-stage canvas{visibility:hidden!important}",
@@ -218,7 +218,43 @@ VARIANTS = {
     # replay init early-returns when fetch/ResizeObserver are absent, and the
     # auto-play needs a functioning IntersectionObserver + fetch — see report).
     "G2": None,
+    # C2G2 (2026-12-16): C2 table-body display:none PLUS G2 replay-data block, to
+    # test whether removing the table LAYOUT and the replay TOGETHER differs from
+    # either alone (interaction check).
+    "C2G2": ".cw-wrap table.cw tbody{display:none!important}",
 }
+
+# Variants whose intervention is a document-start PRELOAD. Everything else uses
+# the plain instrumentation preload (PIN_FF/SRC_CHROME).
+_VARIANT_PRELOADS = {
+    "E1": ("E1",),
+    "E2": ("E2",),
+    "G2": ("G2",),
+    "C2G2": ("G2",),  # C2G2 = G2 preload + C2 server-injected CSS
+}
+
+
+def variant_preload(variant):
+    """Return (firefox_preload, chrome_preload) for a variant."""
+    names = _VARIANT_PRELOADS.get(variant)
+    if not names:
+        return PIN_FF, SRC_CHROME
+    if names[0] == "E1":
+        return E1_PRELOAD_FF, E1_PRELOAD_CHROME
+    if names[0] == "E2":
+        return E2_PRELOAD_FF, E2_PRELOAD_CHROME
+    return G2_PRELOAD_FF, G2_PRELOAD_CHROME
+
+
+def variant_css(variant):
+    """CSS to inject SERVER-SIDE into the HTML <head> (before parse/layout).
+
+    This is the pre-navigation mechanism for the CSS variants: the fixture HTTP
+    server injects a <style> into the served HTML so the rule is present before
+    the contributors body is parsed and before the first layout. The on-disk
+    fixture is never modified.
+    """
+    return VARIANTS.get(variant) or None
 # External hosts the fixture actually FETCHES (not just links): avatar images and
 # analytics. F (external network isolation) blocks them by serving local
 # placeholders / 404. Hosts that appear only as href/src links in the HTML
@@ -233,6 +269,50 @@ E2_BLOCKED_HOSTS = (
     "static.cloudflareinsights.com",
 )
 
+VARIANTSERVER_STYLE_ID = "__diagvariant_server"
+
+
+def inject_css_into_html(html_bytes, css, variant):
+    """Inject a <style> into the HTML <head> BEFORE the body is parsed.
+
+    Deterministic server-side variant injection (never writes to disk). Inserts
+    the style element immediately before ``</head>`` (case-insensitive), so the
+    rule is in the document at parse time and applies before the contributors
+    body's first layout. Falls back to before ``<body``, then to prepending, if
+    the fixture HTML lacks a head (recorded in the returned info).
+
+    Returns (new_bytes, info) where info carries the hashes/position audit trail
+    (or (original, None) if css is empty / nothing to do).
+    """
+    if not css:
+        return html_bytes, None
+    try:
+        text = html_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        return html_bytes, None
+    tag = f'<style id="{VARIANTSERVER_STYLE_ID}">{css}</style>'
+    low = text.lower()
+    pos = low.find("</head>")
+    where = "before </head>"
+    if pos < 0:
+        pos = low.find("<body")
+        where = "before <body" if pos >= 0 else "prepend"
+        if pos < 0:
+            pos = 0
+    injected = text[:pos] + tag + text[pos:]
+    new_bytes = injected.encode("utf-8")
+    return new_bytes, {
+        "variant": variant,
+        "css": css,
+        "insert_at": where,
+        "offset": pos,
+        "original_bytes": len(html_bytes),
+        "injected_bytes": len(new_bytes),
+        "original_sha256": hashlib.sha256(html_bytes).hexdigest(),
+        "injected_sha256": hashlib.sha256(new_bytes).hexdigest(),
+        "present_before_parse": True,  # server-side: in the HTML the browser parses
+    }
+
 
 class Handler(http.server.BaseHTTPRequestHandler):
     """Serves the frozen fixture. Never writes to disk.
@@ -245,10 +325,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     mode = "live"
     block_external = False
-    # Per-run variant selector so the server can block external hosts ONLY for the
-    # E2 cell (E2 = external-resource isolation). Set by run_one before each cell.
+    # Per-run variant selector. The server uses it to inject the variant CSS into
+    # the served HTML <head> (BEFORE parse/layout — the pre-navigation mechanism).
     variant = "A"
     requests = []
+    # Per-run record of what was injected into which HTML response (audit trail).
+    injections = []
     # Fixture directory override (--fixture-dir). None = repo default (FIX).
     fixture_dir = None
 
@@ -325,6 +407,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         with open(full, "rb") as fh:
             body = fh.read()
         ext = os.path.splitext(full)[1].lower()
+        css = variant_css(Handler.variant) if ext == ".html" else None
+        if css:
+            body, info = inject_css_into_html(body, css, Handler.variant)
+            if info:
+                info["path"] = path
+                Handler.injections.append(info)
         self._send(200, body, MIME.get(ext, "application/octet-stream"))
 
 
@@ -606,15 +694,18 @@ class Sampler:
         pid -> cumulative cpu_s. Only ``cur`` keys contribute; a PID in ``prev``
         but not ``cur`` exited and is excluded (never negative). A PID new in
         ``cur`` is treated as if its previous cumulative was 0.
+
+        **Per-PID clamp (2026-12-16 fix)**: each PID's delta is clamped at >= 0
+        BEFORE summing. A single anomalous PID whose counter went backwards
+        (e.g. a re-forked process that reuses a PID) must NOT cancel the valid
+        positive delta of other PIDs — the previous implementation summed first
+        and clamped the total, so one backwards PID could offset real CPU.
         """
         if not cur:
             return 0.0, list(prev), []
         exited = [k for k in prev if k not in cur]
         new = [k for k in cur if k not in prev]
-        delta = sum(cur[k] - prev.get(k, 0.0) for k in cur)
-        # Guard against a counter that never advanced or went backwards
-        # (e.g. a process that was just forked): clamp at >= 0 per PID.
-        delta = max(0.0, delta)
+        delta = sum(max(0.0, cur[k] - prev.get(k, 0.0)) for k in cur)
         return round(delta, 4), exited, new
 
     def _run(self):
@@ -822,38 +913,133 @@ def collect_metrics(driver, page, static):
 
 
 def apply_variant(driver, variant, page):
-    """Inject a variant stylesheet / preload override. Returns the injected CSS (or '').
+    """Return a note describing the variant's intervention (post-load verification).
 
-    Document-start variants (E1/E2/G2) are applied via the PRELOAD, not here — so
-    ``apply_variant`` returns '' for them and the preload handles it. F (external
-    network) is applied here via the browser-side block. CSS variants (B/C/D/G1)
-    are injected post-load.
+    2026-12-16 redesign: CSS variants (B/B2/C/C2/D/G1/C2G2) are injected
+    SERVER-SIDE into the HTML <head> before parse/layout (Handler.injections is
+    the audit trail) — NOT post-load via JS. F (external network) is armed
+    BEFORE navigation by arm_network_block(). Preload variants (E1/E2/G2) act at
+    document-start. So there is nothing to apply after load; this function only
+    returns the note, and the REAL effectiveness is verified via
+    collect_effective_state() (computed styles) + the injection evidence.
     """
     if variant == "A":
-        return ""
-    if variant in ("E1", "E2", "G2"):
-        # Applied at document-start via the preload; nothing to inject post-load.
+        return "A:baseline"
+    if variant in _VARIANT_PRELOADS and variant_css(variant) is None:
         return f"{variant}:preload"
+    if variant in _VARIANT_PRELOADS:  # e.g. C2G2: preload (G2) + server CSS (C2)
+        return f"{variant}:preload+server-css"
     if variant == "F":
-        return apply_e2_block(driver)
-    css = VARIANTS.get(variant)
-    if css:
-        t0 = time.time()
-        driver.execute_script(
-            "const s=document.createElement('style');s.id='__diagvariant';"
-            "s.textContent=arguments[0];document.documentElement.appendChild(s);", css)
-        return f"{variant}:css-injected-{round((time.time()-t0)*1000,1)}ms"
+        # Armed before navigation in run_one (arm_network_block); nothing here.
+        return "F:pre-navigation-network-block"
+    if variant_css(variant):
+        return f"{variant}:server-injected"
     return ""
 
 
-def apply_e2_block(driver):
-    """Block external hosts at the network layer (browser-side, not our fixture server).
+# --- F (external network isolation) — armed BEFORE navigation, with evidence ---
 
-    The avatars are direct external URLs fetched by the browser, so the fixture
-    server's Host-header block can never see them. F (external network isolation)
-    must block in the browser: Chromium via CDP Network.setBlockedURLs; Firefox via
-    BiDi network.addIntercept. Returns a note describing what was armed (or an
-    error string).
+_EXT_HOST_MATCH_JS = (
+    "return (function(){var hosts=%r;"
+    "var imgs=[].slice.call(document.images);"
+    "var ext=imgs.filter(function(i){var s=i.currentSrc||i.src||'';"
+    "return hosts.some(function(h){return s.indexOf(h)>=0;});});"
+    "var loaded=ext.filter(function(i){return i.naturalWidth>0;});"
+    "var res=(performance.getEntriesByType('resource')||[]).filter(function(e){"
+    "return hosts.some(function(h){return (e.name||'').indexOf(h)>=0;});});"
+    "return {extImgs: ext.length, extImgsLoaded: loaded.length,"
+    " extResourceEntries: res.length,"
+    " extResourceTransferred: res.reduce(function(a,e){return a+(e.transferSize||0);},0)};"
+    "})()" % (list(E2_BLOCKED_HOSTS),)
+)
+
+
+def collect_external_evidence(driver):
+    """In-page evidence of external avatar/analytics requests (both A and F).
+
+    Needed because the fixture server can never see the browser's direct
+    external fetches. For A this shows whether the runner even HAS external
+    network (if avatars already fail there, F cannot prove 'no effect'); for F
+    it shows the requests were actually blocked (naturalWidth=0 / transferSize=0).
+    """
+    try:
+        return driver.execute_script(_EXT_HOST_MATCH_JS)
+    except Exception as exc:  # noqa: BLE001
+        return {"error": str(exc)[:120]}
+
+
+def arm_network_block(driver, kind):
+    """F: arm the browser-side external network block BEFORE navigation.
+
+    Returns a JSON-safe meta dict; the caller merges live request counters after
+    the scenario via meta['_counts'](). Mechanisms:
+      - Chromium (Edge/Chrome): CDP Network.enable + Network.setBlockedURLs.
+      - Firefox: BiDi HIGH-LEVEL driver.network.add_request_handler(callback);
+        the callback calls Request.fail() for matching URLs. (The old
+        add_intercept(phases=["request"]) was invalid for Selenium 4.55 — its
+        InterceptPhase enum has only AUTHREQUIRED/BEFOREREQUESTSENT/
+        RESPONSESTARTED — and an intercept alone would not block: paused
+        requests must be failed explicitly.)
+    """
+    urls = ["*://" + h + "/*" for h in E2_BLOCKED_HOSTS]
+    meta = {"armed": False, "mechanism": None, "error": None,
+            "hosts": list(E2_BLOCKED_HOSTS), "patterns": urls}
+    try:
+        driver.execute_script("window.posthog=undefined;")
+    except Exception:  # noqa: BLE001
+        pass
+    if kind in ("edge", "chrome"):
+        try:
+            driver.execute_cdp_cmd("Network.enable", {})
+            driver.execute_cdp_cmd("Network.setBlockedURLs", {"urls": urls})
+            meta["armed"] = True
+            meta["mechanism"] = f"cdp-setBlockedURLs({len(urls)})"
+            return meta
+        except Exception as exc:  # noqa: BLE001
+            meta["error"] = "cdp: %s" % str(exc)[:160]
+            return meta
+    # Firefox: high-level BiDi request handler with real blocking.
+    try:
+        net = getattr(driver, "network", None)
+        if net is None or not hasattr(net, "add_request_handler"):
+            meta["error"] = "firefox: no BiDi network API"
+            return meta
+        counts = {"matched": 0, "failed": 0, "errors": 0}
+
+        def _block(req):
+            try:
+                u = getattr(req, "url", "") or ""
+            except Exception:  # noqa: BLE001
+                u = ""
+            if any(h in u for h in E2_BLOCKED_HOSTS):
+                counts["matched"] += 1
+                try:
+                    req.fail()
+                    counts["failed"] += 1
+                except Exception:  # noqa: BLE001
+                    counts["errors"] += 1
+            # non-matching requests: return without action -> Selenium continues
+        handler_id = net.add_request_handler(_block)
+        counts["handler_id"] = str(handler_id)
+
+        def _counts():
+            return {"bidi_matched": counts["matched"], "bidi_failed": counts["failed"],
+                    "bidi_handler_errors": counts["errors"],
+                    "bidi_handler_id": counts["handler_id"]}
+        meta["_counts"] = _counts
+        meta["armed"] = True
+        meta["mechanism"] = "bidi-add_request_handler"
+        return meta
+    except Exception as exc:  # noqa: BLE001
+        meta["error"] = "bidi: %s" % str(exc)[:160]
+        return meta
+
+
+def apply_e2_block(driver):
+    """Legacy post-load F block — KEPT ONLY for backward compatibility with old
+    subcommands; the isolation path uses arm_network_block() BEFORE navigation.
+
+    Returns a note describing what was armed (or an error string).
     """
     urls = ["*://" + h + "/*" for h in E2_BLOCKED_HOSTS]
     try:
@@ -881,6 +1067,70 @@ def apply_e2_block(driver):
     return "F:no-network-block-armed"
 
 
+def collect_effective_state(driver):
+    """Read the ACTUAL computed styles of the variant's target elements.
+
+    Returns a dict with computed display/visibility for .cw-wrap and
+    .cw-wrap table.cw tbody, whether the server-injected style marker is present
+    in the DOM, and basic DOM shape (rows, descendants). This is the variant
+    effectiveness evidence — a run must not rely on variant_note alone.
+    """
+    js = (
+        "var out={};"
+        "var cw=document.querySelector('.cw-wrap');"
+        "var tb=document.querySelector('.cw-wrap table.cw tbody');"
+        "function st(el){ if(!el) return null; var s=getComputedStyle(el);"
+        "  return {display:s.display, visibility:s.visibility}; }"
+        "out.marker_present = !!document.getElementById('%s');"
+        "out.cw = st(cw); out.tbody = st(tb);"
+        "out.rows = document.querySelectorAll('#wall tbody tr').length;"
+        "out.desc = document.querySelectorAll('#wall *').length;"
+        "out.bodyH = document.body ? document.body.scrollHeight : 0;"
+        "return out;" % VARIANTSERVER_STYLE_ID
+    )
+    try:
+        return driver.execute_script(js)
+    except Exception as exc:  # noqa: BLE001
+        return {"error": str(exc)[:120]}
+
+
+# Expected computed-state signature for the CSS variants (the intervention must
+# produce these, else the run is invalid). None = don't care.
+_EXPECTED_EFFECTIVE = {
+    "B":  {"cw_visibility": "hidden"},
+    "B2": {"cw_display": "none"},
+    "C":  {"tbody_visibility": "hidden"},
+    "C2": {"tbody_display": "none"},
+    "C2G2": {"tbody_display": "none"},
+    "D":  {},   # filter effects aren't observable via computed style pre-paint;
+                # recorded as css state only
+    "G1": {},   # canvas may not exist yet at sample time; recorded, not gated
+}
+
+
+def variant_effective_ok(variant, eff):
+    """(ok, reasons): verify the CSS variant ACTUALLY took computed effect."""
+    exp = _EXPECTED_EFFECTIVE.get(variant)
+    if exp is None:
+        return True, []  # A/preload variants: no computed-style contract
+    reasons = []
+    if not isinstance(eff, dict) or eff.get("error"):
+        reasons.append(f"effective-state not collected: {eff}")
+        return False, reasons
+    if variant in ("B", "B2", "C", "C2", "C2G2", "D", "G1") and not eff.get("marker_present"):
+        reasons.append("server-injected <style> marker not in DOM (injection did not apply)")
+    cw, tb = eff.get("cw") or {}, eff.get("tbody") or {}
+    if exp.get("cw_visibility") and cw.get("visibility") != exp["cw_visibility"]:
+        reasons.append(f".cw-wrap visibility={cw.get('visibility')} != {exp['cw_visibility']}")
+    if exp.get("cw_display") and cw.get("display") != exp["cw_display"]:
+        reasons.append(f".cw-wrap display={cw.get('display')} != {exp['cw_display']}")
+    if exp.get("tbody_visibility") and tb.get("visibility") != exp["tbody_visibility"]:
+        reasons.append(f"tbody visibility={tb.get('visibility')} != {exp['tbody_visibility']}")
+    if exp.get("tbody_display") and tb.get("display") != exp["tbody_display"]:
+        reasons.append(f"tbody display={tb.get('display')} != {exp['tbody_display']}")
+    return len(reasons) == 0, reasons
+
+
 # --- browser launchers ---
 def browser_meta(driver, kind):
     """Return version/driver info from capabilities; never raises.
@@ -904,11 +1154,17 @@ def browser_meta(driver, kind):
         out["driver_exe"] = None  # geckodriver path not in caps; recorded by launcher if known
     elif kind == "edge":
         out["browser_version"] = caps.get("browserVersion")
-        out["driver"] = {"name": "msedgedriver", "version": None}
+        # F8: Edge's driver version is under msedge.msedgedriverVersion (NOT
+        # goog:chromeOptions). The old code left version=None.
+        out["driver"] = {"name": "msedgedriver",
+                         "version": caps.get("msedge", {}).get("msedgedriverVersion")
+                         or caps.get("msedge.msedgedriverVersion")
+                         or caps.get("ms:edgeOptions", {}).get("msedgedriverVersion")}
         out["driver_exe"] = None
     else:  # chrome
         out["browser_version"] = caps.get("browserVersion")
-        out["driver"] = {"name": "chromedriver", "version": None}
+        out["driver"] = {"name": "chromedriver",
+                         "version": caps.get("goog:chromeOptions", {}).get("chromedriverVersion")}
         out["driver_exe"] = None
     try:
         out["browser_caps"] = {k: v for k, v in caps.items() if k in ("browserName", "browserVersion", "platformName", "moz:headless", "moz:buildID")}
@@ -990,11 +1246,13 @@ def _resolve_browser_child_pid(service_pid, exe_path):
 
 
 def launch_firefox(outdir, ff_path=None, profile_dir=None, capture_profile=False, preload=PIN_FF,
-                   binary_path=None):
+                   binary_path=None, profile_dump=None):
     """Launch headless Firefox via geckodriver.
 
     ``ff_path`` (kept for backward compat) or ``binary_path`` (explicit, preferred)
     sets the Firefox executable. The launched PID is captured from the Service.
+    ``profile_dump``: where MOZ_PROFILER_SHUTDOWN writes the profiler JSON at
+    browser EXIT (defaults to outdir/profile.json; run_one passes a per-cell name).
     Returns (driver, meta) where meta includes exe_path, launched_pid, driver
     name/version, capabilities, browser_version.
     """
@@ -1018,7 +1276,7 @@ def launch_firefox(outdir, ff_path=None, profile_dir=None, capture_profile=False
     else:
         opts.add_argument("-no-remote")
     if capture_profile:
-        dump = os.path.join(outdir, "profile.json")
+        dump = profile_dump or os.path.join(outdir, "profile.json")
         os.environ.update({
             "MOZ_PROFILER_STARTUP": "1",
             "MOZ_PROFILER_STARTUP_INTERVAL": "5",
@@ -1087,8 +1345,23 @@ def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrom
     opts.add_argument("--window-size=1280,942")
     opts.add_argument("--no-first-run")
     opts.add_argument("--no-default-browser-check")
-    if profile_dir and os.path.isdir(profile_dir):
-        opts.add_argument(f"--user-data-dir={profile_dir}")
+    # 2026-12-16: enable a CDP endpoint so the trace fallback works even when the
+    # driver does not expose debuggerAddress in capabilities (the exact failure
+    # seen in run 49614037261's Edge capture). Port 0 = browser-picked free port,
+    # written to <user-data-dir>/DevToolsActivePort. This is a CONSTANT across all
+    # variants (including baseline A), so it does not confound A-vs-X deltas.
+    opts.add_argument("--remote-debugging-port=0")
+    # 2026-12-16 (local smoke): Chromium >= 111 rejects WebSocket DevTools
+    # connections unless the origin is allowed; the trace ws handshake returns
+    # 403 otherwise. Allow all origins for the ephemeral test port.
+    opts.add_argument("--remote-allow-origins=*")
+    # 2026-12-16: always own the profile dir (unique per launch) so (a) runs never
+    # share a stale profile, and (b) DevToolsActivePort is readable for the trace
+    # fallback when capabilities do not expose debuggerAddress.
+    own_profile = profile_dir or os.path.join(outdir, "profile")
+    if not os.path.isdir(own_profile):
+        os.makedirs(own_profile, exist_ok=True)
+    opts.add_argument(f"--user-data-dir={own_profile}")
     if capture_profile:
         # Chromium tracing via CDP is implemented in capture_chromium_trace(), not here.
         pass
@@ -1101,11 +1374,62 @@ def launch_chrome(outdir, profile_dir=None, capture_profile=False, prefer="chrom
             raise RuntimeError(f"Chromium preload registration failed: {exc}") from exc
     meta = browser_meta(d, kind)
     meta["exe_path"] = binary_path
+    meta["profile_dir"] = own_profile
     _record_driver_meta(meta, svc, "msedgedriver" if kind == "edge" else "chromedriver")
     return d, meta
 
 
-def start_chromium_trace(driver):
+def _extract_debugger_address(caps):
+    """Find the CDP debugger address in browser capabilities.
+
+    F5 (2026-12-16): the previous code only checked ``goog:chromeOptions``,
+    which Chrome returns but **Edge does not**. Edge (msedgedriver) exposes it
+    under ``ms:edgeOptions`` (and/or ``msedge``). Returns "host:port" or None.
+    ``caps`` may be the raw capabilities dict or a dict-like object.
+    """
+    if caps is None:
+        return None
+    try:
+        raw = caps if isinstance(caps, dict) else dict(caps)
+    except Exception:  # noqa: BLE001
+        return None
+    for key in ("goog:chromeOptions", "ms:edgeOptions", "msedge", "se:cdp"):
+        try:
+            sub = raw.get(key) or {}
+            dbg = sub.get("debuggerAddress") if isinstance(sub, dict) else None
+            if dbg:
+                return dbg
+        except Exception:  # noqa: BLE001
+            continue
+    # Direct key (some drivers flatten it).
+    try:
+        if raw.get("debuggerAddress"):
+            return raw["debuggerAddress"]
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def _read_devtools_port_file(profile_dir):
+    """Fallback debugger address: <user-data-dir>/DevToolsActivePort line 1.
+
+    The browser writes this file when started with a debugging port. Returns
+    "127.0.0.1:port" or None.
+    """
+    if not profile_dir:
+        return None
+    p = os.path.join(profile_dir, "DevToolsActivePort")
+    try:
+        with open(p, encoding="ascii", errors="ignore") as fh:
+            first = fh.readline().strip()
+        if first.isdigit():
+            return f"127.0.0.1:{first}"
+    except OSError:
+        return None
+    return None
+
+
+def start_chromium_trace(driver, profile_dir=None):
     """Open the page debugger ws and send Tracing.start. Returns a handle.
 
     F4 fix (2026-12-16): this is the FIRST half of a correct CDP trace
@@ -1115,6 +1439,11 @@ def start_chromium_trace(driver):
     start (here) -> run the scenario -> end (stop_chromium_trace) -> collect
     dataCollected -> wait tracingComplete -> write.
 
+    F5 (2026-12-16): the debugger address is extracted from the capabilities
+    with Edge-aware paths (ms:edgeOptions / msedge / goog:chromeOptions / se:cdp),
+    falling back to the profile's DevToolsActivePort file. The resolution path is
+    recorded so the audit can see WHICH mechanism provided the address.
+
     Returns a dict handle {'ws', 'events', 'started'} or None on failure (with
     'error' set). The caller must pass the handle to stop_chromium_trace.
     """
@@ -1122,9 +1451,13 @@ def start_chromium_trace(driver):
     import urllib.request
 
     try:
-        dbg = driver.capabilities.get("goog:chromeOptions", {}).get("debuggerAddress")
+        dbg = _extract_debugger_address(driver.capabilities)
+        source = "capabilities"
         if not dbg:
-            return {"error": "no debuggerAddress in capabilities"}
+            dbg = _read_devtools_port_file(profile_dir)
+            source = "DevToolsActivePort"
+        if not dbg:
+            return {"error": "no debuggerAddress (capabilities + DevToolsActivePort both empty)"}
         host, port = dbg.split(":")
         targets = json.load(urllib.request.urlopen(f"http://{host}:{port}/json", timeout=5))
         page = next((t for t in targets if t.get("type") == "page"), None)
@@ -1135,17 +1468,22 @@ def start_chromium_trace(driver):
             "categories": "devtools.timeline,disabled-by-default-devtools.timeline,blink.user_timing",
             "options": "recordAsMuchAsPossible", "transferMode": "ReportEvents"}}))
         # Drain any immediate response so a start failure surfaces here.
-        return {"ws": ws, "events": [], "started": True, "error": None}
+        return {"ws": ws, "events": [], "started": True, "error": None,
+                "debugger_source": source, "debugger_address": dbg}
     except Exception as exc:  # noqa: BLE001
         return {"error": "start: %s" % str(exc)[:200]}
 
 
-def stop_chromium_trace(handle, outdir, timeout_s=20):
+def stop_chromium_trace(handle, outdir, timeout_s=20, out_name="chromium-trace.json"):
     """Send Tracing.end, collect dataCollected, wait tracingComplete, write file.
 
     F4 fix: this is the SECOND half of the correct CDP trace lifecycle. Returns
     trace file info, or a dict with 'error' on failure (never silently None).
     Raises nothing; the caller records the error.
+
+    F5 (2026-12-16): verifies the Tracing.end command got a response and that
+    tracingComplete was received; records both in the returned metadata so a
+    "success" cannot be claimed without them.
     """
     import websocket  # noqa: F401  (imported by start; kept for symmetry)
     import urllib.request  # noqa: F401
@@ -1158,8 +1496,10 @@ def stop_chromium_trace(handle, outdir, timeout_s=20):
         # 1) End the trace BEFORE draining: this is what makes dataCollected and
         #    tracingComplete actually arrive (the old code waited first).
         ws.send(json.dumps({"id": 2, "method": "Tracing.end"}))
-        # 2) Collect dataCollected events until tracingComplete.
+        # 2) Collect dataCollected events until tracingComplete; also capture the
+        #    Tracing.end command response so a failed end is not "success".
         done = False
+        end_response = None
         deadline = time.time() + timeout_s
         while not done and time.time() < deadline:
             try:
@@ -1170,14 +1510,22 @@ def stop_chromium_trace(handle, outdir, timeout_s=20):
                 events.extend(msg["params"]["value"])
             elif msg.get("method") == "Tracing.tracingComplete":
                 done = True
+                end_response = msg.get("params", {})
         ws.close()
+        if not done:
+            return {"error": "tracingComplete not received (end_response=%s)" % bool(end_response)}
         if not events:
             return {"error": "no trace events collected (tracingComplete=%s)" % done}
-        trace = os.path.join(outdir, "chromium-trace.json")
+        trace = os.path.join(outdir, out_name)
         with open(trace, "w", encoding="utf-8") as fh:
             json.dump(events, fh)
         return {"file": os.path.basename(trace), "bytes": os.path.getsize(trace),
-                "sha256": sha256(trace), "events": len(events), "tracing_complete": done}
+                "sha256": sha256(trace), "events": len(events), "tracing_complete": done,
+                "end_response": bool(end_response),
+                "trace_metadata": {
+                    "data_loss_occurred": end_response.get("dataLossOccurred", False) if end_response else None,
+                    "trace_start_ts": end_response.get("traceStartTs") if end_response else None,
+                } if end_response else None}
     except Exception as exc:  # noqa: BLE001
         return {"error": "stop: %s" % str(exc)[:200]}
 
@@ -1242,7 +1590,7 @@ def validate_run(metrics, page, static, variant="A"):
     # the wall is not hidden, that SOME rows rendered. G2 (replay json blocked)
     # does NOT change the wall table (default.html IS the full table), so the
     # normal band applies. G1 (hide replay canvas) leaves the wall untouched.
-    _wall_hidden = variant in ("B", "B2", "C", "C2")
+    _wall_hidden = variant in ("B", "B2", "C", "C2", "C2G2")
     _observer_noop = variant in ("E1", "E2")
     if _wall_hidden or _observer_noop:
         if rows <= 0:
@@ -1256,7 +1604,7 @@ def validate_run(metrics, page, static, variant="A"):
     # discriminate a loaded page from about:neterror (tiny DOM). Variants that
     # hide/empty the wall (B/B2/C/C2) intentionally reduce bodyH/desc, so exempt
     # them. G1/G2 keep the wall, so the gate still applies.
-    if variant not in ("B", "B2", "C", "C2", "E1", "E2"):
+    if variant not in ("B", "B2", "C", "C2", "C2G2", "E1", "E2"):
         if body_h < MIN_BODYH[kind][eff_page]:
             reasons.append(f"bodyH={body_h} < {MIN_BODYH[kind][eff_page]} (blank/error page)")
         if desc < MIN_DESC[kind][eff_page]:
@@ -1272,19 +1620,14 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
     ``browser`` for backward compat). ``binary_path``: explicit executable path.
     """
     os.makedirs(os.path.join(outdir, scenario), exist_ok=True)
+    # Normalize to an absolute outdir: a relative --user-data-dir path can make
+    # Chromium/Edge fail to start ("DevToolsActivePort file doesn't exist").
+    outdir = os.path.abspath(outdir)
     sc_dir = os.path.join(outdir, scenario)
     page_url = f"http://127.0.0.1:{port}/docs/contributors" + ("?all=1" if page == "all1" else "")
     kind = blob_kind or browser
-    # Document-start variants (E1/E2/G2) must be part of the preload; others
-    # post-load. Each variant has its own preload so the intervention is exact.
-    preload = PIN_FF
-    preload_c = SRC_CHROME
-    if variant == "E1":
-        preload, preload_c = E1_PRELOAD_FF, E1_PRELOAD_CHROME
-    elif variant == "E2":
-        preload, preload_c = E2_PRELOAD_FF, E2_PRELOAD_CHROME
-    elif variant == "G2":
-        preload, preload_c = G2_PRELOAD_FF, G2_PRELOAD_CHROME
+    # Preload variants (E1/E2/G2, and C2G2 which adds G2) act at document-start.
+    preload, preload_c = variant_preload(variant)
     t0 = time.time()
     # F2: unique sampler + run files per cell. The scenario dir is reused across
     # repetitions/browsers, so a fixed "sampler.json"/"run-*.json" would collide.
@@ -1292,6 +1635,8 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
     sampler_file = f"sampler-{cell_key}.json"
     sampler = Sampler("firefox" if kind == "firefox" else ("msedge" if kind == "edge" else "chrome"),
                       sc_dir, out_name=sampler_file)
+    # Unique profile dir per cell so repetitions never share browser cache state.
+    cell_profile = os.path.join(sc_dir, f"profile-{cell_key}")
     d = None
     rec = {"browser": kind, "page": page, "profile_state": profile_state, "scenario": scenario,
            "variant": variant, "rep": rep, "static": static, "capture": capture,
@@ -1304,9 +1649,10 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
     try:
         if kind == "firefox":
             d, meta = launch_firefox(sc_dir, ff_path, warm_dir, capture, preload=preload,
-                                     binary_path=binary_path)
+                                     binary_path=binary_path,
+                                     profile_dump=os.path.join(sc_dir, f"profile-{cell_key}.json"))
         else:
-            d, meta = launch_chrome(sc_dir, warm_dir, capture, prefer="chrome", preload=preload_c,
+            d, meta = launch_chrome(sc_dir, cell_profile, capture, prefer="chrome", preload=preload_c,
                                     browser=kind, binary_path=binary_path)
         rec["browser_meta"] = meta
         # Follow the EXACT browser main process (never the driver service, never
@@ -1316,27 +1662,41 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
         sampler.pin_pid_origin = ("browser-main" if meta.get("browser_pid")
                                   else "driver-service-fallback")
         sampler.start()
-        # Tell the fixture server which cell we're in so E2's host-blocking is
-        # per-run (not server-wide). Reset the request log for this cell.
+        # Tell the fixture server which cell we're in (it injects the CSS variant
+        # into the served HTML before parse). Reset per-cell logs.
         Handler.variant = variant
         Handler.requests = []
-        # F4: start the Chromium trace BEFORE the page load so it captures the
-        # scenario (the old code started+stopped after the run -> no events).
+        Handler.injections = []
+        # 2026-12-16: arm the F network block and start the trace BEFORE navigation.
+        # The counts closure lives in a local, NOT in rec — rec must stay JSON-safe
+        # for the finally-block dump even if an exception fires before accounting.
+        nb_counts = None
+        if variant == "F":
+            rec["network_block"] = arm_network_block(d, kind)
+            nb_counts = rec["network_block"].pop("_counts", None)
         trace_handle = None
         if capture and kind != "firefox":
-            trace_handle = start_chromium_trace(d)
+            trace_handle = start_chromium_trace(d, profile_dir=meta.get("profile_dir"))
             if trace_handle and trace_handle.get("error"):
                 rec["trace_failure"] = trace_handle["error"]
                 trace_handle = None
+        # ---- NAVIGATION ----
         d.get(page_url)
         time.sleep(0.5)
         variant_note = apply_variant(d, variant, page)
         time.sleep(0.3)
+        # Variant effectiveness: ACTUAL computed styles (not variant_note alone).
+        eff = collect_effective_state(d)
+        rec["effective_state"] = eff
+        rec["injections"] = list(Handler.injections)
+        ext_evidence = collect_external_evidence(d)
+        rec["external_evidence"] = ext_evidence
         run_scenario(d, scenario, port, page_url)
         time.sleep(0.5)
         metrics = collect_metrics(d, page, static)
         if capture and kind != "firefox" and trace_handle:
-            trace = stop_chromium_trace(trace_handle, sc_dir)
+            trace = stop_chromium_trace(trace_handle, sc_dir,
+                                        out_name=f"chromium-trace-{cell_key}.json")
             if trace and trace.get("file"):
                 rec["trace_capture"] = trace
             else:
@@ -1344,14 +1704,27 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
                 rec["trace_failure"] = trace.get("error", "Chromium CDP Tracing not captured")
         rec["variant_note"] = variant_note
         ok, reasons = validate_run(metrics, page, static, variant)
+        # Variant effectiveness is part of validity: a CSS variant whose computed
+        # style did not take effect is NOT a valid trial of that variant.
+        eff_ok, eff_reasons = variant_effective_ok(variant, eff)
+        if not eff_ok:
+            ok = False
+            reasons = list(reasons) + eff_reasons
+        rec["effective_ok"] = eff_ok
         rec["validation"] = {"ok": ok, "reasons": reasons}
-        # Network accounting for this cell: how many requests hit an E2_BLOCKED_HOSTS
-        # (and were blocked), and how many were served by the fixture itself.
+        # Network accounting: fixture-server requests + the browser-side block
+        # evidence (request counters for FF; external-request evidence above).
         ext = [r for r in Handler.requests if r["host"] in E2_BLOCKED_HOSTS]
-        rec["network"] = {"total": len(Handler.requests),
-                          "external": len(ext),
-                          "external_blocked": len(ext),
-                          "blocked_hosts": sorted({r["host"] for r in ext})}
+        net = {"total": len(Handler.requests),
+               "external_to_fixture": len(ext),
+               "external_blocked_by_fixture": len(ext),
+               "blocked_hosts": sorted({r["host"] for r in ext})}
+        if nb_counts is not None:
+            try:
+                net.update(nb_counts())
+            except Exception:  # noqa: BLE001
+                pass
+        rec["network"] = net
         _frames = metrics.pop("frames", [])
         rec["frames"] = frame_stats(_frames)
         rec["frame_phases"] = frame_phase_stats(_frames)
@@ -1382,10 +1755,9 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
         except Exception:  # noqa: BLE001
             rec["js_heap_mb"] = None
         if capture and kind == "firefox":
-            prof = os.path.join(sc_dir, "profile.json")
-            if os.path.exists(prof):
-                rec["profile_capture"] = {"file": os.path.basename(prof), "bytes": os.path.getsize(prof),
-                                          "sha256": sha256(prof), "parseable": os.path.getsize(prof) > 1000}
+            # NOTE: the profile is written at BROWSER SHUTDOWN (MOZ_PROFILER_SHUTDOWN).
+            # It is checked in the finally block AFTER d.quit(), not here.
+            rec["_expect_profile"] = True
     except Exception as exc:  # noqa: BLE001
         rec["error"] = str(exc)
         rec["validation"] = {"ok": False, "reasons": [f"exception: {exc}"[:200]]}
@@ -1400,6 +1772,15 @@ def run_one(browser, ff_path, page, profile_state, scenario, variant, rep, outdi
                 d.quit()
             except Exception:  # noqa: BLE001
                 pass
+        # 2026-12-16 fix: the Firefox profiler dump exists ONLY after shutdown
+        # (MOZ_PROFILER_SHUTDOWN). The old code checked it before d.quit(), so it
+        # was never recorded. Check per-cell file after quit.
+        if capture and kind == "firefox":
+            prof = os.path.join(sc_dir, f"profile-{cell_key}.json")
+            if os.path.exists(prof):
+                sz = os.path.getsize(prof)
+                rec["profile_capture"] = {"file": os.path.basename(prof), "bytes": sz,
+                                          "sha256": sha256(prof), "parseable": sz > 1000}
     rec["key"] = cell_key
     out = os.path.join(sc_dir, f"run-{cell_key}.json")
     with open(out, "w", encoding="utf-8") as fh:
@@ -1567,8 +1948,11 @@ def main():
     p.add_argument("--block-external", action="store_true")
     p.add_argument("--firefox", default=None)
     p.add_argument("--binary-path", default=None)
-    p.add_argument("--variants", default="A,B,C,D,E1,E2,F,G1,G2")
+    p.add_argument("--variants", default="A,B,C,B2,C2,G2,C2G2")
     p.add_argument("--scenarios", default="open,idle10s,scroll_down,resize")
+    p.add_argument("--capture-cells", default=None,
+                   help="comma list of variant/scenario to capture in rep1, e.g. "
+                        "'A/open,G2/open,B2/open,C2/open'. Default = every variant's /open.")
     p.add_argument("--fixture-dir", default=None)
 
     p = sub.add_parser("smoke")
@@ -1689,6 +2073,12 @@ def main():
         Handler.fixture_dir = a.fixture_dir
         variants = a.variants.split(",")
         scenarios = a.scenarios.split(",")
+        # Which (variant, scenario) cells get a trace/profile capture in rep 1.
+        # Default: A/open (baseline) and every intervention's /open. This guarantees
+        # the Edge baseline/open trace REQUIRED for engine attribution.
+        cap_cells = (a.capture_cells.split(",") if a.capture_cells
+                     else [f"{v}/open" for v in variants])
+        cap_set = {(c.split("/")[0], c.split("/")[1]) for c in cap_cells if "/" in c}
         srv = start_server(a.port)
         try:
             if not check_health(a.port):
@@ -1702,13 +2092,11 @@ def main():
                         # Page is 'default' for the historical fixture (default.html
                         # IS the full table); the fixture's all1.html absence makes
                         # both map to the same 2688-row wall.
-                        capture = (rep == 1 and variant == variants[0] and scen == scenarios[0])
+                        capture = (rep == 1 and (variant, scen) in cap_set)
                         vout = os.path.join(a.outdir, variant)
                         # Retry a failed cell ONCE. Each run_one launches a FRESH
-                        # browser + driver, so a transient Selenium/BiDi stall (the
-                        # observed flake: "Timed out waiting for response to BiDi
-                        # command N" after ~48s on one cell, 179/180 ok otherwise)
-                        # is cleared by re-running the cell, not by carrying a bad
+                        # browser + driver, so a transient Selenium/BiDi stall is
+                        # cleared by re-running the cell, not by carrying a bad
                         # state forward. A cell that fails twice is a real failure.
                         for attempt in (1, 2):
                             rec, ok = run_one(a.browser, a.firefox, "default", "fresh", scen, variant, rep,
@@ -1722,9 +2110,11 @@ def main():
                             print(f"  retry r{rep} {variant} {scen} attempt {attempt} failed: "
                                   f"{rec.get('validation',{}).get('reasons')} {rec.get('error')}")
                         status = "OK" if ok else "FAIL"
+                        ph = rec.get("frame_phases", {})
                         print(f"[{status}] {a.browser} {variant} {scen} r{rep} wall={rec.get('wall_s')}s "
-                              f"nav={rec.get('frame_phases',{}).get('nav',{}).get('max_ms')} "
-                              f"idle={rec.get('frame_phases',{}).get('idle',{}).get('max_ms')}")
+                              f"cap={capture} nav={ph.get('nav',{}).get('max_ms')} "
+                              f"fp={ph.get('first-paint',{}).get('max_ms')} "
+                              f"idle={ph.get('idle',{}).get('max_ms')}")
                         if not ok:
                             failed += 1
                             print("  reasons:", rec.get("validation", {}).get("reasons"), "err:", rec.get("error"))

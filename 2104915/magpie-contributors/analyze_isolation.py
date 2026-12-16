@@ -125,7 +125,7 @@ def print_variant_table(label, summ, variants, scenarios, browsers):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, help="dir containing per-variant out dirs")
-    ap.add_argument("--variants", default="A,B,C,D,E1,E2,F,G1,G2")
+    ap.add_argument("--variants", default="A,B,C,B2,C2,G2,C2G2")
     ap.add_argument("--scenarios", default="open,idle10s,scroll_down,resize")
     a = ap.parse_args()
     variants = a.variants.split(",")
@@ -165,6 +165,43 @@ def main():
                 wh = d(fmt_num(r['whole_max']), fmt_num(base['whole_max']))
                 print(f"{s:12} {b:7} {v:3} {fmt_d(nv):>6} {fmt_d(fp):>6} {fmt_d(il):>6} "
                       f"{fmt_d(idl):>6} {fmt_d(itr):>6} {fmt_d(wh):>6}")
+
+    # Layout-isolation view: paint-only (B/C, visibility:hidden) vs layout-removal
+    # (B2/C2, display:none). The KEY question the previous run could not answer.
+    print("\n=== LAYOUT ISOLATION: paint-only (B/C) vs layout-removed (B2/C2) ===")
+    print("    (median ms; a drop only in B2/C2 that B/C lack = LAYOUT cost)")
+    print(f"{'scenario':12} {'browser':7} {'A':>6} {'B(vis)':>7} {'B2(none)':>8} "
+          f"{'C(vis)':>7} {'C2(none)':>8} {'C2G2':>6}")
+    for s in scenarios:
+        for b in browsers:
+            def m(v, k):
+                r = summ.get((b, v, s))
+                return fmt(r[k]) if r else "-"
+            print(f"{s:12} {b:7} {m('A','nav_max'):>6} {m('B','nav_max'):>7} {m('B2','nav_max'):>8} "
+                  f"{m('C','nav_max'):>7} {m('C2','nav_max'):>8} {m('C2G2','nav_max'):>6}")
+    print("\n  (idle_max variant of the same table)")
+    print(f"{'scenario':12} {'browser':7} {'A':>6} {'B(vis)':>7} {'B2(none)':>8} "
+          f"{'C(vis)':>7} {'C2(none)':>8} {'C2G2':>6}")
+    for s in scenarios:
+        for b in browsers:
+            def m2(v, k):
+                r = summ.get((b, v, s))
+                return fmt(r[k]) if r else "-"
+            print(f"{s:12} {b:7} {m2('A','idle_max'):>6} {m2('B','idle_max'):>7} {m2('B2','idle_max'):>8} "
+                  f"{m2('C','idle_max'):>7} {m2('C2','idle_max'):>8} {m2('C2G2','idle_max'):>6}")
+
+    # Per-rep raw values for the headline cells (stability check).
+    print("\n=== per-rep raw values (open) ===")
+    for b in browsers:
+        for v in variants:
+            r = summ.get((b, v, "open"))
+            if not r:
+                continue
+            nav = r.get("nav_max") or {}
+            idle = r.get("idle_max") or {}
+            print(f"  {b} {v}: nav n={nav.get('n')} med={fmt(nav)} min={nav.get('min')} "
+                  f"max={nav.get('max')} sd={nav.get('sd')} | idle med={fmt(idle)} "
+                  f"min={idle.get('min')} max={idle.get('max')} sd={idle.get('sd')}")
 
 
 def fmt_num(s):

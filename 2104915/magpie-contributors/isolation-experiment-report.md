@@ -1,11 +1,156 @@
 # Isolation experiment report — Magpie contributors historical page (2026-12-16)
 
-**Status: complete.** Results from the isolation CI run **49624715361**
-(commit `f048ed3`, workflow `magpie-isolation.yml`), artifact
-`magpie-isolation-results` (id 16926903516). The isolation matrix ran on the
-corrected Dec-12 historical fixture (`magpie-contributors/fixture-dec12`, 2688
-rows @ `6f4848f0c5`), Firefox 162 + Edge, GitHub-hosted Windows 2025 runner,
-**same** controlled environment as the comparison run.
+This report covers two runs:
+
+- **v2 (this round, current)** — the **layout-isolation** run, artifact
+  `magpie-layout-isolation-results`. **Status: results pending the v2 CI run.**
+  v2 corrects the v1 design defects (§A) and actually measures the paint-vs-layout
+  question. The v2 sections (A–F below) carry the corrected design + integrity +
+  results; the numeric tables are filled from the v2 artifact once it completes.
+- **v1 (previous round, preserved as an appendix)** — run **49624715361**
+  (commit `f048ed3`, artifact `magpie-isolation-results` id 16926903516). Its
+  **Firefox-idle = replay** conclusion stands (the IO/RO/canvas/replay.json
+  variants were all applied document-start, so they are valid); its **FF-nav** and
+  **Edge-idle** attributions were **over-stated** for the reasons in §A and are
+  corrected here. The full v1 tables are preserved unchanged at the bottom
+  ("Appendix — v1 run") so no prior data is lost.
+
+## A. Previous experiment (v1) limitations — why a corrected round was needed
+
+v1 (run 49624715361) had seven design/measurement defects that limited what it
+could conclude about **layout** and the **navigation** / **Edge-idle** frames. All
+are fixed in the v2 harness (§B); none change the v1 FF-idle=replay result.
+
+1. **B2/C2 never ran.** v1's matrix was `A,B,C,D,E1,E2,F,G1,G2`; the `display:none`
+   variants (`B2`, `C2`) were defined but not in the list. So v1 only removed
+   **paint** (B/C use `visibility:hidden`, which **keeps layout**). v1's report
+   said *"C (wall layout removed)"* and *"not the wall layout"* — **unsupported**:
+   no layout-removal variant was measured. **There is no v1 evidence that the
+   full table's layout cost was excluded.**
+2. **CSS variants applied AFTER navigation.** v1's `run_one` did
+   `d.get(page_url); ...; apply_variant(...)`. B/C/D/G1 and F (the CDP/BiDi arm)
+   all ran **after** first parse + first layout, so they **cannot** affect the
+   pre-FCP cost. v1 therefore could not use them to exclude any parse/layout/paint
+   stage of the **nav** frame.
+3. **Three cost classes conflated.** HTML parse + DOM construction, style
+   recalc + layout, and paint/compositing are **distinct**. `display:none`
+   removes layout but **still parses the HTML and builds the DOM**. v1 treated one
+   CSS tweak as if it excluded all three. v2 separates them (B/C paint, B2/C2
+   layout-with-DOM, and a further parse/DOM variant only if B2/C2 show layout
+   matters).
+4. **Firefox F was a no-op.** Selenium 4.55's BiDi `InterceptPhase` enum is
+   `{AUTHREQUIRED, BEFOREREQUESTSENT, RESPONSESTARTED}` — there is **no `"request"`
+   phase**, so v1's `add_intercept(phases=["request"])` was **rejected**. v1's
+   "external network not the driver" rests only on Edge. v2 fixes this with the
+   high-level `add_request_handler(cb)` whose callback calls `Request.fail()`
+   (verified against the installed Selenium 4.55 API).
+5. **F was armed after navigation** (post-load), so even the working Edge path
+   could not block the initial-load avatar requests. v2 arms it **before** `d.get`.
+6. **No valid Edge CDP trace.** v1 recorded
+   `trace_failure=no debuggerAddress in capabilities` — it only looked at
+   `goog:chromeOptions` (Chrome), not `ms:edgeOptions` (Edge). So v1 had **no
+   engine-side call path** for the Edge idle frame. v2 extracts Edge-aware
+   addresses + a `--remote-debugging-port`/DevToolsActivePort fallback, and the
+   integrity checker now **fails hard** if a required capture is missing/invalid.
+7. **Integrity checker was not fail-hard on the above.** v1's checker passed a run
+   with a failed trace and did not check per-cell matrix completeness, validation,
+   sampler uniqueness/validity, or variant effectiveness — it printed those as
+   informational. v2's checker (§B) fails non-zero on any of them.
+
+**Net effect on v1 conclusions:** the FF **idle** = replay finding is **unchanged**
+(document-start variants, valid). The FF **nav** and Edge **idle** conclusions are
+**downgraded to "undetermined"** — v1 never tested layout removal at the right
+time and never captured a trace. See §F for the corrected verdicts.
+
+## B. v2 corrected experiment
+
+**Matrix**: variants `A,B,C,B2,C2,G2,C2G2` (v2), scenarios `open,idle10s,
+scroll_down,resize`, **5 reps**, FF 162 + Edge, interleaved (rep-outer), on
+`fixture-dec12` (source SHA recorded per run — never the old 3150-row fixture).
+7 variants × 4 scenarios × 5 reps × 2 browsers = **280 runs**.
+
+**Intervention timing (the key correction):**
+
+| Variant | Intervention | When applied | Verifies |
+|---|---|---|---|
+| A | none | — | baseline, identical to canonical fixture |
+| B | `.cw-wrap{visibility:hidden}` | **server HTML `<head>` inject (before parse)** | wall **paint** |
+| C | `tbody{visibility:hidden}` | before parse | table **paint** |
+| B2 | `.cw-wrap{display:none}` | before parse | wrapper **layout** (DOM still built) |
+| C2 | `tbody{display:none}` | before parse | table-body **layout** (DOM still built) |
+| G2 | block `/contributors/replay.json` | document-start preload | **replay execution** |
+| C2G2 | C2 + G2 | before parse + preload | layout-removed table **and** no replay (interaction) |
+| F | external network block | **browser-side, before `d.get()`** | external avatars/analytics |
+
+**Integrity (v2, fail-hard)**: the checker re-derives the expected matrix from
+`--variants/--scenarios/--reps` and fails non-zero on any missing cell, failed
+`validation.ok`, shared/missing/unparseable sampler, negative CPU delta, bad
+interval, missing/invalid Edge trace or FF profile on a capture cell, or a CSS
+variant whose **computed effective state did not take** (`effective_ok` + injected
+`<style>` marker present). Capture cells: `A/open, G2/open, B2/open, C2/open` per
+browser (baseline + every key layout intervention), so the Edge trace and FF
+profile are actual acceptance conditions.
+
+## C. v2 integrity (pending the v2 CI run)
+
+_Pending._ The fail-hard `check_isolation_integrity.py` output: per-cell run
+counts, validation, sampler integrity, negative CPU, Edge trace + FF profile
+presence/validity, CSS computed-effect per variant, Edge/FF driver versions,
+fixture source SHA.
+
+## D. v2 phase results (pending the v2 CI run)
+
+_Pending._ Phase-split medians + p90 + max + std + per-rep raw per
+`(browser, variant, scenario)`, with the dedicated **layout-isolation view**
+(A vs B vs B2, A vs C vs C2). Four quantities are kept **separate**: DOM/HTML size
+(rows/descendants), nav (pre-FCP), post-FCP idle, interaction.
+
+## E. v2 causal evidence (pending the v2 CI run)
+
+_Pending._ For each intervention: what it actually removed (verified by computed
+style / canvas / request counters), before→after deltas, cross-rep stability,
+confounders, and what it can/cannot support. The decisive comparisons:
+
+- **FF**: A vs G2 (replay → idle/nav), A vs B2 (wrapper layout), A vs C2 (table
+  layout), A vs C2G2 (interaction), B/C vs B2/C2 (paint vs layout).
+- **Edge**: same grid; specifically whether the ~580 ms idle frame drops under
+  B2/C2 (layout) — if it does, the prior "fixed Blink cost" reading is wrong; if
+  it does not **and** the Edge CDP trace shows no Layout/Style task in the frame,
+  then a renderer idle task is supported (with the trace as evidence).
+- If B2/C2 still don't localize the cause, attribute via the (now valid) Edge CDP
+  trace / FF profiler — do **not** default to "fixed engine cost".
+
+## F. Final conclusion (v1 corrected; v2 pending)
+
+**Established by v1 (valid, unchanged):**
+
+- **FF idle long frame = the contributors-replay auto-play animation.** E2 (IO
+  no-op) and G2 (replay block) remove it (78/168 → 36–47 ms); E1 (RO no-op) and
+  G1 (canvas hide) do not. Document-start interventions → valid; tight per-rep
+  spread.
+
+**Downgraded from v1 (over-attributed):**
+
+- **FF nav frame**: v1's "not any page-content feature / fixed load cost" is
+  **unsupported**. The only valid pre-nav v1 intervention was G2, which shows
+  **the replay data path is not the sole cause** of the FF nav frame. Layout
+  (B2/C2) was **never tested** at pre-parse timing. **Status: undetermined** —
+  parse/DOM vs style vs layout vs paint of the 2688-row table not separated.
+- **Edge idle frame**: v1's "fixed Blink/renderer cost of the large DOM" is
+  **unsupported**. v1 did not remove the table layout (C was `visibility:hidden`)
+  and captured **no valid Edge trace**. What v1 actually shows: the Edge idle
+  frame is **invariant to replay suppression and paint-only hiding**, with
+  **layout cost and engine-side cause unresolved**.
+
+**To be decided by v2**: whether removing the table's **layout** (B2/C2, at parse
+time) changes the FF nav and Edge idle frames; and — via the now-valid Edge CDP
+trace / FF profiler — whether the residual frame is a Blink/Gecko layout vs a
+non-DOM renderer task. **If v2 still cannot localize the root cause, it reports
+"undetermined" — it does not manufacture a deterministic conclusion.**
+
+---
+
+# Appendix — v1 run (49624715361), preserved
 
 ## A. Harness fix record
 
@@ -161,40 +306,53 @@ removes the whole execution path.**
   keeps running; only paint is removed. So the idle long frame is the **replay
   script/animation loop**, not its paint.
 - **B/C (hide the wall) make idle WORSE** (FF idle 287 / 266 and 321 / 278). The
-  replay keeps running; hiding the wall only removes what the animation would
-  overwrite, so the frame cost is unchanged or higher (the animation runs over a
-  hidden wall).
+  replay keeps running; hiding the wall (paint only; layout retained) leaves the
+  animation to run over a hidden wall. **Caveat: v1 applied B/C/D/F/G1 CSS via JS
+  AFTER navigation** (`d.get(); ...; apply_variant()`), so they are only valid for
+  the idle/interaction phases, NOT the pre-FCP nav phase (see §A.2).
 
-**Conclusion**: FF's **idle** long frame is the **contributors-replay auto-play
-animation loop** (E2/G2 remove it, E1/G1 don't). It is NOT the wall DOM (B/C
-don't remove it), NOT the filters (D: 165 / 208, no consistent signal), NOT
-external network (F — but see the F caveat below).
+**Conclusion (FF idle)**: FF's **idle** long frame is the **contributors-replay
+auto-play animation loop** — E2/G2 (both document-start, so valid) remove it,
+E1/G1 don't. This is the one attribution v1 fully supports.
 
-### The FF nav long frame is NOT any page-content feature
+### The FF nav long frame — v1 could NOT attribute it (design defect)
 
 FF `nav_max` (open): A 335, E2 237, G2 279, B 411, C 325, D 230, F 341, G1 392.
-**No variant removes the nav freeze** — E2/G2 (replay gone) leave nav at 237–405
-ms, B/C (wall hidden) leave it at 228–411 ms, D (filters) 230–337, F 341. The
-pre-FCP nav long frame **survives every content intervention**, including fully
-removing the replay (G2). It is a fixed cost of the page **load** (the 2688-row
-table + docs.css parsing + first layout before FCP), not any single feature.
 
-### The Edge idle long frame is invariant to EVERY content intervention
+This is **NOT** sound evidence that the nav freeze is unfixable or "a fixed load
+cost". Two of the variants were applied at document-start (E2, G2); the rest
+(B/C/D/F/G1) were applied **after navigation** and therefore **cannot remove any
+pre-FCP cost** — their nav_max ≈ A's nav_max is expected, not a finding. The only
+legitimately pre-navigation intervention was **G2** (block replay.json): it leaves
+nav at 237–405 ms, which shows **the replay data path is not the sole cause of the
+FF nav frame** — nothing more.
+
+**v1 did NOT run B2/C2** (`display:none`), so the large table's **layout** cost
+was never tested for the nav frame. The v1 claim "the nav freeze is NOT any
+page-content feature" is **unsupported**; the correct v1 conclusion is: *the FF
+nav frame is not the replay data path, and its attribution to parse / DOM /
+style / layout remains UNDETERMINED because the layout variants did not run and
+the CSS variants ran too late.* (v2 tests this with server-side pre-parse B/C/B2/C2.)
+
+### The Edge idle long frame is invariant to the TESTED interventions
 
 Edge `idle_max` (open / idle10s / scroll_down / resize): A **593 / 586 / 593 /
 585** → G2 (replay fully gone, canvas absent) **579 / 576 / 576 / 580**. B (wall
-paint hidden) 586 / 604 / 591 / 590. C (wall layout removed) 604 / 587 / 645 /
-588. D (filters) 592 / 591 / 589 / 584. E2 (IO no-op) 593 / 587 / 587 / 584. F
-(external blocked, Edge CDP armed) 582 / 584 / 598 / 588. G1 (canvas hidden)
-585 / 588 / 586 / 589.
+paint hidden, layout KEPT) 586 / 604 / 591 / 590. C (tbody paint hidden, layout
+KEPT — **not** layout removal) 604 / 587 / 645 / 588. D (filters) 592 / 591 / 589
+/ 584. E2 (IO no-op) 593 / 587 / 587 / 584. F (external blocked, Edge CDP armed)
+582 / 584 / 598 / 588. G1 (canvas hidden) 585 / 588 / 586 / 589.
 
-**Every intervention leaves the Edge idle long frame at 576–645 ms.** The Edge
-idle freeze is **not the replay** (G2/E2 don't touch it), **not the wall paint**
-(B), **not the wall layout** (C), **not the filters** (D), **not external
-network** (F), **not the canvas paint** (G1). It is a **fixed per-idle cost of
-the large DOM / the Edge renderer**, present regardless of which page feature is
-removed. (The comparison report established Edge pays at idle, not nav — nav is
-70–99 ms here, clean.)
+**Every intervention v1 tested leaves the Edge idle long frame at 576–645 ms.**
+So it is not the replay (G2/E2), not the wall *paint* (B), not the filters (D),
+not external network (F), not the canvas paint (G1). But **v1 never removed the
+table's LAYOUT** (C is `visibility:hidden`, keeps layout; B2/C2 `display:none`
+did not run), so the large-table **layout** cost is **not excluded**. The honest
+v1 conclusion: *the Edge idle frame is invariant to the tested interventions
+(including replay suppression), but the layout cost and the engine-side cause
+remain UNRESOLVED — no valid Edge CDP trace was captured to attribute it.*
+(The comparison report established Edge pays at idle, not nav — nav is 70–99 ms,
+clean.)
 
 ### F (external network) — no signal, with a Firefox caveat
 
@@ -210,48 +368,40 @@ removed. (The comparison report established Edge pays at idle, not nav — nav i
   rests on the Edge F (which worked) and on the design fact that the fixture is
   fully local except avatar images (which are one-shot loads, not ongoing work).
 
-## E. Conclusion
+## E. Conclusion (v1, original text — **superseded by §A and §F above**)
 
-The isolation experiment **attributes the historical page's long frames**:
+> This was the v1 conclusion as written. The FF-idle=replay finding (item 1b)
+> **stands**. Items 1a, 2, 3, and the "supports" bullets are **corrected in §A
+> (limitations) and §F (final)**: v1 never removed the table layout (B2/C2 did not
+> run; C was `visibility:hidden`, keeping layout), ran the CSS variants after
+> navigation, and captured no valid Edge trace — so it could NOT exclude layout or
+> engine tasks for the FF-nav and Edge-idle frames. Read §F for the verdict.
+
+v1 reported:
 
 1. **Firefox pays in TWO places.**
-   - **At navigation** (pre-FCP): `nav_max` 229–405 ms across all variants —
-     **NOT removable by any content intervention** (replay gone, wall hidden,
-     filters off, external blocked). It is a fixed load cost of the large table
-     + docs.css + first layout before FCP.
-   - **At idle** (post-FCP+500 ms): `idle_max` 78–168 ms — **THIS is the
+   - **At navigation** (pre-FCP): `nav_max` 229–405 ms across all variants. *v1
+     claimed this was NOT removable by any content intervention and was "a fixed
+     load cost". **This is unsupported** — the only valid pre-nav v1 intervention
+     was G2 (replay block), which shows the replay data path is not the sole
+     cause; layout (B2/C2) was never tested. See §F.*
+   - **At idle** (post-FCP+500 ms): `idle_max` 78–168 ms — **this IS the
      contributors-replay auto-play animation loop** (E2 IO-no-op → 36–47 ms,
      G2 replay-blocked → 33–43 ms; E1 RO-no-op and G1 canvas-hide do NOT remove
-     it). Removing the replay's auto-play removes the FF idle long frame.
-2. **Edge pays at idle** (`idle_max` 576–645 ms, `nav_max` 70–99 ms clean), and
-   the idle long frame is **invariant to every content intervention** — not the
-   replay, not the wall, not the filters, not external network, not the canvas.
-   It is a **fixed Blink/renderer idle cost of the large DOM**, not any page
-   feature.
-3. **The two engines' freezes have different causes.** FF's is partly the replay
-   (idle) plus a fixed nav cost; Edge's is a fixed idle cost that survives even
-   blocking the replay. So "the replay causes the freeze" is true for **Firefox's
-   idle** only — it is NOT the cause of Edge's idle freeze, and NOT the cause of
-   Firefox's nav freeze.
-4. **What this supports vs not:**
-   - Supports: FF idle long frame = replay auto-play (strong, E2/G2 vs E1/G1
-     discriminates cleanly, tight per-rep spread).
-   - Supports: Edge idle long frame ≠ any single page feature (all 8
-     interventions null; the cost is in the renderer/engine for the large DOM).
-   - Does NOT support: "the replay causes Edge's freeze"; "the wall table causes
-     FF's nav freeze"; "filters cause the freeze" (D null); "external network
-     causes the freeze" (Edge F null).
-   - **Not determined (measurement limits)**: the exact engine-side cause of the
-     Edge idle frame and the FF nav frame. The isolation experiment rules out
-     the page features; identifying the specific Blink/Gecko task (GC,
-     compositor, layout-async) needs an engine profiler (perf/ETW) capture,
-     which is the next step, not this experiment.
-5. **Combined with the comparison report**: the historical 2688-row wall's
-   freeze is (a) FF nav (fixed load cost) + FF idle (replay auto-play) + Edge
-   idle (engine idle cost for the large DOM). The virtualization refactor
-   reduced the default-view DOM, which cuts the nav/load cost and the Edge idle
-   cost (the comparison report showed the virtualized default is much lighter),
-   but the `?all=1` full table still carries all three.
+     it). **This finding stands** (document-start variants).
+2. **Edge pays at idle** (`idle_max` 576–645 ms, `nav_max` 70–99 ms clean). *v1
+   called it "a fixed Blink/renderer idle cost of the large DOM". **Over-stated**
+   — layout was not removed and no valid trace was captured; §F downgrades this to
+   "invariant to tested interventions; layout and engine cause unresolved."*
+3. **Two engines freeze differently** — FF partly the replay (idle) + a nav cost;
+   Edge a per-idle cost surviving replay block. *"Replay causes the freeze" holds
+   for **Firefox idle** only — correct.*
+4. v1's "supports Edge idle ≠ any page feature (cost in the renderer)" is
+   **narrowed to**: the Edge idle frame is invariant to the *tested* (paint-only /
+   replay) interventions; **layout not excluded, engine task not traced**.
+5. Combined with the comparison report: the `?all=1` full table carries all three
+   frames; the virtualized default is much lighter (still true — DOM reduction).
+
 
 ## Raw results
 
