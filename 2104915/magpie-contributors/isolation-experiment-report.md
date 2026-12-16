@@ -2,11 +2,11 @@
 
 This report covers two runs:
 
-- **v2 (this round, current)** — the **layout-isolation** run, artifact
-  `magpie-layout-isolation-results`. **Status: results pending the v2 CI run.**
-  v2 corrects the v1 design defects (§A) and actually measures the paint-vs-layout
-  question. The v2 sections (A–F below) carry the corrected design + integrity +
-  results; the numeric tables are filled from the v2 artifact once it completes.
+- **v2 (this round, current)** — the **layout-isolation** run **49679334892**
+  (commits `f96d8ba` + `a8391bb`), artifact **`magpie-layout-isolation-results`**
+  (id 16949737181, 33.6 MB). **Status: complete — 280/280 valid, fail-hard
+  integrity 0 problems.** v2 corrects the v1 design defects (§A) and measures the
+  paint-vs-layout question directly; §C–§F carry the real results.
 - **v1 (previous round, preserved as an appendix)** — run **49624715361**
   (commit `f048ed3`, artifact `magpie-isolation-results` id 16926903516). Its
   **Firefox-idle = replay** conclusion stands (the IO/RO/canvas/replay.json
@@ -91,62 +91,157 @@ variant whose **computed effective state did not take** (`effective_ok` + inject
 browser (baseline + every key layout intervention), so the Edge trace and FF
 profile are actual acceptance conditions.
 
-## C. v2 integrity (pending the v2 CI run)
+## C. v2 integrity — full pass
 
-_Pending._ The fail-hard `check_isolation_integrity.py` output: per-cell run
-counts, validation, sampler integrity, negative CPU, Edge trace + FF profile
-presence/validity, CSS computed-effect per variant, Edge/FF driver versions,
-fixture source SHA.
+From the v2 CI run **49679334892** (commit `f96d8ba` + `a8391bb`), workflow
+`magpie-isolation.yml`, artifact **`magpie-layout-isolation-results`**
+(id **16949737181**, 33.6 MB):
 
-## D. v2 phase results (pending the v2 CI run)
+- **280 runs, 280 validation ok, 0 bad** (2 browsers × 7 variants × 4 scenarios × 5 reps).
+- **All 56 cells exactly 5 valid reps**; unique run keys; run browser/variant/scenario
+  match artifact path.
+- **280/280 samplers** exist, parseable, non-empty, uniquely referenced;
+  **0 negative CPU deltas**, plausible intervals.
+- **Captures (all valid, fail-hard gated)**: 4 Edge CDP traces
+  (`A/open` 36k events / 3.2 s layout total, `G2/open`, `B2/open`, `C2/open`) and
+  4 FF profiler JSONs (34–65 MB, parseable), for A/G2/B2/C2 × open.
+- **CSS effective state verified on EVERY CSS-variant run**: `effective_ok=True`,
+  injected `<style>` marker present; computed styles exactly as intended —
+  `.cw-wrap` B `visibility:hidden` (display:block), B2 `display:none`; tbody C
+  `visibility:hidden`, C2 `display:none`. Crucially, **rows=2688 and desc=60801
+  in A/B/C/B2/C2/C2G2** — the DOM was fully built in all variants. Only layout /
+  paint changed: bodyH A 305,327 → B2 2,497 (wrapper out of layout) → C2 224,877
+  (table body out) → C2G2 45,378. This is the parse/DOM vs layout/paint separation
+  v1 lacked.
+- **Driver versions**: `msedgedriver 159.0.4402.55`, `geckodriver 0.37.1`;
+  Firefox 162 / Edge 159; fixture source SHA `6f4848f0c5` recorded per run.
 
-_Pending._ Phase-split medians + p90 + max + std + per-rep raw per
-`(browser, variant, scenario)`, with the dedicated **layout-isolation view**
-(A vs B vs B2, A vs C vs C2). Four quantities are kept **separate**: DOM/HTML size
-(rows/descendants), nav (pre-FCP), post-FCP idle, interaction.
+## D. v2 phase results — layout isolation (medians over 5 reps, ms)
 
-## E. v2 causal evidence (pending the v2 CI run)
+Four quantities kept separate: **DOM/HTML size** (rows/descendants — identical
+2700/60.8k across variants), **nav** (pre-FCP), **post-FCP idle**, **interaction**.
 
-_Pending._ For each intervention: what it actually removed (verified by computed
-style / canvas / request counters), before→after deltas, cross-rep stability,
-confounders, and what it can/cannot support. The decisive comparisons:
+### The decisive layout-isolation table (nav_max, median ms; per-rep in the analysis output)
 
-- **FF**: A vs G2 (replay → idle/nav), A vs B2 (wrapper layout), A vs C2 (table
-  layout), A vs C2G2 (interaction), B/C vs B2/C2 (paint vs layout).
-- **Edge**: same grid; specifically whether the ~580 ms idle frame drops under
-  B2/C2 (layout) — if it does, the prior "fixed Blink cost" reading is wrong; if
-  it does not **and** the Edge CDP trace shows no Layout/Style task in the frame,
-  then a renderer idle task is supported (with the trace as evidence).
-- If B2/C2 still don't localize the cause, attribute via the (now valid) Edge CDP
-  trace / FF profiler — do **not** default to "fixed engine cost".
+| Scenario | Browser | A | B (paint hidden) | B2 (layout removed) | C (paint hidden) | C2 (layout removed) | C2G2 |
+|---|---|---|---|---|---|---|---|
+| open | firefox | **418** | 291 | **71** | 246 | **115** | 89 |
+| idle10s | firefox | 220 | 222 | 78 | 223 | 78 | 159 |
+| scroll_down | firefox | 265 | 246 | 93 | 241 | 89 | 141 |
+| resize | firefox | 385 | 258 | 78 | 236 | 119 | 190 |
+| open | edge | 86 | 76 | 76 | 65 | 76 | 82 |
+| idle10s | edge | 73 | 77 | 73 | 75 | 81 | 77 |
 
-## F. Final conclusion (v1 corrected; v2 pending)
+### idle_max (median ms) — the long-frame phase
 
-**Established by v1 (valid, unchanged):**
+| Scenario | Browser | A | B | B2 | C | C2 | C2G2 | G2 |
+|---|---|---|---|---|---|---|---|---|
+| open | firefox | 85 | 144 | **42** | 145 | **43** | 47 | 33 |
+| idle10s | firefox | 178 | 157 | **35** | 188 | **52** | 44 | — |
+| open | edge | **579** | 579 | **21** | 588 | **22** | 19 | 562 |
+| idle10s | edge | **596** | 591 | **22** | 588 | **21** | 21 | 554 |
+| scroll_down | edge | **597** | 619 | **22** | 593 | **20** | 18 | — |
+| resize | edge | — | — | — | — | — | — | — |
 
-- **FF idle long frame = the contributors-replay auto-play animation.** E2 (IO
-  no-op) and G2 (replay block) remove it (78/168 → 36–47 ms); E1 (RO no-op) and
-  G1 (canvas hide) do not. Document-start interventions → valid; tight per-rep
-  spread.
+Per-rep stability (FF `open` nav): A [316–721], B [174–314], **B2 [58–110]**,
+C [178–380], **C2 [100–176]** — the B2/C2 drop is stable across all 5 reps, not
+a single outlier. Edge idle A ~579–597 and B2/C2 ~19–22 likewise consistent.
 
-**Downgraded from v1 (over-attributed):**
+## E. v2 causal evidence
 
-- **FF nav frame**: v1's "not any page-content feature / fixed load cost" is
-  **unsupported**. The only valid pre-nav v1 intervention was G2, which shows
-  **the replay data path is not the sole cause** of the FF nav frame. Layout
-  (B2/C2) was **never tested** at pre-parse timing. **Status: undetermined** —
-  parse/DOM vs style vs layout vs paint of the 2688-row table not separated.
-- **Edge idle frame**: v1's "fixed Blink/renderer cost of the large DOM" is
-  **unsupported**. v1 did not remove the table layout (C was `visibility:hidden`)
-  and captured **no valid Edge trace**. What v1 actually shows: the Edge idle
-  frame is **invariant to replay suppression and paint-only hiding**, with
-  **layout cost and engine-side cause unresolved**.
+**FF nav — root cause is the table's LAYOUT, not parse/DOM, not paint:**
+A 418 ms → **B2 71 ms (wrapper display:none), C2 115 ms (tbody display:none)**,
+while paint-only B 291 / C 246 ms only partially reduce it. Since **rows and DOM
+descendants are identical (2688 / 60801) in every variant**, HTML parsing and DOM
+construction are **not** the driver (they alone would keep nav ≈ A). Removing the
+elements from the **layout tree** is what drops nav ≤ 3.7×. C2G2 89 ms confirms
+the replay adds nothing to nav beyond layout (matches v1's valid G2 observation).
 
-**To be decided by v2**: whether removing the table's **layout** (B2/C2, at parse
-time) changes the FF nav and Edge idle frames; and — via the now-valid Edge CDP
-trace / FF profiler — whether the residual frame is a Blink/Gecko layout vs a
-non-DOM renderer task. **If v2 still cannot localize the root cause, it reports
-"undetermined" — it does not manufacture a deterministic conclusion.**
+**FF idle — two independent causes, both now localized:**
+- **Replay auto-play**: G2 (replay data blocked, DOM/layout intact) drops idle
+  85/178 → 33 ms in v2 as in v1 (valid, document-start; stable per-rep).
+- **Layout of the table**: B2/C2 drop idle to 42/43 ms (open) and 35/52 ms
+  (idle10s) **without** touching the replay — so even with the replay running,
+  keeping 2688 rows out of layout removes most of the idle frame.
+- **Paint-only hiding (B/C) makes FF idle worse** (144/145 vs A 85) — the replay
+  keeps painting over the hidden wall. Confounder disclosed: CSS variants change
+  page behavior; these are diagnostic manipulations, not page fixes.
+
+**Edge idle — root cause is the table's LAYOUT, definitively (v1 claim refuted):**
+A 579/596/597 ms → **B2 21/22/22 ms, C2 22/21/20 ms** across open/idle10s/
+scroll_down, while paint-only B 579/591/619 and C 588/588/593 are **unchanged**
+from A. Replay suppression (G2) leaves 562/554 ms. So the ~580 ms Edge idle frame
+is **not** a fixed Blink cost, **not** the replay, **not** paint — it is the
+**layout of the contributors table body**, present even after FCP+500 ms.
+C2G2 19/21/18 ms shows no extra replay contribution once layout is gone.
+
+**Edge engine trace (§11) — direct confirmation, not guessed:**
+- `A/open` trace: on the renderer main thread, **RunTask 3151 ms total with a
+  1311.5 ms single task**; **Layout 1169.6 ms total, max 268 ms** (plus a 129 ms
+  Layout) and **UpdateLayoutTree 159.7 ms**; MinorGC only 22 ms.
+- `C2/open` trace (layout removed): **Layout 63.4 ms (18× lower),
+  UpdateLayoutTree 11.7 ms (13× lower), longest RunTask 87.5 ms**; MinorGC 22 ms
+  (unchanged → not GC).
+- `CompositeLayers` **ABSENT** in both traces (recorded as absent, not invented).
+The trace's long Layout events line up with the idle-phase long frame; GC is
+ruled out; paint events are small in both (33 → 6 ms).
+
+**FF profiler**: 4 profiles captured (34–65 MB, parseable). The DOM/layout
+evidence is decisive without needing function-name speculation; the profiler is
+saved for deeper per-frame inspection, not used to claim a specific Gecko task.
+
+## F. Final conclusion (v2)
+
+**Established (strong, n=5, cross-rep stable, mechanism verified):**
+
+1. **The large contributors table's LAYOUT is the dominant cost in both engines**
+   — FF nav 418 → 71/115 ms and FF idle 85/178 → 42/35 ms; Edge idle 579/596 →
+   21/22 ms when the table wrapper/tbody is removed from layout **before parse**,
+   with DOM size unchanged (2688 rows / 60.8k descendants in every variant).
+2. **HTML parsing + DOM construction are NOT the driver** — they are identical
+   across all variants (rows/desc unchanged), yet frames drop 5–28× when only
+   layout changes. (Distinct from layout; v1's conflation is resolved.)
+3. **Paint is NOT the driver** — paint-only hiding (B/C) leaves Edge idle at
+   579–593 ms and only partially helps FF nav (291/246 vs 418).
+4. **The replay auto-play IS an independent FF-idle cause** — G2 drops FF idle
+   to 33 ms with layout intact (reproduces v1, document-start valid). It is not
+   the cause of the nav frame or Edge idle (G2 leaves those high).
+5. **Edge engine trace independently confirms layout** — A has a 1311 ms RunTask
+   with 268/129 ms Layout events; C2 collapses Layout 1169→63 ms and the long
+   task; GC unchanged (~22 ms). v1's "fixed Blink cost" is **refuted**.
+
+**Not measured / still open:**
+
+- **Exact Gecko-side task** for the residual FF frames (B2 nav 71 ms, idle 42 ms)
+  — the profiler JSONs are captured; attributing a specific Gecko function needs
+  deeper profiler analysis beyond this harness.
+- **A true "no-DOM" comparison** (removing tbody row *content* at the server,
+  not just `display:none`) was **not run** — v2 shows DOM construction isn't the
+  dominant cost, so it was not needed; if a residual nav frame matters, that is
+  the next isolated experiment (separately named, with replay confounds controlled).
+- **F (external network)**: v2's F path was fixed and unit-tested but **not in the
+  280-run matrix** (the targeted matrix chose layout/replay factors). It must be
+  run as its own validated network matrix before any claim about external network.
+- **Whether the production container ran exactly `6f4848f0c5`** — unchanged from
+  the comparison report (fixture is a source reconstruction).
+
+**Combined with the comparison report**: the historical 2688-row wall's freeze is
+large-table **layout** in both engines (FF nav + idle, Edge idle) plus **replay
+auto-play** on FF idle. The virtualization refactor removes that layout from the
+default view, which is why the virtualized default is far lighter; the `?all=1`
+full table still carries the layout cost.
+
+## Raw results (v2)
+
+- Run **49679334892** (commits `f96d8ba`, `a8391bb`), workflow
+  `magpie-isolation.yml`, artifact **`magpie-layout-isolation-results`** (id
+  16949737181). Commit `a8391bb` adds `analyze_trace.py` only (no behavior change).
+- **Integrity**: 280/280 ok, 0 bad, 0 problems (fail-hard), 4 traces + 4 profiles.
+- Analysis tools: `analyze_isolation.py --root iso-{ff,edge} --variants
+  A,B,C,B2,C2,G2,C2G2` (layout-isolation view + per-rep raw);
+  `analyze_trace.py --trace <chromium-trace-*.json>` (engine events + long tasks).
+- Variant design: `isolation-experiment.md` (v2); tooling audit in
+  `harness-changes-audit.md`.
 
 ---
 

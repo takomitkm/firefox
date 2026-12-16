@@ -227,3 +227,46 @@ pre-change harness behavior. Both fixture kinds pass the same `smoke`/`matrix`
 paths; the aggregate CSV gained `fixture_kind`, `browser_*`, `sampler_*`,
 `cpu_root_p95`, and `*_max_ms` columns (new runs only).
 
+
+## 2026-12-16 v2 (layout isolation) fixes
+
+The v1 isolation run (49624715361) over-attributed the FF-nav and Edge-idle
+frames because its layout variants never ran and its CSS/network interventions
+applied after navigation. v2 (run 49679334892) fixes:
+
+1. **CSS variants injected server-side, before parse/layout**
+   (`inject_css_into_html` inserts a `<style>` before `</head>`; original/injected
+   SHA-256 + offset + `present_before_parse` recorded in `Handler.injections` and
+   each run JSON). B/C = `visibility:hidden` (paint only, layout kept); B2/C2 =
+   `display:none` (layout removed); C2G2 adds the G2 replay block. On-disk
+   fixture never modified; computed effect verified via `collect_effective_state`
+   + `variant_effective_ok` (a variant whose style didn't take is INVALID).
+   Verified all CSS variants keep rows=2688/desc=60801 (DOM intact) while bodyH
+   drops (A 305327 → B2 2497 / C2 224877) — parse/DOM vs layout separated.
+2. **F (network) armed BEFORE navigation** (`arm_network_block`): Chromium CDP
+   `Network.setBlockedURLs`; Firefox high-level BiDi `network.add_request_handler(cb)`
+   with `Request.fail()` (Selenium 4.55 `InterceptPhase` has no `"request"` phase —
+   v1's `add_intercept(phases=["request"])` was rejected → no-op). Request counters
+   + in-page external-resource evidence recorded for A and F. NOT in the v2 matrix
+   (layout/replay factors only); needs a separate validated network run.
+3. **Edge CDP trace** now reads debuggerAddress from `ms:edgeOptions`/`msedge`/
+   `goog:chromeOptions`/`se:cdp` (+ `--remote-debugging-port=0` and
+   DevToolsActivePort fallback), with `--remote-allow-origins=*` (Chromium ≥111
+   rejects the ws handshake otherwise — local smoke caught a 403 and fixed it).
+   `stop_chromium_trace` verifies `tracingComplete` and records end metadata.
+   v2 captured 4 valid traces (A/G2/B2/C2 × open); A/open 1311 ms RunTask with
+   268/129 ms Layout events.
+4. **FF profile** is written at browser SHUTDOWN (`MOZ_PROFILER_SHUTDOWN`); the
+   check moved into `finally` AFTER `d.quit()` (v1 checked before → always None).
+   v2 captured 4 parseable profiles (34–65 MB).
+5. **Edge driver version** from `msedge.msedgedriverVersion` (was null).
+6. **`_tree_cpu_delta`** clamps per-PID before summing (a backwards PID no longer
+   cancels other PIDs' valid CPU); 2 new unit tests.
+7. **Integrity checker rewritten fail-hard and parameterized**: exact per-cell
+   matrix from `--browsers/--variants/--scenarios/--reps`; duplicate keys;
+   validation.ok; sampler existence/parse/uniqueness/non-empty; negative delta +
+   interval sanity; required Edge trace / FF profile on capture cells; CSS
+   effective state. 16 unit tests cover every failure path. v2 result:
+   280 runs ok / 0 bad / 0 problems.
+8. **Analyzer** adds a layout-isolation view (B/B2, C/C2 paint-vs-layout) and
+   per-rep raw values; `analyze_trace.py` reports engine events + long tasks.
