@@ -6,10 +6,10 @@ analyze_causal.py	4350	13d49744f40e6de2
 analyze_diagnostic.py	7246	6c37314d02e507ed
 analyze_full_run.py	6986	91f0739b5720dfeb
 data/bisect-result.json	13960	af71d0e911424dc0
-data/causal-analysis.json	6229	8802be0f57243b48
-data/diagnostic-analysis.json	35167	8ff581a636ed10c9
-data/full-run-analysis.json	15623	7dfadf8149896d69
-data/revision-metrics.csv	111882	96c551b425d91b4b
+data/causal-analysis.json	5970	656eee7d6fcf4d61
+data/diagnostic-analysis.json	33596	8b12133640fe979c
+data/full-run-analysis.json	14939	0206ef68d6a7e2d7
+data/revision-metrics.csv	111193	a9d7c7c997f64fef
 data/revision-order.txt	3526	3d9f2a80aca5ff2e
 docs/causal-controls-design.md	6652	654f2810c8b99dc4
 docs/data-provenance.md	6641	fb0fc76fd22aeb73
