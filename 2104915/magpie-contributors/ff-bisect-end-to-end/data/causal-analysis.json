@@ -1,0 +1,260 @@
+{
+  "conditions": {
+    "C1": {
+      "n": 5,
+      "median_stall": 204.7,
+      "stall_range": [
+        188.3,
+        206.4
+      ],
+      "median_firstRaf": 175.9,
+      "median_maxGap": 204.7,
+      "median_dom": 72618,
+      "median_rows": 3155,
+      "median_replay": 3,
+      "median_load": 283,
+      "hung": 0,
+      "raw_stalls": [
+        204.7,
+        205.6,
+        188.3,
+        203.9,
+        206.4
+      ]
+    },
+    "C2": {
+      "n": 5,
+      "median_stall": 205.0,
+      "stall_range": [
+        203.6,
+        251.3
+      ],
+      "median_firstRaf": 175.3,
+      "median_maxGap": 205.0,
+      "median_dom": 72582,
+      "median_rows": 3155,
+      "median_replay": 0,
+      "median_load": 278,
+      "hung": 0,
+      "raw_stalls": [
+        205.0,
+        203.6,
+        251.3,
+        221.6,
+        204.4
+      ]
+    },
+    "C3": {
+      "n": 5,
+      "median_stall": 208.3,
+      "stall_range": [
+        200.0,
+        216.7
+      ],
+      "median_firstRaf": 42.4,
+      "median_maxGap": 208.3,
+      "median_dom": 226,
+      "median_rows": 0,
+      "median_replay": 3,
+      "median_load": 99,
+      "hung": 0,
+      "raw_stalls": [
+        212.5,
+        216.7,
+        208.3,
+        208.3,
+        200.0
+      ]
+    },
+    "C4": {
+      "n": 5,
+      "median_stall": 220.8,
+      "stall_range": [
+        208.3,
+        220.9
+      ],
+      "median_firstRaf": 39.3,
+      "median_maxGap": 220.8,
+      "median_dom": 190,
+      "median_rows": 0,
+      "median_replay": 0,
+      "median_load": 66,
+      "hung": 0,
+      "raw_stalls": [
+        220.8,
+        216.7,
+        220.9,
+        220.8,
+        208.3
+      ]
+    },
+    "C5": {
+      "n": 5,
+      "median_stall": 220.9,
+      "stall_range": [
+        216.7,
+        225.0
+      ],
+      "median_firstRaf": 36.1,
+      "median_maxGap": 220.9,
+      "median_dom": 296,
+      "median_rows": 2,
+      "median_replay": 3,
+      "median_load": 165,
+      "hung": 0,
+      "raw_stalls": [
+        220.9,
+        216.7,
+        220.8,
+        225.0,
+        225.0
+      ]
+    },
+    "C6": {
+      "n": 5,
+      "median_stall": 204.2,
+      "stall_range": [
+        191.7,
+        212.5
+      ],
+      "median_firstRaf": 34.0,
+      "median_maxGap": 204.2,
+      "median_dom": 310,
+      "median_rows": 4,
+      "median_replay": 0,
+      "median_load": 135,
+      "hung": 0,
+      "raw_stalls": [
+        204.2,
+        195.8,
+        191.7,
+        212.5,
+        208.3
+      ]
+    },
+    "C7": {
+      "n": 5,
+      "median_stall": 199.9,
+      "stall_range": [
+        183.3,
+        220.8
+      ],
+      "median_firstRaf": 98.8,
+      "median_maxGap": 199.9,
+      "median_dom": 72618,
+      "median_rows": 3155,
+      "median_replay": 3,
+      "median_load": 319,
+      "hung": 0,
+      "raw_stalls": [
+        199.9,
+        183.3,
+        220.8,
+        187.5,
+        208.3
+      ]
+    },
+    "C8": {
+      "n": 5,
+      "median_stall": 200.0,
+      "stall_range": [
+        179.2,
+        208.3
+      ],
+      "median_firstRaf": 90.0,
+      "median_maxGap": 200.0,
+      "median_dom": 72582,
+      "median_rows": 3155,
+      "median_replay": 0,
+      "median_load": 308,
+      "hung": 0,
+      "raw_stalls": [
+        200.0,
+        208.3,
+        200.0,
+        179.2,
+        183.3
+      ]
+    }
+  },
+  "contrasts": {
+    "replay_cost_full_wall_C1_minus_C2": {
+      "a_median_stall": 204.7,
+      "b_median_stall": 205.0,
+      "delta_stall": -0.3,
+      "a_median_firstRaf": 175.9,
+      "b_median_firstRaf": 175.3,
+      "delta_firstRaf": 0.6,
+      "a_median_maxGap": 204.7,
+      "b_median_maxGap": 205.0,
+      "delta_maxGap": -0.3
+    },
+    "replay_cost_no_wall_C3_minus_C4": {
+      "a_median_stall": 208.3,
+      "b_median_stall": 220.8,
+      "delta_stall": -12.5,
+      "a_median_firstRaf": 42.4,
+      "b_median_firstRaf": 39.3,
+      "delta_firstRaf": 3.1,
+      "a_median_maxGap": 208.3,
+      "b_median_maxGap": 220.8,
+      "delta_maxGap": -12.5
+    },
+    "replay_cost_lean_C5_minus_C6": {
+      "a_median_stall": 220.9,
+      "b_median_stall": 204.2,
+      "delta_stall": 16.7,
+      "a_median_firstRaf": 36.1,
+      "b_median_firstRaf": 34.0,
+      "delta_firstRaf": 2.1,
+      "a_median_maxGap": 220.9,
+      "b_median_maxGap": 204.2,
+      "delta_maxGap": 16.7
+    },
+    "wall_cost_C2_minus_C4": {
+      "a_median_stall": 205.0,
+      "b_median_stall": 220.8,
+      "delta_stall": -15.8,
+      "a_median_firstRaf": 175.3,
+      "b_median_firstRaf": 39.3,
+      "delta_firstRaf": 136.0,
+      "a_median_maxGap": 205.0,
+      "b_median_maxGap": 220.8,
+      "delta_maxGap": -15.8
+    },
+    "wall_cost_C1_minus_C3": {
+      "a_median_stall": 204.7,
+      "b_median_stall": 208.3,
+      "delta_stall": -3.6,
+      "a_median_firstRaf": 175.9,
+      "b_median_firstRaf": 42.4,
+      "delta_firstRaf": 133.5,
+      "a_median_maxGap": 204.7,
+      "b_median_maxGap": 208.3,
+      "delta_maxGap": -3.6
+    },
+    "all1_replay_cost_C7_minus_C8": {
+      "a_median_stall": 199.9,
+      "b_median_stall": 200.0,
+      "delta_stall": -0.1,
+      "a_median_firstRaf": 98.8,
+      "b_median_firstRaf": 90.0,
+      "delta_firstRaf": 8.8,
+      "a_median_maxGap": 199.9,
+      "b_median_maxGap": 200.0,
+      "delta_maxGap": -0.1
+    }
+  },
+  "note": "Local single-machine cold runs; replay cost = normal - paused; wall cost = wall-present - no-wall. Relative contrasts are valid within this machine; absolute values are not transferable to the slower CI runners. IMPORTANT: maxFrameStall is dominated by a fixed ~200ms inter-frame gap present in ALL conditions (even no-wall no-replay, 190 DOM) — so use delta_firstRaf for the wall cost; constant_gap_observation is recorded separately.",
+  "fixed_gap_observation": {
+    "median_maxGap_range": [
+      199.9,
+      220.9
+    ],
+    "dom_range": [
+      190,
+      72618
+    ],
+    "note": "~200-220ms maxGap in every condition incl. minimal page; source UNKNOWN (candidate: browser/page init task not isolated)."
+  }
+}

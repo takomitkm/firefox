@@ -1,0 +1,24 @@
+# ff-bisect-end-to-end  (22 files)
+# path	bytes	sha256
+README-source-repo.md	5277	7a91bc70a752c764
+README.md	5103	1fba86a0c259768f
+analyze_causal.py	4350	13d49744f40e6de2
+analyze_diagnostic.py	7246	6c37314d02e507ed
+analyze_full_run.py	6986	91f0739b5720dfeb
+data/bisect-result.json	13960	af71d0e911424dc0
+data/causal-analysis.json	6229	8802be0f57243b48
+data/diagnostic-analysis.json	35167	8ff581a636ed10c9
+data/full-run-analysis.json	15623	7dfadf8149896d69
+data/revision-metrics.csv	111882	96c551b425d91b4b
+data/revision-order.txt	3526	3d9f2a80aca5ff2e
+docs/causal-controls-design.md	6652	654f2810c8b99dc4
+docs/data-provenance.md	6641	fb0fc76fd22aeb73
+docs/historical-analysis.md	7385	f331bb431a145859
+docs/limitations.md	5713	64488d2a83794dc0
+docs/methodology.md	5662	3193f378858453d3
+docs/metrics.md	5131	9a5e4bda8540d793
+docs/page-generation-architecture.md	16968	aeb02a5dafe7e60e
+raf_metrics.py	5164	759cc7456daaf8b5
+report-diagnostic.md	5630	646ff428b4a98a8f
+report-final.md	12285	ea475385b1c3b5d5
+run_causal_matrix.py	4145	2ed2f929027b0dd3

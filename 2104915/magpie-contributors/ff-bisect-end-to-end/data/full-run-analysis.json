@@ -1,0 +1,685 @@
+{
+  "source": {
+    "metrics": "C:/Users/takomi/AppData/Local/Temp/ff-full-run/extracted/ff-contributors-bisect-final/revision-metrics.jsonl",
+    "bisect": "C:/Users/takomi/AppData/Local/Temp/ff-full-run/extracted/ff-contributors-bisect-final/bisect-result.json"
+  },
+  "per_track": {
+    "trackA": {
+      "n_rows": 172,
+      "total_reps": 516,
+      "stall_median": 990.62,
+      "stall_p95": 1720.635,
+      "stall_max": 2929.3,
+      "firstRaf_median": 976.04,
+      "maxGap_median": 126.27999999999997,
+      "maxGap_max": 394.1,
+      "load_median": 1232.0,
+      "hung_rows": 1
+    },
+    "trackB": {
+      "n_rows": 172,
+      "total_reps": 516,
+      "stall_median": 1060.59,
+      "stall_p95": 1534.0059999999992,
+      "stall_max": 3225.68,
+      "firstRaf_median": 1060.59,
+      "maxGap_median": 151.84000000000003,
+      "maxGap_max": 599.96,
+      "load_median": 1282.0,
+      "hung_rows": 1
+    }
+  },
+  "virtualization_contrast": {
+    "lean_default_proxy_load_lt500": {
+      "n": 12,
+      "stall_median": 155.81,
+      "stall_max": 425.34
+    },
+    "full_wall_proxy_load_ge500": {
+      "n": 160,
+      "stall_median": 1069.1,
+      "stall_max": 3225.68
+    }
+  },
+  "bisect": {
+    "n_revisions": 86,
+    "classes": {
+      "BAD": 79,
+      "GOOD": 7
+    },
+    "first_bad_reported": "b70c45048939c25478eeff2d5cb3a7b0bd5b4082",
+    "non_monotonic": true,
+    "good_positions": [
+      10,
+      54,
+      80,
+      81,
+      82,
+      83,
+      85
+    ],
+    "good_shas": [
+      "e4d61012ffac",
+      "de872bdd0c17",
+      "8d91dd01b98a",
+      "25e0571004e1",
+      "7062cab3c9d2",
+      "70b073db5b27",
+      "f211b0b140b7"
+    ],
+    "good_after_last_bad": true,
+    "verdict": "NO VALID BISECT: 79/86 BAD with GOODs scattered (mostly virtualized late revisions); no monotonic GOOD->BAD transition. first_bad is an artifact of sequence order, not a regression commit."
+  },
+  "structure_timeline_default_trackA": [
+    {
+      "revision": "b70c45048939",
+      "domNodes": 31482.0,
+      "wallRows": 1920.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "b466aa2803f0",
+      "domNodes": 31645.0,
+      "wallRows": 1931.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "5f952c8f1ba3",
+      "domNodes": 33250.0,
+      "wallRows": 2041.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "255aa9a98282",
+      "domNodes": 33353.0,
+      "wallRows": 2048.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "e5c2eb941501",
+      "domNodes": 33359.0,
+      "wallRows": 2048.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "b21772199a44",
+      "domNodes": 33566.0,
+      "wallRows": 2059.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "df7cb9e075d6",
+      "domNodes": 34180.0,
+      "wallRows": 2095.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "123bd85f00c2",
+      "domNodes": 34412.0,
+      "wallRows": 2108.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "a02ad666f77e",
+      "domNodes": 34770.0,
+      "wallRows": 2134.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "ad82c52d49a5",
+      "domNodes": 34774.0,
+      "wallRows": 2134.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "e4d61012ffac",
+      "domNodes": 35276.0,
+      "wallRows": 2163.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "59659fb84a5b",
+      "domNodes": 36888.0,
+      "wallRows": 2272.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "ab81a66f83ac",
+      "domNodes": 36898.0,
+      "wallRows": 2272.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "975bef62d463",
+      "domNodes": 36907.0,
+      "wallRows": 2272.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "9e9332164c76",
+      "domNodes": 39119.0,
+      "wallRows": 2426.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "5525f803fbf3",
+      "domNodes": 39154.0,
+      "wallRows": 2427.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "05e9e78d5626",
+      "domNodes": 39141.0,
+      "wallRows": 2426.0,
+      "cwPart": 0.0,
+      "replayCanvas": 0.0
+    },
+    {
+      "revision": "4168833ceefd",
+      "domNodes": 47035,
+      "wallRows": 2426,
+      "cwPart": 0,
+      "replayCanvas": 2
+    },
+    {
+      "revision": "92de65e5ee96",
+      "domNodes": 50891.0,
+      "wallRows": 2622.0,
+      "cwPart": 0.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "7b4e8f5e6e6d",
+      "domNodes": 51327.0,
+      "wallRows": 2624.0,
+      "cwPart": 66.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "ac130cbd0af9",
+      "domNodes": 64334.0,
+      "wallRows": 3228.0,
+      "cwPart": 81.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "1d361933122d",
+      "domNodes": 64366.0,
+      "wallRows": 3230.0,
+      "cwPart": 81.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "4222e7cfaff5",
+      "domNodes": 64377.0,
+      "wallRows": 3230.0,
+      "cwPart": 81.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "cfe15b35fe08",
+      "domNodes": 64435.0,
+      "wallRows": 3233.0,
+      "cwPart": 81.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "be235c22bd34",
+      "domNodes": 64515.0,
+      "wallRows": 3238.0,
+      "cwPart": 81.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "d60b43507574",
+      "domNodes": 64598.0,
+      "wallRows": 3243.0,
+      "cwPart": 82.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "66ffecd6d736",
+      "domNodes": 64598.0,
+      "wallRows": 3243.0,
+      "cwPart": 82.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "fa9bf3fa954d",
+      "domNodes": 71084.0,
+      "wallRows": 3243.0,
+      "cwPart": 82.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "d17a1bd2ef5a",
+      "domNodes": 71084.0,
+      "wallRows": 3243.0,
+      "cwPart": 82.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "c34f12aa7e49",
+      "domNodes": 71085.0,
+      "wallRows": 3243.0,
+      "cwPart": 82.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "46e0fe391dec",
+      "domNodes": 72000.0,
+      "wallRows": 3284.0,
+      "cwPart": 83.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "9c67a4a2994d",
+      "domNodes": 72556.0,
+      "wallRows": 3307.0,
+      "cwPart": 83.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "ed68053d82c3",
+      "domNodes": 73269.0,
+      "wallRows": 3338.0,
+      "cwPart": 84.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "3acac52e17c0",
+      "domNodes": 73334.0,
+      "wallRows": 3342.0,
+      "cwPart": 84.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "8a4610ea2173",
+      "domNodes": 73665.0,
+      "wallRows": 3354.0,
+      "cwPart": 84.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "076c3b77ffa1",
+      "domNodes": 74043.0,
+      "wallRows": 3369.0,
+      "cwPart": 85.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "21a91885b4e7",
+      "domNodes": 74043.0,
+      "wallRows": 3369.0,
+      "cwPart": 85.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "f3aa80a4731f",
+      "domNodes": 74043.0,
+      "wallRows": 3369.0,
+      "cwPart": 85.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "fd4e4ce52c9a",
+      "domNodes": 74736.0,
+      "wallRows": 3397.0,
+      "cwPart": 85.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "47f6c68bbcb9",
+      "domNodes": 74899.0,
+      "wallRows": 3404.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "ff48792b59f2",
+      "domNodes": 74914.0,
+      "wallRows": 3405.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "27035e2f8ca1",
+      "domNodes": 74947.0,
+      "wallRows": 3406.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "7c0a6023524d",
+      "domNodes": 74949.0,
+      "wallRows": 3406.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "0070d36e1c99",
+      "domNodes": 74979.0,
+      "wallRows": 3408.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "ccddf810904c",
+      "domNodes": 74982.0,
+      "wallRows": 3408.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "6c2f0cd27ad4",
+      "domNodes": 75092.0,
+      "wallRows": 3416.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "85cdb3bb724a",
+      "domNodes": 75074.0,
+      "wallRows": 3415.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "90b3fac60616",
+      "domNodes": 75083.0,
+      "wallRows": 3415.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "28fdf46f57e3",
+      "domNodes": 75382.0,
+      "wallRows": 3427.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "f2b92702fde0",
+      "domNodes": 75448.0,
+      "wallRows": 3428.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "2d69436e6a82",
+      "domNodes": 75448.0,
+      "wallRows": 3428.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "a08c6a6a8618",
+      "domNodes": 75448.0,
+      "wallRows": 3428.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "b21bf431d926",
+      "domNodes": 75460.0,
+      "wallRows": 3428.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "f6d3f7ec7c21",
+      "domNodes": 75475.0,
+      "wallRows": 3428.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "de872bdd0c17",
+      "domNodes": 75560.0,
+      "wallRows": 3431.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "06cd5f2d6c79",
+      "domNodes": 75560.0,
+      "wallRows": 3431.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "e3867ee11fde",
+      "domNodes": 75587.0,
+      "wallRows": 3431.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "da9782739271",
+      "domNodes": 75656.0,
+      "wallRows": 3434.0,
+      "cwPart": 86.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "1f3771cad5f3",
+      "domNodes": 76096.0,
+      "wallRows": 3449.0,
+      "cwPart": 87.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "59edc964ed79",
+      "domNodes": 76373.0,
+      "wallRows": 3461.0,
+      "cwPart": 87.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "9b6bc9d53349",
+      "domNodes": 76472.0,
+      "wallRows": 3463.0,
+      "cwPart": 87.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "3f02da2efb35",
+      "domNodes": 77898.0,
+      "wallRows": 3516.0,
+      "cwPart": 88.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "c9f00a51d0d5",
+      "domNodes": 77928.0,
+      "wallRows": 3518.0,
+      "cwPart": 88.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "615d505c7231",
+      "domNodes": 78177.0,
+      "wallRows": 3527.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "2099f741aa16",
+      "domNodes": 78279.0,
+      "wallRows": 3532.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "aa7e58e39445",
+      "domNodes": 78474.0,
+      "wallRows": 3539.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "4c62e4d71329",
+      "domNodes": 78474.0,
+      "wallRows": 3539.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "e752778cf6ae",
+      "domNodes": 82545,
+      "wallRows": 3556,
+      "cwPart": 89,
+      "replayCanvas": 2
+    },
+    {
+      "revision": "b634149b9ebb",
+      "domNodes": 84144.0,
+      "wallRows": 3617.0,
+      "cwPart": 91.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "b9f895138ca4",
+      "domNodes": 81082.0,
+      "wallRows": 3475.0,
+      "cwPart": 87.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "cf42e97b30af",
+      "domNodes": 81069.0,
+      "wallRows": 3474.0,
+      "cwPart": 87.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "7c252f899baf",
+      "domNodes": 81619.0,
+      "wallRows": 3501.0,
+      "cwPart": 88.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "52bbf09fcf0f",
+      "domNodes": 81647.0,
+      "wallRows": 3502.0,
+      "cwPart": 88.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "a9d228fe1cc4",
+      "domNodes": 82054.0,
+      "wallRows": 3511.0,
+      "cwPart": 88.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "b751729b6a63",
+      "domNodes": 82065.0,
+      "wallRows": 3510.0,
+      "cwPart": 88.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "6eeec9227703",
+      "domNodes": 83297.0,
+      "wallRows": 3544.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "5c5d09b289c9",
+      "domNodes": 83370.0,
+      "wallRows": 3547.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "e1ff55d55fd4",
+      "domNodes": 83477.0,
+      "wallRows": 3551.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "5ecf38e5937a",
+      "domNodes": 83486.0,
+      "wallRows": 3551.0,
+      "cwPart": 89.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "bf6eb4331291",
+      "domNodes": 84213.0,
+      "wallRows": 3581.0,
+      "cwPart": 90.0,
+      "replayCanvas": 2.0
+    },
+    {
+      "revision": "8d91dd01b98a",
+      "domNodes": 296.0,
+      "wallRows": 2.0,
+      "cwPart": 0.0,
+      "replayCanvas": 3.0
+    },
+    {
+      "revision": "25e0571004e1",
+      "domNodes": 296.0,
+      "wallRows": 2.0,
+      "cwPart": 0.0,
+      "replayCanvas": 3.0
+    },
+    {
+      "revision": "7062cab3c9d2",
+      "domNodes": 296.0,
+      "wallRows": 2.0,
+      "cwPart": 0.0,
+      "replayCanvas": 3.0
+    },
+    {
+      "revision": "70b073db5b27",
+      "domNodes": 296.0,
+      "wallRows": 2.0,
+      "cwPart": 0.0,
+      "replayCanvas": 3.0
+    },
+    {
+      "revision": "59f69678d402",
+      "domNodes": 296.0,
+      "wallRows": 2.0,
+      "cwPart": 0.0,
+      "replayCanvas": 3.0
+    },
+    {
+      "revision": "f211b0b140b7",
+      "domNodes": 296.0,
+      "wallRows": 2.0,
+      "cwPart": 0.0,
+      "replayCanvas": 3.0
+    }
+  ],
+  "dom_drop_virtualization": [
+    {
+      "at": "8d91dd01b98a",
+      "from_dom": 84213.0,
+      "to_dom": 296.0
+    }
+  ],
+  "note": "Aggregated rows (n reps each). Track A=historical reconstruction, Track B=frozen renderer. Cold only. Lean/full split uses load<500ms as a proxy; structure_timeline gives the definitive DOM split."
+}
