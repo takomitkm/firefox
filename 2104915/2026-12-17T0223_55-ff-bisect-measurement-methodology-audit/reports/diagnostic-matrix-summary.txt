@@ -1,0 +1,27 @@
+trk rev          route    mode  |    load    ttfr    gap   stall  hung |    dom   rows  cwP rep
+  A 5c5d09b289   all1     cold  |    1514    1275    127    1275     N |  83316   3545   89   2
+  A 5c5d09b289   all1     warm  |    1932    1778    127    1778     N |  83316   3545   89   2
+  A 5c5d09b289   default  cold  |    1331     985    129     985     N |  83316   3545   89   2
+  A 5c5d09b289   default  warm  |    1347    1085    125    1085     N |  83316   3545   89   2
+  A 7b4e8f5e6e6d all1     cold  |    1056     879    153     879     N |  51327   2624   66   2
+  A 7b4e8f5e6e6d all1     warm  |     938     778    144     778     N |  51327   2624   66   2
+  A 7b4e8f5e6e6d default  cold  |    1083     851    154     851     N |  51327   2624   66   2
+  A 7b4e8f5e6e6d default  warm  |    1023     830    123     830     N |  51327   2624   66   2
+  A 8d91dd01b98a all1     cold  |    1650    1392    181    1392     N |  84346   3587   90   3
+  A 8d91dd01b98a all1     warm  |    1521    1240    202    1240     N |  84346   3587   90   3
+  A 8d91dd01b98a default  cold  |     367     140     93     192     N |    296      2    0   3
+  A 8d91dd01b98a default  warm  |     240      85     65      85     N |    296      2    0   3
+  B 5c5d09b289   all1     cold  |     690     553     94     553     N |  84254   3583   90   2
+  B 5c5d09b289   all1     warm  |     985     859    110     859     N |  84254   3583   90   2
+  B 5c5d09b289   default  cold  |     907     767    110     767     N |  84254   3583   90   2
+  B 5c5d09b289   default  warm  |     969     799    110     799     N |  84254   3583   90   2
+  B 7b4e8f5e6e6d all1     cold  |    1276    1050    195    1050     N |  73483   3583   90   2
+  B 7b4e8f5e6e6d all1     warm  |    1424    1196    172    1196     N |  73483   3583   90   2
+  B 7b4e8f5e6e6d default  cold  |    1548    1312    174    1312     N |  73483   3583   90   2
+  B 7b4e8f5e6e6d default  warm  |    1478    1252    142    1252     N |  73483   3583   90   2
+  B 8d91dd01b98a all1     cold  |    1332    1127    173    1127     N |  84259   3583   90   3
+  B 8d91dd01b98a all1     warm  |    1718    1510    182    1510     N |  84259   3583   90   3
+  B 8d91dd01b98a default  cold  |     458     214    114     214     N |    296      2    0   3
+  B 8d91dd01b98a default  warm  |     324     179     52     179     N |    296      2    0   3
+
+=== non-empty errors (any run) ===

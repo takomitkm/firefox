@@ -1,0 +1,27 @@
+{
+  "sequence": [
+    {
+      "sha": "7b4e8f5e6e6d",
+      "class": "BAD",
+      "reasons": [
+        "maxFrameStall=1311.5>= 500.0"
+      ]
+    },
+    {
+      "sha": "5c5d09b289",
+      "class": "BAD",
+      "reasons": [
+        "maxFrameStall=766.9>= 500.0"
+      ]
+    },
+    {
+      "sha": "8d91dd01b98a",
+      "class": "GOOD",
+      "reasons": []
+    }
+  ],
+  "first_bad": "7b4e8f5e6e6d",
+  "non_monotonic": true,
+  "bad_candidate_initial": "8d91dd01b98ac7121c3e60827da2546dac7557d8",
+  "method": "frozen-data (Track B) predicate: load>=2000ms OR maxFrameStall>=500ms OR maxRafGap>=500ms OR longTaskTotal>=1500ms (null=unsupported on Firefox); peak CPU and domNodes are NOT used. maxFrameStall=max(timeToFirstRaf, maxRafGap) is the true freeze signal."
+}

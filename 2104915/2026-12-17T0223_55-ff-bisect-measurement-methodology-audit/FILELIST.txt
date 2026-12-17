@@ -1,0 +1,8 @@
+README.md                                                        3267
+reports/bisect-result.json                                       760
+reports/diagnostic-matrix-summary.txt                            2463
+reports/measurement-methodology-validation.md                    5816
+reports/revision-metrics.csv                                     3481
+reports/summary.md                                               3971
+scripts/test_probe_behavior.mjs                                  6532
+scripts/test_probe_inject.mjs                                    1773
